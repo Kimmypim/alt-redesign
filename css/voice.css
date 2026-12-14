@@ -1767,3 +1767,8 @@ button {
 
 /* logo-only client images: show the whole logo */
 #v-daiko .vp-card-img img, #v-emc .vp-card-img img, #v-nt .vp-card-img img { object-fit: contain !important; transform: none !important; background: #fff; }
+
+/* 3 x 3 cards per page from tablet width up */
+@media (min-width: 768px) {
+  .vp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}

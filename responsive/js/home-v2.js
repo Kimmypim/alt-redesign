@@ -50,7 +50,7 @@
       srv_4_d: 'デジタルトランスフォーメーション（DX）、AI活用ワークフロー、業務自動化、システム構築を推進します。',
       srv_5_t: '展示会・イベント企画運営',
       srv_5_d: 'パビリオン、カンファレンス、ビジネスミッション、イベント制作およびビジネスマッチングを統括します。',
-      srv_6_t: 'FDA申請・ウェルネス支援',
+      srv_6_t: 'リサーチ・産官学連携',
       srv_6_d: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',
       srv_link_1: 'サービス詳細を見る',
       srv_link_2: '支援実績・事例を見る',
@@ -75,7 +75,7 @@
       p4_o: '市場施策実行・継続フォロー体制',
       works_sub: '実績',
       works_all: '実績一覧',
-      why_title: '日タイをつなぎ、<br />現場の実行力で<br />事業の未来を<br />創り出します',
+      why_title: '日タイをつなぎ、<br class="m-hide" />現場の実行力で<br />事業の未来を<br class="m-hide" />創り出します',
       why_desc: 'ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。',
       why_btn_1: '私たちの強み',
       why_btn_2: '拠点・会社概要',
@@ -168,7 +168,7 @@
       srv_4_d: 'Digital transformation (DX), AI-enabled workflows, process automation, and system development.',
       srv_5_t: 'Events & Exhibitions',
       srv_5_d: 'Pavilions, conferences, business missions, event production, and curated B2B matchmaking.',
-      srv_6_t: 'FDA Application & Wellness Support',
+      srv_6_t: 'Research & Partnerships',
       srv_6_d: 'Industry research, university & academic collaboration, and innovation ecosystem building.',
       srv_link_1: 'Explore Service Details',
       srv_link_2: 'View Case Studies',
@@ -193,7 +193,7 @@
       p4_o: 'Execution & Continuous Follow-Up',
       works_sub: 'Works',
       works_all: 'All Works',
-      why_title: 'Connecting Japan &<br />Thailand to build<br />your business future<br />on the ground.',
+      why_title: 'Connecting Japan &<br class="m-hide" /> Thailand<br class="m-only" /> to build<br class="m-hide" /> your business future<br /> on the ground.',
       why_desc: 'With our Bangkok-led, Tokyo-connected dual structure, 450+ projects, and 20+ years in Thailand, we accompany you seamlessly from strategy to local execution.',
       why_btn_1: 'Our Strengths',
       why_btn_2: 'Offices & Profile',
@@ -286,7 +286,7 @@
       srv_4_d: 'ขับเคลื่อน DX ออกแบบเวิร์กโฟลว์ด้วย AI ระบบอัตโนมัติ และการพัฒนาระบบองค์กร',
       srv_5_t: 'จัดงานแสดงสินค้าและอีเวนต์',
       srv_5_d: 'บริหารพาวิลเลียน งานประชุม บิสซิเนสทัวร์ และการจับคู่เจรจาธุรกิจ B2B ครบวงจร',
-      srv_6_t: 'สนับสนุนการยื่นขอ อย. และธุรกิจเวลเนส',
+      srv_6_t: 'วิจัยและร่วมมือภาครัฐ–เอกชน–สถาบัน',
       srv_6_d: 'งานวิจัยอุตสาหกรรม ความร่วมมือกับมหาวิทยาลัย และสร้างระบบนิเวศนวัตกรรม',
       srv_link_1: 'ดูรายละเอียดบริการ',
       srv_link_2: 'ดูผลงานและกรณีศึกษา',
@@ -311,7 +311,7 @@
       p4_o: 'ปฏิบัติการตลาดและระบบติดตามต่อเนื่อง',
       works_sub: 'ผลงาน',
       works_all: 'ดูผลงานทั้งหมด',
-      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจ<br />ด้วยพลังลงมือทำจริง<br />ในพื้นที่',
+      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจ<br />ด้วยพลังลงมือทำจริง<br class="m-hide" />ในพื้นที่',
       why_desc: 'ALT DESIGN OFFICE ผสานโครงสร้าง 2 สาขา กรุงเทพฯ–โตเกียว ผลงานกว่า 450+ โครงการ และประสบการณ์ในไทยกว่า 20 ปี เพื่อร่วมเดินเคียงข้างตั้งแต่กลยุทธ์จนถึงผลลัพธ์จริง',
       why_btn_1: 'จุดแข็งของเรา',
       why_btn_2: 'ข้อมูลบริษัทและสาขา',
@@ -387,7 +387,8 @@
 
   if (introLoader) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    const isPhone = window.matchMedia('(max-width: 768px)').matches;
+    if (reducedMotion || isPhone) {
       finishIntroImmediately();
     } else {
       const heroPreload = new Image();
@@ -442,6 +443,25 @@
     return Array.from(str);
   };
 
+  /* Split into words so a title never breaks in the middle of a word */
+  const splitWords = (str) => {
+    const lang = currentLang || 'ja';
+    if (lang === 'en' || typeof Intl === 'undefined' || !Intl.Segmenter) {
+      return str.split(/(\s+)/).filter(Boolean);
+    }
+    const seg = new Intl.Segmenter(lang, { granularity: 'word' });
+    const words = [];
+    Array.from(seg.segment(str), (x) => x.segment).forEach((w) => {
+      const prev = words[words.length - 1];
+      if (/^[、。，．,.!?！？）」』】・：:;；]+$/.test(w) && prev && !/^\s+$/.test(prev)) {
+        words[words.length - 1] = prev + w;
+      } else {
+        words.push(w);
+      }
+    });
+    return words;
+  };
+
   const ensureBarWrapper = (el) => {
     if (!el.classList.contains('bar-reveal')) el.classList.add('bar-reveal');
     if (!el.querySelector(':scope > .bar-line-row')) {
@@ -454,18 +474,21 @@
       const stepSec = 0.08;
       el.innerHTML = lines
         .map((line) => {
-          const charsHtml = splitGraphemes(line)
-            .map((ch) => {
-              if (/^\s+$/.test(ch)) {
-                return '<span class="bar-char is-space" aria-hidden="true">&nbsp;</span>';
-              }
-              const safeCh = ch
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-              const delay = (charIndex * stepSec).toFixed(3);
-              charIndex += 1;
-              return `<span class="bar-char" style="--char-delay: ${delay}s"><span class="bar-char-text">${safeCh}</span></span>`;
+          const charsHtml = splitWords(line)
+            .map((word) => {
+              if (/^\s+$/.test(word)) return ' ';
+              const chars = splitGraphemes(word)
+                .map((ch) => {
+                  const safeCh = ch
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                  const delay = (charIndex * stepSec).toFixed(3);
+                  charIndex += 1;
+                  return `<span class="bar-char" style="--char-delay: ${delay}s"><span class="bar-char-text">${safeCh}</span></span>`;
+                })
+                .join('');
+              return `<span class="bar-word">${chars}</span>`;
             })
             .join('');
           return `<span class="bar-line-row">${charsHtml}</span>`;
@@ -1096,9 +1119,9 @@
           ],
         },
         answer: {
-          th: '<strong>What We Do — 6 ความเชี่ยวชาญหลัก (Six Capabilities)</strong>:<br/>01. <strong>Business consulting</strong> — วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าตลาด และประสานงานผู้เชี่ยวชาญ<br/>02. <strong>Business development</strong> — ค้นหาพันธมิตร ติดต่อเชิงรุก นัดเจรจา B2B และพัฒนาตลาดต่อเนื่อง<br/>03. <strong>Design &amp; marketing</strong> — กลยุทธ์แบรนด์ เว็บไซต์ โลคัลไลเซชัน สร้างลีด และการสื่อสาร<br/>04. <strong>Technology &amp; AI</strong> — DX, AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>05. <strong>Events &amp; exhibitions</strong> — พาวิลเลียน งานสัมมนา คณะดูงานธุรกิจ ผลิตงานอีเวนต์ และจับคู่ธุรกิจ<br/>06. <strong>FDA application &amp; wellness support</strong> — วิจัยอุตสาหกรรม ความร่วมมือมหาวิทยาลัย และระบบนิเวศนวัตกรรม',
-          en: '<strong>What We Do — Six Capabilities (One Integrated Approach)</strong>:<br/>01. <strong>Business consulting</strong> — Market research, feasibility studies, entry strategy &amp; specialist coordination<br/>02. <strong>Business development</strong> — Partner discovery, outreach, B2B meetings &amp; continued market development<br/>03. <strong>Design &amp; marketing</strong> — Brand strategy, websites, localization, lead generation &amp; communications<br/>04. <strong>Technology &amp; AI</strong> — Digital transformation, AI-enabled workflows, automation &amp; systems<br/>05. <strong>Events &amp; exhibitions</strong> — Pavilions, conferences, business missions, event production &amp; matching<br/>06. <strong>FDA application &amp; wellness support</strong> — Industry research, academic collaboration &amp; innovation ecosystems',
-          ja: '<strong>What We Do — 6つの統合領域（Six Capabilities）</strong>：<br/>01. <strong>Business consulting</strong> — 市場調査、FS、市場参入戦略、専門家連携<br/>02. <strong>Business development</strong> — パートナー探索、アウトリーチ、B2B商談・継続開拓<br/>03. <strong>Design &amp; marketing</strong> — ブランド戦略、Web制作、ローカライズ、リード獲得<br/>04. <strong>Technology &amp; AI</strong> — DX、AIワークフロー、業務自動化、システム構築<br/>05. <strong>Events &amp; exhibitions</strong> — パビリオン、カンファレンス、ビジネスミッション、マッチング<br/>06. <strong>FDA application &amp; wellness support</strong> — 産業リサーチ、大学連携、イノベーションエコシステム',
+          th: '<strong>What We Do — 6 ความเชี่ยวชาญหลัก (Six Capabilities)</strong>:<br/>01. <strong>Business consulting</strong> — วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าตลาด และประสานงานผู้เชี่ยวชาญ<br/>02. <strong>Business development</strong> — ค้นหาพันธมิตร ติดต่อเชิงรุก นัดเจรจา B2B และพัฒนาตลาดต่อเนื่อง<br/>03. <strong>Design &amp; marketing</strong> — กลยุทธ์แบรนด์ เว็บไซต์ โลคัลไลเซชัน สร้างลีด และการสื่อสาร<br/>04. <strong>Technology &amp; AI</strong> — DX, AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>05. <strong>Events &amp; exhibitions</strong> — พาวิลเลียน งานสัมมนา คณะดูงานธุรกิจ ผลิตงานอีเวนต์ และจับคู่ธุรกิจ<br/>06. <strong>Research &amp; partnerships</strong> — วิจัยอุตสาหกรรม ความร่วมมือมหาวิทยาลัย และระบบนิเวศนวัตกรรม',
+          en: '<strong>What We Do — Six Capabilities (One Integrated Approach)</strong>:<br/>01. <strong>Business consulting</strong> — Market research, feasibility studies, entry strategy &amp; specialist coordination<br/>02. <strong>Business development</strong> — Partner discovery, outreach, B2B meetings &amp; continued market development<br/>03. <strong>Design &amp; marketing</strong> — Brand strategy, websites, localization, lead generation &amp; communications<br/>04. <strong>Technology &amp; AI</strong> — Digital transformation, AI-enabled workflows, automation &amp; systems<br/>05. <strong>Events &amp; exhibitions</strong> — Pavilions, conferences, business missions, event production &amp; matching<br/>06. <strong>Research &amp; partnerships</strong> — Industry research, academic collaboration &amp; innovation ecosystems',
+          ja: '<strong>What We Do — 6つの統合領域（Six Capabilities）</strong>：<br/>01. <strong>Business consulting</strong> — 市場調査、FS、市場参入戦略、専門家連携<br/>02. <strong>Business development</strong> — パートナー探索、アウトリーチ、B2B商談・継続開拓<br/>03. <strong>Design &amp; marketing</strong> — ブランド戦略、Web制作、ローカライズ、リード獲得<br/>04. <strong>Technology &amp; AI</strong> — DX、AIワークフロー、業務自動化、システム構築<br/>05. <strong>Events &amp; exhibitions</strong> — パビリオン、カンファレンス、ビジネスミッション、マッチング<br/>06. <strong>Research &amp; partnerships</strong> — 産業リサーチ、大学連携、イノベーションエコシステム',
         },
       },
       {

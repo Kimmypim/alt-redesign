@@ -12,10 +12,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/voice.css?v=2" />
+  <link rel="stylesheet" href="../css/voice.css?v=36" />
   <link rel="stylesheet" href="../css/nav-dropdown.css" />
   <link rel="stylesheet" href="../css/hv2-navbar.css" />
   <link rel="stylesheet" href="../css/contact-footer.css" />
+  <link rel="stylesheet" href="../css/mobile-type.css?v=55" />
 </head>
 
 <body>
@@ -115,13 +116,14 @@
         <div class="vp-filters" id="vpFilters" role="tablist" aria-label="Filter client voices">
           <button type="button" class="vp-pill is-active" data-filter="all" data-i18n="f_all">すべて</button>
           <button type="button" class="vp-pill" data-filter="market" data-i18n="cat_market">タイ進出支援</button>
+          <button type="button" class="vp-pill" data-filter="event" data-i18n="cat_event">展示会・イベント</button>
           <button type="button" class="vp-pill" data-filter="web" data-i18n="cat_web">Web・デジタル</button>
         </div>
 
         <div class="vp-grid" id="vpGrid">
-          <article class="vp-card js-open-story" id="v-sansan" data-category="web" data-story="sansan">
+          <article class="vp-card js-open-story" id="v-sansan" data-category="web market" data-story="sansan">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/sansan.png" alt="Sansan Global Pte. Ltd" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/sansan-face.jpg" alt="Sansan Global Pte. Ltd" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">Sansan Global Pte. Ltd</span>
@@ -132,7 +134,7 @@
 
           <article class="vp-card js-open-story" id="v-hamanetsu" data-category="web" data-story="hamanetsu">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/hamanetsu.png" alt="株式会社 ハマネツ" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/hamanetsu-face.jpg" alt="株式会社 ハマネツ" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">株式会社 ハマネツ</span>
@@ -143,7 +145,7 @@
 
           <article class="vp-card js-open-story" id="v-vector" data-category="web" data-story="vector">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/vector.png" alt="株式会社ベクトル" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/vector-face.jpg" alt="株式会社ベクトル" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">株式会社ベクトル</span>
@@ -152,9 +154,9 @@
             </div>
           </article>
 
-          <article class="vp-card js-open-story" id="v-belix" data-category="web" data-story="belix">
+          <article class="vp-card js-open-story" id="v-belix" data-category="web market" data-story="belix">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/belix.png" alt="Belix Dental Clinic" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/belix-face.jpg" alt="Belix Dental Clinic" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">Belix Dental Clinic</span>
@@ -165,7 +167,7 @@
 
           <article class="vp-card js-open-story" id="v-fukutomi" data-category="web" data-story="fukutomi">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/fukutomi.png" alt="道の駅 湖畔の里 福富" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/fukutomi-face.jpg" alt="道の駅 湖畔の里 福富" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">道の駅 湖畔の里 福富</span>
@@ -176,7 +178,7 @@
 
           <article class="vp-card js-open-story" id="v-bquality" data-category="web" data-story="bquality">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/bquality.png" alt="株式会社 ビークオリティ" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/bquality-face.jpg" alt="株式会社 ビークオリティ" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">株式会社 ビークオリティ</span>
@@ -187,7 +189,7 @@
 
           <article class="vp-card js-open-story" id="v-sakivoice" data-category="web" data-story="sakivoice">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/sakivoice.png" alt="株式会社 Saki Voice Japan" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/sakivoice-face.jpg" alt="株式会社 Saki Voice Japan" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">株式会社 Saki Voice Japan</span>
@@ -196,9 +198,9 @@
             </div>
           </article>
 
-          <article class="vp-card js-open-story" id="v-itomikan" data-category="web" data-story="itomikan">
+          <article class="vp-card js-open-story" id="v-itomikan" data-category="web event" data-story="itomikan">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/itomikan.png" alt="伊藤ミカン園代表　伊藤雄紘" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/itomikan-face.jpg" alt="伊藤ミカン園代表　伊藤雄紘" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">伊藤ミカン園代表　伊藤雄紘</span>
@@ -207,9 +209,9 @@
             </div>
           </article>
 
-          <article class="vp-card js-open-story" id="v-tmcl" data-category="market" data-story="tmcl">
+          <article class="vp-card js-open-story" id="v-tmcl" data-category="web market" data-story="tmcl">
             <div class="vp-card-img">
-              <img src="../assets/images/voice/tmcl.png" alt="TMCL Furniture" loading="lazy" decoding="async" />
+              <img src="../assets/images/voice/tmcl-face.jpg" alt="TMCL Furniture" loading="lazy" decoding="async" />
             </div>
             <div class="vp-card-body">
               <span class="vp-card-org">TMCL Furniture</span>
@@ -218,7 +220,7 @@
             </div>
           </article>
 
-          <article class="vp-card js-open-story" id="v-daiko" data-category="web" data-story="daiko">
+          <article class="vp-card js-open-story" id="v-daiko" data-category="web event" data-story="daiko">
             <div class="vp-card-img">
               <img src="../assets/images/voice/daiko.jpg" alt="株式会社 大広WEDO" loading="lazy" decoding="async" />
             </div>
@@ -335,7 +337,7 @@
           <a href="service-detail.html?id=design">Design &amp; Marketing</a>
           <a href="service-detail.html?id=tech">Technology &amp; AI</a>
           <a href="service-detail.html?id=events">Events &amp; Exhibitions</a>
-          <a href="service-detail.html?id=research">FDA Application &amp; Wellness Support</a>
+          <a href="service-detail.html?id=research">Research &amp; Partnerships</a>
         </div>
         <div class="alt-ft-col">
           <h4>Company</h4>
@@ -460,7 +462,7 @@
   </div>
 
   <script src="../js/voice-data.js"></script>
-  <script src="../js/voice.js?v=2"></script>
+  <script src="../js/voice.js?v=36"></script>
   <script src="../js/nav-dropdown.js" defer></script>
   <script src="../js/cat-i18n.js" defer></script>
 </body>

@@ -89,18 +89,18 @@
     },
     {
       id: 'research',
-      kicker: '06 · FDA & WELLNESS',
+      kicker: '06 · RESEARCH & PARTNERSHIPS',
       image: '../assets/images/home-v2/c0985.jpg',
       ja: {
-        title: 'FDA申請・ウェルネス支援',
+        title: 'リサーチ・産官学連携',
         desc: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',
       },
       en: {
-        title: 'FDA Application & Wellness Support',
+        title: 'Research & Partnerships',
         desc: 'Industry research, academic collaboration with universities & institutes, and innovation ecosystem building.',
       },
       th: {
-        title: 'สนับสนุนการยื่นขอ อย. และธุรกิจเวลเนส',
+        title: 'งานวิจัยและความร่วมมือพันธมิตร',
         desc: 'วิจัยอุตสาหกรรม ความร่วมมือกับมหาวิทยาลัยและสถาบันวิจัย รวมถึงการสร้างระบบนิเวศนวัตกรรม',
       },
     },

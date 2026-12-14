@@ -340,11 +340,11 @@
     research: {
       id: 'research',
       num: '06',
-      enLabel: 'FDA & WELLNESS',
+      enLabel: 'RESEARCH & PARTNERSHIPS',
       image: '../assets/images/home-v2/c0985.jpg',
       relatedWorks: ['sync', 'asew', 'tour'],
       ja: {
-        title: 'FDA申請・ウェルネス支援',
+        title: 'リサーチ・産官学連携',
         lead: '学術知見と現地フィールドを結び、日タイ共創エコシステムを構築。',
         desc: '産業リサーチ、大学・研究機関との学術連携、日タイのイノベーションエコシステム構築を支援します。',
         strengths: [
@@ -354,7 +354,7 @@
         ],
       },
       en: {
-        title: 'FDA Application & Wellness Support',
+        title: 'Research & Partnerships',
         lead: 'Bridging academic rigor and local field insights across Japan and Thailand.',
         desc: 'Industry and UX research, university collaboration, and cross-border innovation ecosystem building between Japan and Thailand.',
         strengths: [
@@ -364,7 +364,7 @@
         ],
       },
       th: {
-        title: 'สนับสนุนการยื่นขอ อย. และธุรกิจเวลเนส',
+        title: 'งานวิจัยและความร่วมมือ (Research & Partnerships)',
         lead: 'เชื่อมโยงองค์ความรู้ทางวิชาการกับข้อมูลภาคสนามเพื่อสร้างระบบนิเวศนวัตกรรม',
         desc: 'วิจัยอุตสาหกรรมและ UX ความร่วมมือกับมหาวิทยาลัยและสถาบันวิจัย รวมถึงการสร้างระบบนิเวศนวัตกรรมไทย–ญี่ปุ่น',
         strengths: [

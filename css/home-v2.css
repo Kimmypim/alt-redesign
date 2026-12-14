@@ -4309,3 +4309,184 @@ body .hv2-wa-row.hv2-reveal.is-visible:hover .hv2-wa-media img {
     width: calc(50% - 10px);
   }
 }
+
+/* phones/tablets portrait: show the whole partner portrait instead of a 200px crop */
+@media (max-width: 768px) {
+  #partners-advisor .hv2-pa-photo {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+  #partners-advisor .hv2-pa-photo img { object-position: center top; }
+}
+
+/* phones: smaller phase arrows */
+@media (max-width: 720px) {
+  #market-entry .hv2-v1-chevron { height: 46px; padding-left: 18px; padding-right: 20px; margin-right: 0; }
+  #market-entry .hv2-v1-step[data-step="1"] .hv2-v1-chevron,
+  #market-entry .hv2-v1-step[data-step="2"] .hv2-v1-chevron,
+  #market-entry .hv2-v1-step[data-step="3"] .hv2-v1-chevron { padding-left: 24px; clip-path: polygon(0 0, 0 0, 14px 50%, 0 100%, 0 100%, 14px 50%); }
+  #market-entry.is-market-inview .hv2-v1-step[data-step="0"] .hv2-v1-chevron { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+  #market-entry.is-market-inview .hv2-v1-step[data-step="1"] .hv2-v1-chevron,
+  #market-entry.is-market-inview .hv2-v1-step[data-step="2"] .hv2-v1-chevron,
+  #market-entry.is-market-inview .hv2-v1-step[data-step="3"] .hv2-v1-chevron { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+}
+
+#why-alt .hv2-why-center picture { display: contents; }
+
+/* phones: partner portraits in a 2 + 1 grid */
+@media (max-width: 720px) {
+  #partners-advisor .hv2-pa-staircase { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; max-width: none; }
+  #partners-advisor .hv2-pa-card { width: 100%; min-width: 0; }
+  #partners-advisor .hv2-pa-card.is-s3 { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
+  #partners-advisor .hv2-pa-caption { padding: 8px 8px 10px; }
+  #partners-advisor .hv2-pa-role { font-size: 0.5625rem; line-height: 1.4; }
+  #partners-advisor .hv2-pa-name { font-size: 0.75rem; line-height: 1.3; }
+}
+
+/* phones only: offices section appears without the entrance animation */
+@media (max-width: 768px) {
+  #offices .hv2-reveal,
+  #offices .bar-char-text {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  #offices .bar-char::after { display: none !important; }
+}
+
+/* phones only: hero appears immediately, no intro loader or entrance animation */
+@media (max-width: 768px) {
+  .hv2-intro-loader { display: none !important; }
+  body .hv2-hero-bg,
+  body .hv2-hero-overlay,
+  body .hv2-hero-line,
+  body .hv2-hero-kicker,
+  body .hv2-hero-tagline-box {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* partner strip: real client logos */
+.hv2-partners-strip .hv2-partner-chip { background: #ffffff; padding: 6px 12px; }
+.hv2-partners-strip .hv2-partner-chip img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+@media (max-width: 720px) {
+  .hv2-partners-strip .hv2-partners-track { gap: 8px; }
+  .hv2-partners-strip .hv2-partner-chip { width: 98px; height: 40px; padding: 5px 8px; }
+}
+
+/* phones: the 3 proof figures stay in one row */
+@media (max-width: 768px) {
+  .hv2-proof .hv2-proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; align-items: start; }
+  .hv2-proof .hv2-proof-num { font-size: clamp(1.15rem, 5.6vw, 1.85rem) !important; white-space: nowrap; }
+  .hv2-proof .hv2-proof-label { font-size: 12px !important; line-height: 1.5; overflow-wrap: anywhere; }
+}
+
+/* phones: Bangkok and Tokyo cards side by side with smaller text */
+@media (max-width: 768px) {
+  #offices .hv2-cities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  #offices .hv2-city-card { min-width: 0; width: 100%; height: 220px !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; }
+  #offices .hv2-city-text { padding: 12px 10px; }
+  #offices .hv2-city-en { font-size: 1.125rem !important; line-height: 1.2; margin-bottom: 4px; }
+  #offices .hv2-city-name { font-size: 0.6875rem !important; line-height: 1.4; margin-bottom: 4px; }
+  #offices .hv2-city-addr { font-size: 0.625rem !important; line-height: 1.4; }
+}
+
+/* title animation: keep each word on one line */
+.bar-word { display: inline-block; white-space: nowrap; }
+
+/* phones only: center the WHO WE ARE heading */
+@media (max-width: 768px) {
+  #about .hv2-about-title,
+  #about .hv2-about-title .bar-line-row { text-align: center !important; }
+  #about .hv2-about-text .hv2-eyebrow { text-align: center; }
+}
+
+/* phones only, Thai: keep each written line of the WHO WE ARE heading on one line */
+@media (max-width: 768px) {
+  html[lang="th"] #about .hv2-about-title { font-size: clamp(1.05rem, 5.5vw, 1.75rem) !important; letter-spacing: 0 !important; line-height: 1.6; }
+  #about .hv2-about-title .bar-line-row { text-wrap: balance; }
+}
+
+/* phones: blog list like the reference - portrait thumbnail left, text right */
+@media (max-width: 768px) {
+  .hv2-blog .hv2-blog-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+  .hv2-blog .hv2-blog-grid .hv2-blog-item {
+    flex-direction: row; align-items: flex-start; gap: 14px; width: 100%;
+    background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  .hv2-blog .hv2-blog-item .hv2-blog-thumb {
+    width: 104px !important; height: 140px !important; max-height: none !important;
+    aspect-ratio: auto !important; flex: 0 0 104px; border-radius: 4px;
+  }
+  .hv2-blog .hv2-blog-item .hv2-blog-meta-col { padding: 0; gap: 12px; justify-content: flex-start; min-width: 0; }
+  html .hv2-blog .hv2-blog-item .hv2-blog-title { font-size: 14px !important; line-height: 1.65; }
+  .hv2-blog .hv2-blog-details { flex-wrap: wrap; font-size: 12px; }
+  .hv2-blog .hv2-blog-details .hv2-blog-cat { font-size: 10.5px !important; }
+}
+
+/* phones only, English and Japanese: smaller WHO WE ARE heading */
+@media (max-width: 768px) {
+  html[lang="en"] #about .hv2-about-title,
+  html[lang="ja"] #about .hv2-about-title { font-size: clamp(1.05rem, 5.2vw, 1.75rem) !important; letter-spacing: 0 !important; line-height: 1.6; }
+}
+
+/* phones only: smaller hero text */
+@media (max-width: 768px) {
+  #top .hv2-hero-line { font-size: clamp(2rem, 9.6vw, 3.5rem) !important; }
+  #top .hv2-hero-kicker { font-size: 10px !important; letter-spacing: 0.04em !important; }
+  #top .hv2-hero-tagline-box p { font-size: 11px !important; line-height: 1.6; }
+}
+
+/* phones only: smaller About button, aligned right */
+@media (max-width: 768px) {
+  #about .hv2-btn-group { display: flex; justify-content: flex-end; }
+  #about .hv2-btn-group .hv2-dark-pill { font-size: 12px !important; padding: 8px 16px; min-height: 0; height: auto; gap: 8px; width: auto; }
+}
+
+/* phones only: Latest News uses the same text sizes as the Blog list */
+@media (max-width: 768px) {
+  html #news .hv2-news-row { gap: 8px 12px; padding: 14px 0; }
+  html #news .hv2-news-row time { font-size: 12px !important; }
+  html #news .hv2-news-row .hv2-news-cat { font-size: 10px !important; width: auto; min-width: 84px; padding: 2px 10px; }
+  html #news .hv2-news-row .hv2-news-title { font-size: 14px !important; font-weight: 700; line-height: 1.65; }
+}
+
+/* phones only: smaller Service and Voice cards */
+@media (max-width: 720px) {
+  #service .hv2-service-card,
+  .hv2-voice .hv2-voice-card { width: 100%; max-width: 280px; margin-left: auto; margin-right: auto; border-radius: 12px; }
+  #service .hv2-service-media,
+  .hv2-voice .hv2-voice-media { height: auto !important; max-height: none !important; aspect-ratio: 16 / 9 !important; }
+  #service .hv2-service-body,
+  .hv2-voice .hv2-voice-body { padding: 12px 14px 14px; gap: 6px; }
+  #service .hv2-service-kicker,
+  .hv2-voice .hv2-voice-badge { font-size: 10px !important; }
+  html #service .hv2-service-title,
+  html .hv2-voice .hv2-voice-title { font-size: 13.5px !important; line-height: 1.5; }
+  html #service .hv2-service-desc,
+  html .hv2-voice .hv2-voice-desc { font-size: 12px !important; line-height: 1.6; }
+  html .hv2-voice .hv2-voice-credit { font-size: 10px !important; }
+  #service .hv2-circle-arrow { width: 26px; height: 26px; font-size: 12px; flex: 0 0 26px; }
+}
+
+/* phones only: center the WHY ALT heading */
+@media (max-width: 768px) {
+  #why-alt .hv2-why-left,
+  #why-alt .hv2-why-title { text-align: center !important; }
+}
+
+/* WHY ALT heading: one phrase per line on phones */
+br.m-only { display: none; }
+@media (max-width: 768px) {
+  br.m-only { display: inline; }
+  #why-alt br.m-hide { display: none; }
+  #why-alt .hv2-why-title { font-size: clamp(1.05rem, 5.4vw, 1.75rem) !important; letter-spacing: 0 !important; line-height: 1.7; text-wrap: balance; word-break: auto-phrase; }
+}

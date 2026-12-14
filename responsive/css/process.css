@@ -1753,3 +1753,8 @@ body {
     transition: none !important;
   }
 }
+/* phones: step illustration fills the card width instead of sitting small on the left */
+@media (max-width: 720px) {
+  .pr-step-card .pr-step-thumb { align-self: stretch; width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important; aspect-ratio: 4 / 3 !important; }
+  .pr-step-card .pr-step-thumb img { object-fit: contain; }
+}

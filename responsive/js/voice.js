@@ -24,12 +24,12 @@
   const cards = Array.from(document.querySelectorAll('#vpGrid .vp-card'));
   const countEl = document.getElementById('vpCount');
   const paginationEl = document.getElementById('vpPagination');
-  const PAGE_SIZE = 12;
+  const PAGE_SIZE = 9;
   let activeCat = 'all';
   let currentPage = 1;
 
   const renderVoicePage = () => {
-    const matched = cards.filter((card) => activeCat === 'all' || card.dataset.category === activeCat);
+    const matched = cards.filter((card) => activeCat === 'all' || card.dataset.category.split(' ').includes(activeCat));
     const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = 1;
 
@@ -48,7 +48,7 @@
     if (countEl) countEl.textContent = `${String(matched.length).padStart(2, '0')} STORIES`;
 
     if (paginationEl) {
-      const visualPages = Math.max(3, totalPages);
+      const visualPages = totalPages;
       let html = '';
       for (let i = 1; i <= visualPages; i++) {
         html += `<button type="button" class="vp-page-btn${i === currentPage ? ' is-active' : ''}" data-page="${i}">${i}</button>`;

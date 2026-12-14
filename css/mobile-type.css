@@ -1,0 +1,334 @@
+/* Phone type scale (max-width 720px). Remove the <link> to this file to undo. */
+@media (max-width: 720px) {
+  html .brand-tagline,
+  html .lang-btn,
+  html .av2-breadcrumb,
+  html .av2-ver-btn,
+  html .av2-eyebrow,
+  html .av2-member-role,
+  html .prefooter-label,
+  html .prefooter-link,
+  html .footer-copy,
+  html .modal-eyebrow,
+  html .form-row label,
+  html .av2-comp-tab,
+  html .av2-ch-breadcrumb,
+  html .art-breadcrumb,
+  html .art-date,
+  html .art-cat-pill,
+  html .rel-card-date,
+  html .art-related-badge,
+  html .rel-card .art-cat-pill,
+  html .vd-yellow-pill,
+  html .vd-info-item dt,
+  html .hv2-pf-kicker,
+  html .hv2-pf-link,
+  html .ct-breadcrumb,
+  html .ct-info-eyebrow,
+  html .ct-doc-eyebrow,
+  html .ct-ver-label,
+  html .ct-ver-btn,
+  html .ct-v2-eyebrow,
+  html .ct-v2-direct-box strong,
+  html .ct-new-breadcrumb,
+  html .ct-new-card-eyebrow,
+  html .ct-new-doc-eyebrow,
+  html .ct-ver-dock-label,
+  html .ct-ver-dock-btn,
+  html .hv2-brand-tagline,
+  html .hv2-caret,
+  html .hv2-lang-btn,
+  html .hv2-partner-chip,
+  html .hv2-eyebrow,
+  html .hv2-service-kicker,
+  html .hv2-v1-chev-phase,
+  html .hv2-wa-pill,
+  html .hv2-voice-badge,
+  html .hv2-voice-credit,
+  html .hv2-pa-role,
+  html .hv2-blog-details,
+  html .hv2-blog-cat,
+  html .hv2-news-cat,
+  html .hv2-footer-meta,
+  html .hv2-vd-label,
+  html .hv2-vd-link,
+  html .alt-chat-status,
+  html .chat-action-btn,
+  html .chat-chip,
+  html .alt-ft-pagetop-label,
+  html .alt-ft-address,
+  html .alt-ft-social,
+  html .alt-ft-copy,
+  html .alt-ft-legal a,
+  html #partners-advisor .hv2-pa-role,
+  html .hv2-lang-switch .hv2-lang-btn,
+  html .hv2-lang-switch .lang-btn,
+  html .mb-breadcrumb,
+  html .mb-sec-count,
+  html .mb-inline-role,
+  html .mb-inline-tag,
+  html .mb-prof-badge,
+  html .mb-card-role,
+  html .pm-portrait .pm-loc,
+  html .pm-tag,
+  html body[data-members-ver="v2"] .mb-breadcrumb,
+  html body[data-members-ver="v2"] .mb-prof-badge,
+  html body[data-members-ver="v2"] .mb-card-role,
+  html body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-role,
+  html body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-tag,
+  html .msg-breadcrumb,
+  html .msg-eyebrow,
+  html .msg-sig-role,
+  html .msg-aside-label,
+  html .msg-aside-caption,
+  html .nc-breadcrumb,
+  html .nc-featured-eyebrow,
+  html .nc-ed-ym,
+  html .nc-ed-cat,
+  html .nc-ed-more,
+  html .nc-card-date,
+  html .nc-cat-tag,
+  html .nc-voice-company,
+  html .nc-voice-credit,
+  html .nc-hero-pill,
+  html .nc-wk-tag,
+  html body.is-news-mode .nc-hero-filters .nc-filter-pill,
+  html .nc-news-ym,
+  html .nc-news-cat,
+  html .nc-news-more,
+  html body.is-blog-mode .nc-hero-filters .nc-filter-pill,
+  html .nc-blog-date,
+  html .nc-blog-tag,
+  html .pol-breadcrumb,
+  html .pol-eyebrow,
+  html .pol-meta-label,
+  html .pol-meta-scope,
+  html .pol-toc-label,
+  html .pol-toc-num,
+  html .pol-v2-breadcrumb,
+  html .pol-v2-tag,
+  html .pr-breadcrumb,
+  html .prv-label,
+  html .prv-btn,
+  html .pr-eyebrow,
+  html .pr-step-kicker,
+  html .pr-step-en,
+  html .pr-pill,
+  html .pr-circle-phase,
+  html .sd-breadcrumb,
+  html .sd-eyebrow,
+  html .sd-work-cat,
+  html .sd-other-en,
+  html .sv-breadcrumb,
+  html .sv-kicker,
+  html .vp-breadcrumb,
+  html .vp-eyebrow,
+  html .vp-feat-badge,
+  html .vp-cat-tag,
+  html .vp-feat-kpis span,
+  html .vp-author,
+  html .vp-pill,
+  html .vp-card-cat,
+  html .vp-card-org,
+  html .vp-card-foot,
+  html .story-modal-cat,
+  html .story-modal-org,
+  html .story-meta-pill,
+  html .vp-hero-pill,
+  html .vp-tag,
+  html .vp-client,
+  html .vp-card-credit,
+  html .wd-breadcrumb,
+  html .wd-cat-badge,
+  html .wd-date,
+  html .wd-voice-label,
+  html .wd-info-item dt,
+  html .wd-share-label,
+  html .wd-rel-cat,
+  html .wd-rel-client,
+  html .wd-fig-caption,
+  html .wd-rel-tag,
+  html .wk-breadcrumb,
+  html .wk-hero-pill,
+  html .wk-tag,
+  html .wk-client,
+  html .wk-kicker-light,
+  html .wk-kicker,
+  html .wk-meta-pill {
+    font-size: 12px !important;
+  }
+  html .av2-policy-desc,
+  html .pf-brand-text,
+  html .prefooter-desc,
+  html .modal-desc,
+  html .art-author-bio,
+  html .hv2-pf-desc,
+  html .ct-info-text,
+  html .ct-new-card-text,
+  html .hv2-service-desc,
+  html .hv2-v1-step-desc,
+  html .hv2-wa-item-desc,
+  html .hv2-why-pillars li,
+  html .hv2-voice-desc,
+  html #partners-advisor .hv2-pa-name,
+  html .mb-inline-bio,
+  html body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-bio,
+  html .msg-affil-text,
+  html .nc-voice-excerpt,
+  html .pol-office-item p,
+  html .pol-v2-card-desc,
+  html .sd-desc,
+  html .sd-support-desc,
+  html .sv-desc,
+  html .vp-card-body p,
+  html .story-section-block p,
+  html .vp-card-desc,
+  html .wd-closing p {
+    font-size: 14px !important;
+  }
+  html .av2-members-lead,
+  html .av2-ch-lead,
+  html .ct-lead,
+  html .ct-new-lead,
+  html .hv2-body-text,
+  html .hv2-process-lead,
+  html .hv2-why-desc,
+  html .hv2-offices-lead,
+  html .mb-lead,
+  html body[data-members-ver="v2"] .mb-lead,
+  html .pol-lead,
+  html .pol-v2-lead,
+  html .sv-lead,
+  html .vp-lead {
+    font-size: 15px !important;
+  }
+  html .av2-sec-sub,
+  html .av2-member-name,
+  html .footer-col h4,
+  html .av2-comp-sub,
+  html .av2-comp-sub-line,
+  html .av2-ch-subtitle,
+  html .art-author-name,
+  html .art-toc-heading,
+  html .rel-card-title,
+  html .vd-info-heading,
+  html .ct-doc-title,
+  html .ct-new-subtitle,
+  html .ct-new-doc-title,
+  html .hv2-mobile-drawer-inner a.is-sub,
+  html .hv2-sub-lead,
+  html .hv2-service-title,
+  html .hv2-works-sub,
+  html .hv2-wa-sub,
+  html .hv2-row-title-jp,
+  html .hv2-voice-title,
+  html .hv2-city-name,
+  html .hv2-pa-sub,
+  html .hv2-blog-title,
+  html .hv2-news-title,
+  html .hv2-footer-col h4,
+  html .alt-chat-name,
+  html .hv2-hero-sub,
+  html .alt-ft-col h4,
+  html .mb-card-name,
+  html body[data-members-ver="v2"] .mb-subtitle,
+  html body[data-members-ver="v2"] .mb-card-name,
+  html .msg-subtitle,
+  html .msg-sec-sub,
+  html .msg-sig-name,
+  html .nc-subtitle,
+  html .nc-ed-title,
+  html .nc-blog-title,
+  html .nc-voice-title,
+  html .nc-wk-sub,
+  html .nc-wk-title,
+  html body.is-news-mode .nc-subtitle,
+  html .nc-news-title,
+  html .pol-v2-subtitle,
+  html .sd-sec-sub,
+  html .sd-work-title,
+  html .sd-faq-q,
+  html .sv-subtitle,
+  html .vp-card-body h3,
+  html .story-section-block h4,
+  html .vp-subtitle,
+  html .wd-info-heading,
+  html .wd-related-sub,
+  html .wd-rel-title,
+  html .wk-subtitle {
+    font-size: 16px !important;
+  }
+  html input, html select, html textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* category pills never break onto two lines (all widths) */
+html .hv2-wa-pill, html .hv2-news-cat, html .hv2-blog-cat, html .wk-tag, html .wk-pill,
+html .nc-news-cat, html .nc-wk-tag, html .nc-blog-tag, html .sd-work-cat, html .art-cat-pill,
+html .wd-cat-badge, html .wd-rel-tag, html .vd-yellow-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+html .hv2-news-cat { width: auto; min-width: 110px; }
+
+/* phones only: smaller bottom cards (Media / Document / Recruit) */
+@media (max-width: 720px) {
+  html .hv2-prefooter .hv2-pf-card { gap: 12px; padding: 10px 12px; border-radius: 10px; min-height: 0; }
+  html .hv2-pf-card .hv2-pf-thumb { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 8px; }
+  html .hv2-pf-card .hv2-pf-thumb.is-yellow { font-size: 11px !important; }
+  html .hv2-pf-card .hv2-pf-thumb.is-dark { font-size: 17px !important; }
+  html .hv2-pf-card .hv2-pf-kicker { font-size: 9px !important; }
+  html .hv2-pf-card .hv2-pf-desc { font-size: 11.5px !important; line-height: 1.45; }
+  html .hv2-pf-card .hv2-pf-link { font-size: 10px !important; }
+}
+
+/* menu open: keep the navbar visible on a white bar above the dark drawer */
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header,
+html body:has(.hv2-mobile-drawer.open) .hv2-header { z-index: 1100 !important; opacity: 1 !important; transform: none !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-nav-capsule,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-nav-capsule {
+  background: #ffffff !important; border-radius: 999px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-nav-capsule .hv2-mobile-btn span,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-nav-capsule .hv2-mobile-btn span { background: #111111 !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-brand-logo img,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-brand-logo img { filter: brightness(0) !important; opacity: 1 !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-lang-btn:not(.is-active):not(.active),
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-lang-btn:not(.is-active):not(.active) { color: #111111 !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-brand-tagline,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-brand-tagline { color: #111111 !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-brand-divider,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-brand-divider { background: rgba(17, 17, 17, 0.25) !important; }
+
+/* subpages use .lang-btn: keep JP / TH / EN readable on the white bar, also after scrolling */
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-lang-switch,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-lang-switch { background: rgba(17, 17, 17, 0.06) !important; }
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-lang-switch .lang-btn:not(.active):not(.is-active),
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-lang-switch .lang-btn:not(.active):not(.is-active),
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header .hv2-lang-globe,
+html body:has(.hv2-mobile-drawer.open) .hv2-header .hv2-lang-globe { color: #111111 !important; }
+
+/* menu open: give the white bar breathing room from the screen edges */
+html body:has(.hv2-mobile-drawer.is-open) .hv2-header,
+html body:has(.hv2-mobile-drawer.open) .hv2-header { top: 0 !important; padding: 14px 14px 0 !important; }
+
+/* phones: the navbar keeps one size at the top, while scrolling and with the menu open */
+@media (max-width: 768px) {
+  html body header.hv2-header.hv2-header { top: 0 !important; padding: 12px 14px 0 !important; transform: none !important; transition: none !important; }
+  html body header.hv2-header.hv2-header .hv2-nav-capsule {
+    box-sizing: border-box; width: 100% !important; max-width: none !important; height: 52px !important;
+    margin: 0 auto !important; padding: 6px 8px 6px 18px !important; border-radius: 999px !important;
+    transition: background 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  html body header.hv2-header.hv2-header .hv2-brand-logo img { height: 24px !important; width: auto !important; transition: none !important; }
+  html body header.hv2-header.hv2-header .hv2-mobile-btn { width: 40px; height: 40px; flex: 0 0 40px; }
+}
+
+/* menu open: keep the round frames of the menu button and the language switch on the white bar */
+html body:has(.hv2-mobile-drawer.is-open) header.hv2-header.hv2-header .hv2-mobile-btn,
+html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header .hv2-mobile-btn {
+  background: rgba(17, 17, 17, 0.08) !important; border: 1px solid rgba(17, 17, 17, 0.12) !important; border-radius: 999px !important;
+}
+html body:has(.hv2-mobile-drawer.is-open) header.hv2-header.hv2-header .hv2-lang-switch,
+html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header .hv2-lang-switch { border: 1px solid rgba(17, 17, 17, 0.12) !important; }
