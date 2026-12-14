@@ -4285,3 +4285,27 @@ body {
     min-height: 200px !important;
   }
 }
+/* home page cards stay still: no scroll-in, hover lift or image zoom */
+body :is(.hv2-service-card, .hv2-wa-row, .hv2-voice-card, .hv2-city-card, .hv2-blog-item),
+body :is(.hv2-service-card, .hv2-wa-row, .hv2-voice-card, .hv2-city-card, .hv2-blog-item):is(:hover, .is-visible, .hv2-reveal),
+body :is(.hv2-service-card, .hv2-wa-row, .hv2-voice-card, .hv2-city-card, .hv2-blog-item) :is(img, .hv2-wa-media, .hv2-wa-text),
+body #service.is-service-inview .hv2-service-card.hv2-reveal:is(:nth-child(n), :hover),
+body .hv2-wa-row.hv2-reveal:is(.is-visible, .is-reverse) :is(.hv2-wa-media, .hv2-wa-media img, .hv2-wa-text),
+body .hv2-wa-row.hv2-reveal.is-visible:hover .hv2-wa-media img {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* iPad: centre a lone third card instead of leaving it on the left */
+@media (min-width: 641px) and (max-width: 1024px) {
+  :is(.hv2-voice-card, .hv2-blog-item):last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 10px);
+  }
+}

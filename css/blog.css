@@ -1581,3 +1581,5 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+#vdMainImage[src$=".jpg"] { object-fit: contain; background: #fff; }

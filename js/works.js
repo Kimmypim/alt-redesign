@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    ALT Design Office — Works Archive Engine (works.js)
    ========================================================= */
 (() => {
@@ -294,7 +294,7 @@
       w7_t: 'JETROバンコク Japan Business Tour — タイ企業向け脱炭素・日本視察ミッション',
       w8_t: '日タイ経営層ピッチ・B2B商談マッチング通訳および現地視察コーディネート',
       cta_h_html: '類似プロジェクトのご相談や<br />実績資料のご請求はこちらから。',
-      contact_cta: 'お問い合わせ・無料相談はこちら', to_voice: 'お客様の声を見る →',
+      contact_cta: 'お問い合わせ・無料相談はこちら', pf_media: 'タイ進出・現地ビジネスの最新情報を発信', pf_doc: 'サービス概要・支援事例資料ダウンロード', pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中', to_voice: 'お客様の声を見る →',
       wm_cta: 'この実績について相談する', wm_close: '閉じる',
     },
     en: {
@@ -314,7 +314,7 @@
       w7_t: 'JETRO Bangkok Japan Business Tour — Decarbonization Mission to Japan',
       w8_t: 'Bilingual Executive Pitch, B2B Matching Interpretation & Local Coordination',
       cta_h_html: 'Planning a similar project?<br />Request our full portfolio or consult with us.',
-      contact_cta: 'Get in Touch for a Free Consultation', to_voice: 'View Client Voices →',
+      contact_cta: 'Contact Us for a Free Consultation', pf_media: 'Latest insights on Thailand market entry & local business', pf_doc: 'Download our service overview & case study deck', pf_recruit: 'Join our Tokyo & Bangkok cross-border team', to_voice: 'View Client Voices →',
       wm_cta: 'Discuss a Similar Project', wm_close: 'Close',
     },
     th: {
@@ -333,7 +333,7 @@
       w7_t: 'JETRO กรุงเทพฯ Japan Business Tour — คณะดูงานด้านลดคาร์บอน ณ ประเทศญี่ปุ่น',
       w8_t: 'บริการล่ามระดับผู้บริหาร การจับคู่ธุรกิจ B2B และการประสานงานดูงานในพื้นที่',
       cta_h_html: 'สนใจปรึกษาโปรเจกต์ลักษณะนี้<br />หรือขอรับเอกสารผลงานเพิ่มเติม',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', to_voice: 'ดูเสียงตอบรับจากลูกค้า →',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด', pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา', pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา', to_voice: 'ดูเสียงตอบรับจากลูกค้า →',
       wm_cta: 'ปรึกษาโปรเจกต์ลักษณะนี้', wm_close: 'ปิด',
     },
   };

@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const DEFAULT_SUPPORT = {
@@ -340,11 +340,11 @@
     research: {
       id: 'research',
       num: '06',
-      enLabel: 'RESEARCH & PARTNERSHIPS',
+      enLabel: 'FDA & WELLNESS',
       image: '../assets/images/home-v2/c0985.jpg',
       relatedWorks: ['sync', 'asew', 'tour'],
       ja: {
-        title: 'リサーチ・産官学連携',
+        title: 'FDA申請・ウェルネス支援',
         lead: '学術知見と現地フィールドを結び、日タイ共創エコシステムを構築。',
         desc: '産業リサーチ、大学・研究機関との学術連携、日タイのイノベーションエコシステム構築を支援します。',
         strengths: [
@@ -354,7 +354,7 @@
         ],
       },
       en: {
-        title: 'Research & Partnerships',
+        title: 'FDA Application & Wellness Support',
         lead: 'Bridging academic rigor and local field insights across Japan and Thailand.',
         desc: 'Industry and UX research, university collaboration, and cross-border innovation ecosystem building between Japan and Thailand.',
         strengths: [
@@ -364,7 +364,7 @@
         ],
       },
       th: {
-        title: 'งานวิจัยและความร่วมมือ (Research & Partnerships)',
+        title: 'สนับสนุนการยื่นขอ อย. และธุรกิจเวลเนส',
         lead: 'เชื่อมโยงองค์ความรู้ทางวิชาการกับข้อมูลภาคสนามเพื่อสร้างระบบนิเวศนวัตกรรม',
         desc: 'วิจัยอุตสาหกรรมและ UX ความร่วมมือกับมหาวิทยาลัยและสถาบันวิจัย รวมถึงการสร้างระบบนิเวศนวัตกรรมไทย–ญี่ปุ่น',
         strengths: [
@@ -533,10 +533,10 @@
       mid_cta_btn: 'Contact Us (Free Consultation)',
       works_sub: '— Selected Projects',
       faq_sub: 'Frequently Asked Questions',
-      contact_cta: 'Get in Touch for a Free Consultation',
+      contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our 2026 Corporate Profile & case study deck',
-      pf_recruit: 'Collaborating across Bangkok and Tokyo',
+      pf_doc: 'Download our service overview & case study deck',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -566,8 +566,8 @@
       faq_sub: 'คำถามที่พบบ่อย',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสาร Corporate Profile 2026 และกรณีศึกษา',
-      pf_recruit: 'ร่วมงานและสร้างความร่วมมือทั้งในกรุงเทพฯ และโตเกียว',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',

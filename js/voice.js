@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    ALT Design Office — Client Voice Page Engine (voice.js)
    ========================================================= */
 (() => {
@@ -24,7 +24,7 @@
   const cards = Array.from(document.querySelectorAll('#vpGrid .vp-card'));
   const countEl = document.getElementById('vpCount');
   const paginationEl = document.getElementById('vpPagination');
-  const PAGE_SIZE = 9;
+  const PAGE_SIZE = 12;
   let activeCat = 'all';
   let currentPage = 1;
 
@@ -338,7 +338,7 @@
       c7_q: 'SNS施策でお問い合わせは10倍、注文は約3倍に増加。フォロワーの増加や検索上位表示など、集客面でしっかり成果を感じています。',
       c8_q: '課題整理から商品リストの大規模改善、SEO対策まで、一貫して伴走していただける、頼れるビジネスパートナーです。',
       cta_h_html: '貴社のタイ・日本越境プロジェクトも、<br />まずはお気軽にご相談ください。',
-      contact_cta: 'お問い合わせ・無料相談はこちら', back_home: 'トップページへ戻る',
+      contact_cta: 'お問い合わせ・無料相談はこちら', pf_media: 'タイ進出・現地ビジネスの最新情報を発信', pf_doc: 'サービス概要・支援事例資料ダウンロード', pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中', back_home: 'トップページへ戻る',
       sm_h_challenge: '背景・課題 / Challenge', sm_h_approach: 'ALTの支援内容 / Approach & Delivery', sm_h_outcome: '成果・パートナー評価 / Outcome', sm_cta: 'この事例について相談する', sm_close: '閉じる',
     },
     en: {
@@ -364,7 +364,7 @@
       c7_q: 'Inquiries grew 10x and orders nearly 3x through SNS initiatives, driving strong follower growth and top search rankings.',
       c8_q: 'A dependable business partner supporting us end-to-end from issue structuring and large-scale catalog redesign to SEO.',
       cta_h_html: 'Planning a Japan–Thailand initiative?<br />Let’s start a conversation.',
-      contact_cta: 'Get in Touch for a Free Consultation', back_home: 'Back to Home',
+      contact_cta: 'Contact Us for a Free Consultation', pf_media: 'Latest insights on Thailand market entry & local business', pf_doc: 'Download our service overview & case study deck', pf_recruit: 'Join our Tokyo & Bangkok cross-border team', back_home: 'Back to Home',
       sm_h_challenge: 'Background & Challenge', sm_h_approach: 'ALT Approach & Delivery', sm_h_outcome: 'Outcome & Impact', sm_cta: 'Discuss a Similar Project', sm_close: 'Close',
     },
     th: {
@@ -389,10 +389,17 @@
       c7_q: 'กลยุทธ์ SNS ช่วยเพิ่มยอดติดต่อสอบถาม 10 เท่า และยอดสั่งซื้อเกือบ 3 เท่า พร้อมอันดับการค้นหาที่ดีขึ้นอย่างชัดเจน',
       c8_q: 'พาร์ทเนอร์ธุรกิจที่ไว้ใจได้ ดูแลต่อเนื่องตั้งแต่จัดโครงสร้างปัญหา ปรับปรุงรายการสินค้าครั้งใหญ่ ไปจนถึง SEO',
       cta_h_html: 'กำลังวางแผนขยายธุรกิจไทย–ญี่ปุ่นอยู่หรือไม่?<br />ปรึกษาทีมงานของเราได้ฟรี',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', back_home: 'กลับสู่หน้าแรก',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด', pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา', pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา', back_home: 'กลับสู่หน้าแรก',
       sm_h_challenge: 'โจทย์และความท้าทาย', sm_h_approach: 'แนวทางการดำเนินงานของ ALT', sm_h_outcome: 'ผลลัพธ์และเสียงตอบรับ', sm_cta: 'ปรึกษาโปรเจกต์ลักษณะนี้', sm_close: 'ปิด',
     },
   };
+
+  Object.entries(window.VOICE_DATA || {}).forEach(([id, v]) => {
+    ['ja', 'en', 'th'].forEach((l) => {
+      i18n[l][`v_${id}_q`] = `“${v[l].title}”`;
+      i18n[l][`v_${id}_d`] = v[l].desc;
+    });
+  });
 
   const applyLang = (lang) => {
     const dict = i18n[lang];

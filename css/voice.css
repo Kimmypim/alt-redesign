@@ -1764,3 +1764,6 @@ button {
     padding: 28px 0 64px !important;
   }
 }
+
+/* logo-only client images: show the whole logo */
+#v-daiko .vp-card-img img, #v-emc .vp-card-img img, #v-nt .vp-card-img img { object-fit: contain !important; transform: none !important; background: #fff; }

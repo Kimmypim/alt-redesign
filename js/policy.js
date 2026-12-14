@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const COPY = {
@@ -105,10 +105,10 @@
         },
       ],
       meta_updated_label: 'Last Updated',
-      contact_cta: 'Contact Us / Free Consultation',
-      pf_media: 'Latest insights on Thailand–Japan cross-border business',
+      contact_cta: 'Contact Us for a Free Consultation',
+      pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our team in Tokyo and Bangkok',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
       sections: [
         {
           id: 'accessibility',
@@ -169,10 +169,10 @@
         },
       ],
       meta_updated_label: 'ปรับปรุงล่าสุด',
-      contact_cta: 'ติดต่อสอบถาม / ปรึกษาฟรี',
-      pf_media: 'อัปเดตอินไซต์ธุรกิจข้ามพรมแดนไทย–ญี่ปุ่น',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและผลงาน',
-      pf_recruit: 'ร่วมงานกับทีมของเราในกรุงเทพฯ และโตเกียว',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
       sections: [
         {
           id: 'accessibility',

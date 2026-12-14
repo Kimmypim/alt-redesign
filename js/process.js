@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const STEPS = [
@@ -211,10 +211,10 @@
       nav_contact: 'Contact',
       hero_sub: 'How We Work',
       hero_lead: '9 clear steps from initial consultation to ongoing operation.',
-      contact_cta: 'Get in Touch for a Free Consultation',
+      contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our 2026 Corporate Profile & case study deck',
-      pf_recruit: 'Collaborating across Bangkok and Tokyo',
+      pf_doc: 'Download our service overview & case study deck',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -235,8 +235,8 @@
       hero_lead: '9 ขั้นตอนชัดเจนตั้งแต่การปรึกษาเบื้องต้นจนถึงการดูแลต่อเนื่อง',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสาร Corporate Profile 2026 และกรณีศึกษา',
-      pf_recruit: 'ร่วมงานและสร้างความร่วมมือทั้งในกรุงเทพฯ และโตเกียว',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',

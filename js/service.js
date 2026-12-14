@@ -89,18 +89,18 @@
     },
     {
       id: 'research',
-      kicker: '06 · RESEARCH & PARTNERSHIPS',
+      kicker: '06 · FDA & WELLNESS',
       image: '../assets/images/home-v2/c0985.jpg',
       ja: {
-        title: 'リサーチ・産官学連携',
+        title: 'FDA申請・ウェルネス支援',
         desc: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',
       },
       en: {
-        title: 'Research & Partnerships',
+        title: 'FDA Application & Wellness Support',
         desc: 'Industry research, academic collaboration with universities & institutes, and innovation ecosystem building.',
       },
       th: {
-        title: 'งานวิจัยและความร่วมมือพันธมิตร',
+        title: 'สนับสนุนการยื่นขอ อย. และธุรกิจเวลเนส',
         desc: 'วิจัยอุตสาหกรรม ความร่วมมือกับมหาวิทยาลัยและสถาบันวิจัย รวมถึงการสร้างระบบนิเวศนวัตกรรม',
       },
     },
@@ -144,10 +144,10 @@
       nav_contact: 'Contact',
       hero_sub: 'Our Services',
       hero_lead: 'An integrated approach across 6 specialized domains.<br />Supporting your journey from market insight to local execution in Thailand and Japan.',
-      contact_cta: 'Contact Us / Free Consultation',
-      pf_media: 'Latest insights on Thailand–Japan cross-border business',
+      contact_cta: 'Contact Us for a Free Consultation',
+      pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our team in Tokyo and Bangkok',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
     },
     th: {
       nav_tagline: 'พันธมิตรธุรกิจไทย–ญี่ปุ่น กรุงเทพฯ × โตเกียว',
@@ -165,10 +165,10 @@
       nav_contact: 'ติดต่อเรา',
       hero_sub: 'บริการของเรา',
       hero_lead: 'แนวทางบูรณาการครบ 6 ด้านความเชี่ยวชาญ<br />สนับสนุนตั้งแต่การเข้าใจตลาดจนถึงการลงมือปฏิบัติจริงทั้งในไทยและญี่ปุ่น',
-      contact_cta: 'ติดต่อสอบถาม / ปรึกษาฟรี',
-      pf_media: 'อัปเดตอินไซต์ธุรกิจข้ามพรมแดนไทย–ญี่ปุ่น',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและผลงาน',
-      pf_recruit: 'ร่วมงานกับทีมของเราในกรุงเทพฯ และโตเกียว',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
     },
   };
 

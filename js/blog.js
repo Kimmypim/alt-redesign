@@ -297,10 +297,10 @@
       toc_title: 'Table of Contents',
       related_sub: '— Related Insights',
       related_all: 'All Articles',
-      contact_cta: 'Get in Touch for a Free Consultation',
+      contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our 2026 Corporate Profile & case study deck',
-      pf_recruit: 'Collaborating across Bangkok and Tokyo',
+      pf_doc: 'Download our service overview & case study deck',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
     },
     th: {
       nav_tagline: 'โตเกียว × กรุงเทพฯ พาร์ทเนอร์ออกแบบธุรกิจไทย–ญี่ปุ่น',
@@ -321,8 +321,8 @@
       related_all: 'ดูบทความทั้งหมด',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสาร Corporate Profile 2026 และกรณีศึกษา',
-      pf_recruit: 'ร่วมงานและสร้างความร่วมมือทั้งในกรุงเทพฯ และโตเกียว',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
     },
   };
 
