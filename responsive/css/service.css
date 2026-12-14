@@ -1,0 +1,212 @@
+/* ==========================================================================
+   ALT Design Office — Dedicated SERVICE Archive Page (pages/service.html)
+   Light Architectural Theme (#FFFFFF / #111111 + #f5d52b)
+   ========================================================================== */
+
+.sv-main {
+  background: #FFFFFF;
+  min-height: 100vh;
+}
+
+.sv-hero {
+  position: relative;
+  padding: 132px 0 44px;
+  background:
+    radial-gradient(ellipse 46% 78% at 88% 18%, rgba(255, 224, 96, 0.36) 0%, rgba(255, 234, 138, 0.14) 40%, rgba(255, 255, 255, 0) 68%),
+    #FFFFFF;
+}
+
+.sv-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #969590;
+  margin-bottom: 14px;
+}
+
+.sv-breadcrumb a {
+  color: #8c8b86;
+  transition: color 0.2s ease;
+}
+
+.sv-breadcrumb a:hover {
+  color: #111111;
+}
+
+.sv-title {
+  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.15rem, 4.3vw, 3.05rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: #111111;
+  margin: 0 0 10px;
+}
+
+.sv-subtitle {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #1f1e1c;
+  margin: 0 0 12px;
+}
+
+.sv-lead {
+  max-width: 680px;
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: #6b6a65;
+  margin: 0;
+}
+
+/* 6-Card 3x2 Grid */
+.sv-grid-section {
+  background: #FFFFFF;
+  padding: 28px 0 96px;
+}
+
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.sv-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 18px rgba(17, 17, 17, 0.035);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+  animation: svCardRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes svCardRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sv-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(17, 17, 17, 0.2);
+  box-shadow: 0 16px 36px rgba(17, 17, 17, 0.09);
+}
+
+.sv-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #F4F4F2;
+}
+
+.sv-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sv-card:hover .sv-media img {
+  transform: scale(1.05);
+}
+
+.sv-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sv-kicker {
+  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8c8b86;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.sv-card-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #111111;
+  margin: 0 0 12px;
+}
+
+.sv-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.sv-desc {
+  font-size: 0.78rem;
+  line-height: 1.72;
+  color: #55544f;
+  margin: 0;
+  flex: 1;
+}
+
+.sv-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.sv-card:hover .sv-arrow {
+  background: #f5d52b;
+  color: #111111;
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  .sv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sv-hero {
+    padding: 112px 0 32px;
+  }
+
+  .sv-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-card {
+    animation: none !important;
+  }
+}
