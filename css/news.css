@@ -1980,3 +1980,43 @@ body.is-blog-mode .nc-grid-section {
     margin-top: 20px;
   }
 }
+
+/* phones: news filters centred and the same size as the works page pills */
+@media (max-width: 768px) {
+  body.is-news-mode .nc-hero-filters { justify-content: center; gap: 10px; }
+  html body.is-news-mode .nc-hero-filters .nc-filter-pill { padding: 8px 18px !important; font-size: 12px !important; }
+}
+
+/* phones: smaller news list text, "read more" button on the right */
+@media (max-width: 768px) {
+  html body .nc-news-row .nc-news-day { font-size: 26px !important; }
+  html body .nc-news-row .nc-news-ym { font-size: 10.5px !important; }
+  html body .nc-news-row .nc-news-cat { font-size: 11px !important; }
+  html body .nc-news-row .nc-news-title { font-size: 13.5px !important; line-height: 1.65; }
+  html body .nc-news-row .nc-news-more { justify-self: end !important; align-self: flex-end; margin-left: auto !important; margin-right: 0 !important; font-size: 11px !important; padding: 7px 14px; min-height: 0; }
+}
+
+/* phones: same 24px gap above and below the filter buttons */
+@media (max-width: 768px) {
+  html body.is-news-mode .nc-subtitle { margin-bottom: 24px !important; }
+  html body.is-news-mode .nc-hero { padding-bottom: 24px !important; }
+  html body.is-news-mode .nc-grid-section { padding-top: 0 !important; }
+}
+
+/* phones: blog cards laid out like the works cards (image, yellow tag, date, title, arrow) */
+@media (max-width: 768px) {
+  html body .nc-cards-grid-3 .nc-blog-card { display: flex; flex-direction: column; border: 1px solid rgba(17, 17, 17, 0.07); border-radius: 16px; box-shadow: 0 4px 18px rgba(17, 17, 17, 0.04); background: #ffffff; overflow: hidden; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-thumb { aspect-ratio: 16 / 10; height: auto !important; max-height: none !important; width: 100%; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px 20px; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-tag { order: 1; align-self: flex-start; margin: 0; border: 0; background: #f5d52b !important; color: #111111 !important; font-size: 12px !important; font-weight: 800; padding: 3px 10px; text-transform: uppercase; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-date { order: 2; margin: 0; font-size: 12px !important; font-weight: 600; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-title { order: 3; margin: 6px 0 0; font-size: 0.92rem !important; line-height: 1.62; }
+  html body .nc-cards-grid-3 .nc-blog-card .nc-blog-body::after { content: '→'; order: 4; align-self: flex-end; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-top: 8px; border-radius: 50%; background: #111111; color: #ffffff; font-size: 0.82rem; }
+}
+@media (max-width: 768px) {
+  /* blog filters centred, same size and spacing as works */
+  html body.is-blog-mode .nc-hero-filters { justify-content: center; gap: 10px; margin-top: 24px; }
+  html body.is-blog-mode .nc-hero-filters .nc-filter-pill { padding: 8px 18px; font-size: 12px; font-weight: 700; }
+  html body.is-blog-mode .nc-hero { padding-bottom: 24px !important; }
+  html body.is-blog-mode .nc-grid-section { padding-top: 0 !important; }
+}

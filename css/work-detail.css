@@ -1738,3 +1738,22 @@ body {
     aspect-ratio: 16 / 9;
   }
 }
+/* Related works: portrait thumbnail left, title and tag right */
+.wd-related-grid .wd-rel-card { flex-direction: row; align-items: flex-start; gap: 18px; background: transparent; border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
+.wd-related-grid .wd-rel-card:hover { transform: none; box-shadow: none; }
+.wd-related-grid .wd-rel-card .wd-rel-thumb { width: 108px !important; height: 144px !important; max-height: none !important; flex: 0 0 108px; border-radius: 4px; }
+.wd-related-grid .wd-rel-card .wd-rel-body { padding: 0; gap: 12px; min-width: 0; }
+.wd-related-grid .wd-rel-title { order: 1; font-size: 14px !important; line-height: 1.65; }
+.wd-related-grid .wd-rel-meta { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 12px; }
+.wd-related-grid .wd-rel-foot { display: none; }
+@media (max-width: 900px) {
+  .wd-related-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px; }
+}
+
+/* phones: "all works" button on the right */
+@media (max-width: 768px) {
+  .wd-related-head .wd-related-title-group { width: 100%; }
+  .wd-related-head .wd-related-all-btn { margin-left: auto; margin-right: 0; align-self: flex-end; }
+}
+/* heading sizes shared with related articles (css/blog.css) */
+html body .wd-related-section .wd-related-title { font-size: 1.45rem !important; }

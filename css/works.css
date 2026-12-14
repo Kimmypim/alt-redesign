@@ -670,3 +670,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     transform: none !important;
   }
 }
+
+/* phones: same 24px gap above and below the filter buttons */
+@media (max-width: 768px) {
+  html body .wk-hero { padding-bottom: 0 !important; }
+  html body .wk-hero .container > :last-child { margin-bottom: 0 !important; }
+  html body .wk-filter-bar { padding: 24px 0 0 !important; }
+  html body .wk-archive { padding-top: 24px !important; }
+}
+
+/* phones: card image spans the whole card (undoes the 165px cap in hv2-navbar.css) */
+@media (max-width: 768px) {
+  html body .wk-grid .wk-card .wk-thumb { width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 10 !important; }
+}

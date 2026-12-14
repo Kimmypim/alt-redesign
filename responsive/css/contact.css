@@ -1492,3 +1492,27 @@ button {
     bottom: 14px;
   }
 }
+
+/* phones: white "CONTACT" in the breadcrumb, on the photo hero */
+@media (max-width: 768px) {
+  html body .ct-new-breadcrumb span:last-child { color: #FFFFFF; }
+}
+@media (max-width: 768px) {
+  /* all hero text on the photo in white */
+  html body .ct-new-hero .ct-new-breadcrumb,
+  html body .ct-new-hero .ct-new-breadcrumb a,
+  html body .ct-new-hero .ct-new-breadcrumb span,
+  html body .ct-new-hero .ct-new-title,
+  html body .ct-new-hero .ct-new-subtitle,
+  html body .ct-new-hero .ct-new-lead { color: #FFFFFF !important; }
+}
+@media (min-width: 769px) {
+  html body .ct-new-hero .ct-new-breadcrumb span:last-child,
+  html body .ct-new-hero .ct-new-title { color: #FFFFFF !important; }
+}
+@media (max-width: 768px) {
+  /* breadcrumb: HOME and slash dimmed, CONTACT bright */
+  html body .ct-new-hero .ct-new-breadcrumb a,
+  html body .ct-new-hero .ct-new-breadcrumb span[aria-hidden] { color: rgba(255, 255, 255, 0.62) !important; }
+  html body .ct-new-hero .ct-new-breadcrumb span:last-child { color: #FFFFFF !important; }
+}

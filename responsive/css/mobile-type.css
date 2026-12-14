@@ -332,3 +332,44 @@ html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header .hv2-mobile-
 }
 html body:has(.hv2-mobile-drawer.is-open) header.hv2-header.hv2-header .hv2-lang-switch,
 html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header .hv2-lang-switch { border: 1px solid rgba(17, 17, 17, 0.12) !important; }
+
+/* phones: smaller detail page titles */
+@media (max-width: 720px) {
+  html .wd-title,
+  html .art-title,
+  html .sd-title { font-size: clamp(1.1rem, 5.3vw, 1.5rem) !important; line-height: 1.55 !important; }
+}
+
+/* phones: frosted-glass navbar capsule while the menu is open (from Rectangle_161124006.svg) */
+@media (max-width: 768px) {
+  html body:has(.hv2-mobile-drawer.is-open) header.hv2-header.hv2-header.hv2-header .hv2-nav-capsule.hv2-nav-capsule,
+  html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header.hv2-header .hv2-nav-capsule.hv2-nav-capsule {
+    background: rgba(255, 255, 255, 0.62) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+  }
+}
+
+/* phones: keep the globe beside the language buttons on subpages, as on home */
+@media (max-width: 768px) {
+  html body header.hv2-header .hv2-lang-switch .hv2-lang-globe { display: inline-flex !important; align-items: center; justify-content: center; width: 28px; height: 28px; margin-right: 0; }
+}
+
+/* phones, subpages only (not home): content appears at once, no entrance animation */
+@media (max-width: 768px) {
+  html body:not(:has(.hv2-hero)) *:not([class*="mb-"]),
+  html body:not(:has(.hv2-hero)) *::before,
+  html body:not(:has(.hv2-hero)) *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; }
+  html body:not(:has(.hv2-hero)) :is(.av2-reveal-el, .mb-card.mb-reveal, .msg-reveal, .sd-reveal, .pr-step-row, .pr-circle-row, .pr-step-item) {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  html body:not(:has(.hv2-hero)) :is(.av2-reveal-el, .msg-reveal, .sd-reveal, .pr-step-row, .pr-circle-row, .pr-step-item) * { transition: none !important; }
+  html body:not(:has(.hv2-hero)) .sd-case-media.sd-reveal img { transform: none !important; }
+  html body:not(:has(.hv2-hero)) .bar-char-text { opacity: 1 !important; animation: none !important; }
+  html body:not(:has(.hv2-hero)) .bar-char::after { display: none !important; }
+}
+@media (max-width: 768px) {
+  html body:not(:has(.hv2-hero)) :is(.pr-step-pill, .pr-step-thumb img, .pr-step-figure img) { transform: none !important; }
+}
