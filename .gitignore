@@ -1,0 +1,7 @@
+﻿.netlify/
+deploy-home-v2/
+alt-home-v2-share.zip
+node_modules/
+.DS_Store
+Thumbs.db
+

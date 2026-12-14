@@ -1,0 +1,1481 @@
+(() => {
+  'use strict';
+
+  // Always reset scroll to Landing Page (top) on page reload (Matches V1)
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  const scrollToTop = () => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+  scrollToTop();
+  window.addEventListener('pageshow', scrollToTop);
+  window.addEventListener('beforeunload', scrollToTop);
+
+  /* ---------- Trilingual Copy (JA / EN / TH) ---------- */
+  const I18N = {
+    ja: {
+      nav_tagline: '東京 × バンコク 日タイ事業デザイン支援',
+      nav_works: '制作実績',
+      nav_service: 'サービス',
+      nav_process: '作業の流れ',
+      nav_voice: 'お客様の声',
+      nav_news: 'ニュース',
+      nav_blog: 'ブログ',
+      nav_company: '会社概要',
+      nav_about: '私たちについて',
+      nav_message: '代表ご挨拶',
+      nav_members: 'コアメンバー',
+      nav_policy: 'ポリシー',
+      nav_contact: 'お問い合わせ',
+      hero_kicker: '東京 × バンコク　日タイ事業デザイン',
+      hero_tagline: '日本とタイをつなぐ、越境ビジネスパートナー。',
+      about_title: 'ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー',
+      about_p1: 'ALT DESIGN OFFICE Co., Ltd.（バンコク本社）および日本法人Alt Design Office, Inc.（東京）の2拠点を軸に、企業や公的機関の新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行を一貫して支援しています。',
+      about_p2: 'グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。',
+      about_btn_1: '私たちについて',
+      about_btn_2: '会社概要・拠点を見る',
+      proof_1: 'グループ累計プロジェクト実績',
+      proof_2: '2004年以降のタイ実務・研究経験（年）',
+      proof_3: 'バンコク主導・東京連携の2拠点体制',
+      service_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
+      srv_1_t: 'ビジネスコンサルティング',
+      srv_1_d: '市場調査、フィージビリティスタディ、市場参入戦略の策定、および専門家との連携調整を支援します。',
+      srv_2_t: '事業開発・販路開拓',
+      srv_2_d: '現地パートナー探索、アウトリーチ、B2B商談アレンジから継続的な市場開拓まで伴走します。',
+      srv_3_t: 'デザイン・マーケティング',
+      srv_3_d: 'ブランド戦略、Webサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。',
+      srv_4_t: 'テクノロジー・AI活用',
+      srv_4_d: 'デジタルトランスフォーメーション（DX）、AI活用ワークフロー、業務自動化、システム構築を推進します。',
+      srv_5_t: '展示会・イベント企画運営',
+      srv_5_d: 'パビリオン、カンファレンス、ビジネスミッション、イベント制作およびビジネスマッチングを統括します。',
+      srv_6_t: 'リサーチ・産官学連携',
+      srv_6_d: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',
+      srv_link_1: 'サービス詳細を見る',
+      srv_link_2: '支援実績・事例を見る',
+      proc_title: '市場を動かす、4つの越境プロセス。',
+      proc_lead: 'リサーチによる洞察から戦略設計、意思決定者との接続、現場での定着運用までを一つの流れとして設計します。',
+      proc_btn: '詳細なワークフローを見る',
+      phase_01: 'フェーズ 01',
+      phase_02: 'フェーズ 02',
+      phase_03: 'フェーズ 03',
+      phase_04: 'フェーズ 04',
+      p1_t: '調査・市場理解',
+      p1_d: '現地の市場構造・商習慣・顧客と競合のリアルなインサイトを調査します。',
+      p1_o: '市場調査・顧客/競合インサイト',
+      p2_t: '戦略・価値設計',
+      p2_d: '調査データに基づき、市場参入戦略と現地の意思決定者に響く価値提案を設計します。',
+      p2_o: '参入戦略・提案ストーリー設計',
+      p3_t: 'パートナー接続',
+      p3_d: '提携候補企業の探索から、経営層・実務キーパーソンとの商談接点を構築します。',
+      p3_o: 'パートナー開拓・B2B/経営層接続',
+      p4_t: '現地実装・定着',
+      p4_d: 'イベント・Web・DX実装から商談後のフォローアップまで現地チームで完遂します。',
+      p4_o: '市場施策実行・継続フォロー体制',
+      works_sub: '実績',
+      works_all: '実績一覧',
+      why_title: '日タイをつなぎ、<br />現場の実行力で<br />事業の未来を<br />創り出します',
+      why_desc: 'ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。',
+      why_btn_1: '私たちの強み',
+      why_btn_2: '拠点・会社概要',
+      why_p1: 'グループ累計450+件の豊富なプロジェクト実績',
+      why_p2: '2004年以降20年以上のタイ実務・研究経験',
+      why_p3: 'バンコク主導×東京連携のクロスボーダー体制',
+      pa_sub: '経営リーダーシップ、国境を越えたネットワーク、そして専門的な知見',
+      pa_r1: '戦略パートナー ｜ Glowfish',
+      pa_r2: '戦略パートナー ｜ Siam Kokopelli',
+      pa_r3: '戦略アドバイザー ｜ TCELS 元CEO',
+      pa_v1: '経営層とのリレーション',
+      pa_v2: '越境ビジネス',
+      pa_v3: 'サイエンス＆イノベーション',
+      works_sub_alt: '— 厳選プロジェクト',
+      works_all_alt: '実績一覧',
+      wa_1_t: 'Sansan Global — 2026年海外事業戦略ランディングページ',
+      wa_1_d: 'Sansan Globalの2026年海外事業戦略イベント向けランディングページを制作。',
+      wa_2_t: 'Hamanetsu 採用サイト',
+      wa_2_d: '企業情報だけでなく、働く人や職場のカルチャーまで伝える採用サイトを構築。',
+      wa_3_t: 'JETROバンコク イベントバックドロップ・空間設計',
+      wa_3_d: '会場環境と調和するシンプルで機能的なバックドロップおよびイベント空間を実現。',
+      voice_sub: '— お客様の声',
+      voice_all: 'すべての声を見る',
+      vf_all: 'すべて',
+      vf_entry: 'タイ進出支援',
+      vf_event: '展示会・イベント',
+      vf_web: 'Web・デジタル',
+      v1_t: '「企画・集客から11社ピッチ・商談フォローまで一貫して完遂」',
+      v1_d: '2026年「タイ製造業DX・AI」全3回シリーズにて、Glowfish Sathornでの現地開催、日本企業11社のピッチ運営、アウトリーチ・マッチングから事後フォローまで現場主導で支援いただきました。',
+      v1_c: 'JETRO Bangkok / Manufacturing DX & AI 2026 プロジェクト',
+      v2_t: '「パビリオン設計・施工からSushi Pitch・商談創出まで一気通貫」',
+      v2_d: 'Techsauce Global Summit 2025（13社）やAsia Sustainable Energy Week 2025（9社）にて、展示コンセプト設計・施工管理・出展社サポート・ビジネスマッチングを高品質に統括してくれました。',
+      v2_c: '東京都・福岡市・JETRO連携 / Japan Pavilion 出展プロジェクト',
+      v3_t: '「タイ市場に根ざしたローカライズと継続的なB2B開拓を実現」',
+      v3_d: 'Sansan Global、Zeroboard、Studistをはじめとする日系テクノロジー・サービス企業や金融機関のタイ展開において、市場理解・Webコミュニケーション・現地パートナー接続を統合的に推進しています。',
+      v3_c: '日系テクノロジー・エンタープライズ企業 / タイ現地法人チーム',
+      off_title: '日本とタイをつなぐ、越境ビジネスパートナー。',
+      off_lead: 'バンコクと東京を拠点に、新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行まで、企業と公的機関の挑戦を一貫して支援しています。',
+      bkk_name: 'バンコク本社（ALT DESIGN OFFICE Co., Ltd.）',
+      tyo_name: '日本関連法人（Alt Design Office, Inc.）',
+      blog_sub: '— コラム・ブログ',
+      blog_all: '記事一覧へ',
+      b1_t: '2026年タイ製造業DX・AIの現在地：JETROバンコク連続マッチング企画からの洞察',
+      b2_t: '「SYNC Design & Innovation at SITE 2026」開催レポート：デザインとビジネスが交差する日タイ共創',
+      b3_t: 'Techsauce・ASEWジャパンパビリオン運営から学ぶ、タイ展示会でのB2B商談創出',
+      news_sub: '— お知らせ',
+      news_all: 'ニュース一覧へ',
+      n1_t: 'JETROバンコク「タイ製造業DX・AI」2026シリーズ Vol.3（Glowfish Sathorn）の企画・マッチング・現地運営を担当',
+      n2_t: 'JETROバンコク 製造業DX・AI Vol.2（Glowfish PLAZA Sathorn）にて日本企業11社のピッチ・商談マッチングを実施',
+      n3_t: 'バンコクにて「SYNC Design & Innovation at SITE 2026」（主催：NIKKEI BP／共催：FOURDIGIT・NIA）を開催',
+      n4_t: '「Techsauce Global Summit 2025」ジャパンパビリオン（東京都・福岡市・JETRO／13社）およびSushi Pitchを統括',
+      n5_t: '「Asia Sustainable Energy Week 2025」JETROバンコク ジャパンパビリオン（9社）およびJapan Business Tourを支援',
+      contact_cta: 'お問い合わせ・無料相談はこちら',
+      pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
+      pf_doc: 'サービス概要・支援事例資料ダウンロード',
+      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+    },
+    en: {
+      nav_tagline: 'Tokyo × Bangkok Business Design Partner',
+      nav_works: 'Works',
+      nav_service: 'Services',
+      nav_process: 'Process',
+      nav_voice: 'Voices',
+      nav_news: 'News',
+      nav_blog: 'Blog',
+      nav_company: 'Company',
+      nav_about: 'About Us',
+      nav_message: 'Message',
+      nav_members: 'Core Members',
+      nav_policy: 'Policy',
+      nav_contact: 'Contact',
+      hero_kicker: 'TOKYO × BANGKOK — CROSS-BORDER BUSINESS DESIGN',
+      hero_tagline: 'Your cross-border business partner connecting Japan and Thailand.',
+      about_title: 'Connecting business strategy<br />directly with on-the-ground<br />execution.',
+      about_p1: 'Operating from Bangkok (ALT DESIGN OFFICE Co., Ltd.) and Tokyo (Alt Design Office, Inc.), we support enterprises and public institutions from market entry and partner building to local project execution.',
+      about_p2: 'Backed by 450+ group projects and 20+ years of Thailand business and research experience since 2004, we integrate consulting, business development, design, AI/DX, and exhibition delivery.',
+      about_btn_1: 'About Us',
+      about_btn_2: 'Company & Offices',
+      proof_1: 'Group Track Record Projects',
+      proof_2: 'Years of Thailand Experience (Since 2004)',
+      proof_3: 'Bangkok-Led, Tokyo-Connected Dual HQ',
+      service_lead: 'Six integrated disciplines.<br />End-to-end support from market insight to local execution in Thailand and Japan.',
+      srv_1_t: 'Business Consulting',
+      srv_1_d: 'Market research, feasibility studies, market-entry strategy, and coordination with legal & industry specialists.',
+      srv_2_t: 'Business Development',
+      srv_2_d: 'Local partner discovery, outreach, B2B meeting arrangement, and continuous sales expansion.',
+      srv_3_t: 'Design & Marketing',
+      srv_3_d: 'Brand strategy, web production, localization, lead generation, and communication design.',
+      srv_4_t: 'Technology & AI',
+      srv_4_d: 'Digital transformation (DX), AI-enabled workflows, process automation, and system development.',
+      srv_5_t: 'Events & Exhibitions',
+      srv_5_d: 'Pavilions, conferences, business missions, event production, and curated B2B matchmaking.',
+      srv_6_t: 'Research & Partnerships',
+      srv_6_d: 'Industry research, university & academic collaboration, and innovation ecosystem building.',
+      srv_link_1: 'Explore Service Details',
+      srv_link_2: 'View Case Studies',
+      proc_title: 'Four cross-border phases that move markets.',
+      proc_lead: 'From research insights and strategic design to decision-maker connections and local implementation in one seamless flow.',
+      proc_btn: 'View Detailed Workflow',
+      phase_01: 'PHASE 01',
+      phase_02: 'PHASE 02',
+      phase_03: 'PHASE 03',
+      phase_04: 'PHASE 04',
+      p1_t: 'Research & Market Insight',
+      p1_d: 'Uncover local market structure, business customs, and real customer/competitor insights.',
+      p1_o: 'Market Research & Insights',
+      p2_t: 'Strategy & Value Design',
+      p2_d: 'Design data-backed market entry strategies and compelling value propositions for local buyers.',
+      p2_o: 'Entry Strategy & Pitch Narrative',
+      p3_t: 'Partner Connection',
+      p3_d: 'Identify partner candidates and arrange executive & operational B2B meetings.',
+      p3_o: 'Partner Discovery & B2B Access',
+      p4_t: 'Local Execution & Growth',
+      p4_d: 'Deliver exhibitions, web/DX builds, and post-meeting follow-ups with our on-site team.',
+      p4_o: 'Execution & Continuous Follow-Up',
+      works_sub: 'Works',
+      works_all: 'All Works',
+      why_title: 'Connecting Japan &<br />Thailand to build<br />your business future<br />on the ground.',
+      why_desc: 'With our Bangkok-led, Tokyo-connected dual structure, 450+ projects, and 20+ years in Thailand, we accompany you seamlessly from strategy to local execution.',
+      why_btn_1: 'Our Strengths',
+      why_btn_2: 'Offices & Profile',
+      why_p1: '450+ cumulative group projects across Japan and ASEAN',
+      why_p2: '20+ years of Thailand practice & academic research since 2004',
+      why_p3: 'Bangkok-led × Tokyo-connected cross-border execution team',
+      pa_sub: 'Business leadership, cross-border networks and specialist expertise',
+      pa_r1: 'Strategic Partner | Glowfish',
+      pa_r2: 'Strategic Partner | Siam Kokopelli',
+      pa_r3: 'Strategic Advisor | Former CEO, TCELS',
+      pa_v1: 'Executive Relations',
+      pa_v2: 'Cross-Border Business',
+      pa_v3: 'Science & Innovation',
+      works_sub_alt: '— Selected projects',
+      works_all_alt: 'All works',
+      wa_1_t: 'Sansan Global — 2026 overseas strategy landing page',
+      wa_1_d: 'A landing page for Sansan Global’s 2026 overseas business strategy event.',
+      wa_2_t: 'Hamanetsu recruitment site',
+      wa_2_d: 'A recruitment site that conveys not only the company profile, but also the people and the workplace culture',
+      wa_3_t: 'JETRO Bangkok event backdrop & space',
+      wa_3_d: 'Achieving a simple and functional space with a backdrop at events that harmonizes with the environment.',
+      voice_sub: '— Client Voices',
+      voice_all: 'View All Voices',
+      vf_all: 'All',
+      vf_entry: 'Market Entry',
+      vf_event: 'Events & Expo',
+      vf_web: 'Web & Digital',
+      v1_t: '"End-to-end delivery from planning and 11-company pitches to B2B follow-up"',
+      v1_d: 'Across the 3-part 2026 Thailand Manufacturing DX & AI series at Glowfish Sathorn, ALT led local operations, 11 Japanese company pitches, matchmaking, and post-event follow-up.',
+      v1_c: 'JETRO Bangkok / Manufacturing DX & AI 2026 Project',
+      v2_t: '"Seamless pavilion design, build, Sushi Pitch, and B2B deal creation"',
+      v2_d: 'At Techsauce Global Summit 2025 (13 firms) and ASEW 2025 (9 firms), ALT managed concept design, construction, exhibitor support, and matchmaking to high standards.',
+      v2_c: 'Tokyo · Fukuoka · JETRO / Japan Pavilion Project',
+      v3_t: '"Grounded Thai market localization and continuous B2B expansion"',
+      v3_d: 'For Japanese tech and enterprise leaders expanding into Thailand, ALT integrates market insight, web communication, and local partner outreach.',
+      v3_c: 'Japanese Tech & Enterprise / Thailand Subsidiary Team',
+      off_title: 'Cross-border business partner connecting Japan and Thailand.',
+      off_lead: 'Based in Bangkok and Tokyo, we support market entry, partnership building, and local project delivery for enterprises and public agencies.',
+      bkk_name: 'Bangkok Headquarters (ALT DESIGN OFFICE Co., Ltd.)',
+      tyo_name: 'Japan Affiliate (Alt Design Office, Inc.)',
+      blog_sub: '— Insights & Blog',
+      blog_all: 'All Articles',
+      b1_t: 'Thailand Manufacturing DX & AI in 2026: Insights from the JETRO Bangkok Matchmaking Series',
+      b2_t: 'SYNC Design & Innovation at SITE 2026 Report: Japan–Thailand Co-Creation',
+      b3_t: 'B2B Lead Generation at Thai Trade Shows: Lessons from Techsauce & ASEW Japan Pavilions',
+      news_sub: '— Latest Updates',
+      news_all: 'All News',
+      n1_t: 'Delivered planning, matchmaking, and on-site operations for JETRO Bangkok Manufacturing DX & AI 2026 Vol.3',
+      n2_t: 'Managed 11 Japanese company pitches and B2B matchmaking at JETRO Bangkok Manufacturing DX & AI Vol.2',
+      n3_t: 'Co-hosted "SYNC Design & Innovation at SITE 2026" in Bangkok with NIKKEI BP, FOURDIGIT, and NIA',
+      n4_t: 'Led the Japan Pavilion (13 companies) and Sushi Pitch at Techsauce Global Summit 2025',
+      n5_t: 'Supported JETRO Bangkok Japan Pavilion (9 companies) and Japan Business Tour at ASEW 2025',
+      contact_cta: 'Contact Us for a Free Consultation',
+      pf_media: 'Latest insights on Thailand market entry & local business',
+      pf_doc: 'Download our service overview & case study deck',
+      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+    },
+    th: {
+      nav_tagline: 'โตเกียว × กรุงเทพฯ พาร์ทเนอร์ออกแบบธุรกิจไทย–ญี่ปุ่น',
+      nav_works: 'ผลงาน',
+      nav_service: 'บริการ',
+      nav_process: 'ขั้นตอนการทำงาน',
+      nav_voice: 'เสียงจากลูกค้า',
+      nav_news: 'ข่าวสาร',
+      nav_blog: 'บล็อก',
+      nav_company: 'เกี่ยวกับเรา',
+      nav_about: 'เกี่ยวกับ ALT',
+      nav_message: 'สารจากผู้บริหาร',
+      nav_members: 'ทีมงานหลัก',
+      nav_policy: 'นโยบาย',
+      nav_contact: 'ติดต่อเรา',
+      hero_kicker: 'โตเกียว × กรุงเทพฯ — ออกแบบธุรกิจไทย–ญี่ปุ่น',
+      hero_tagline: 'พาร์ทเนอร์ธุรกิจข้ามพรมแดน เชื่อมโยงญี่ปุ่นและไทยอย่างครบวงจร',
+      about_title: 'พาร์ทเนอร์ที่เชื่อมกลยุทธ์ธุรกิจ<br />เข้ากับการลงมือทำจริง<br />ในพื้นที่อย่างครบวงจร',
+      about_p1: 'ด้วยฐานปฏิบัติการทั้งในกรุงเทพฯ (ALT DESIGN OFFICE Co., Ltd.) และโตเกียว (Alt Design Office, Inc.) เราสนับสนุนองค์กรธุรกิจและหน่วยงานภาครัฐตั้งแต่การเจาะตลาดใหม่ สร้างพันธมิตร จนถึงการดำเนินโครงการจริงในพื้นที่',
+      about_p2: 'จากผลงานสะสมกว่า 450 โครงการ และประสบการณ์ทำงานและวิจัยในประเทศไทยกว่า 20 ปีตั้งแต่ปี 2004 เราผสานทั้งที่ปรึกษาธุรกิจ การพัฒนาธุรกิจ ดีไซน์ AI/DX และการจัดงานแสดงสินค้าไว้ในที่เดียว',
+      about_btn_1: 'เกี่ยวกับเรา',
+      about_btn_2: 'ข้อมูลบริษัทและสาขา',
+      proof_1: 'โครงการที่ส่งมอบสะสมในเครือ',
+      proof_2: 'ปีประสบการณ์ธุรกิจและวิจัยในไทย (ตั้งแต่ 2004)',
+      proof_3: 'โครงสร้าง 2 สาขา นำโดยกรุงเทพฯ เชื่อมต่อโตเกียว',
+      service_lead: 'บูรณาการ 6 สาขาความเชี่ยวชาญ<br />สนับสนุนครบวงจรตั้งแต่เข้าใจตลาดจนถึงลงมือทำจริงในไทยและญี่ปุ่น',
+      srv_1_t: 'ที่ปรึกษาธุรกิจ',
+      srv_1_d: 'วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าสู่ตลาด และประสานงานผู้เชี่ยวชาญเฉพาะทาง',
+      srv_2_t: 'พัฒนาธุรกิจและขยายช่องทาง',
+      srv_2_d: 'ค้นหาพันธมิตรในพื้นที่ นัดหมายเจรจาธุรกิจ B2B และสนับสนุนการขยายตลาดอย่างต่อเนื่อง',
+      srv_3_t: 'ดีไซน์และการตลาด',
+      srv_3_d: 'วางกลยุทธ์แบรนด์ พัฒนาเว็บไซต์ ปรับเนื้อหาให้เหมาะกับท้องถิ่น และออกแบบการสื่อสาร',
+      srv_4_t: 'เทคโนโลยีและ AI',
+      srv_4_d: 'ขับเคลื่อน DX ออกแบบเวิร์กโฟลว์ด้วย AI ระบบอัตโนมัติ และการพัฒนาระบบองค์กร',
+      srv_5_t: 'จัดงานแสดงสินค้าและอีเวนต์',
+      srv_5_d: 'บริหารพาวิลเลียน งานประชุม บิสซิเนสทัวร์ และการจับคู่เจรจาธุรกิจ B2B ครบวงจร',
+      srv_6_t: 'วิจัยและร่วมมือภาครัฐ–เอกชน–สถาบัน',
+      srv_6_d: 'งานวิจัยอุตสาหกรรม ความร่วมมือกับมหาวิทยาลัย และสร้างระบบนิเวศนวัตกรรม',
+      srv_link_1: 'ดูรายละเอียดบริการ',
+      srv_link_2: 'ดูผลงานและกรณีศึกษา',
+      proc_title: '4 ขั้นตอนข้ามพรมแดนที่ขับเคลื่อนตลาดได้จริง',
+      proc_lead: 'ออกแบบเส้นทางต่อเนื่องตั้งแต่การวิจัยเชิงลึก วางกลยุทธ์ เชื่อมต่อผู้มีอำนาจตัดสินใจ จนถึงการลงมือทำและติดตามผลในพื้นที่',
+      proc_btn: 'ดูขั้นตอนการทำงานอย่างละเอียด',
+      phase_01: 'เฟส 01',
+      phase_02: 'เฟส 02',
+      phase_03: 'เฟส 03',
+      phase_04: 'เฟส 04',
+      p1_t: 'วิจัยและเข้าใจตลาด',
+      p1_d: 'วิเคราะห์โครงสร้างตลาด วัฒนธรรมธุรกิจ และอินไซต์ลูกค้า–คู่แข่งในพื้นที่จริง',
+      p1_o: 'วิจัยตลาดและอินไซต์ลูกค้า/คู่แข่ง',
+      p2_t: 'ออกแบบกลยุทธ์และคุณค่า',
+      p2_d: 'วางกลยุทธ์เจาะตลาดและออกแบบข้อเสนอที่ตอบโจทย์ผู้มีอำนาจตัดสินใจในท้องถิ่น',
+      p2_o: 'กลยุทธ์การเข้าตลาดและโครงเรื่องนำเสนอ',
+      p3_t: 'เชื่อมต่อพันธมิตร',
+      p3_d: 'คัดกรองพันธมิตรเป้าหมายและจัดเวทีเจรจากับผู้บริหารและผู้ดูแลโครงการจริง',
+      p3_o: 'พัฒนาพันธมิตรและเข้าถึงผู้บริหาร B2B',
+      p4_t: 'ลงมือทำและต่อยอดในพื้นที่',
+      p4_d: 'ดำเนินงานอีเวนต์ เว็บไซต์ DX และการติดตามผลหลังเจรจาโดยทีมงานในพื้นที่',
+      p4_o: 'ปฏิบัติการตลาดและระบบติดตามต่อเนื่อง',
+      works_sub: 'ผลงาน',
+      works_all: 'ดูผลงานทั้งหมด',
+      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจ<br />ด้วยพลังลงมือทำจริง<br />ในพื้นที่',
+      why_desc: 'ALT DESIGN OFFICE ผสานโครงสร้าง 2 สาขา กรุงเทพฯ–โตเกียว ผลงานกว่า 450+ โครงการ และประสบการณ์ในไทยกว่า 20 ปี เพื่อร่วมเดินเคียงข้างตั้งแต่กลยุทธ์จนถึงผลลัพธ์จริง',
+      why_btn_1: 'จุดแข็งของเรา',
+      why_btn_2: 'ข้อมูลบริษัทและสาขา',
+      why_p1: 'ผลงานสะสมในเครือกว่า 450+ โครงการทั้งในไทยและญี่ปุ่น',
+      why_p2: 'ประสบการณ์ปฏิบัติการและวิจัยในไทยกว่า 20 ปีตั้งแต่ปี 2004',
+      why_p3: 'ทีมข้ามพรมแดนนำโดยกรุงเทพฯ เชื่อมต่อตรงกับโตเกียว',
+      pa_sub: 'ผู้นำธุรกิจ เครือข่ายข้ามพรมแดน และทีมผู้เชี่ยวชาญเฉพาะทาง',
+      pa_r1: 'Strategic Partner | Glowfish',
+      pa_r2: 'Strategic Partner | Siam Kokopelli',
+      pa_r3: 'Strategic Advisor | อดีต CEO, TCELS',
+      pa_v1: 'เครือข่ายผู้บริหาร',
+      pa_v2: 'ธุรกิจข้ามพรมแดน',
+      pa_v3: 'วิทยาศาสตร์และนวัตกรรม',
+      works_sub_alt: '— ผลงานคัดสรร',
+      works_all_alt: 'ดูผลงานทั้งหมด',
+      wa_1_t: 'Sansan Global — แลนดิ้งเพจงานกลยุทธ์ธุรกิจต่างประเทศ 2026',
+      wa_1_d: 'ออกแบบและพัฒนาแลนดิ้งเพจสำหรับงานกลยุทธ์ธุรกิจต่างประเทศปี 2026 ของ Sansan Global',
+      wa_2_t: 'เว็บไซต์รับสมัครงาน Hamanetsu',
+      wa_2_d: 'เว็บไซต์รับสมัครงานที่ถ่ายทอดทั้งข้อมูลองค์กร ผู้คน และวัฒนธรรมการทำงานอย่างชัดเจน',
+      wa_3_t: 'ออกแบบฉากหลังและพื้นที่งานอีเวนต์ JETRO กรุงเทพฯ',
+      wa_3_d: 'สร้างสรรค์พื้นที่งานอีเวนต์และฉากหลังที่เรียบง่าย ใช้งานได้จริง และกลมกลืนกับบรรยากาศ',
+      voice_sub: '— เสียงจากลูกค้า',
+      voice_all: 'ดูเสียงตอบรับทั้งหมด',
+      vf_all: 'ทั้งหมด',
+      vf_entry: 'ขยายตลาดไทย',
+      vf_event: 'งานแสดงสินค้า',
+      vf_web: 'เว็บ & ดิจิทัล',
+      v1_t: '“ดูแลครบวงจรตั้งแต่แผนงาน พิตช์ 11 บริษัท จนถึงติดตามผลเจรจาธุรกิจ”',
+      v1_d: 'ในซีรีส์ Thailand Manufacturing DX & AI 2026 ทั้ง 3 ครั้ง ณ Glowfish Sathorn ทีม ALT ดูแลทั้งการบริหารหน้างาน พิตช์บริษัทญี่ปุ่น 11 แห่ง การจับคู่ธุรกิจ และติดตามผลอย่างใกล้ชิด',
+      v1_c: 'JETRO Bangkok / โครงการ Manufacturing DX & AI 2026',
+      v2_t: '“ออกแบบ–ก่อสร้างพาวิลเลียน Sushi Pitch และสร้างโอกาสเจรจาธุรกิจในที่เดียว”',
+      v2_d: 'ในงาน Techsauce Global Summit 2025 (13 บริษัท) และ ASEW 2025 (9 บริษัท) ดูแลตั้งแต่คอนเซปต์ ก่อสร้าง ซัพพอร์ตผู้จัดแสดง จนถึง B2B Matching อย่างมืออาชีพ',
+      v2_c: 'Tokyo · Fukuoka · JETRO / โครงการ Japan Pavilion',
+      v3_t: '“ปรับการสื่อสารให้เข้าถึงตลาดไทยและขยายธุรกิจ B2B ได้อย่างต่อเนื่อง”',
+      v3_d: 'ช่วยบริษัทเทคโนโลยีและองค์กรญี่ปุ่นที่ขยายตลาดสู่ไทย ทั้งด้านความเข้าใจตลาด เว็บไซต์ และการเชื่อมโยงพันธมิตรในพื้นที่อย่างเป็นระบบ',
+      v3_c: 'องค์กรเทคโนโลยีญี่ปุ่น / ทีมบริษัทสาขาประเทศไทย',
+      off_title: 'พาร์ทเนอร์ธุรกิจข้ามพรมแดน เชื่อมโยงญี่ปุ่นและไทย',
+      off_lead: 'ด้วยสาขาในกรุงเทพฯ และโตเกียว เราพร้อมสนับสนุนการขยายตลาด การสร้างพันธมิตร และการดำเนินโครงการจริงอย่างครบวงจร',
+      bkk_name: 'สำนักงานใหญ่กรุงเทพฯ (ALT DESIGN OFFICE Co., Ltd.)',
+      tyo_name: 'สาขาประเทศญี่ปุ่น (Alt Design Office, Inc.)',
+      blog_sub: '— บทความและบล็อก',
+      blog_all: 'ดูบทความทั้งหมด',
+      b1_t: 'ภาพรวม DX & AI ภาคการผลิตไทยปี 2026: อินไซต์จากซีรีส์จับคู่ธุรกิจ JETRO กรุงเทพฯ',
+      b2_t: 'รายงานการจัดงาน SYNC Design & Innovation at SITE 2026: ความร่วมมือไทย–ญี่ปุ่น',
+      b3_t: 'บทเรียนสร้างดีล B2B ในงานแสดงสินค้าไทย จากประสบการณ์บริหาร Japan Pavilion',
+      news_sub: '— ข่าวสารล่าสุด',
+      news_all: 'ดูข่าวสารทั้งหมด',
+      n1_t: 'รับผิดชอบการวางแผน จับคู่ธุรกิจ และบริหารหน้างาน JETRO Bangkok Manufacturing DX & AI 2026 Vol.3',
+      n2_t: 'จัดกิจกรรมพิตช์บริษัทญี่ปุ่น 11 แห่งและจับคู่เจรจาธุรกิจในงาน JETRO Manufacturing DX & AI Vol.2',
+      n3_t: 'ร่วมจัดงาน “SYNC Design & Innovation at SITE 2026” ณ กรุงเทพฯ ร่วมกับ NIKKEI BP, FOURDIGIT และ NIA',
+      n4_t: 'บริหาร Japan Pavilion (13 บริษัท) และ Sushi Pitch ในงาน Techsauce Global Summit 2025',
+      n5_t: 'สนับสนุน JETRO Bangkok Japan Pavilion (9 บริษัท) และ Japan Business Tour ในงาน ASEW 2025',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
+      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+    },
+  };
+
+  let currentLang = 'ja';
+  try {
+    const saved = localStorage.getItem('alt_lang');
+    if (saved && I18N[saved]) currentLang = saved;
+  } catch (_) { }
+
+  /* ---------- 0. V1 Intro Choreography (Decode Hero -> Centered Logo -> Circle Expansion) ---------- */
+  const introLoader = document.getElementById('hv2IntroLoader');
+  const finishIntroImmediately = () => {
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('hero-expanding', 'hero-ready', 'hero-done');
+    if (introLoader) introLoader.classList.add('is-done');
+  };
+
+  if (introLoader) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      finishIntroImmediately();
+    } else {
+      const heroPreload = new Image();
+      heroPreload.src = 'assets/images/home-v2/59c89.jpg';
+      const readyPromise = heroPreload.decode
+        ? heroPreload.decode().catch(() => { })
+        : new Promise((resolve) => {
+            heroPreload.onload = resolve;
+            heroPreload.onerror = resolve;
+          });
+
+      requestAnimationFrame(() => introLoader.classList.add('is-visible'));
+
+      const minBeat = new Promise((resolve) => window.setTimeout(resolve, 1150));
+      Promise.all([readyPromise, minBeat]).then(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add('hero-expanding');
+          introLoader.classList.add('is-expanding');
+        });
+        window.setTimeout(() => {
+          document.body.classList.remove('is-loading');
+          document.body.classList.add('hero-ready');
+        }, 820);
+        window.setTimeout(() => {
+          document.body.classList.add('hero-done');
+          introLoader.classList.add('is-done');
+        }, 1950);
+      });
+    }
+  } else {
+    finishIntroImmediately();
+  }
+
+  /* ---------- Language Application ---------- */
+  const barRevealTargets = Array.from(
+    document.querySelectorAll(
+      '.hv2-about-title, .hv2-title-en-lg, .hv2-process-title, .hv2-wa-title, .hv2-pa-title, .hv2-row-title-en, .hv2-offices-title'
+    )
+  );
+
+  const decodeEntities = (str) => {
+    const tmp = document.createElement('textarea');
+    tmp.innerHTML = str;
+    return tmp.value;
+  };
+
+  const splitGraphemes = (str) => {
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      const seg = new Intl.Segmenter(currentLang || 'ja', { granularity: 'grapheme' });
+      return Array.from(seg.segment(str), (s) => s.segment);
+    }
+    return Array.from(str);
+  };
+
+  const ensureBarWrapper = (el) => {
+    if (!el.classList.contains('bar-reveal')) el.classList.add('bar-reveal');
+    if (!el.querySelector(':scope > .bar-line-row')) {
+      const lines = el.innerHTML
+        .split(/<br\s*\/?>/gi)
+        .map((line) => decodeEntities(line.replace(/<[^>]+>/g, '')).trim())
+        .filter((line) => line.length > 0);
+
+      let charIndex = 0;
+      const stepSec = 0.08;
+      el.innerHTML = lines
+        .map((line) => {
+          const charsHtml = splitGraphemes(line)
+            .map((ch) => {
+              if (/^\s+$/.test(ch)) {
+                return '<span class="bar-char is-space" aria-hidden="true">&nbsp;</span>';
+              }
+              const safeCh = ch
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+              const delay = (charIndex * stepSec).toFixed(3);
+              charIndex += 1;
+              return `<span class="bar-char" style="--char-delay: ${delay}s"><span class="bar-char-text">${safeCh}</span></span>`;
+            })
+            .join('');
+          return `<span class="bar-line-row">${charsHtml}</span>`;
+        })
+        .join('');
+    }
+  };
+
+  const applyLanguage = (lang) => {
+    const dict = I18N[lang] || I18N.ja;
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-html');
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+
+    document.querySelectorAll('.hv2-lang-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.lang === lang);
+    });
+
+    barRevealTargets.forEach((el) => ensureBarWrapper(el));
+  };
+
+  document.querySelectorAll('.hv2-lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.lang;
+      if (!I18N[next]) return;
+      try {
+        localStorage.setItem('alt_lang', next);
+      } catch (_) { }
+      applyLanguage(next);
+    });
+  });
+
+  /* ---------- Voice Filter Tabs ---------- */
+  const voiceTabs = Array.from(document.querySelectorAll('#hv2VoiceTabs .hv2-voice-tab'));
+  const voiceCards = Array.from(document.querySelectorAll('#hv2VoiceGrid .hv2-voice-card'));
+
+  voiceTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter || 'all';
+      voiceTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      let visIdx = 0;
+      voiceCards.forEach((card) => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        const show = filter === 'all' || cats.includes(filter);
+        card.classList.toggle('is-hidden', !show);
+        card.classList.remove('is-filter-enter');
+        if (show) {
+          void card.offsetWidth;
+          card.style.animationDelay = `${visIdx * 70}ms`;
+          card.classList.add('is-filter-enter');
+          visIdx += 1;
+        }
+      });
+    });
+  });
+
+  /* ---------- Header Scroll State & Dropdown ---------- */
+  const header = document.getElementById('hv2Header');
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const dropdown = document.getElementById('hv2AboutDropdown');
+  if (dropdown) {
+    const trigger = dropdown.querySelector('.hv2-dropdown-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !dropdown.classList.contains('is-open');
+        dropdown.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- Mobile Drawer ---------- */
+  const mobileBtn = document.getElementById('hv2MobileBtn');
+  const mobileDrawer = document.getElementById('hv2MobileDrawer');
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', () => {
+      const open = !mobileDrawer.classList.contains('is-open');
+      mobileDrawer.classList.toggle('is-open', open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- Scroll Reveal + Section Choreography (Exact V1 Timings) ---------- */
+  const assignStagger = (selector, stepMs) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      el.style.setProperty('--stagger-delay', `${idx * stepMs}ms`);
+    });
+  };
+  assignStagger('.hv2-pa-card', 240);
+  assignStagger('.hv2-voice-card', 200);
+  assignStagger('.hv2-blog-item', 190);
+
+  const revealEls = Array.from(document.querySelectorAll('.hv2-reveal'));
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+    );
+    revealEls.forEach((el) => obs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Dedicated Market Entry 4-Phase Chevron Observer (Matches V1 is-market-inview)
+  const marketSection = document.getElementById('market-entry');
+  if (marketSection) {
+    if ('IntersectionObserver' in window) {
+      const mObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              marketSection.classList.add('is-market-inview');
+              mObs.unobserve(marketSection);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      mObs.observe(marketSection);
+    } else {
+      marketSection.classList.add('is-market-inview');
+    }
+  }
+
+  // Dedicated Why ALT Center-First Observer (Matches V1 is-inview)
+  const whySection = document.getElementById('why-alt');
+  if (whySection) {
+    if ('IntersectionObserver' in window) {
+      const wObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              whySection.classList.add('is-inview');
+              wObs.unobserve(whySection);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      wObs.observe(whySection);
+    } else {
+      whySection.classList.add('is-inview');
+    }
+  }
+
+  // Dedicated Strategic Partners & Advisor Sequential Bottom-to-Top Observer
+  const partnersAdvisorSection = document.getElementById('partners-advisor');
+  if (partnersAdvisorSection) {
+    if ('IntersectionObserver' in window) {
+      const paObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              partnersAdvisorSection.classList.add('is-pa-inview');
+              paObs.unobserve(partnersAdvisorSection);
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      paObs.observe(partnersAdvisorSection);
+    } else {
+      partnersAdvisorSection.classList.add('is-pa-inview');
+    }
+  }
+
+  // Dedicated Our Service Row-by-Row Observer (Row 1 Left -> Row 2 Right)
+  const serviceSection = document.getElementById('service');
+  if (serviceSection) {
+    if ('IntersectionObserver' in window) {
+      const sObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              serviceSection.classList.add('is-service-inview');
+              sObs.unobserve(serviceSection);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      sObs.observe(serviceSection);
+    } else {
+      serviceSection.classList.add('is-service-inview');
+    }
+  }
+
+  // Line-by-line direct heading reveal observer
+  const reducedMotionBar = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  barRevealTargets.forEach((el) => ensureBarWrapper(el));
+  if (reducedMotionBar || !('IntersectionObserver' in window)) {
+    barRevealTargets.forEach((el) => el.classList.add('is-bar-revealed'));
+  } else {
+    const barObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-bar-revealed');
+          barObs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    barRevealTargets.forEach((el) => barObs.observe(el));
+  }
+
+  // Proof Stats Count-Up (450+, 20+)
+  const proofNums = Array.from(document.querySelectorAll('.hv2-proof-num'));
+  if (!reducedMotionBar && 'IntersectionObserver' in window && proofNums.length) {
+    const countObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const raw = el.textContent.trim();
+          const match = raw.match(/^(\d+)(\+?)$/);
+          if (match) {
+            const target = parseInt(match[1], 10);
+            const suffix = match[2] || '';
+            const duration = 950;
+            const start = performance.now();
+            const tick = (now) => {
+              const p = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = `${Math.round(target * eased)}${suffix}`;
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+          countObs.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    proofNums.forEach((el) => countObs.observe(el));
+  }
+
+  /* ---------- Bangkok / Tokyo Circular Photo Page Transition (Matches V1) ---------- */
+  let officeTransitionLocked = false;
+  const cleanupCircleTransition = () => {
+    officeTransitionLocked = false;
+    document.querySelectorAll('.circle-page-transition').forEach((el) => el.remove());
+  };
+  window.addEventListener('pageshow', cleanupCircleTransition);
+  window.addEventListener('pagehide', cleanupCircleTransition);
+
+  document.querySelectorAll('.js-office-jump').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (officeTransitionLocked) return;
+      officeTransitionLocked = true;
+      document.querySelectorAll('.circle-page-transition').forEach((el) => el.remove());
+
+      const office = card.dataset.office || 'bangkok';
+      const imgEl = card.querySelector('img');
+      const imgSrc = imgEl
+        ? imgEl.getAttribute('src')
+        : office === 'tokyo'
+          ? 'assets/images/home-v2/7ab65.jpg'
+          : 'assets/images/home-v2/15ac5.jpg';
+
+      const veil = document.createElement('div');
+      veil.className = office === 'tokyo' ? 'circle-page-transition from-right' : 'circle-page-transition';
+      const photo = document.createElement('img');
+      photo.className = 'circle-page-transition-img';
+      photo.src = imgSrc;
+      photo.alt = '';
+      photo.decoding = 'sync';
+      veil.appendChild(photo);
+      document.body.appendChild(veil);
+
+      try {
+        sessionStorage.setItem('alt_circle_reveal', office);
+      } catch (_) { }
+
+      const targetUrl = `pages/about.html?office=${encodeURIComponent(office)}#company`;
+      let navigated = false;
+      const go = () => {
+        if (navigated) return;
+        navigated = true;
+        window.location.href = targetUrl;
+      };
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          veil.classList.add('is-expanding');
+        });
+      });
+
+      veil.addEventListener('transitionend', go, { once: true });
+      window.setTimeout(go, 460);
+    });
+  });
+
+  /* ---------- Soft Ethereal Aurora Ribbon Cursor Tail (Matches V1) ---------- */
+  const auroraCanvas = document.getElementById('auroraCursorCanvas');
+  const supportsFinePointer =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (supportsFinePointer && auroraCanvas) {
+    const ctx = auroraCanvas.getContext('2d', { alpha: true });
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      auroraCanvas.width = Math.floor(width * dpr);
+      auroraCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const points = [];
+    const pulses = [];
+    let isPointerDown = false;
+    let rafId = null;
+
+    const ensureLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(renderAurora);
+    };
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        const now = performance.now();
+        points.push({
+          x: e.clientX,
+          y: e.clientY,
+          born: now,
+          life: isPointerDown ? 700 : 480,
+          boost: isPointerDown ? 1.45 : 1,
+        });
+        if (points.length > 26) points.shift();
+        ensureLoop();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'mousedown',
+      (e) => {
+        isPointerDown = true;
+        pulses.push({
+          x: e.clientX,
+          y: e.clientY,
+          born: performance.now(),
+          life: 540,
+        });
+        ensureLoop();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('mouseup', () => {
+      isPointerDown = false;
+    }, { passive: true });
+
+    const renderAurora = (now) => {
+      ctx.clearRect(0, 0, width, height);
+
+      while (points.length && now - points[0].born > points[0].life) {
+        points.shift();
+      }
+
+      if (points.length > 2) {
+        const head = points[points.length - 1];
+        const tail = points[0];
+
+        const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        grad.addColorStop(0, 'rgba(180, 180, 184, 0)');
+        grad.addColorStop(0.35, 'rgba(160, 160, 166, 0.12)');
+        grad.addColorStop(0.7, 'rgba(218, 212, 198, 0.2)');
+        grad.addColorStop(0.92, 'rgba(245, 213, 43, 0.24)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.16)');
+
+        // Fast dual-ribbon without expensive per-segment ctx.shadowBlur
+        const passes = [
+          { widthMul: 20, alpha: 0.24 },
+          { widthMul: 7, alpha: 0.58 },
+        ];
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = grad;
+
+        passes.forEach((pass) => {
+          for (let i = 1; i < points.length - 1; i++) {
+            const p0 = points[i - 1];
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const age = 1 - (now - p1.born) / p1.life;
+            const progress = i / (points.length - 1);
+            const taper = Math.sin(progress * Math.PI);
+            const alpha = Math.max(0, age * taper * pass.alpha);
+            if (alpha <= 0.008) continue;
+
+            const mid1x = (p0.x + p1.x) * 0.5;
+            const mid1y = (p0.y + p1.y) * 0.5;
+            const mid2x = (p1.x + p2.x) * 0.5;
+            const mid2y = (p1.y + p2.y) * 0.5;
+
+            ctx.beginPath();
+            ctx.moveTo(mid1x, mid1y);
+            ctx.quadraticCurveTo(p1.x, p1.y, mid2x, mid2y);
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = Math.max(1.5, pass.widthMul * taper * p1.boost * age);
+            ctx.stroke();
+          }
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const pulse = pulses[i];
+        const t = (now - pulse.born) / pulse.life;
+        if (t >= 1) {
+          pulses.splice(i, 1);
+          continue;
+        }
+        const ease = 1 - Math.pow(1 - t, 3);
+        const radius = 12 + ease * 46;
+        const alpha = (1 - t) * 0.26;
+        const rg = ctx.createRadialGradient(pulse.x, pulse.y, 0, pulse.x, pulse.y, radius);
+        rg.addColorStop(0, `rgba(245, 213, 43, ${alpha})`);
+        rg.addColorStop(0.55, `rgba(210, 206, 198, ${alpha * 0.55})`);
+        rg.addColorStop(1, 'rgba(180, 180, 184, 0)');
+
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (points.length > 0 || pulses.length > 0) {
+        rafId = requestAnimationFrame(renderAurora);
+      } else {
+        rafId = null;
+      }
+    };
+  }
+
+  /* ---------- ALT Concierge AI Chatbot Widget (Matches Home V1) ---------- */
+  const chatFab = document.getElementById('altChatFab');
+  const chatPanel = document.getElementById('altChatPanel');
+  const chatClose = document.getElementById('altChatClose');
+  const chatMessages = document.getElementById('altChatMessages');
+  const chatForm = document.getElementById('altChatForm');
+  const chatInput = document.getElementById('altChatInput');
+  const chatChips = document.getElementById('altChatChips');
+
+  if (chatFab && chatPanel && chatMessages && chatForm) {
+    const toggleChat = (forceState) => {
+      const isOpen = typeof forceState === 'boolean' ? forceState : !chatPanel.classList.contains('open');
+      chatPanel.classList.toggle('open', isOpen);
+      chatPanel.setAttribute('aria-hidden', String(!isOpen));
+      chatFab.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        window.setTimeout(() => chatInput?.focus(), 180);
+      }
+    };
+
+    chatFab.addEventListener('click', () => toggleChat());
+    chatClose?.addEventListener('click', () => toggleChat(false));
+
+    const appendMessage = (html, sender = 'bot') => {
+      const wrap = document.createElement('div');
+      wrap.className = `chat-msg ${sender}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-bubble';
+      if (sender === 'user') {
+        bubble.textContent = html;
+      } else {
+        bubble.innerHTML = html;
+      }
+      wrap.appendChild(bubble);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      wrap.querySelectorAll('.js-chat-open-contact').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleChat(false);
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    };
+
+    const detectChatLang = (text) => {
+      if (/[\u0E00-\u0E7F]/.test(text)) return 'th';
+      if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text)) return 'ja';
+      if (/[a-zA-Z]{2,}/.test(text)) return 'en';
+      return currentLang || 'th';
+    };
+
+    const contactBtnHtml = (lang) => {
+      const label =
+        lang === 'ja'
+          ? 'お問い合わせセクションへ →'
+          : lang === 'en'
+            ? 'Go to Contact →'
+            : 'ไปยังส่วนติดต่อ ALT →';
+      return `<br/><button type="button" class="chat-action-btn js-chat-open-contact">${label}</button>`;
+    };
+
+    const pdfKnowledgeBase = [
+      {
+        id: 'greeting',
+        exact: ['hi', 'hello', 'hey', 'สวัสดี', 'หวัดดี', 'ดีครับ', 'ดีค่ะ', 'こんにちは', 'はじめまして', 'おはよう'],
+        keywords: [],
+        followUps: {
+          th: [
+            { q: 'service', label: '6 บริการหลัก' },
+            { q: 'market', label: 'Market Entry 4 ขั้นตอน' },
+            { q: 'clients', label: 'รายชื่อลูกค้าและผลงาน' },
+            { q: 'office', label: 'ข้อมูลบริษัท' },
+          ],
+          en: [
+            { q: 'service', label: 'Six Capabilities' },
+            { q: 'market', label: '4-Step Market Entry' },
+            { q: 'clients', label: 'Clients & Track Record' },
+            { q: 'office', label: 'Corporate Info' },
+          ],
+          ja: [
+            { q: 'service', label: '6つの提供領域' },
+            { q: 'market', label: 'Market Entry 4ステップ' },
+            { q: 'clients', label: '実績・クライアント' },
+            { q: 'office', label: '会社概要' },
+          ],
+        },
+        answer: {
+          th: 'สวัสดีครับ! ผมคือ <strong>ALT Concierge</strong> ผู้ช่วย AI ที่เทรนข้อมูลจาก <em>ALT Corporate Profile 2026</em> ครบทุกหน้าครับ<br/>สอบถามได้หมดเลยครับ ทั้ง <strong>6 บริการหลัก</strong>, <strong>ขั้นตอนขยายตลาด</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>โครงการ JETRO DX / SITE 2026 / Techsauce</strong>, <strong>ผู้บริหารและพาร์ตเนอร์</strong> หรือ <strong>ข้อมูลนิติบุคคล</strong>',
+          en: 'Hello! I am <strong>ALT Concierge</strong>, trained on the full <em>ALT Corporate Profile 2026</em>.<br/>Ask me anything about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Thailand &amp; Japan clients</strong>, <strong>JETRO DX / SITE 2026 / Techsauce projects</strong>, <strong>leadership &amp; partners</strong>, or <strong>corporate details</strong>.',
+          ja: 'こんにちは！<strong>ALT Concierge</strong>です。<em>ALT Corporate Profile 2026</em>の全データをもとにご案内します。<br/><strong>6つの提供領域</strong>、<strong>市場参入プロセス</strong>、<strong>日タイ実績・クライアント</strong>、<strong>JETRO DX / SITE 2026 / Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>など何でもお尋ねください。',
+        },
+      },
+      {
+        id: 'about',
+        keywords: ['who we are', 'about', 'คือใคร', 'เกี่ยวกับ', 'ประสบการณ์', 'กี่ปี', 'กี่โปรเจกต์', '450', '2004', 'overview', 'profile', '会社について', 'どんな会社', '実績数', 'beyond borders'],
+        followUps: {
+          th: [
+            { q: 'service', label: '6 บริการหลัก' },
+            { q: 'team', label: 'ผู้ก่อตั้ง & พาร์ตเนอร์' },
+            { q: 'clients', label: 'รายชื่อลูกค้าจริง' },
+            { q: 'office', label: 'ข้อมูลนิติบุคคล' },
+          ],
+          en: [
+            { q: 'service', label: 'Six Capabilities' },
+            { q: 'team', label: 'Founder & Partners' },
+            { q: 'clients', label: 'Selected Clients' },
+            { q: 'office', label: 'Corporate Info' },
+          ],
+          ja: [
+            { q: 'service', label: '6つの提供領域' },
+            { q: 'team', label: '代表・パートナー' },
+            { q: 'clients', label: '主要クライアント' },
+            { q: 'office', label: '会社概要' },
+          ],
+        },
+        answer: {
+          th: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>เราเป็นพันธมิตรธุรกิจข้ามพรมแดนญี่ปุ่น–ไทย (Bangkok &amp; Tokyo) ที่เชื่อม <strong>กลยุทธ์ธุรกิจเข้ากับการลงมือทำจริงในพื้นที่</strong>:<br/>• <strong>450+ โปรเจกต์</strong> ประสบการณ์สะสมภายในกลุ่มบริษัท<br/>• <strong>20+ ปี</strong> ประสบการณ์วิจัยและปฏิบัติงานในไทยของผู้ก่อตั้ง (ตั้งแต่ปี 2004)<br/>• สนับสนุนทั้งภาคเอกชนและหน่วยงานภาครัฐในการเข้าตลาดใหม่ สร้างพันธมิตร และขับเคลื่อนโครงการเติบโต',
+          en: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>A Japan–Thailand business partner based in <strong>Bangkok and Tokyo</strong>, connecting business strategy directly with local execution:<br/>• <strong>450+</strong> cumulative group project experience<br/>• <strong>20+ years</strong> of our founder’s research and professional activity in Thailand (since 2004)<br/>• Supporting companies and institutions entering new markets, developing partnerships, and implementing growth initiatives.',
+          ja: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>バンコクと東京を拠点に、<strong>ビジネス戦略と現地実行を直結させる日タイ越境パートナー</strong>です。<br/>• <strong>450+件</strong> グループ累計プロジェクト実績<br/>• <strong>20年以上</strong> 代表のタイでの研究・実務経験（2004年〜）<br/>• 企業・公的機関の新規市場参入、パートナー構築、成長プロジェクト実行を一貫支援しています。',
+        },
+      },
+      {
+        id: 'service',
+        keywords: ['service', 'what we do', 'capabilit', 'บริการ', 'ทำอะไร', 'รับทำ', 'ช่วยอะไร', 'サービス', '事業内容', '支援内容', 'consulting', 'consult', 'ที่ปรึกษา'],
+        followUps: {
+          th: [
+            { q: 'market', label: 'Market Entry 4 ขั้นตอน' },
+            { q: 'tech', label: 'Technology & AI' },
+            { q: 'events', label: 'Events & Exhibitions' },
+            { q: 'contact', label: 'ขอคำปรึกษาฟรี' },
+          ],
+          en: [
+            { q: 'market', label: '4-Step Market Entry' },
+            { q: 'tech', label: 'Technology & AI' },
+            { q: 'events', label: 'Events & Exhibitions' },
+            { q: 'contact', label: 'Start Consultation' },
+          ],
+          ja: [
+            { q: 'market', label: 'Market Entry 4ステップ' },
+            { q: 'tech', label: 'テクノロジー・AI' },
+            { q: 'events', label: '展示会・イベント' },
+            { q: 'contact', label: '無料相談' },
+          ],
+        },
+        answer: {
+          th: '<strong>What We Do — 6 ความเชี่ยวชาญหลัก (Six Capabilities)</strong>:<br/>01. <strong>Business consulting</strong> — วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าตลาด และประสานงานผู้เชี่ยวชาญ<br/>02. <strong>Business development</strong> — ค้นหาพันธมิตร ติดต่อเชิงรุก นัดเจรจา B2B และพัฒนาตลาดต่อเนื่อง<br/>03. <strong>Design &amp; marketing</strong> — กลยุทธ์แบรนด์ เว็บไซต์ โลคัลไลเซชัน สร้างลีด และการสื่อสาร<br/>04. <strong>Technology &amp; AI</strong> — DX, AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>05. <strong>Events &amp; exhibitions</strong> — พาวิลเลียน งานสัมมนา คณะดูงานธุรกิจ ผลิตงานอีเวนต์ และจับคู่ธุรกิจ<br/>06. <strong>Research &amp; partnerships</strong> — วิจัยอุตสาหกรรม ความร่วมมือมหาวิทยาลัย และระบบนิเวศนวัตกรรม',
+          en: '<strong>What We Do — Six Capabilities (One Integrated Approach)</strong>:<br/>01. <strong>Business consulting</strong> — Market research, feasibility studies, entry strategy &amp; specialist coordination<br/>02. <strong>Business development</strong> — Partner discovery, outreach, B2B meetings &amp; continued market development<br/>03. <strong>Design &amp; marketing</strong> — Brand strategy, websites, localization, lead generation &amp; communications<br/>04. <strong>Technology &amp; AI</strong> — Digital transformation, AI-enabled workflows, automation &amp; systems<br/>05. <strong>Events &amp; exhibitions</strong> — Pavilions, conferences, business missions, event production &amp; matching<br/>06. <strong>Research &amp; partnerships</strong> — Industry research, academic collaboration &amp; innovation ecosystems',
+          ja: '<strong>What We Do — 6つの統合領域（Six Capabilities）</strong>：<br/>01. <strong>Business consulting</strong> — 市場調査、FS、市場参入戦略、専門家連携<br/>02. <strong>Business development</strong> — パートナー探索、アウトリーチ、B2B商談・継続開拓<br/>03. <strong>Design &amp; marketing</strong> — ブランド戦略、Web制作、ローカライズ、リード獲得<br/>04. <strong>Technology &amp; AI</strong> — DX、AIワークフロー、業務自動化、システム構築<br/>05. <strong>Events &amp; exhibitions</strong> — パビリオン、カンファレンス、ビジネスミッション、マッチング<br/>06. <strong>Research &amp; partnerships</strong> — 産業リサーチ、大学連携、イノベーションエコシステム',
+        },
+      },
+      {
+        id: 'market',
+        keywords: ['market entry', 'market', 'ขั้นตอน', 'กระบวนการ', 'discover', 'connect', 'execute', 'ขยายตลาด', 'เข้าตลาด', 'プロセス', '進出', '参入', 'workflow'],
+        followUps: {
+          th: [
+            { q: 'jetro', label: 'โครงการ JETRO DX 2026' },
+            { q: 'clients', label: 'ลูกค้าที่เคยดูแล' },
+            { q: 'contact', label: 'ปรึกษาแผนเข้าตลาด' },
+          ],
+          en: [
+            { q: 'jetro', label: 'JETRO DX 2026 Program' },
+            { q: 'clients', label: 'Selected Clients' },
+            { q: 'contact', label: 'Discuss Market Entry' },
+          ],
+          ja: [
+            { q: 'jetro', label: 'JETRO DX 2026実績' },
+            { q: 'clients', label: '導入クライアント' },
+            { q: 'contact', label: '進出相談をする' },
+          ],
+        },
+        answer: {
+          th: '<strong>Market Entry Process 4 ขั้นตอน</strong> (<em>Strategy that moves into the market</em>):<br/>• <strong>01 DISCOVER (Insight)</strong> — วิจัยตลาด อินไซต์ลูกค้าและคู่แข่ง<br/>• <strong>02 DESIGN (Strategy)</strong> — วางกลยุทธ์การเข้าตลาดและข้อเสนอเชิงพาณิชย์<br/>• <strong>03 CONNECT (Relationships)</strong> — ค้นหาพันธมิตร เชื่อมต่อระดับผู้บริหารและคู่ค้า B2B<br/>• <strong>04 EXECUTE (Implementation)</strong> — ขับเคลื่อนกิจกรรมสู่ตลาดจริงและติดตามผลต่อเนื่อง<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
+          en: '<strong>4-Step Cross-Border Market Entry Process</strong> (<em>Strategy that moves into the market</em>):<br/>• <strong>01 DISCOVER</strong> — Market research · Customer and competitor insights<br/>• <strong>02 DESIGN</strong> — Market entry strategy · Commercial proposition<br/>• <strong>03 CONNECT</strong> — Partner identification · Executive and B2B engagement<br/>• <strong>04 EXECUTE</strong> — Market activation · Ongoing follow-through<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
+          ja: '<strong>4つの越境マーケットエントリー・プロセス</strong>：<br/>• <strong>01 DISCOVER</strong> — 市場調査・顧客/競合インサイト<br/>• <strong>02 DESIGN</strong> — 市場参入戦略・商業的価値提案<br/>• <strong>03 CONNECT</strong> — パートナー特定・経営層/B2B接続<br/>• <strong>04 EXECUTE</strong> — 市場アクティベーション・継続フォロー<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
+        },
+      },
+      {
+        id: 'tech',
+        keywords: ['ai', 'dx', 'tech', 'technology', 'automation', 'web', 'website', 'design', 'marketing', 'เว็บไซต์', 'เว็บ', 'เอไอ', 'อัตโนมัติ', 'การตลาด', 'แบรนด์', 'テクノロジー', '自動化', 'デザイン'],
+        followUps: {
+          th: [
+            { q: 'jetro', label: 'โครงการ JETRO DX & AI' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'contact', label: 'ปรึกษาโปรเจกต์' },
+          ],
+          en: [
+            { q: 'jetro', label: 'JETRO DX & AI Series' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'contact', label: 'Start a Project' },
+          ],
+          ja: [
+            { q: 'jetro', label: 'JETRO製造業DX・AI' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'contact', label: 'プロジェクト相談' },
+          ],
+        },
+        answer: {
+          th: 'ด้าน <strong>Design &amp; Marketing</strong> และ <strong>Technology &amp; AI</strong> เราดูแลครบตั้งแต่:<br/>• <strong>Design &amp; Marketing</strong>: กลยุทธ์แบรนด์, พัฒนาเว็บไซต์หลายภาษา, โลคัลไลเซชันให้เหมาะกับตลาดไทย–ญี่ปุ่น, การสร้างลีด และการสื่อสาร<br/>• <strong>Technology &amp; AI</strong>: ขับเคลื่อน Digital Transformation (DX), ออกแบบ AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>พร้อมแกนทีมปฏิบัติการ 3 ด้านหลัก: <strong>Business · Creative · Technology</strong>',
+          en: 'Across <strong>Design &amp; Marketing</strong> and <strong>Technology &amp; AI</strong>, we deliver:<br/>• <strong>Design &amp; Marketing</strong>: Brand strategy, websites, localization, lead generation, and communications<br/>• <strong>Technology &amp; AI</strong>: Digital transformation (DX), AI-enabled workflows, automation, and custom systems<br/>Delivered by our three core operational pillars: <strong>Business · Creative · Technology</strong>.',
+          ja: '<strong>Design &amp; Marketing</strong>および<strong>Technology &amp; AI</strong>の領域では以下を一貫支援します：<br/>• <strong>Design &amp; Marketing</strong>：ブランド戦略、Web制作、ローカライズ、リード獲得、コミュニケーション設計<br/>• <strong>Technology &amp; AI</strong>：DX推進、AI活用ワークフロー、業務自動化、システム開発<br/><strong>Business · Creative · Technology</strong>の3本柱で実装します。',
+        },
+      },
+      {
+        id: 'jetro',
+        keywords: ['jetro', 'manufacturing', 'glowfish', 'sathorn', 'vol.2', 'vol.3', 'jetro-dx', '11', 'เจโทร', 'อุตสาหกรรมการผลิต', 'โรงงาน', '製造業'],
+        followUps: {
+          th: [
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce & ASEW 2025' },
+            { q: 'contact', label: 'สอบถามข้อมูลเพิ่มเติม' },
+          ],
+          en: [
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce & ASEW 2025' },
+            { q: 'contact', label: 'Inquire Now' },
+          ],
+          ja: [
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce・ASEW実績' },
+            { q: 'contact', label: 'お問い合わせ' },
+          ],
+        },
+        answer: {
+          th: '<strong>โครงการภาครัฐ: JETRO Bangkok Manufacturing DX &amp; AI (2026 Series)</strong><br/>• จัดต่อเนื่อง <strong>3 ครั้งในปี 2026</strong> (กันยายน / ตุลาคม / ธันวาคม)<br/>• <strong>Vol. 2</strong>: วันอังคารที่ 20 ต.ค. 2026 ณ <strong>Glowfish PLAZA Sathorn</strong> มีบริษัทญี่ปุ่นร่วม Pitch <strong>11 บริษัท</strong><br/>• <strong>Vol. 3</strong>: วันที่ <strong>3 ธ.ค. 2026</strong> ณ Glowfish Sathorn<br/>• ขอบเขตงานของ ALT: Planning / Outreach / Matching / On-site delivery / Follow-up<br/>• เว็บไซต์โครงการ: <strong>jetro-dx.com</strong> · อีเมล: <strong>dx@alt-design.tech</strong>',
+          en: '<strong>Public-Sector Project: JETRO Bangkok Manufacturing DX &amp; AI (2026 Series)</strong><br/>• <strong>03 Events</strong> in the 2026 series (September, October &amp; December)<br/>• <strong>Vol. 2</strong>: Tue 20 Oct 2026 at <strong>Glowfish PLAZA Sathorn</strong> with <strong>11 Japanese companies</strong> pitching<br/>• <strong>Vol. 3</strong>: <strong>03 Dec 2026</strong> at Glowfish Sathorn<br/>• Scope: Planning / Outreach / Matching / On-site delivery / Follow-up<br/>• Program info: <strong>jetro-dx.com</strong> · Contact: <strong>dx@alt-design.tech</strong>',
+          ja: '<strong>公的機関プロジェクト：JETROバンコク「タイ製造業DX・AI」2026シリーズ</strong><br/>• 2026年 <strong>全3回</strong> 連続開催（9月・10月・12月）<br/>• <strong>Vol. 2</strong>：2026年10月20日（火）<strong>Glowfish PLAZA Sathorn</strong>にて日本企業<strong>11社</strong>がピッチ登壇<br/>• <strong>Vol. 3</strong>：2026年<strong>12月3日</strong>（Glowfish Sathorn）<br/>• 担当領域：企画 / アウトリーチ / マッチング / 現地運営 / フォローアップ<br/>• 詳細：<strong>jetro-dx.com</strong> / <strong>dx@alt-design.tech</strong>',
+        },
+      },
+      {
+        id: 'site2026',
+        keywords: ['sync', 'site 2026', 'site2026', 'nikkei bp', 'fourdigit', 'nia', 'ambassador', 'ทูต', '26 june', 'มิถุนายน', '大使'],
+        followUps: {
+          th: [
+            { q: 'jetro', label: 'โครงการ JETRO DX 2026' },
+            { q: 'events', label: 'Techsauce & ASEW 2025' },
+            { q: 'clients', label: 'รายชื่อลูกค้าทั้งหมด' },
+          ],
+          en: [
+            { q: 'jetro', label: 'JETRO DX 2026' },
+            { q: 'events', label: 'Techsauce & ASEW 2025' },
+            { q: 'clients', label: 'All Clients' },
+          ],
+          ja: [
+            { q: 'jetro', label: 'JETRO DX 2026' },
+            { q: 'events', label: 'Techsauce・ASEW 2025' },
+            { q: 'clients', label: 'クライアント一覧' },
+          ],
+        },
+        answer: {
+          th: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong> (<em>Where design meets business.</em>)<br/>• จัดวันที่ <strong>26 มิถุนายน 2026 ณ กรุงเทพฯ</strong><br/>• แพลตฟอร์ม Co-creation เชื่อมผู้นำไทย–ญี่ปุ่นด้านธุรกิจ ดีไซน์ เทคโนโลยี และนวัตกรรม<br/>• พันธมิตรจัดงาน: <strong>NIKKEI BP</strong> (Host), <strong>FOURDIGIT</strong> (Co-host &amp; Planning/Production), <strong>NIA</strong> (Collaboration &amp; Co-host)<br/>• ไฮไลต์: งานเลี้ยงรับรอง ณ <strong>ทำเนียบเอกอัครราชทูตญี่ปุ่นประจำประเทศไทย</strong> และ Design Company Meetup',
+          en: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong> (<em>Where design meets business.</em>)<br/>• Date &amp; Location: <strong>26 June 2026 / Bangkok</strong><br/>• A co-creation platform bringing together Japanese and Thai leaders across business, design, technology, and innovation.<br/>• Partners: Host <strong>NIKKEI BP</strong> · Co-host &amp; Planning/Production <strong>FOURDIGIT</strong> · Collaboration &amp; Co-host <strong>NIA</strong><br/>• Included a reception at the <strong>Japanese Ambassador’s residence</strong> and a Design company meetup.',
+          ja: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong>（<em>Where design meets business.</em>）<br/>• 開催：<strong>2026年6月26日 / バンコク</strong><br/>• ビジネス・デザイン・テクノロジー・イノベーション分野の日タイリーダーが集う共創プラットフォーム<br/>• 体制：主催 <strong>NIKKEI BP</strong> / 共催・企画制作 <strong>FOURDIGIT</strong> / 連携・共催 <strong>NIA</strong><br/>• 在タイ日本国大使公邸でのレセプションやデザイン企業ミートアップも実施しました。',
+        },
+      },
+      {
+        id: 'events',
+        keywords: ['techsauce', 'asew', 'sustainable energy', 'sushi pitch', 'pavilion', 'business tour', 'tour', 'mission', 'exhibition', 'event', 'งานแสดงสินค้า', 'บูธ', 'พาวิลเลียน', 'ดูงาน', '展示会', 'パビリオン', 'ツアー'],
+        followUps: {
+          th: [
+            { q: 'jetro', label: 'JETRO DX & AI 2026' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'office', label: 'ใบอนุญาต TAT License' },
+          ],
+          en: [
+            { q: 'jetro', label: 'JETRO DX & AI 2026' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'office', label: 'TAT Tourism License' },
+          ],
+          ja: [
+            { q: 'jetro', label: 'JETRO DX・AI 2026' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'office', label: '旅行業ライセンス情報' },
+          ],
+        },
+        answer: {
+          th: '<strong>ผลงานงานแสดงสินค้าและคณะดูงานธุรกิจ (Exhibitions &amp; Missions)</strong>:<br/>• <strong>Techsauce Global Summit 2025</strong> (<strong>13 Startups</strong> · Tokyo / Fukuoka / JETRO) — Japan Pavilion &amp; Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong> (<strong>9 Exhibitors</strong> · JETRO Bangkok) — Japan Pavilion<br/>• <strong>Japan Business Tour</strong> (JETRO Bangkok) — พาบริษัทและสตาร์ทอัพไทยดูงานองค์กรญี่ปุ่นด้าน Decarbonization <em>(มีใบอนุญาต TAT License No. 11/14322)</em>',
+          en: '<strong>Selected Exhibitions &amp; Business Missions</strong>:<br/>• <strong>Techsauce Global Summit 2025</strong> (<strong>13 Startups</strong> · Tokyo / Fukuoka / JETRO) — Japan Pavilion &amp; Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong> (<strong>09 Exhibitors</strong> · JETRO Bangkok) — Japan Pavilion<br/>• <strong>Japan Business Tour</strong> (JETRO Bangkok) — Japan corporate visits &amp; decarbonization B2B matching <em>(Licensed: TAT No. 11/14322)</em>',
+          ja: '<strong>主な展示会・ビジネスミッション実績</strong>：<br/>• <strong>Techsauce Global Summit 2025</strong>（<strong>13社</strong>・東京都 / 福岡市 / JETRO）— ジャパンパビリオン＆Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong>（<strong>9社</strong>・JETROバンコク）— ジャパンパビリオン<br/>• <strong>Japan Business Tour</strong>（JETROバンコク）— 日本企業視察＆脱炭素マッチング<em>（TAT License No. 11/14322取得）</em>',
+        },
+      },
+      {
+        id: 'clients',
+        keywords: ['client', 'track record', 'brand', 'work', 'portfolio', 'ลูกค้า', 'ผลงาน', 'แบรนด์', 'เคยทำกับ', 'sansan', 'zeroboard', 'studist', 'smbc', 'caltex', 'nikkei', 'orix', 'pola', 'hakuhodo', 'deloitte', 'クライアント', '導入企業', '実績'],
+        followUps: {
+          th: [
+            { q: 'jetro', label: 'โครงการ JETRO DX' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce & ASEW' },
+          ],
+          en: [
+            { q: 'jetro', label: 'JETRO DX 2026' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce & ASEW' },
+          ],
+          ja: [
+            { q: 'jetro', label: 'JETRO DX 2026' },
+            { q: 'site2026', label: 'SYNC at SITE 2026' },
+            { q: 'events', label: 'Techsauce・ASEW' },
+          ],
+        },
+        answer: {
+          th: '<strong>ผลงานและรายชื่อลูกค้า (Selected Track Record &amp; Group Experience)</strong>:<br/>🇹🇭 <strong>Thailand Clients</strong>: JETRO Bangkok, Tokyo Metropolitan Gov., Fukuoka City, Embassy of Japan in Thailand, Sansan Global, Zeroboard, Studist / Teachme Biz, SMBC Bangkok, Caltex Thailand, Belix Dental Clinic<br/>🇯🇵 <strong>Group Experience (Japan)</strong>: Nikkei Inc., ORIX, POLA, Asahi Broadcasting TV, JINS, Hakuhodo Products, Deloitte Tohmatsu Venture Support, Infomart, Nagase &amp; Co. ฯลฯ',
+          en: '<strong>Selected Track Record &amp; Group Experience</strong>:<br/>🇹🇭 <strong>Thailand Clients</strong>: JETRO Bangkok, Tokyo Metropolitan Gov., Fukuoka City, Embassy of Japan in Thailand, Sansan Global, Zeroboard, Studist / Teachme Biz, SMBC Bangkok, Caltex Thailand, Belix Dental Clinic<br/>🇯🇵 <strong>Group Experience (Japan)</strong>: Nikkei Inc., ORIX, POLA, Asahi Broadcasting TV, JINS, Hakuhodo Products, Deloitte Tohmatsu Venture Support, Infomart, Nagase &amp; Co.',
+          ja: '<strong>主な取引先・グループ実績</strong>：<br/>🇹🇭 <strong>タイ主要クライアント</strong>：JETROバンコク、東京都、福岡市、在タイ日本国大使館、Sansan Global、Zeroboard、Studist / Teachme Biz、SMBCバンコク、Caltex Thailand<br/>🇯🇵 <strong>日本グループ実績</strong>：日本経済新聞社、オリックス、ポーラ、朝日放送テレビ、JINS、博報堂プロダクツ、デロイトトーマツベンチャーサポート、インフォマート、長瀬産業 他',
+        },
+      },
+      {
+        id: 'team',
+        keywords: ['ceo', 'founder', 'nobuto', 'hiroyuki', 'parin', 'sarasin', 'chinnatip', 'picco', 'phornprapha', 'nares', 'damrongchai', 'tcels', 'partner', 'advisor', 'team', 'leadership', 'ผู้ก่อตั้ง', 'ผู้บริหาร', 'พาร์ตเนอร์', 'ทีมงาน', 'ที่ปรึกษา', '代表', '信藤', '延藤', 'パートナー', 'チーム'],
+        followUps: {
+          th: [
+            { q: 'about', label: '450+ โปรเจกต์ / 20+ ปี' },
+            { q: 'office', label: 'ข้อมูลบริษัท' },
+            { q: 'contact', label: 'ติดต่อทีมงาน' },
+          ],
+          en: [
+            { q: 'about', label: '450+ Projects / 20+ Yrs' },
+            { q: 'office', label: 'Corporate Info' },
+            { q: 'contact', label: 'Contact Team' },
+          ],
+          ja: [
+            { q: 'about', label: '450+件 / 20年以上' },
+            { q: 'office', label: '会社概要' },
+            { q: 'contact', label: 'お問い合わせ' },
+          ],
+        },
+        answer: {
+          th: '<strong>ผู้ก่อตั้งและทีมพันธมิตรเชิงกลยุทธ์</strong>:<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong> (Founder &amp; CEO)<br/>• <strong>Parin Sarasin</strong> (Strategic Partner, <em>Glowfish</em>)<br/>• <strong>Chinnatip Phornprapha (Picco)</strong> (Strategic Partner, <em>Siam Kokopelli</em>)<br/>• <strong>Dr. Nares Damrongchai</strong> (Strategic Advisor, <em>Former CEO, TCELS</em>)',
+          en: '<strong>Founder, Strategic Partners &amp; Advisor</strong>:<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong> (Founder &amp; CEO)<br/>• <strong>Parin Sarasin</strong> (Strategic Partner, <em>Glowfish</em>)<br/>• <strong>Chinnatip Phornprapha (Picco)</strong> (Strategic Partner, <em>Siam Kokopelli</em>)<br/>• <strong>Dr. Nares Damrongchai</strong> (Strategic Advisor, <em>Former CEO, TCELS</em>)',
+          ja: '<strong>代表・戦略パートナー・アドバイザー</strong>：<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong>（Founder &amp; CEO）<br/>• <strong>Parin Sarasin</strong>（Strategic Partner / <em>Glowfish</em>）<br/>• <strong>Chinnatip Phornprapha (Picco)</strong>（Strategic Partner / <em>Siam Kokopelli</em>）<br/>• <strong>Dr. Nares Damrongchai</strong>（Strategic Advisor / <em>元TCELS CEO</em>）',
+        },
+      },
+      {
+        id: 'office',
+        keywords: ['office', 'corporate', 'address', 'location', 'capital', 'tax', 'license', 'tat', 'founded', 'incorporat', 'din daeng', 'bangkok', 'tokyo', 'สำนักงาน', 'บริษัท', 'ที่อยู่', 'ทุนจดทะเบียน', 'เลขผู้เสียภาษี', 'ใบอนุญาต', 'ก่อตั้ง', 'ดินแดง', 'กรุงเทพ', 'โตเกียว', '会社概要', '所在地', '資本金', '東京', 'バンコク'],
+        followUps: {
+          th: [
+            { q: 'team', label: 'ผู้ก่อตั้ง & พาร์ตเนอร์' },
+            { q: 'service', label: '6 บริการหลัก' },
+            { q: 'contact', label: 'ติดต่อทีมงาน' },
+          ],
+          en: [
+            { q: 'team', label: 'Founder & Partners' },
+            { q: 'service', label: 'Six Capabilities' },
+            { q: 'contact', label: 'Contact ALT' },
+          ],
+          ja: [
+            { q: 'team', label: '代表・パートナー' },
+            { q: 'service', label: '6つの提供領域' },
+            { q: 'contact', label: 'お問い合わせ' },
+          ],
+        },
+        answer: {
+          th: '<strong>ข้อมูลบริษัทอย่างเป็นทางการ (Corporate Information)</strong>:<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong> (Head Office)<br/>• ที่อยู่: <strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• ทุนจดทะเบียน: <strong>THB 2,000,000</strong> · TAT License: <strong>11/14322</strong><br/>• โทร: <strong>+66 (0)2 063 8145</strong> · อีเมล: <strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>Japan Affiliate</strong>: <strong>Alt Design Office, Inc.</strong> (〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階)',
+          en: '<strong>Official Corporate Information</strong>:<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong> (Head Office)<br/>• Address: <strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• Capital: <strong>THB 2,000,000</strong> · TAT License: <strong>11/14322</strong><br/>• Phone: <strong>+66 (0)2 063 8145</strong> · Email: <strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>Japan Affiliate</strong>: <strong>Alt Design Office, Inc.</strong> (Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo)',
+          ja: '<strong>会社概要（Corporate Information）</strong>：<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong>（バンコク本社）<br/>• 所在地：<strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• 資本金：<strong>THB 2,000,000</strong> / TAT License：<strong>11/14322</strong><br/>• TEL：<strong>+66 (0)2 063 8145</strong> / Mail：<strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>日本関連法人</strong>：<strong>Alt Design Office, Inc.</strong>（〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階）',
+        },
+      },
+      {
+        id: 'contact',
+        keywords: ['contact', 'email', 'phone', 'tel', 'call', 'price', 'cost', 'quote', 'budget', 'consult', 'ติดต่อ', 'เบอร์', 'โทร', 'อีเมล', 'ปรึกษา', 'ราคา', 'ค่าใช้จ่าย', 'ใบเสนอราคา', '問い合わせ', '連絡', '電話', 'メール', '費用', '見積', '相談'],
+        followUps: {
+          th: [
+            { q: 'service', label: 'ดู 6 บริการหลัก' },
+            { q: 'office', label: 'ที่อยู่สำนักงาน' },
+          ],
+          en: [
+            { q: 'service', label: 'View Six Capabilities' },
+            { q: 'office', label: 'Office Address' },
+          ],
+          ja: [
+            { q: 'service', label: '6つの提供領域' },
+            { q: 'office', label: '会社概要・所在地' },
+          ],
+        },
+        answer: {
+          th: 'สามารถติดต่อหรือนัดปรึกษาเบื้องต้นกับทีม <strong>ALT DESIGN OFFICE</strong> ได้ที่:<br/>• อีเมล: <strong>contact@alt-design.tech</strong><br/>• โทรศัพท์: <strong>+66 (0)2 063 8145</strong><br/>ทีมงานกรุงเทพฯ/โตเกียวจะติดต่อกลับภายใน 1 วันทำการครับ',
+          en: 'Reach the <strong>ALT DESIGN OFFICE</strong> team directly:<br/>• Email: <strong>contact@alt-design.tech</strong><br/>• Phone: <strong>+66 (0)2 063 8145</strong><br/>Our Bangkok/Tokyo team responds within 1 business day.',
+          ja: '<strong>ALT DESIGN OFFICE</strong>へのお問い合わせ・無料相談はこちら：<br/>• メール：<strong>contact@alt-design.tech</strong><br/>• 電話：<strong>+66 (0)2 063 8145</strong><br/>バンコク・東京拠点の担当者より1営業日以内にご連絡いたします。',
+        },
+        withContactBtn: true,
+      },
+    ];
+
+    const renderFollowUpChips = (chips) => {
+      if (!chatChips || !chips || !chips.length) return;
+      chatChips.innerHTML = chips
+        .map((c) => `<button type="button" class="chat-chip" data-q="${c.q}">${c.label}</button>`)
+        .join('');
+      chatChips.querySelectorAll('.chat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          sendUserQuery(chip.textContent, chip.dataset.q);
+        });
+      });
+    };
+
+    const getBotReply = (text, keyOverride = null) => {
+      const lang = detectChatLang(text);
+      const q = (keyOverride || text).toLowerCase().trim();
+
+      const direct = pdfKnowledgeBase.find((item) => item.id === q);
+      if (direct) {
+        const html = direct.answer[lang] + (direct.withContactBtn ? contactBtnHtml(lang) : '');
+        return { html, followUps: direct.followUps[lang] };
+      }
+
+      const greetingItem = pdfKnowledgeBase[0];
+      if (greetingItem.exact.some((g) => q === g || q.startsWith(g + ' '))) {
+        return { html: greetingItem.answer[lang], followUps: greetingItem.followUps[lang] };
+      }
+
+      const scored = pdfKnowledgeBase
+        .filter((item) => item.id !== 'greeting')
+        .map((item) => {
+          let score = 0;
+          item.keywords.forEach((kw) => {
+            if (q.includes(kw)) score += kw.length >= 6 ? 3 : 2;
+          });
+          return { item, score };
+        })
+        .filter((r) => r.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      if (scored.length > 0) {
+        const top = scored[0].item;
+        let html = top.answer[lang];
+        if (scored.length > 1 && scored[1].score >= 2 && scored[1].item.id !== top.id) {
+          html += '<hr style="border:none;border-top:1px solid rgba(17,17,17,0.1);margin:10px 0;"/>' + scored[1].item.answer[lang];
+        }
+        if (top.withContactBtn || (scored[1] && scored[1].item.withContactBtn)) {
+          html += contactBtnHtml(lang);
+        }
+        return { html, followUps: top.followUps[lang] };
+      }
+
+      const fallback = {
+        th: 'ขออภัยครับ ผมยังไม่พบข้อมูลที่ตรงกับคำถามนี้โดยตรง ลองถามเกี่ยวกับ <strong>6 บริการหลัก</strong>, <strong>Market Entry 4 ขั้นตอน</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>JETRO DX 2026</strong>, <strong>SITE 2026</strong>, <strong>Techsauce</strong>, <strong>ผู้บริหาร</strong> หรือ <strong>ข้อมูลบริษัท</strong> ได้เลยครับ' + contactBtnHtml('th'),
+        en: 'I couldn’t find an exact match for that question. Try asking about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Clients</strong>, <strong>JETRO DX 2026</strong>, <strong>SITE 2026</strong>, <strong>Techsauce 2025</strong>, <strong>Founder &amp; Partners</strong>, or <strong>Corporate Info</strong>:' + contactBtnHtml('en'),
+        ja: '該当する情報を特定できませんでした。<strong>6つの提供領域</strong>、<strong>Market Entry 4ステップ</strong>、<strong>実績・クライアント</strong>、<strong>JETRO DX 2026</strong>、<strong>SITE 2026</strong>、<strong>Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>などについてお尋ねください。' + contactBtnHtml('ja'),
+      };
+      return { html: fallback[lang], followUps: greetingItem.followUps[lang] };
+    };
+
+    const sendUserQuery = (displayText, keyOverride = null) => {
+      const trimmed = displayText.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, 'user');
+
+      const typingEl = document.createElement('div');
+      typingEl.className = 'chat-msg bot';
+      typingEl.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+      chatMessages.appendChild(typingEl);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      window.setTimeout(() => {
+        typingEl.remove();
+        const reply = getBotReply(trimmed, keyOverride);
+        appendMessage(reply.html, 'bot');
+        renderFollowUpChips(reply.followUps);
+      }, 420);
+    };
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value;
+      chatInput.value = '';
+      sendUserQuery(val);
+    });
+
+    chatChips?.querySelectorAll('.chat-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        sendUserQuery(chip.textContent, chip.dataset.q);
+      });
+    });
+
+    // Auto-invert AI Chatbot FAB to white when overlapping dark sections (Hero, Contact, Footer)
+    const darkSections = Array.from(document.querySelectorAll('.hv2-hero, .hv2-contact, .hv2-footer'));
+    let fabTicking = false;
+    const updateFabTheme = () => {
+      fabTicking = false;
+      const rect = chatFab.getBoundingClientRect();
+      const cy = rect.top + rect.height * 0.5;
+      const onDark = darkSections.some((sec) => {
+        const sr = sec.getBoundingClientRect();
+        return cy >= sr.top && cy <= sr.bottom;
+      });
+      chatFab.classList.toggle('is-on-dark', onDark);
+    };
+    const scheduleFabTheme = () => {
+      if (!fabTicking) {
+        fabTicking = true;
+        requestAnimationFrame(updateFabTheme);
+      }
+    };
+    updateFabTheme();
+    window.addEventListener('scroll', scheduleFabTheme, { passive: true });
+    window.addEventListener('resize', scheduleFabTheme, { passive: true });
+  }
+
+  /* ---------- Floating Back-to-Top Button ---------- */
+  if (!document.getElementById('altBackToTop')) {
+    const btt = document.createElement('button');
+    btt.type = 'button';
+    btt.id = 'altBackToTop';
+    btt.className = 'alt-back-to-top';
+    btt.setAttribute('aria-label', 'Back to top');
+    btt.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+    document.body.appendChild(btt);
+
+    const toggleBtt = () => {
+      btt.classList.toggle('is-visible', window.scrollY > 320);
+    };
+    toggleBtt();
+    window.addEventListener('scroll', toggleBtt, { passive: true });
+    btt.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Footer Page Top Button ---------- */
+  document.querySelectorAll('.alt-ft-pagetop').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  applyLanguage(currentLang);
+})();

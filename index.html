@@ -1,0 +1,933 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALT Design Office | 東京 × バンコク 日タイ事業デザイン支援</title>
+  <meta name="description"
+    content="ALT DESIGN OFFICE Co., Ltd.（バンコク本社）と日本法人Alt Design Office, Inc.（東京）の2拠点体制で、日タイ越境ビジネス・市場参入・デザイン・DX/AI・展示会運営を一貫支援します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/home-v2.css" />
+</head>
+
+<body class="is-loading">
+  <!-- Soft Ethereal Aurora Cursor Tail (Matches V1) -->
+  <canvas id="auroraCursorCanvas" class="aurora-cursor-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========== INTRO PRELOADER (V1 CHOREOGRAPHY) ========== -->
+  <div class="hv2-intro-loader" id="hv2IntroLoader" aria-hidden="true">
+    <div class="hv2-intro-logo">
+      <img src="assets/images/home-v2/f4c9e.png" alt="ALT Design Office" />
+    </div>
+  </div>
+
+  <!-- ========== FLOATING GLASS PILL NAVBAR ========== -->
+  <header class="hv2-header" id="hv2Header">
+    <div class="hv2-nav-capsule">
+      <div class="hv2-brand-group">
+        <a href="index.html" class="hv2-brand-logo" aria-label="ALT Design Office Home V2">
+          <img src="assets/images/home-v2/f4c9e.png" alt="ALT Design Office" />
+        </a>
+        <span class="hv2-brand-divider" aria-hidden="true"></span>
+        <span class="hv2-brand-tagline" data-i18n="nav_tagline">東京 × バンコク 日タイ事業デザイン支援</span>
+      </div>
+
+      <nav class="hv2-main-nav" aria-label="Primary Navigation">
+        <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
+        <a href="pages/service.html" data-i18n="nav_service">サービス</a>
+        <a href="pages/process.html" data-i18n="nav_process">作業の流れ</a>
+        <a href="pages/voice.html" data-i18n="nav_voice">お客様の声</a>
+        <a href="pages/news.html?tab=news" data-i18n="nav_news">ニュース</a>
+        <a href="pages/news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
+        <div class="hv2-dropdown" id="hv2AboutDropdown">
+          <button type="button" class="hv2-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_company">会社概要</span>
+            <svg class="hv2-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" />
+            </svg>
+          </button>
+          <div class="hv2-dropdown-menu" role="menu">
+            <a href="pages/about.html" class="hv2-dropdown-item" role="menuitem" data-i18n="nav_about">私たちについて</a>
+            <a href="pages/message.html" class="hv2-dropdown-item" role="menuitem" data-i18n="nav_message">代表ご挨拶</a>
+            <a href="pages/members.html" class="hv2-dropdown-item" role="menuitem" data-i18n="nav_members">コアメンバー</a>
+            <a href="pages/policy.html" class="hv2-dropdown-item" role="menuitem" data-i18n="nav_policy">ポリシー</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hv2-header-actions">
+        <div class="hv2-lang-switch" role="group" aria-label="Language Selector">
+          <span class="hv2-lang-globe" aria-hidden="true">
+            <img src="assets/images/home-v2/c7338.svg" alt="" width="18" height="18" />
+          </span>
+          <button type="button" class="hv2-lang-btn is-active" data-lang="ja">JP</button>
+          <button type="button" class="hv2-lang-btn" data-lang="th">TH</button>
+          <button type="button" class="hv2-lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="pages/contact.html" class="hv2-contact-pill">
+          <span data-i18n="nav_contact">お問い合わせ</span>
+          <span class="hv2-arrow-chip" aria-hidden="true">→</span>
+        </a>
+
+        <button type="button" class="hv2-mobile-btn" id="hv2MobileBtn" aria-label="Open Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="hv2-mobile-drawer" id="hv2MobileDrawer" aria-hidden="true">
+    <div class="hv2-mobile-drawer-inner">
+      <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
+      <a href="pages/service.html" data-i18n="nav_service">サービス</a>
+      <a href="pages/process.html" data-i18n="nav_process">作業の流れ</a>
+      <a href="pages/voice.html" data-i18n="nav_voice">お客様の声</a>
+      <a href="pages/news.html?tab=news" data-i18n="nav_news">ニュース</a>
+      <a href="pages/news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
+      <a href="pages/about.html" data-i18n="nav_about">私たちについて</a>
+      <a href="pages/message.html" class="is-sub" data-i18n="nav_message">代表ご挨拶</a>
+      <a href="pages/members.html" class="is-sub" data-i18n="nav_members">コアメンバー</a>
+      <a href="pages/policy.html" class="is-sub" data-i18n="nav_policy">ポリシー</a>
+      <a href="pages/contact.html" class="hv2-drawer-cta" data-i18n="nav_contact">お問い合わせ →</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========== HERO PANEL ========== -->
+    <section class="hv2-hero" id="top">
+      <div class="hv2-hero-bg" aria-hidden="true">
+        <img src="assets/images/home-v2/59c89.jpg" alt="" />
+      </div>
+      <div class="hv2-hero-overlay" aria-hidden="true"></div>
+
+      <div class="hv2-hero-content">
+        <h1 class="hv2-hero-display">
+          <span class="hv2-hero-line">BUSINESS</span>
+          <span class="hv2-hero-line">BEYOND</span>
+          <span class="hv2-hero-line is-yellow">BORDERS.</span>
+        </h1>
+        <p class="hv2-hero-kicker" data-i18n="hero_kicker">東京 × バンコク　日タイ事業デザイン</p>
+        <div class="hv2-hero-tagline-box">
+          <p data-i18n="hero_tagline">日本とタイをつなぐ、越境ビジネスパートナー。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 01 / WHO WE ARE (ABOUT) ========== -->
+    <section class="hv2-about" id="about">
+      <div class="hv2-container hv2-about-grid">
+        <div class="hv2-about-text hv2-reveal">
+          <p class="hv2-eyebrow">WHO WE ARE — BANGKOK &amp; TOKYO</p>
+          <h2 class="hv2-about-title" data-i18n-html="about_title">
+            ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー
+          </h2>
+          <p class="hv2-body-text" data-i18n="about_p1">
+            ALT DESIGN OFFICE Co., Ltd.（バンコク本社）および日本法人Alt Design Office,
+            Inc.（東京）の2拠点を軸に、企業や公的機関の新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行を一貫して支援しています。
+          </p>
+          <p class="hv2-body-text" data-i18n="about_p2">
+            グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。
+          </p>
+          <div class="hv2-btn-group">
+            <a href="pages/about.html" class="hv2-dark-pill">
+              <span data-i18n="about_btn_1">私たちについて</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hv2-about-photo hv2-reveal">
+          <img src="assets/images/home-v2/ada0d.jpg" alt="ALT Design Office — Japan Pavilion & Co-Creation"
+            loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROOF STATS STRIP ========== -->
+    <section class="hv2-proof" aria-label="Track Record">
+      <div class="hv2-container hv2-proof-grid">
+        <div class="hv2-proof-item hv2-reveal">
+          <p class="hv2-proof-num">450+</p>
+          <p class="hv2-proof-label" data-i18n="proof_1">グループ累計プロジェクト実績</p>
+        </div>
+        <div class="hv2-proof-item hv2-reveal">
+          <p class="hv2-proof-num">20+</p>
+          <p class="hv2-proof-label" data-i18n="proof_2">2004年以降のタイ実務・研究経験（年）</p>
+        </div>
+        <div class="hv2-proof-item hv2-reveal">
+          <p class="hv2-proof-num">BKK × TYO</p>
+          <p class="hv2-proof-label" data-i18n="proof_3">バンコク主導・東京連携の2拠点体制</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PARTNERS STRIP ========== -->
+    <section class="hv2-partners-strip" aria-label="Partners">
+      <div class="hv2-container">
+        <div class="hv2-partners-track">
+          <div class="hv2-partner-chip">LOGO 01</div>
+          <div class="hv2-partner-chip">LOGO 02</div>
+          <div class="hv2-partner-chip">LOGO 03</div>
+          <div class="hv2-partner-chip">LOGO 04</div>
+          <div class="hv2-partner-chip">LOGO 05</div>
+          <div class="hv2-partner-chip">LOGO 06</div>
+          <div class="hv2-partner-chip">LOGO 07</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== OUR SERVICE (3x2 CARDS) ========== -->
+    <section class="hv2-service" id="service">
+      <div class="hv2-container">
+        <div class="hv2-section-head-center hv2-reveal">
+          <h2 class="hv2-title-en-lg">OUR SERVICE</h2>
+          <p class="hv2-sub-lead" data-i18n-html="service_lead">
+            6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。
+          </p>
+        </div>
+
+        <div class="hv2-service-grid">
+          <a href="pages/service-detail.html?id=consulting" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/153a0.jpg" alt="Business Consulting" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">01 · BUSINESS CONSULTING</p>
+              <h3 class="hv2-service-title" data-i18n="srv_1_t">ビジネスコンサルティング</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_1_d">市場調査、フィージビリティスタディ、市場参入戦略の策定、および専門家との連携調整を支援します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/service-detail.html?id=bizdev" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/32a19.jpg" alt="Business Development" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">02 · BUSINESS DEVELOPMENT</p>
+              <h3 class="hv2-service-title" data-i18n="srv_2_t">事業開発・販路開拓</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_2_d">現地パートナー探索、アウトリーチ、B2B商談アレンジから継続的な市場開拓まで伴走します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/service-detail.html?id=design" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/def64.jpg" alt="Design & Marketing" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">03 · DESIGN &amp; MARKETING</p>
+              <h3 class="hv2-service-title" data-i18n="srv_3_t">デザイン・マーケティング</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_3_d">ブランド戦略、Webサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/service-detail.html?id=ai" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/a7694.jpg" alt="Technology & AI" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">04 · TECHNOLOGY &amp; AI</p>
+              <h3 class="hv2-service-title" data-i18n="srv_4_t">テクノロジー・AI活用</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_4_d">デジタルトランスフォーメーション（DX）、AI活用ワークフロー、業務自動化、システム構築を推進します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/service-detail.html?id=events" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/f0934.jpg" alt="Events & Exhibitions" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">05 · EVENTS &amp; EXHIBITIONS</p>
+              <h3 class="hv2-service-title" data-i18n="srv_5_t">展示会・イベント企画運営</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_5_d">パビリオン、カンファレンス、ビジネスミッション、イベント制作およびビジネスマッチングを統括します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/service-detail.html?id=research" class="hv2-service-card hv2-reveal">
+            <div class="hv2-service-media">
+              <img src="assets/images/home-v2/c0985.jpg" alt="Research & Partnerships" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-service-body">
+              <p class="hv2-service-kicker">06 · RESEARCH &amp; PARTNERSHIPS</p>
+              <h3 class="hv2-service-title" data-i18n="srv_6_t">リサーチ・産官学連携</h3>
+              <div class="hv2-service-row">
+                <p class="hv2-service-desc" data-i18n="srv_6_d">産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。</p>
+                <span class="hv2-circle-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="hv2-service-links hv2-reveal">
+          <a href="pages/service-detail.html?id=consulting" class="hv2-inline-arrow-link">
+            <span class="hv2-mini-circle-dark" aria-hidden="true">→</span>
+            <span data-i18n="srv_link_1">サービス詳細を見る</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARKET ENTRY PROCESS (EXACT V1 CHEVRON) ========== -->
+    <section class="hv2-process" id="market-entry">
+      <div class="hv2-container">
+        <div class="hv2-m-head hv2-reveal">
+          <div class="hv2-m-head-left">
+            <p class="hv2-eyebrow">MARKET ENTRY PROCESS</p>
+            <h2 class="hv2-process-title" data-i18n="proc_title">市場を動かす、4つの越境プロセス。</h2>
+            <p class="hv2-process-lead" data-i18n="proc_lead">
+              リサーチによる洞察から戦略設計、意思決定者との接続、現場での定着運用までを一つの流れとして設計します。
+            </p>
+          </div>
+          <div class="hv2-m-cta-wrap">
+            <a href="pages/process.html" class="hv2-outline-pill">
+              <span data-i18n="proc_btn">詳細なワークフローを見る</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hv2-v1-steps-grid">
+          <article class="hv2-v1-step" data-step="0">
+            <div class="hv2-v1-chevron">
+              <span class="hv2-v1-chev-phase" data-i18n="phase_01">フェーズ 01</span>
+              <span class="hv2-v1-chev-en">Discover</span>
+            </div>
+            <div class="hv2-v1-step-body">
+              <h3 class="hv2-v1-step-sub" data-i18n="p1_t">調査・市場理解</h3>
+              <p class="hv2-v1-step-desc" data-i18n="p1_d">現地の市場構造・商習慣・顧客と競合のリアルなインサイトを調査します。</p>
+            </div>
+            <p class="hv2-v1-step-outcome" data-i18n="p1_o">市場調査・顧客/競合インサイト</p>
+          </article>
+
+          <article class="hv2-v1-step" data-step="1">
+            <div class="hv2-v1-chevron">
+              <span class="hv2-v1-chev-phase" data-i18n="phase_02">フェーズ 02</span>
+              <span class="hv2-v1-chev-en">Design</span>
+            </div>
+            <div class="hv2-v1-step-body">
+              <h3 class="hv2-v1-step-sub" data-i18n="p2_t">戦略・価値設計</h3>
+              <p class="hv2-v1-step-desc" data-i18n="p2_d">調査データに基づき、市場参入戦略と現地の意思決定者に響く価値提案を設計します。</p>
+            </div>
+            <p class="hv2-v1-step-outcome" data-i18n="p2_o">参入戦略・提案ストーリー設計</p>
+          </article>
+
+          <article class="hv2-v1-step" data-step="2">
+            <div class="hv2-v1-chevron">
+              <span class="hv2-v1-chev-phase" data-i18n="phase_03">フェーズ 03</span>
+              <span class="hv2-v1-chev-en">Connect</span>
+            </div>
+            <div class="hv2-v1-step-body">
+              <h3 class="hv2-v1-step-sub" data-i18n="p3_t">パートナー接続</h3>
+              <p class="hv2-v1-step-desc" data-i18n="p3_d">提携候補企業の探索から、経営層・実務キーパーソンとの商談接点を構築します。</p>
+            </div>
+            <p class="hv2-v1-step-outcome" data-i18n="p3_o">パートナー開拓・B2B/経営層接続</p>
+          </article>
+
+          <article class="hv2-v1-step" data-step="3">
+            <div class="hv2-v1-chevron">
+              <span class="hv2-v1-chev-phase" data-i18n="phase_04">フェーズ 04</span>
+              <span class="hv2-v1-chev-en">Execute</span>
+            </div>
+            <div class="hv2-v1-step-body">
+              <h3 class="hv2-v1-step-sub" data-i18n="p4_t">現地実装・定着</h3>
+              <p class="hv2-v1-step-desc" data-i18n="p4_d">イベント・Web・DX実装から商談後のフォローアップまで現地チームで完遂します。</p>
+            </div>
+            <p class="hv2-v1-step-outcome" data-i18n="p4_o">市場施策実行・継続フォロー体制</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WHY ALT ========== -->
+    <section class="hv2-why" id="why-alt">
+      <div class="hv2-container hv2-why-grid">
+        <div class="hv2-why-left hv2-reveal">
+          <p class="hv2-eyebrow">WHY ALT</p>
+          <h2 class="hv2-why-title" data-i18n-html="why_title">
+            日タイをつなぎ、<br />現場の実行力で<br />事業の未来を<br />創り出します
+          </h2>
+        </div>
+
+        <div class="hv2-why-center hv2-reveal">
+          <img src="assets/images/home-v2/37f6f.jpg" alt="ALT Design Office Team" loading="lazy" decoding="async" />
+        </div>
+
+        <div class="hv2-why-right hv2-reveal">
+          <p class="hv2-why-desc" data-i18n="why_desc">
+            ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。
+          </p>
+
+          <h3 class="hv2-why-subhead" data-i18n="why_btn_1">私たちの強み</h3>
+
+          <ul class="hv2-why-pillars">
+            <li data-i18n="why_p1">グループ累計450+件の豊富なプロジェクト実績</li>
+            <li data-i18n="why_p2">2004年以降20年以上のタイ実務・研究経験</li>
+            <li data-i18n="why_p3">バンコク主導×東京連携のクロスボーダー体制</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STRATEGIC PARTNERS & ADVISOR ========== -->
+    <section class="hv2-partners-advisor" id="partners-advisor">
+      <div class="hv2-container">
+        <div class="hv2-pa-head hv2-reveal">
+          <h2 class="hv2-pa-title">STRATEGIC PARTNERS &amp; ADVISOR</h2>
+          <p class="hv2-pa-sub" data-i18n="pa_sub">経営リーダーシップ、国境を越えたネットワーク、そして専門的な知見</p>
+        </div>
+
+        <div class="hv2-pa-staircase">
+          <article class="hv2-pa-card is-s1 hv2-reveal">
+            <div class="hv2-pa-photo">
+              <img src="assets/images/home-v2/partner-parin.jpg" alt="Parin Sarasin — Strategic Partner | Glowfish"
+                loading="lazy" decoding="async" />
+              <div class="hv2-pa-overlay" aria-hidden="true"></div>
+              <div class="hv2-pa-caption">
+                <p class="hv2-pa-role" data-i18n="pa_r1">戦略パートナー ｜ Glowfish</p>
+                <h3 class="hv2-pa-name">Parin Sarasin</h3>
+              </div>
+            </div>
+            <span class="hv2-pa-vertical" data-i18n="pa_v1">経営層とのリレーション</span>
+          </article>
+
+          <article class="hv2-pa-card is-s2 hv2-reveal">
+            <div class="hv2-pa-photo">
+              <img src="assets/images/home-v2/partner-chinnatip.jpg"
+                alt="Chinnatip Phornprapha — Strategic Partner | Siam Kokopelli" loading="lazy" decoding="async" />
+              <div class="hv2-pa-overlay" aria-hidden="true"></div>
+              <div class="hv2-pa-caption">
+                <p class="hv2-pa-role" data-i18n="pa_r2">戦略パートナー ｜ Siam Kokopelli</p>
+                <h3 class="hv2-pa-name">Chinnatip Phornprapha</h3>
+              </div>
+            </div>
+            <span class="hv2-pa-vertical" data-i18n="pa_v2">越境ビジネス</span>
+          </article>
+
+          <article class="hv2-pa-card is-s3 hv2-reveal">
+            <div class="hv2-pa-photo">
+              <img src="assets/images/home-v2/partner-nares.jpg"
+                alt="Dr. Nares Damrongchai — Strategic Advisor | Former CEO, TCELS" loading="lazy" decoding="async" />
+              <div class="hv2-pa-overlay" aria-hidden="true"></div>
+              <div class="hv2-pa-caption">
+                <p class="hv2-pa-role" data-i18n="pa_r3">戦略アドバイザー ｜ TCELS 元CEO</p>
+                <h3 class="hv2-pa-name">Dr. Nares Damrongchai</h3>
+              </div>
+            </div>
+            <span class="hv2-pa-vertical" data-i18n="pa_v3">サイエンス＆イノベーション</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== OUR WORK (3 ALTERNATING ROWS — Figma 1377:5482) ========== -->
+    <section class="hv2-works-alt" id="works">
+      <div class="hv2-container">
+        <div class="hv2-wa-head hv2-reveal">
+          <div class="hv2-wa-title-row">
+            <h2 class="hv2-wa-title">OUR WORK</h2>
+            <span class="hv2-wa-sub" data-i18n="works_sub_alt">— Selected projects</span>
+          </div>
+          <a href="pages/works.html" class="hv2-wa-all-btn">
+            <span data-i18n="works_all_alt">All works</span>
+            <img src="assets/images/home-v2/4651e.svg" alt="" width="14" height="14" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="hv2-wa-list">
+          <a href="pages/work-detail.html?id=sansan" class="hv2-wa-row hv2-reveal">
+            <div class="hv2-wa-media">
+              <img src="assets/images/home-v2/332eb.jpg" alt="Sansan Global — 2026 overseas strategy landing page"
+                loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-wa-text">
+              <span class="hv2-wa-num">01</span>
+              <span class="hv2-wa-pill">WEBSITE</span>
+              <h3 class="hv2-wa-item-title" data-i18n="wa_1_t">Sansan Global — 2026 overseas strategy landing page</h3>
+              <p class="hv2-wa-item-desc" data-i18n="wa_1_d">A landing page for Sansan Global’s 2026 overseas business
+                strategy event.</p>
+              <p class="hv2-wa-item-client">Sansan Global (Thailand) Co., Ltd.</p>
+            </div>
+          </a>
+
+          <a href="pages/work-detail.html?id=hamanetsu" class="hv2-wa-row is-reverse hv2-reveal">
+            <div class="hv2-wa-media">
+              <img src="assets/images/home-v2/3e747.jpg" alt="Hamanetsu recruitment site" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-wa-text">
+              <span class="hv2-wa-num">02</span>
+              <span class="hv2-wa-pill">WEBSITE</span>
+              <h3 class="hv2-wa-item-title" data-i18n="wa_2_t">Hamanetsu recruitment site</h3>
+              <p class="hv2-wa-item-desc" data-i18n="wa_2_d">A recruitment site that conveys not only the company
+                profile, but also the people and the workplace culture</p>
+              <p class="hv2-wa-item-client">HAMANETSU Co., Ltd</p>
+            </div>
+          </a>
+
+          <a href="pages/work-detail.html?id=jetro_dx" class="hv2-wa-row hv2-reveal">
+            <div class="hv2-wa-media">
+              <img src="assets/images/home-v2/f9f4f.jpg" alt="JETRO Bangkok event backdrop &amp; space" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-wa-text">
+              <span class="hv2-wa-num">03</span>
+              <span class="hv2-wa-pill">EVENT</span>
+              <h3 class="hv2-wa-item-title" data-i18n="wa_3_t">JETRO Bangkok event backdrop &amp; space</h3>
+              <p class="hv2-wa-item-desc" data-i18n="wa_3_d">Achieving a simple and functional space with a backdrop at
+                events that harmonizes with the environment.</p>
+              <p class="hv2-wa-item-client">JETRO Bangkok</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VOICE ========== -->
+    <section class="hv2-voice" id="voice">
+      <div class="hv2-container">
+        <div class="hv2-row-header hv2-reveal">
+          <div class="hv2-row-title-group">
+            <h2 class="hv2-row-title-en">VOICE</h2>
+            <span class="hv2-row-title-jp" data-i18n="voice_sub">— お客様の声</span>
+          </div>
+          <a href="pages/voice.html" class="hv2-inline-arrow-link">
+            <span class="hv2-mini-circle-yellow" aria-hidden="true">→</span>
+            <span data-i18n="voice_all">すべての声を見る</span>
+          </a>
+        </div>
+
+        <div class="hv2-voice-tabs" id="hv2VoiceTabs" role="tablist" aria-label="Voice Category Filter">
+          <button type="button" class="hv2-voice-tab is-active" data-filter="all" data-i18n="vf_all">すべて</button>
+          <button type="button" class="hv2-voice-tab" data-filter="entry" data-i18n="vf_entry">タイ進出支援</button>
+          <button type="button" class="hv2-voice-tab" data-filter="event" data-i18n="vf_event">展示会・イベント</button>
+          <button type="button" class="hv2-voice-tab" data-filter="web" data-i18n="vf_web">Web・デジタル</button>
+        </div>
+
+        <div class="hv2-voice-grid" id="hv2VoiceGrid">
+          <a href="pages/voice-detail.html?id=jetro" class="hv2-voice-card hv2-reveal" data-cat="entry event">
+            <div class="hv2-voice-media">
+              <img src="assets/images/home-v2/c636f.jpg" alt="JETRO BANGKOK" class="hv2-voice-crop-1" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-voice-body">
+              <div class="hv2-voice-badge">
+                <span class="hv2-voice-accent is-muted" aria-hidden="true"></span>
+                <span>JETRO BANGKOK</span>
+              </div>
+              <h3 class="hv2-voice-title" data-i18n="v1_t">「企画・集客から11社ピッチ・商談フォローまで一貫して完遂」</h3>
+              <p class="hv2-voice-desc" data-i18n="v1_d">
+                2026年「タイ製造業DX・AI」全3回シリーズにて、Glowfish Sathornでの現地開催、日本企業11社のピッチ運営、アウトリーチ・マッチングから事後フォローまで現場主導で支援いただきました。
+              </p>
+              <p class="hv2-voice-credit" data-i18n="v1_c">JETRO Bangkok / Manufacturing DX &amp; AI 2026 プロジェクト</p>
+            </div>
+          </a>
+
+          <a href="pages/voice-detail.html?id=pavilion" class="hv2-voice-card hv2-reveal" data-cat="event">
+            <div class="hv2-voice-media">
+              <img src="assets/images/home-v2/a1364.jpg" alt="JAPAN PAVILION" class="hv2-voice-crop-2" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-voice-body">
+              <div class="hv2-voice-badge">
+                <span class="hv2-voice-accent" aria-hidden="true"></span>
+                <span>JAPAN PAVILION</span>
+              </div>
+              <h3 class="hv2-voice-title" data-i18n="v2_t">「パビリオン設計・施工からSushi Pitch・商談創出まで一気通貫」</h3>
+              <p class="hv2-voice-desc" data-i18n="v2_d">
+                Techsauce Global Summit 2025（13社）やAsia Sustainable Energy Week
+                2025（9社）にて、展示コンセプト設計・施工管理・出展社サポート・ビジネスマッチングを高品質に統括してくれました。
+              </p>
+              <p class="hv2-voice-credit" data-i18n="v2_c">東京都・福岡市・JETRO連携 / Japan Pavilion 出展プロジェクト</p>
+            </div>
+          </a>
+
+          <a href="pages/voice-detail.html?id=tech" class="hv2-voice-card hv2-reveal" data-cat="entry web">
+            <div class="hv2-voice-media">
+              <img src="assets/images/home-v2/055bd.jpg" alt="TECH & B2B" class="hv2-voice-crop-3" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-voice-body">
+              <div class="hv2-voice-badge">
+                <span class="hv2-voice-accent" aria-hidden="true"></span>
+                <span>TECH &amp; B2B</span>
+              </div>
+              <h3 class="hv2-voice-title" data-i18n="v3_t">「タイ市場に根ざしたローカライズと継続的なB2B開拓を実現」</h3>
+              <p class="hv2-voice-desc" data-i18n="v3_d">
+                Sansan
+                Global、Zeroboard、Studistをはじめとする日系テクノロジー・サービス企業や金融機関のタイ展開において、市場理解・Webコミュニケーション・現地パートナー接続を統合的に推進しています。
+              </p>
+              <p class="hv2-voice-credit" data-i18n="v3_c">日系テクノロジー・エンタープライズ企業 / タイ現地法人チーム</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WHO WE ARE / OFFICES (BANGKOK & TOKYO) ========== -->
+    <section class="hv2-offices" id="offices">
+      <div class="hv2-container">
+        <div class="hv2-offices-head hv2-reveal">
+          <h2 class="hv2-offices-title" data-i18n="off_title">日本とタイをつなぐ、越境ビジネスパートナー。</h2>
+          <p class="hv2-offices-lead" data-i18n="off_lead">
+            バンコクと東京を拠点に、新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行まで、企業と公的機関の挑戦を一貫して支援しています。
+          </p>
+        </div>
+
+        <div class="hv2-cities-grid">
+          <a href="pages/about.html?office=bangkok#company" class="hv2-city-card js-office-jump hv2-reveal"
+            data-office="bangkok">
+            <img src="assets/images/home-v2/15ac5.jpg" alt="Bangkok Headquarters" loading="lazy" decoding="async" />
+            <div class="hv2-city-overlay" aria-hidden="true"></div>
+            <div class="hv2-city-text">
+              <p class="hv2-city-en">BANGKOK</p>
+              <p class="hv2-city-name" data-i18n="bkk_name">バンコク本社（ALT DESIGN OFFICE Co., Ltd.）</p>
+              <p class="hv2-city-addr">Din Daeng, Bangkok 10400, Thailand</p>
+            </div>
+          </a>
+
+          <a href="pages/about.html?office=tokyo#company" class="hv2-city-card js-office-jump hv2-reveal"
+            data-office="tokyo">
+            <img src="assets/images/home-v2/7ab65.jpg" alt="Tokyo Office" loading="lazy" decoding="async" />
+            <div class="hv2-city-overlay" aria-hidden="true"></div>
+            <div class="hv2-city-text">
+              <p class="hv2-city-en">TOKYO</p>
+              <p class="hv2-city-name" data-i18n="tyo_name">日本関連法人（Alt Design Office, Inc.）</p>
+              <p class="hv2-city-addr">Tokyo, Japan</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BLOG (HORIZONTAL 3-ARTICLE STRIP) ========== -->
+    <section class="hv2-blog" id="blog">
+      <div class="hv2-container">
+        <div class="hv2-row-header hv2-reveal">
+          <div class="hv2-row-title-group">
+            <h2 class="hv2-row-title-en is-blog">Blog</h2>
+            <span class="hv2-row-title-jp" data-i18n="blog_sub">— コラム・ブログ</span>
+          </div>
+          <a href="pages/news.html?tab=blog" class="hv2-dark-pill is-sm">
+            <span data-i18n="blog_all">記事一覧へ</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hv2-blog-grid">
+          <a href="pages/blog.html?id=dx-ai-2026" class="hv2-blog-item hv2-reveal">
+            <div class="hv2-blog-thumb">
+              <img src="assets/images/home-v2/a501d.jpg" alt="2026年タイ製造業DX・AIの現在地" loading="lazy" decoding="async" />
+            </div>
+            <div class="hv2-blog-meta-col">
+              <h3 class="hv2-blog-title" data-i18n="b1_t">2026年タイ製造業DX・AIの現在地：JETROバンコク連続マッチング企画からの洞察</h3>
+              <div class="hv2-blog-details">
+                <time datetime="2026-11-18">2026.11.18</time>
+                <span class="hv2-blog-cat">DX &amp; AI</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/blog.html?id=sync-site-2026" class="hv2-blog-item hv2-reveal">
+            <div class="hv2-blog-thumb">
+              <img src="assets/images/home-v2/cada9.jpg" alt="SYNC Design & Innovation at SITE 2026" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-blog-meta-col">
+              <h3 class="hv2-blog-title" data-i18n="b2_t">「SYNC Design &amp; Innovation at SITE
+                2026」開催レポート：デザインとビジネスが交差する日タイ共創</h3>
+              <div class="hv2-blog-details">
+                <time datetime="2026-07-10">2026.07.10</time>
+                <span class="hv2-blog-cat">Co-Creation</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="pages/blog.html?id=techsauce-asew-b2b" class="hv2-blog-item hv2-reveal">
+            <div class="hv2-blog-thumb">
+              <img src="assets/images/home-v2/78e33.jpg" alt="Techsauce・ASEWジャパンパビリオン運営" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="hv2-blog-meta-col">
+              <h3 class="hv2-blog-title" data-i18n="b3_t">Techsauce・ASEWジャパンパビリオン運営から学ぶ、タイ展示会でのB2B商談創出</h3>
+              <div class="hv2-blog-details">
+                <time datetime="2026-05-20">2026.05.20</time>
+                <span class="hv2-blog-cat">Exhibition</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LATEST NEWS ========== -->
+    <section class="hv2-news" id="news">
+      <div class="hv2-container">
+        <div class="hv2-row-title-group hv2-reveal">
+          <h2 class="hv2-row-title-en">Latest News</h2>
+          <span class="hv2-row-title-jp" data-i18n="news_sub">— お知らせ</span>
+        </div>
+
+        <ul class="hv2-news-list hv2-reveal">
+          <li>
+            <a href="pages/news.html?tab=news" class="hv2-news-row">
+              <time datetime="2026-12-03">2026.12.03</time>
+              <span class="hv2-news-cat">EVENT</span>
+              <span class="hv2-news-title" data-i18n="n1_t">JETROバンコク「タイ製造業DX・AI」2026シリーズ Vol.3（Glowfish
+                Sathorn）の企画・マッチング・現地運営を担当</span>
+            </a>
+          </li>
+          <li>
+            <a href="pages/news.html?tab=news" class="hv2-news-row">
+              <time datetime="2026-10-20">2026.10.20</time>
+              <span class="hv2-news-cat">EVENT</span>
+              <span class="hv2-news-title" data-i18n="n2_t">JETROバンコク 製造業DX・AI Vol.2（Glowfish PLAZA
+                Sathorn）にて日本企業11社のピッチ・商談マッチングを実施</span>
+            </a>
+          </li>
+          <li>
+            <a href="pages/news.html?tab=news" class="hv2-news-row">
+              <time datetime="2026-06-26">2026.06.26</time>
+              <span class="hv2-news-cat">CO-CREATION</span>
+              <span class="hv2-news-title" data-i18n="n3_t">バンコクにて「SYNC Design &amp; Innovation at SITE 2026」（主催：NIKKEI
+                BP／共催：FOURDIGIT・NIA）を開催</span>
+            </a>
+          </li>
+          <li>
+            <a href="pages/news.html?tab=news" class="hv2-news-row">
+              <time datetime="2025-08-15">2025.08.15</time>
+              <span class="hv2-news-cat">WORKS</span>
+              <span class="hv2-news-title" data-i18n="n4_t">「Techsauce Global Summit
+                2025」ジャパンパビリオン（東京都・福岡市・JETRO／13社）およびSushi Pitchを統括</span>
+            </a>
+          </li>
+          <li>
+            <a href="pages/news.html?tab=news" class="hv2-news-row">
+              <time datetime="2025-07-10">2025.07.10</time>
+              <span class="hv2-news-cat">WORKS</span>
+              <span class="hv2-news-title" data-i18n="n5_t">「Asia Sustainable Energy Week 2025」JETROバンコク
+                ジャパンパビリオン（9社）およびJapan Business Tourを支援</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="hv2-news-cta-row hv2-reveal">
+          <a href="pages/news.html?tab=news" class="hv2-dark-pill is-xs">
+            <span data-i18n="news_all">ニュース一覧へ</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT BANNER ========== -->
+    <section class="hv2-contact-banner" id="contact">
+      <div class="hv2-contact-bg" aria-hidden="true">
+        <img src="assets/images/home-v2/59c89.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="hv2-contact-overlay" aria-hidden="true"></div>
+      <div class="hv2-contact-inner hv2-reveal">
+        <h2 class="hv2-contact-title">CONTACT</h2>
+        <a href="pages/contact.html" class="hv2-contact-link">
+          <span class="hv2-contact-circle" aria-hidden="true">→</span>
+          <span data-i18n="contact_cta">お問い合わせ・無料相談はこちら</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== PRE-FOOTER 3-CARD STRIP ========== -->
+    <section class="hv2-prefooter" aria-label="Resources and Recruitment">
+      <div class="hv2-container hv2-prefooter-grid">
+        <a href="pages/news.html?tab=blog" class="hv2-pf-card">
+          <div class="hv2-pf-thumb is-yellow">
+            <span>ALT<br />MEDIA</span>
+          </div>
+          <div class="hv2-pf-info">
+            <p class="hv2-pf-kicker">THAILAND BUSINESS MEDIA</p>
+            <p class="hv2-pf-desc" data-i18n="pf_media">タイ進出・現地ビジネスの最新情報を発信</p>
+            <p class="hv2-pf-link">→ Read Media</p>
+          </div>
+        </a>
+
+        <a href="pages/contact.html?topic=document" class="hv2-pf-card">
+          <div class="hv2-pf-thumb is-dark">
+            <span>↓</span>
+          </div>
+          <div class="hv2-pf-info">
+            <p class="hv2-pf-kicker">DOCUMENT</p>
+            <p class="hv2-pf-desc" data-i18n="pf_doc">サービス概要・支援事例資料ダウンロード</p>
+            <p class="hv2-pf-link">→ Download PDF</p>
+          </div>
+        </a>
+
+        <a href="pages/contact.html?topic=recruit" class="hv2-pf-card">
+          <div class="hv2-pf-thumb is-dark">
+            <span>＋</span>
+          </div>
+          <div class="hv2-pf-info">
+            <p class="hv2-pf-kicker">RECRUIT</p>
+            <p class="hv2-pf-desc" data-i18n="pf_recruit">東京・バンコクで共に挑戦する仲間を募集中</p>
+            <p class="hv2-pf-link">→ View Careers</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="alt-footer">
+    <div class="alt-ft-container">
+      <div class="alt-ft-top">
+        <a href="index.html" class="alt-ft-logo" aria-label="ALT Design Office">
+          <img src="assets/images/home-v2/f4c9e.png" alt="ALT Design Office" />
+        </a>
+        <button type="button" class="alt-ft-pagetop" aria-label="Back to Page Top">
+          <span class="alt-ft-pagetop-circle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </span>
+          <span class="alt-ft-pagetop-label">Page Top</span>
+        </button>
+      </div>
+
+      <div class="alt-ft-links-row">
+        <div class="alt-ft-spacer" aria-hidden="true"></div>
+        <div class="alt-ft-col">
+          <h4>Service</h4>
+          <a href="pages/service-detail.html?id=consulting">Business Consulting</a>
+          <a href="pages/service-detail.html?id=bd">Business Development</a>
+          <a href="pages/service-detail.html?id=design">Design &amp; Marketing</a>
+          <a href="pages/service-detail.html?id=tech">Technology &amp; AI</a>
+          <a href="pages/service-detail.html?id=events">Events &amp; Exhibitions</a>
+          <a href="pages/service-detail.html?id=research">Research &amp; Partnerships</a>
+        </div>
+        <div class="alt-ft-col">
+          <h4>Company</h4>
+          <a href="pages/about.html">About Us</a>
+          <a href="index.html#why-alt">Why ALT</a>
+          <a href="pages/about.html?office=bangkok#company">Bangkok HQ</a>
+          <a href="pages/about.html?office=tokyo#company">Tokyo Affiliate</a>
+        </div>
+        <div class="alt-ft-col">
+          <h4>Contents</h4>
+          <a href="pages/works.html">Our Works</a>
+          <a href="pages/voice.html">Client Voice</a>
+          <a href="pages/news.html?tab=blog">Blog</a>
+          <a href="pages/news.html?tab=news">Latest News</a>
+        </div>
+        <div class="alt-ft-col">
+          <h4>Connect</h4>
+          <a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a>
+          <a href="tel:+6620638145">+66 (0)2 063 8145</a>
+          <a href="https://alt-design.tech" target="_blank" rel="noopener noreferrer">alt-design.tech</a>
+          <a href="https://jetro-dx.com" target="_blank" rel="noopener noreferrer">jetro-dx.com</a>
+        </div>
+      </div>
+
+      <div class="alt-ft-meta-row">
+        <div class="alt-ft-info">
+          <p class="alt-ft-tagline">Bangkok &amp; Tokyo — Business beyond borders. Designing meaningful connections.</p>
+          <p class="alt-ft-address">ALT DESIGN OFFICE Co., Ltd. · 8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand<br />+66 (0)2 063 8145 · contact@alt-design.tech · TAT License No. 11/14322</p>
+        </div>
+        <div class="alt-ft-socials" aria-label="Social Links">
+          <a href="pages/contact.html" class="alt-ft-social" aria-label="WhatsApp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="alt-ft-social" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="alt-ft-social" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+          </a>
+          <a href="pages/contact.html" class="alt-ft-social" aria-label="LINE">LINE</a>
+        </div>
+      </div>
+
+      <div class="alt-ft-bottom">
+        <p class="alt-ft-copy">© 2026 ALT DESIGN OFFICE Co., Ltd. / Japan Affiliate: Alt Design Office, Inc. (Tokyo). All Rights Reserved.</p>
+        <div class="alt-ft-legal">
+          <a href="pages/policy.html">Privacy Policy</a>
+          <a href="pages/policy.html">Terms of Use</a>
+          <a href="pages/policy.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== ALT CHATBOT WIDGET ========== -->
+  <div class="alt-chat-widget" id="altChatWidget">
+    <div class="alt-chat-panel" id="altChatPanel" aria-hidden="true" role="dialog" aria-label="ALT AI Concierge">
+      <div class="alt-chat-header">
+        <div class="alt-chat-brand">
+          <div class="alt-chat-avatar" aria-hidden="true">
+            <img src="assets/images/home-v2/f4c9e.png" alt="ALT Design Office" />
+          </div>
+          <div>
+            <div class="alt-chat-name">ALT Concierge</div>
+            <div class="alt-chat-status"><span class="status-dot"></span>Online · JP / EN / TH</div>
+          </div>
+        </div>
+        <button type="button" class="alt-chat-close" id="altChatClose" aria-label="Close chat">×</button>
+      </div>
+
+      <div class="alt-chat-messages" id="altChatMessages">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">
+            สวัสดีครับ! ผมคือ <strong>ALT Concierge</strong> ผู้ช่วยจาก ALT DESIGN OFFICE Co., Ltd. (Bangkok &amp;
+            Tokyo)<br />
+            สอบถามข้อมูลบริษัท บริการทั้ง 6 ด้าน กระบวนการ Market Entry หรือติดต่อทีมงานได้เลยครับ
+          </div>
+        </div>
+      </div>
+
+      <div class="alt-chat-chips" id="altChatChips">
+        <button type="button" class="chat-chip" data-q="service">บริการของ ALT</button>
+        <button type="button" class="chat-chip" data-q="market">Market Entry 4 ขั้นตอน</button>
+        <button type="button" class="chat-chip" data-q="office">สำนักงานกรุงเทพฯ / โตเกียว</button>
+        <button type="button" class="chat-chip" data-q="contact">ขอคำปรึกษาฟรี</button>
+      </div>
+
+      <form class="alt-chat-input-bar" id="altChatForm">
+        <input type="text" id="altChatInput" placeholder="พิมพ์คำถามของคุณ... (TH / JP / EN)" autocomplete="off" />
+        <button type="submit" class="alt-chat-send" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="alt-chat-fab" id="altChatFab" aria-label="Open ALT Concierge Chat"
+      aria-expanded="false">
+      <img src="assets/images/home-v2/f4c9e.png" class="fab-logo-mark" alt="ALT Design Office" />
+      <span class="fab-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <script src="js/home-v2.js"></script>
+</body>
+
+</html>

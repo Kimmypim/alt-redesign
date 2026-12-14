@@ -1,0 +1,233 @@
+/* ==========================================================================
+   ALT Design Office — Unified "About Us" Navbar Dropdown (All 14 Pages)
+   ========================================================================== */
+
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+/* Match link typography on inner pages & light header */
+.main-nav .nav-dropdown-trigger {
+  color: #4a4a4a;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.site-header:not(.header-on-light) .main-nav .nav-dropdown-trigger {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Inner pages don't use .header-on-light; their .site-header is always light */
+body:not(.home-hero-transparent) .site-header .main-nav .nav-dropdown-trigger {
+  color: #4a4a4a;
+}
+
+/* Specifically keep transparent dark hero header on index.html white when at top */
+.hero ~ * .nav-dropdown-trigger,
+body.hero-ready .site-header:not(.header-on-light):not(.scrolled) .main-nav .nav-dropdown-trigger,
+body.is-loading .site-header:not(.header-on-light) .main-nav .nav-dropdown-trigger {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.site-header.header-on-light .main-nav .nav-dropdown-trigger,
+.site-header.scrolled .main-nav .nav-dropdown-trigger {
+  color: #3a3a38;
+}
+
+.main-nav .nav-dropdown-trigger:hover,
+.main-nav .nav-dropdown.is-open .nav-dropdown-trigger,
+.main-nav .nav-dropdown-trigger.is-current {
+  color: #111111;
+}
+
+body.hero-ready .site-header:not(.header-on-light):not(.scrolled) .main-nav .nav-dropdown-trigger:hover,
+body.hero-ready .site-header:not(.header-on-light):not(.scrolled) .main-nav .nav-dropdown.is-open .nav-dropdown-trigger {
+  color: #ffffff;
+}
+
+.nav-caret {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.nav-dropdown.is-open .nav-caret,
+.nav-dropdown:hover .nav-caret {
+  transform: rotate(180deg);
+}
+
+/* Invisible hover bridge so moving mouse down into menu never drops focus */
+.nav-dropdown::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 100%;
+  height: 16px;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 176px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(10, 10, 10, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.2s ease;
+  z-index: 1200;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu,
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-dropdown-menu a.nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav-dropdown-menu a.nav-dropdown-item::after {
+  display: none !important;
+}
+
+.nav-dropdown-menu a.nav-dropdown-item:hover,
+.nav-dropdown-menu a.nav-dropdown-item.is-current {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
+.nav-dropdown-menu a.nav-dropdown-item.is-current::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5d52b;
+  flex-shrink: 0;
+}
+
+/* Mobile drawer grouped sub-links under About Us */
+.drawer-sub-link {
+  padding-left: 18px !important;
+  font-size: 0.96rem !important;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Unified Language Switcher — White Fill + Black Outline (All 14 Pages)
+   ========================================================================== */
+.site-header .lang-switch {
+  background: #ffffff !important;
+  border: 1.5px solid #111111 !important;
+  box-shadow: none !important;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header .lang-globe-icon {
+  color: #111111 !important;
+  transition: color 0.25s ease;
+}
+
+.site-header .lang-btn {
+  color: #4a4a4a !important;
+  outline: none;
+}
+
+.site-header .lang-btn:hover {
+  color: #111111 !important;
+}
+
+.site-header .lang-btn.active {
+  background: #f5d52b !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+}
+
+.site-header .lang-btn:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 1px;
+}
+
+/* Landing Page Hero (Dark Transparent Header) -> Dark Language Switcher Pill */
+body.is-loading .site-header:not(.header-on-light) .lang-switch,
+body.hero-expanding .site-header:not(.header-on-light) .lang-switch,
+body.hero-ready .site-header:not(.header-on-light) .lang-switch {
+  background: rgba(17, 17, 17, 0.78) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+body.is-loading .site-header:not(.header-on-light) .lang-globe-icon,
+body.hero-expanding .site-header:not(.header-on-light) .lang-globe-icon,
+body.hero-ready .site-header:not(.header-on-light) .lang-globe-icon {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.is-loading .site-header:not(.header-on-light) .lang-btn,
+body.hero-expanding .site-header:not(.header-on-light) .lang-btn,
+body.hero-ready .site-header:not(.header-on-light) .lang-btn {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body.is-loading .site-header:not(.header-on-light) .lang-btn:hover,
+body.hero-expanding .site-header:not(.header-on-light) .lang-btn:hover,
+body.hero-ready .site-header:not(.header-on-light) .lang-btn:hover {
+  color: #ffffff !important;
+}
+
+body.is-loading .site-header:not(.header-on-light) .lang-btn.active,
+body.hero-expanding .site-header:not(.header-on-light) .lang-btn.active,
+body.hero-ready .site-header:not(.header-on-light) .lang-btn.active {
+  background: #f5d52b !important;
+  color: #111111 !important;
+}
