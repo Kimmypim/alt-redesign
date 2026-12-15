@@ -147,7 +147,15 @@
           const text = node.nodeValue || '';
           const frag = document.createDocumentFragment();
           const chars = splitGraphemes(text);
+          // letters of one Latin word share a holder, so a line never breaks inside it
+          let word = null;
           chars.forEach((ch) => {
+            if (!/^[A-Za-z0-9\u00C0-\u024F’'“”".,;:!?&()-]+$/.test(ch)) word = null;
+            else if (!word) {
+              word = document.createElement('span');
+              word.style.whiteSpace = 'nowrap';
+              frag.appendChild(word);
+            }
             if (/^\s+$/.test(ch)) {
               const sp = document.createElement('span');
               sp.className = 'bar-char is-space';
@@ -163,7 +171,7 @@
             inner.className = 'bar-char-text';
             inner.textContent = ch;
             wrap.appendChild(inner);
-            frag.appendChild(wrap);
+            (word || frag).appendChild(wrap);
             charIndex += 1;
           });
           return frag;

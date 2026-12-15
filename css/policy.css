@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -43,7 +43,7 @@
 
 .pol-eyebrow {
   display: inline-block;
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -55,7 +55,7 @@
 }
 
 .pol-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.2rem, 4.2vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -98,7 +98,7 @@
 }
 
 .pol-meta-date {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--ink, #111111);
@@ -106,7 +106,7 @@
 }
 
 .pol-meta-scope {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink-soft, #4b4a47);
@@ -135,7 +135,7 @@
 }
 
 .pol-toc-label {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -176,7 +176,7 @@
 }
 
 .pol-toc-num {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.68rem;
   font-weight: 800;
   padding: 2px 6px;
@@ -221,7 +221,7 @@
   border-radius: 10px;
   background: var(--yellow, #ffd60a);
   color: var(--ink, #111111);
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.8rem;
   font-weight: 800;
   flex-shrink: 0;
@@ -339,7 +339,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -357,7 +357,7 @@
 }
 
 .pol-v2-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.15rem, 4.3vw, 3.05rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -397,7 +397,7 @@
 }
 
 .pol-v2-num {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
@@ -418,7 +418,7 @@
   padding: 2px 10px;
   border-radius: 4px;
   background: #f5f4f0;
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.08em;

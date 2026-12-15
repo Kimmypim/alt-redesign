@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -38,7 +38,7 @@
 }
 
 .sv-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.15rem, 4.3vw, 3.05rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -134,7 +134,7 @@
 }
 
 .sv-kicker {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;

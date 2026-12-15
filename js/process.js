@@ -7,12 +7,12 @@
       image: '../assets/images/process/step-01.png',
       title: {
         ja: 'お問い合わせ・ご相談（無料）',
-        en: 'Inquiry & Consultation (Free)',
+        en: 'Free Consultation',
         th: 'ติดต่อสอบถามและปรึกษาเบื้องต้น (ฟรี)',
       },
       paragraphs: {
         ja: ['お客様の課題やご要望についてお聞かせください。ご相談は無料で承ります。'],
-        en: ['Tell us about your challenges, goals, and requirements. Initial consultation is completely free of charge.'],
+        en: ['Tell us about your goals and challenges. Initial consultations are completely free of charge.'],
         th: ['เล่าโจทย์ธุรกิจและความต้องการของคุณให้เราฟัง ยินดีให้คำปรึกษาเบื้องต้นโดยไม่มีค่าใช้จ่าย'],
       },
     },
@@ -21,12 +21,12 @@
       image: '../assets/images/process/step-02.png',
       title: {
         ja: 'ご提案・お見積り',
-        en: 'Proposal & Estimate',
+        en: 'Proposal & Quotation',
         th: 'นำเสนอแนวทางและใบเสนอราคา',
       },
       paragraphs: {
         ja: ['お問い合わせ内容をマインドマップにて端的に整理しながら、制作内容のご提案とお見積りをご提出いたします。'],
-        en: ['We organize your requirements concisely using a mind map and present a tailored project proposal and transparent estimate.'],
+        en: ['We organize your inquiry into a clear mind map and prepare a tailored proposal along with a detailed quote.'],
         th: ['สรุปความต้องการทั้งหมดอย่างชัดเจนด้วย Mind Map พร้อมจัดทำข้อเสนอแนวทางการผลิตและใบเสนอราคา'],
       },
       figureLabel: {
@@ -52,8 +52,8 @@
           '※タイ本社での受注の場合、現地の商流にあわせ着手金50％をいただいております。',
         ],
         en: [
-          'Once you are satisfied with our proposal and scope, we proceed to formalize the contract.',
-          '* For orders contracted via our Thailand HQ, a 50% upfront deposit applies in accordance with local business practice.',
+          'Upon your approval of our proposal, we will formalize the agreement.',
+          '* For orders placed with our Thailand head office, a 50% deposit is required in line with local business practice.',
         ],
         th: [
           'เมื่อพึงพอใจกับข้อเสนอและขอบเขตงานแล้ว จะเข้าสู่ขั้นตอนการลงนามสัญญาเพื่อเริ่มโครงการ',
@@ -66,7 +66,7 @@
       image: '../assets/images/process/step-04.png',
       title: {
         ja: 'データ分析による構成案作成・SEOライティング',
-        en: 'Data-Driven Architecture & SEO Writing',
+        en: 'Structure Planning & SEO Writing Based on Data Analysis',
         th: 'วิเคราะห์ข้อมูล วางโครงสร้าง และเขียนเนื้อหา SEO',
       },
       paragraphs: {
@@ -75,8 +75,8 @@
           'またデータ分析結果やカスタマージャーニーをもとに構成案を作成し、マーケティングに強い文章を作成。ウェブサイトの骨格となる部分を作成します。',
         ],
         en: [
-          'Our web analytics specialist conducts stakeholder interviews alongside data and competitor analysis to propose the optimal layout.',
-          'Based on analytical findings and customer journeys, we build the information architecture and craft marketing-driven SEO copy that forms the backbone of your website.',
+          'The web analytics team will conduct hearings, perform data and competitive analysis, and propose layouts.',
+          'Additionally, based on the data analysis results and customer journey, we will create a structural draft and write marketing-effective content, forming the core framework of the website.',
         ],
         th: [
           'ผู้เชี่ยวชาญด้าน Web Analytics จะสัมภาษณ์เชิงลึกควบคู่กับการวิเคราะห์ข้อมูลและคู่แข่งเพื่อเสนอเลย์เอาต์ที่เหมาะสมที่สุด',
@@ -85,7 +85,7 @@
       },
       figureLabel: {
         ja: 'ご提案例',
-        en: 'Proposal Examples',
+        en: 'Sample Proposal',
         th: 'ตัวอย่างข้อเสนอโครงสร้าง',
       },
       figures: [
@@ -103,7 +103,7 @@
       },
       paragraphs: {
         ja: ['マーケティングを最大化する「勝ちデザイン」を制作します。'],
-        en: ['We craft a high-impact “winning design” engineered to maximize your marketing performance and brand trust.'],
+        en: ['We create results-driven designs that strengthen your marketing impact.'],
         th: ['สร้างสรรค์ “งานออกแบบที่ชนะตลาด” เพื่อยกระดับภาพลักษณ์และประสิทธิภาพทางการตลาดสูงสุด'],
       },
     },
@@ -121,8 +121,8 @@
           '弊社では、基本的なWebアクセシビリティ対策も無償で実施しております。',
         ],
         en: [
-          'Our engineering professionals in Japan and Thailand handle front-end coding, back-end programming, and e-commerce functionality for launch.',
-          'We also implement foundational web accessibility compliance at no additional charge.',
+          'From programming to e-commerce functionality, our Japan and Thailand team of experts handles all development needs.',
+          'Basic web accessibility measures are included free of charge.',
         ],
         th: [
           'ทีมวิศวกรมืออาชีพจากทั้งญี่ปุ่นและไทยดูแลการเขียนโค้ด พัฒนาระบบ และฟังก์ชันต่างๆ รวมถึง E-Commerce ให้พร้อมใช้งาน',
@@ -135,12 +135,12 @@
       image: '../assets/images/process/step-07.png',
       title: {
         ja: '複数の第三者によるテスト検証',
-        en: 'Multi-Tester Quality Assurance',
+        en: 'Testing and verification by multiple third parties',
         th: 'ทดสอบและตรวจสอบคุณภาพโดยผู้เชี่ยวชาญหลายฝ่าย',
       },
       paragraphs: {
         ja: ['客観的な検証を行なうため、外部委託のテスターが制作後のサイトをデザインの見栄えだけでなく、開発面まで細かく丹念にチェックいたします（3名〜5名体制）。'],
-        en: ['To ensure objective verification, 3 to 5 independent QA testers thoroughly inspect every detail of the finished site—both visual fidelity and technical functionality.'],
+        en: ['To ensure objectivity, three to five independent testers conduct detailed checks not only on design but also on backend performance.'],
         th: ['เพื่อให้ได้มาตรฐานที่เป็นกลาง ทีมผู้ทดสอบอิสระ 3–5 คนจะร่วมตรวจสอบอย่างละเอียดทั้งความสวยงามของดีไซน์และความสมบูรณ์ของระบบ'],
       },
     },
@@ -154,7 +154,7 @@
       },
       paragraphs: {
         ja: ['お客さまの検品が完了し、納品となりましたら、ページを公開させていただきます。'],
-        en: ['Once your final inspection and sign-off are complete, we deliver and publish your website live.'],
+        en: ['Once the customer\'s inspection is complete and the delivery has been made, we will make the page public.'],
         th: ['เมื่อลูกค้าตรวจรับงานเรียบร้อยแล้ว เราจะดำเนินการส่งมอบและเผยแพร่เว็บไซต์ขึ้นระบบจริง'],
       },
     },
@@ -163,12 +163,12 @@
       image: '../assets/images/process/step-09.png',
       title: {
         ja: '保守・運用（効果検証・PDCA）',
-        en: 'Maintenance & Operations (Analytics & PDCA)',
+        en: 'Maintenance & Optimization (PDCA)',
         th: 'ดูแลบำรุงรักษาและวิเคราะห์ผลต่อเนื่อง (PDCA)',
       },
       paragraphs: {
         ja: ['保守・運用契約をいただいたお客様には、納品後に制作したホームページの効果検証をデータアナリストが実施し、定期的にご報告・改善施策の提案を実施させていただきます。'],
-        en: ['For clients on a maintenance & operations plan, our data analysts continuously measure post-launch performance, deliver regular reports, and propose actionable improvements.'],
+        en: ['For clients with a maintenance plan, our analysts track performance and report results regularly, offering data-based improvement suggestions post-launch.'],
         th: ['สำหรับลูกค้าที่ใช้บริการดูแลต่อเนื่อง นักวิเคราะห์ข้อมูลของเราจะติดตามวัดผลเว็บไซต์หลังเปิดตัว พร้อมรายงานผลและเสนอแนวทางปรับปรุงอย่างสม่ำเสมอ'],
       },
     },
@@ -188,7 +188,7 @@
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       hero_sub: '作業の流れ',
-      hero_lead: 'ご相談から運用まで、9つのステップ。',
+      hero_lead: 'データ分析・コンバーション獲得セオリーに基づいたWebサイト制作をご発注いただく際の作業の流れ',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
       pf_doc: 'サービス概要・支援事例資料ダウンロード',
@@ -210,7 +210,7 @@
       nav_policy: 'Policy',
       nav_contact: 'Contact',
       hero_sub: 'How We Work',
-      hero_lead: '9 clear steps from initial consultation to ongoing operation.',
+      hero_lead: 'Workflow when ordering website creation, based on data analysis and conversion acquisition theory',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Download our service overview & case study deck',
@@ -227,12 +227,12 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       hero_sub: 'ขั้นตอนการทำงาน',
-      hero_lead: '9 ขั้นตอนชัดเจนตั้งแต่การปรึกษาเบื้องต้นจนถึงการดูแลต่อเนื่อง',
+      hero_lead: 'ขั้นตอนการทำงานเมื่อสั่งทำเว็บไซต์ ตามหลักการวิเคราะห์ข้อมูลและการสร้างคอนเวอร์ชัน',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
       pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',

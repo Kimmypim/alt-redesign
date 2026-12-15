@@ -135,7 +135,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_about: 'เกี่ยวกับเรา',

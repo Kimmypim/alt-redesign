@@ -1,284 +1,22 @@
 (() => {
   'use strict';
 
-  const NEWS_ITEMS = [
-    // Page 1
-    {
-      id: 'jetro-vol3',
-      category: 'EVENT',
-      date: '2026.12.03',
-      href: 'blog.html?id=dx-ai-2026',
-      ja: 'JETROバンコク「タイ製造業DX・AI」2026シリーズ Vol.3（Glowfish Sathorn）の企画・マッチング・現地運営を担当',
-      en: 'Delivering JETRO Bangkok Manufacturing DX & AI 2026 Series Vol. 3 at Glowfish Sathorn',
-      th: 'รับหน้าที่ดำเนินงาน JETRO กรุงเทพฯ “Manufacturing DX & AI 2026” Vol.3 ณ Glowfish Sathorn',
-    },
-    {
-      id: 'jetro-vol2',
-      category: 'EVENT',
-      date: '2026.10.20',
-      href: 'blog.html?id=dx-ai-2026',
-      ja: 'JETROバンコク 製造業DX・AI Vol.2（Glowfish PLAZA Sathorn）にて日本企業11社のピッチ・商談マッチングを実施',
-      en: 'Completed JETRO Bangkok Manufacturing DX & AI Vol. 2 with 11 Japanese Companies Pitching',
-      th: 'จัดงาน JETRO กรุงเทพฯ Manufacturing DX & AI Vol.2 พร้อมบริษัทญี่ปุ่น 11 แห่งร่วม Pitch',
-    },
-    {
-      id: 'site-2026-news',
-      category: 'CO-CREATION',
-      date: '2026.06.26',
-      href: 'blog.html?id=sync-site-2026',
-      ja: 'バンコクにて「SYNC Design & Innovation at SITE 2026」（主催：NIKKEI BP／共催：FOURDIGIT・NIA）を開催',
-      en: 'Hosted SYNC Design & Innovation at SITE 2026 in Bangkok with NIKKEI BP, FOURDIGIT & NIA',
-      th: 'จัดงาน SYNC Design & Innovation at SITE 2026 ณ กรุงเทพฯ ร่วมกับ NIKKEI BP, FOURDIGIT และ NIA',
-    },
-    {
-      id: 'techsauce-2025-news',
-      category: 'WORKS',
-      date: '2025.08.15',
-      href: 'work-detail.html?id=techsauce',
-      ja: '「Techsauce Global Summit 2025」ジャパンパビリオン（東京都・福岡市・JETRO／13社）およびSushi Pitchを統括',
-      en: 'Produced Japan Pavilion & Sushi Pitch at Techsauce Global Summit 2025 (13 Startups)',
-      th: 'บริหาร Japan Pavilion และ Sushi Pitch งาน Techsauce Global Summit 2025 (13 สตาร์ทอัพ)',
-    },
-    {
-      id: 'asew-2025-news',
-      category: 'WORKS',
-      date: '2025.07.10',
-      href: 'work-detail.html?id=asew',
-      ja: '「Asia Sustainable Energy Week 2025」JETROバンコク ジャパンパビリオン（9社）およびJapan Business Tourを支援',
-      en: 'Delivered Japan Pavilion at Asia Sustainable Energy Week 2025 (9 Exhibitors) & Business Tour',
-      th: 'บริหาร Japan Pavilion งาน Asia Sustainable Energy Week 2025 (9 บริษัท) และ Business Tour',
-    },
-    // Page 2
-    {
-      id: 'sansan-lp-news',
-      category: 'WORKS',
-      date: '2025.06.05',
-      href: 'work-detail.html?id=sansan',
-      ja: 'Sansan Global「2026年 海外ビジネス戦略LP」および多言語プロモーション設計を担当',
-      en: 'Designed & Built Sansan Global 2026 Overseas Business Strategy LP & Multilingual Campaign',
-      th: 'ออกแบบและพัฒนา Sansan Global 2026 Overseas Business Strategy LP และแคมเปญหลายภาษา',
-    },
-    {
-      id: 'urec-research-news',
-      category: 'CO-CREATION',
-      date: '2025.04.18',
-      href: 'about.html',
-      ja: 'チュラロンコン大学・大阪公立大学（UReC）と都市レジリエンスおよびUXリサーチ共同研究を推進',
-      en: 'Advancing Urban Resilience & UX Research with Chulalongkorn University & Osaka Metropolitan Univ.',
-      th: 'ร่วมวิจัยด้าน Urban Resilience และ UX กับจุฬาลงกรณ์มหาวิทยาลัยและ Osaka Metropolitan University',
-    },
-    {
-      id: 'fukuoka-tour-news',
-      category: 'EVENT',
-      date: '2025.03.12',
-      href: 'works.html',
-      ja: '福岡市スタートアップ視察団向け「Bangkok Innovation & Ecosystem Tour」を企画・運営',
-      en: 'Planned & Operated Bangkok Innovation & Ecosystem Tour for Fukuoka City Startup Delegation',
-      th: 'วางแผนและดำเนินงาน Bangkok Innovation & Ecosystem Tour สำหรับคณะสตาร์ทอัพเมืองฟุกุโอกะ',
-    },
-    {
-      id: 'green-carbon-news',
-      category: 'EVENT',
-      date: '2025.02.04',
-      href: 'works.html',
-      ja: 'Green Carbon社 タイ市場向けカーボン・サステナビリティ共創セミナーの現地運営・通訳を支援',
-      en: 'Supported Green Carbon Thailand Sustainability Co-Creation Seminar & Live Interpretation',
-      th: 'สนับสนุนการจัดสัมมนาและล่ามด้านความยั่งยืนและคาร์บอนเครดิตในไทยให้แก่ Green Carbon Inc.',
-    },
-    {
-      id: 'nikkei-media-feature',
-      category: 'MEDIA',
-      date: '2024.11.22',
-      href: 'blog.html?id=sync-site-2026',
-      ja: '日タイ越境ビジネス・デザイン支援の取り組みがメディアに掲載されました',
-      en: 'Featured in Business Media for Japan–Thailand Cross-Border Design & Market Entry Initiatives',
-      th: 'บทสัมภาษณ์และรายงานสื่อเกี่ยวกับการสนับสนุนธุรกิจและการออกแบบข้ามพรมแดนไทย–ญี่ปุ่น',
-    },
-    // Page 3
-    {
-      id: 'deloitte-open-innovation',
-      category: 'CO-CREATION',
-      date: '2024.09.14',
-      href: 'works.html',
-      ja: 'Deloitte Tohmatsu Venture Supportと日タイ越境オープンイノベーション連携プログラムを実施',
-      en: 'Collaborated with Deloitte Tohmatsu Venture Support on Japan–Thailand Open Innovation',
-      th: 'ร่วมมือกับ Deloitte Tohmatsu Venture Support จัดโปรแกรม Open Innovation ข้ามพรมแดนไทย–ญี่ปุ่น',
-    },
-    {
-      id: 'tat-license-news',
-      category: 'MEDIA',
-      date: '2024.07.08',
-      href: 'about.html#company',
-      ja: 'タイ政府観光庁（TAT）正式ライセンス（No. 11/14322）を取得し、法人向けビジネスツアー事業を強化',
-      en: 'Obtained Official Tourism Authority of Thailand (TAT) License No. 11/14322 for Business Tours',
-      th: 'ได้รับใบอนุญาตธุรกิจนำเที่ยว ททท. (TAT License No. 11/14322) อย่างเป็นทางการ',
-    },
-    {
-      id: 'bitec-exhibition-news',
-      category: 'WORKS',
-      date: '2024.05.19',
-      href: 'works.html',
-      ja: 'バンコク国際展示場（BITEC）にて日系企業ブースの空間デザイン・施工・現地PRを一貫サポート',
-      en: 'Delivered End-to-End Exhibition Booth Design, Build & Local PR at BITEC Bangkok',
-      th: 'ออกแบบ ผลิต และประชาสัมพันธ์บูธนิทรรศการครบวงจร ณ ไบเทค บางนา สำหรับองค์กรชั้นนำจากญี่ปุ่น',
-    },
-    {
-      id: 'tokyo-hub-news',
-      category: 'MEDIA',
-      date: '2024.03.01',
-      href: 'about.html?office=tokyo#company',
-      ja: '日本関連法人「Alt Design Office, Inc.」（東京拠点）との二拠点連携体制を拡充',
-      en: 'Expanded Dual-Hub Operations with Japan Affiliate Alt Design Office, Inc. in Tokyo',
-      th: 'ขยายความร่วมมือสองฐานปฏิบัติการร่วมกับบริษัทในเครือ Alt Design Office, Inc. ณ กรุงโตเกียว',
-    },
-    {
-      id: 'ai-advisory-news',
-      category: 'WORKS',
-      date: '2024.01.15',
-      href: 'service-detail.html?id=tech',
-      ja: 'タイ進出企業向けデータ分析・AIシステム開発支援サービス（多言語対応）の提供を開始',
-      en: 'Launched Multilingual Data Analytics & AI System Development Advisory for Market Entrants',
-      th: 'เปิดตัวบริการวิเคราะห์ข้อมูลและพัฒนาระบบ AI หลายภาษาสำหรับองค์กรญี่ปุ่นที่ขยายตลาดสู่ไทย',
-    },
-    {
-      id: 'zeroboard-th-news',
-      category: 'WORKS',
-      date: '2023.11.28',
-      href: 'works.html',
-      ja: 'Zeroboard社 タイ・ASEAN向け脱炭素ソリューションの現地パートナー連携・プロモーションを支援',
-      en: 'Supported Zeroboard Thailand & ASEAN Decarbonization Partner Outreach and Promotion',
-      th: 'สนับสนุนการเชื่อมโยงพันธมิตรและการตลาดโซลูชันลดคาร์บอนในไทยและอาเซียนให้แก่ Zeroboard',
-    },
-    {
-      id: 'studist-bkk-news',
-      category: 'EVENT',
-      date: '2023.09.21',
-      href: 'works.html',
-      ja: 'バンコクにて製造業向け業務標準化・DXワークショップを共催',
-      en: 'Co-Hosted Manufacturing Operations & DX Standardization Workshop in Bangkok',
-      th: 'ร่วมจัดเวิร์กชอปด้านมาตรฐานการทำงานและ DX สำหรับภาคการผลิต ณ กรุงเทพฯ',
-    },
-    {
-      id: 'nia-ecosystem-news',
-      category: 'CO-CREATION',
-      date: '2023.07.18',
-      href: 'about.html',
-      ja: 'タイ国家イノベーション庁（NIA）関連プログラムにて日タイスタートアップ共創セッションを実施',
-      en: 'Facilitated Japan–Thailand Startup Co-Creation Session with NIA Innovation Ecosystem',
-      th: 'จัดเซสชันความร่วมมือสตาร์ทอัพไทย–ญี่ปุ่นภายใต้เครือข่ายนวัตกรรมร่วมกับ NIA',
-    },
-    {
-      id: 'bangkok-tokyo-media-news',
-      category: 'MEDIA',
-      date: '2023.05.10',
-      href: 'about.html',
-      ja: '「東京 × バンコク」二拠点デザインファームとしての越境事業開発モデルが特集されました',
-      en: 'Featured in Cross-Border Business Report for Our Tokyo × Bangkok Dual-Hub Design Model',
-      th: 'รายงานสื่อพิเศษเกี่ยวกับโมเดลธุรกิจออกแบบสองฐาน กรุงเทพฯ–โตเกียว ของ ALT Design Office',
-    },
-  ];
+  // news content comes from js/news-data.js; th is our translation
+  const NEWS_ITEMS = (window.ALT_NEWS || []).map((n) => ({
+    id: n.id, category: n.category, date: n.date, href: `news-detail.html?id=${encodeURIComponent(n.id)}`,
+    ja: n.ja.title, en: n.en.title, th: n.th.title,
+  }));
 
-  const BLOG_ITEMS = [
-    {
-      id: 'thai-performing-arts',
-      category: 'Co-Creation',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2025.11.12',
-      image: '../assets/images/blog/blog-01.jpg',
-      href: 'blog.html',
-      ja: 'タイの民俗芸能に触れて、デザインの現場を考える',
-      en: 'Experiencing Thai Performing Arts & Rethinking the Craft of Design',
-      th: 'สัมผัสรากวัฒนธรรมและศิลปะการแสดงไทย สู่แนวคิดการทำงานออกแบบ',
-    },
-    {
-      id: 'exhibition-design-flow',
-      category: 'Exhibition',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2025.10.05',
-      image: '../assets/images/blog/blog-02.jpg',
-      href: 'blog.html',
-      ja: '展示会デザインは「人が動く仕組み」をつくること。弊社の空間設計とマネジメントの現場',
-      en: 'Exhibition Design Is About Creating Systems That Move People',
-      th: 'การออกแบบงานแสดงสินค้าคือการสร้างกลไกที่ขับเคลื่อนผู้คน',
-    },
-    {
-      id: 'research-and-practice',
-      category: 'Co-Creation',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2025.09.17',
-      image: '../assets/images/blog/blog-03.jpg',
-      href: 'blog.html',
-      ja: '研究と実践をつなぐ作法—人が一歩を踏み出す接点をどう設計するか',
-      en: 'Bridging Research and Practice: Designing Touchpoints That Inspire Action',
-      th: 'เชื่อมโยงงานวิจัยสู่การปฏิบัติจริง: ออกแบบจุดเชื่อมต่อที่สร้างการตัดสินใจ',
-    },
-    {
-      id: 'generative-ai-value',
-      category: 'DX & AI',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2025.08.23',
-      image: '../assets/images/blog/blog-04.jpg',
-      href: 'blog.html',
-      ja: '生成AI時代に問われる人間の価値—タイ拠点の制作現場から考えるクリエイティブの本質',
-      en: 'Human Value in the Generative AI Era: Reflections from Bangkok',
-      th: 'คุณค่าของมนุษย์ในยุค Generative AI จากมุมมองทีมสร้างสรรค์ในกรุงเทพฯ',
-    },
-    {
-      id: 'ai-human-development',
-      category: 'DX & AI',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2025.08.02',
-      image: '../assets/images/blog/blog-05.jpg',
-      href: 'blog.html',
-      ja: 'AI社会実装を支える「人づくり」',
-      en: 'Human Capacity Building Behind Real-World AI Implementation',
-      th: 'การพัฒนาบุคลากรเบื้องหลังการนำ AI มาใช้งานจริงในสังคม',
-    },
-    {
-      id: 'slum-research-design',
-      category: 'Co-Creation',
-      tagLabel: { ja: '学会発表', en: 'Conference', th: 'งานวิชาการ' },
-      date: '2025.07.07',
-      image: '../assets/images/blog/blog-06.jpg',
-      href: 'blog.html',
-      ja: 'スラム調査の学びを事業に活かす ― 現場デザインの視点',
-      en: 'Applying Field Research Insights to Business — A Field Design Perspective',
-      th: 'นำบทเรียนจากการวิจัยภาคสนามมาประยุกต์ใช้ในธุรกิจ',
-    },
-    {
-      id: 'ec-seo-consulting',
-      category: 'DX & AI',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2024.09.07',
-      image: '../assets/images/blog/blog-07.jpg',
-      href: 'blog.html',
-      ja: '売上にダイレクトに直結。ECサイト改善コンサルティング事例を大公開！',
-      en: 'Directly Linked to Revenue: E-Commerce Site Optimization Consulting Case Study',
-      th: 'กรณีศึกษาการให้คำปรึกษาปรับปรุงเว็บไซต์อีคอมเมิร์ซที่ส่งผลตรงต่อยอดขาย',
-    },
-    {
-      id: 'bangladesh-university-rd',
-      category: 'Co-Creation',
-      tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      date: '2023.06.03',
-      image: '../assets/images/blog/blog-08.jpg',
-      href: 'blog.html',
-      ja: 'バングラデシュの公立大学と研究開発プロジェクトをスタート',
-      en: 'Launched Joint R&D Project with a Public University in Bangladesh',
-      th: 'เริ่มต้นโครงการวิจัยและพัฒนาร่วมกับมหาวิทยาลัยของรัฐในบังกลาเทศ',
-    },
-    {
-      id: 'art-meets-care-2021',
-      category: 'Exhibition',
-      tagLabel: { ja: '学会発表', en: 'Conference', th: 'งานวิชาการ' },
-      date: '2021.12.04',
-      image: '../assets/images/blog/blog-09.jpg',
-      href: 'blog.html',
-      ja: '「アートミーツケア学会 2021年度大会」にて発表いたしました',
-      en: 'Presented Research at the Art Meets Care Society 2021 Annual Conference',
-      th: 'นำเสนอผลงานวิจัยในงานประชุมวิชาการ Art Meets Care Society 2021',
-    },
-  ];
+  // blog content comes from js/blog-data.js
+  const BLOG_CATS = {
+    COLUMN: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
+    CONFERENCE: { ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
+  };
+  const BLOG_ITEMS = (window.ALT_BLOG || []).map((p) => ({
+    id: p.id, category: p.category, tagLabel: BLOG_CATS[p.category], date: p.date, image: p.image,
+    href: `blog.html?id=${encodeURIComponent(p.id)}`,
+    ja: p.ja.title, en: p.en.title, th: p.th.title,
+  }));
 
   const VOICE_ITEMS = [
     {
@@ -418,16 +156,14 @@
   const TAB_FILTERS = {
     news: [
       { id: 'all', ja: 'すべて', en: 'ALL', th: 'ทั้งหมด' },
-      { id: 'EVENT', ja: 'イベント', en: 'EVENT', th: 'อีเวนต์' },
-      { id: 'CO-CREATION', ja: '共創', en: 'CO-CREATION', th: 'การร่วมสร้างสรรค์' },
-      { id: 'WORKS', ja: '実績', en: 'WORKS', th: 'ผลงาน' },
+      { id: 'NEWS', ja: 'ニュース', en: 'NEWS', th: 'ข่าวสาร' },
+      { id: 'SEMINAR', ja: 'セミナー', en: 'SEMINAR', th: 'สัมมนา' },
       { id: 'MEDIA', ja: 'メディア', en: 'MEDIA', th: 'สื่อ' },
     ],
     blog: [
       { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
-      { id: 'DX & AI', ja: 'DX・AI', en: 'DX & AI', th: 'DX และ AI' },
-      { id: 'Co-Creation', ja: '共創', en: 'Co-Creation', th: 'การร่วมสร้างสรรค์' },
-      { id: 'Exhibition', ja: '展示会', en: 'Exhibition', th: 'นิทรรศการ' },
+      { id: 'COLUMN', ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
+      { id: 'CONFERENCE', ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
     ],
     voice: [
       { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
@@ -450,7 +186,7 @@
       nav_members: 'コアメンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      page_sub: 'お知らせ・ブログ・お客様の声',
+      page_sub: 'お知らせ・ブログ',
       blog_sub: 'コラム・ブログ',
       type_label: 'Contentsの3構成：',
       tab_news: 'お知らせ News',
@@ -479,7 +215,7 @@
       nav_members: 'Core Members',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      page_sub: 'News · Blog · Client Voice',
+      page_sub: 'News · Blog',
       blog_sub: 'Columns & Blog',
       type_label: '3 Content Pillars:',
       tab_news: 'News',
@@ -504,16 +240,16 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      page_sub: 'ข่าวสาร · บทความ · เสียงจากลูกค้า',
+      page_sub: 'ข่าวสาร · บทความ',
       blog_sub: 'บทความและบล็อก',
       type_label: 'หมวดหมู่เนื้อหา:',
       tab_news: 'ข่าวสาร News',
       tab_blog: 'บทความ Blog',
-      tab_voice: 'เสียงจากลูกค้า Voice',
+      tab_voice: 'ความคิดเห็นจากลูกค้า Voice',
       read_more: 'ดูรายละเอียด',
       read_article: 'อ่านบทความ',
       empty: 'ไม่พบบทความในหมวดหมู่นี้ กรุณาลองเลือกตัวกรองอื่น',
@@ -682,7 +418,7 @@
         const title = item[currentLang] || item.ja;
         const { day, ym } = splitDate(item.date);
         const row = document.createElement('a');
-        row.href = 'news-detail.html';
+        row.href = item.href;
         row.className = 'nc-news-row';
         row.style.animationDelay = `${idx * 65}ms`;
         row.innerHTML = `
@@ -691,7 +427,7 @@
             <span class="nc-news-ym">${ym}</span>
           </div>
           <div class="nc-news-cat-col">
-            <span class="nc-news-cat">${item.category}</span>
+            <span class="nc-news-cat">${(((TAB_FILTERS.news.find((f) => f.id === item.category)) || {})[currentLang]) || item.category}</span>
           </div>
           <h3 class="nc-news-title">${title}</h3>
           <span class="nc-news-more">${ui.read_more} <span class="nc-news-more-arrow" aria-hidden="true">→</span></span>

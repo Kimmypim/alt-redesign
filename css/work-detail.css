@@ -13,8 +13,8 @@
   --ink-soft: #6b6a64;
   --border: #d6d4cc;
   --yellow: #f5d52b;
-  --font-en: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
-  --font-jp: 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+  --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  --font-jp: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
   --header-h: 76px;
 }
 
@@ -733,7 +733,7 @@ button {
 }
 
 .contact-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -1757,3 +1757,55 @@ body {
 }
 /* heading sizes shared with related articles (css/blog.css) */
 html body .wd-related-section .wd-related-title { font-size: 1.45rem !important; }
+
+/* article text and photos of each work */
+.wd-overview h2, .wd-overview h3, .wd-overview h4 { margin: 12px 0 0; line-height: 1.5; color: #111111; }
+.wd-overview h2 { font-size: 1.25rem; }
+.wd-overview h3, .wd-overview h4 { font-size: 1.05rem; }
+.wd-overview p { margin: 0; }
+.wd-overview ul, .wd-overview ol { margin: 0; padding-left: 1.3em; list-style: disc; font-size: 0.96rem; line-height: 1.85; color: #111111; }
+.wd-overview ol { list-style: decimal; }
+.wd-overview hr { width: 100%; border: 0; border-top: 1px solid #e6e5e0; margin: 8px 0; }
+.wd-overview figure { margin: 0; }
+.wd-overview img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 14px; }
+.wd-overview iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+.wd-overview table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.wd-overview th, .wd-overview td { border: 1px solid #e6e5e0; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.wd-sidebar-card [hidden], .wd-single-photo[hidden] { display: none !important; }
+
+/* article photos fill the content column, matching the width of the content above */
+html body .wd-overview img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+/* project info, with the link to the made site, comes first on narrow screens */
+@media (max-width: 960px) { html body .wd-layout .wd-sidebar { order: -1; } }
+.wd-sidebar-card #wdInfoWebsite a { text-decoration: underline; overflow-wrap: anywhere; }
+
+/* info box headings, as on alt-design.tech */
+.wd-info-item dt { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.82rem !important; }
+.wd-info-item dd { white-space: pre-line; }
+.wd-overview:empty { display: none; }
+
+/* company info panel: clean lists, no blank gaps, lighter values */
+.wd-info-item dd { white-space: normal !important; font-weight: 500 !important; }
+.wd-info-item dd .wd-biz-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wd-info-item dd .wd-biz-list li { position: relative; }
+
+/* PC: Related works cards in the Works-page style (16:10 image, yellow tags, client, title, round arrow) */
+@media (min-width: 721px) {
+  .wd-related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px; }
+  .wd-related-grid .wd-rel-card { display: flex; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: #fff !important; border: 1px solid rgba(17,17,17,0.07) !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 4px 18px rgba(17,17,17,0.04) !important; text-decoration: none; color: inherit; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .wd-related-grid .wd-rel-card:hover { transform: translateY(-5px) !important; border-color: rgba(17,17,17,0.2) !important; box-shadow: 0 16px 36px rgba(17,17,17,0.09) !important; }
+  .wd-related-grid .wd-rel-card .wd-rel-thumb { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 10 !important; flex: none !important; border-radius: 0 !important; background: #fff; overflow: hidden; }
+  .wd-related-grid .wd-rel-card .wd-rel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wd-related-grid .wd-rel-card .wd-rel-body { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 12px !important; padding: 18px 20px 20px !important; flex: 1; min-width: 0; }
+  .wd-related-grid .wd-rel-meta { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+  .wd-related-grid .wd-rel-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: #f5d52b; color: #111; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; }
+  .wd-related-grid .wd-rel-meta .wd-rel-client { flex: 0 0 100%; order: 2; margin: 4px 0 0; font-size: 12px; font-weight: 600; color: #6b6a66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wd-related-grid .wd-rel-title { order: 2; margin: 0; font-size: 0.92rem !important; font-weight: 700; line-height: 1.62; flex: 1; }
+  .wd-related-grid .wd-rel-foot { order: 3; display: flex !important; justify-content: flex-end; padding-top: 4px; }
+  .wd-related-grid .wd-rel-arrow { width: 30px; height: 30px; }
+}
+
+/* avoid a lone trailing character on the title (e.g. "ー") */
+html body .wd-title{text-wrap:balance;word-break:auto-phrase;line-break:strict}
+html[lang="ja"] body .wd-title{max-width:none}

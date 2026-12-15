@@ -3,6 +3,7 @@
 
   const UI = {
     ja: {
+      tyo_addr: '〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階',
       nav_tagline: '東京 × バンコク 日タイ事業デザイン支援',
       nav_about: '私たちについて',
       nav_company: '会社概要',
@@ -14,6 +15,19 @@
       nav_members: 'コアメンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
+      opt_o1: '01 ビジネスコンサルティング',
+      opt_o2: '02 事業開発・販路開拓',
+      opt_o3: '03 デザイン・マーケティング',
+      opt_o4: '04 テクノロジー・AI活用',
+      opt_o5: '05 展示会・イベント企画運営',
+      opt_o6: '06 リサーチ・産官学連携',
+      opt_o7: '資料ダウンロード（サービス概要・支援事例）',
+      opt_o8: 'その他のお問い合わせ',
+      ph_name: '例）山田 太郎',
+      ph_company: '例）株式会社○○',
+      ph_email: 'name@example.com',
+      ph_phone: '例）+66 2 000 0000',
+      ph_msg: 'ご相談内容をご記入ください',
       hero_sub: 'お問い合わせ・ご相談',
       hero_lead: 'タイ進出・事業開発・展示会・Web/AI制作など、初回のご相談は無料です。通常1営業日以内に東京またはバンコク拠点の担当者よりご返信いたします。',
       lbl_name: 'お名前',
@@ -50,6 +64,7 @@
       pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
     },
     en: {
+      tyo_addr: 'Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan',
       nav_tagline: 'Tokyo × Bangkok Business Design Partner',
       nav_about: 'About Us',
       nav_company: 'Company',
@@ -61,6 +76,19 @@
       nav_members: 'Core Members',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
+      opt_o1: '01 Business Consulting',
+      opt_o2: '02 Business Development',
+      opt_o3: '03 Design & Marketing',
+      opt_o4: '04 Technology & AI',
+      opt_o5: '05 Events & Exhibitions',
+      opt_o6: '06 Research & Partnerships',
+      opt_o7: 'Document Download (services & case studies)',
+      opt_o8: 'Other inquiries',
+      ph_name: 'e.g. Taro Yamada',
+      ph_company: 'Company or organization',
+      ph_email: 'name@example.com',
+      ph_phone: 'e.g. +66 2 000 0000',
+      ph_msg: 'Tell us what you would like to discuss',
       hero_sub: 'Inquiries & Free Consultation',
       hero_lead: 'Initial consultations for Thailand market entry, exhibitions, UX design, or AI development are free. Our Bangkok or Tokyo team replies within 1 business day.',
       lbl_name: 'Your Name',
@@ -97,6 +125,7 @@
       pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
     },
     th: {
+      tyo_addr: 'Navi Shibuya V ชั้น 3 เลขที่ 5-5 มารุยามะโจ เขตชิบุยะ โตเกียว 150-0044 ประเทศญี่ปุ่น',
       nav_tagline: 'โตเกียว × กรุงเทพฯ พาร์ทเนอร์ออกแบบธุรกิจไทย–ญี่ปุ่น',
       nav_about: 'เกี่ยวกับเรา',
       nav_company: 'ข้อมูลบริษัท',
@@ -104,10 +133,23 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
+      opt_o1: '01 ที่ปรึกษาธุรกิจ',
+      opt_o2: '02 พัฒนาธุรกิจและขยายช่องทางขาย',
+      opt_o3: '03 ดีไซน์และการตลาด',
+      opt_o4: '04 เทคโนโลยีและ AI',
+      opt_o5: '05 นิทรรศการและอีเวนต์',
+      opt_o6: '06 งานวิจัยและความร่วมมือพันธมิตร',
+      opt_o7: 'ดาวน์โหลดเอกสาร (บริการและกรณีศึกษา)',
+      opt_o8: 'สอบถามเรื่องอื่น ๆ',
+      ph_name: 'เช่น สมชาย ใจดี',
+      ph_company: 'ชื่อบริษัทหรือองค์กร',
+      ph_email: 'name@example.com',
+      ph_phone: 'เช่น +66 2 000 0000',
+      ph_msg: 'โปรดระบุรายละเอียดที่ต้องการปรึกษา',
       hero_sub: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       hero_lead: 'ปรึกษาเบื้องต้นฟรีสำหรับงานขยายตลาดไทย จัดงานแสดงสินค้า พัฒนาเว็บไซต์ หรือระบบ AI ทีมงานกรุงเทพฯ และโตเกียวติดต่อกลับภายใน 1 วันทำการ',
       lbl_name: 'ชื่อ–นามสกุล',
@@ -154,6 +196,11 @@
   const applyLang = () => {
     const t = UI[currentLang] || UI.ja;
     document.documentElement.lang = currentLang;
+
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+      const v = t[el.getAttribute('data-i18n-ph')];
+      if (v) el.setAttribute('placeholder', v);
+    });
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

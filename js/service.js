@@ -12,11 +12,11 @@
       },
       en: {
         title: 'Business Consulting',
-        desc: 'Market research, feasibility studies, Thailand market entry strategy, and specialist partner coordination.',
+        desc: 'Market research, feasibility studies, entry strategy and specialist coordination.',
       },
       th: {
         title: 'ที่ปรึกษาธุรกิจ',
-        desc: 'วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์การเข้าสู่ตลาดไทย และประสานงานผู้เชี่ยวชาญเฉพาะทาง',
+        desc: 'วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์การเข้าสู่ตลาด และประสานงานผู้เชี่ยวชาญ',
       },
     },
     {
@@ -29,11 +29,11 @@
       },
       en: {
         title: 'Business Development',
-        desc: 'Local partner discovery, bilingual outreach, B2B meeting setup, and sustained market expansion.',
+        desc: 'Partner discovery, outreach, B2B meetings and continued market development.',
       },
       th: {
         title: 'พัฒนาธุรกิจและขยายช่องทางขาย',
-        desc: 'ค้นหาพันธมิตรในพื้นที่ ติดต่อประสานงาน นัดหมายเจรจาธุรกิจ B2B และขยายตลาดอย่างต่อเนื่อง',
+        desc: 'ค้นหาพันธมิตร ติดต่อประสานงาน นัดหมายเจรจาธุรกิจ B2B และพัฒนาตลาดอย่างต่อเนื่อง',
       },
     },
     {
@@ -42,15 +42,15 @@
       image: '../assets/images/home-v2/def64.jpg',
       ja: {
         title: 'デザイン・マーケティング',
-        desc: 'ブランド戦略、Webサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。',
+        desc: 'ブランド戦略、ウェブサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。',
       },
       en: {
         title: 'Design & Marketing',
-        desc: 'Brand strategy, multilingual websites, localization, lead generation, and integrated communications.',
+        desc: 'Brand strategy, websites, localization, lead generation and communications.',
       },
       th: {
         title: 'ดีไซน์และการตลาด',
-        desc: 'วางกลยุทธ์แบรนด์ พัฒนาเว็บไซต์หลายภาษา โลคัลไลเซชัน สร้างลีด และออกแบบการสื่อสารครบวงจร',
+        desc: 'วางกลยุทธ์แบรนด์ เว็บไซต์ การปรับเนื้อหาให้เข้ากับท้องถิ่น การสร้างลีด และการสื่อสาร',
       },
     },
     {
@@ -63,11 +63,11 @@
       },
       en: {
         title: 'Technology & AI',
-        desc: 'Digital transformation (DX), AI-powered workflows, business automation, and custom system engineering.',
+        desc: 'Digital transformation, AI-enabled workflows, automation and systems.',
       },
       th: {
         title: 'เทคโนโลยีและ AI',
-        desc: 'ขับเคลื่อน DX เวิร์กโฟลว์ AI ระบบอัตโนมัติ และการพัฒนาซอฟต์แวร์สำหรับองค์กร',
+        desc: 'การเปลี่ยนผ่านดิจิทัล เวิร์กโฟลว์ที่ใช้ AI ระบบอัตโนมัติ และระบบเทคโนโลยี',
       },
     },
     {
@@ -80,11 +80,11 @@
       },
       en: {
         title: 'Events & Exhibitions',
-        desc: 'Japan Pavilions, conferences, business missions, event production, and B2B matchmaking operations.',
+        desc: 'Pavilions, conferences, business missions, event production and matching.',
       },
       th: {
         title: 'นิทรรศการและอีเวนต์',
-        desc: 'ดูแลพาวิลเลียน งานประชุม คณะดูงานธุรกิจ การผลิตอีเวนต์ และการจับคู่ธุรกิจ B2B ครบวงจร',
+        desc: 'พาวิลเลียน งานประชุม คณะดูงานธุรกิจ การผลิตอีเวนต์ และการจับคู่ธุรกิจ',
       },
     },
     {
@@ -97,11 +97,11 @@
       },
       en: {
         title: 'Research & Partnerships',
-        desc: 'Industry research, academic collaboration with universities & institutes, and innovation ecosystem building.',
+        desc: 'Industry research, academic collaboration and innovation ecosystems.',
       },
       th: {
         title: 'งานวิจัยและความร่วมมือพันธมิตร',
-        desc: 'วิจัยอุตสาหกรรม ความร่วมมือกับมหาวิทยาลัยและสถาบันวิจัย รวมถึงการสร้างระบบนิเวศนวัตกรรม',
+        desc: 'วิจัยอุตสาหกรรม ความร่วมมือทางวิชาการ และระบบนิเวศนวัตกรรม',
       },
     },
   ];
@@ -154,7 +154,7 @@
       nav_works: 'ผลงาน',
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_company: 'ข้อมูลบริษัท',

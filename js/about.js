@@ -76,7 +76,7 @@
         ['代表取締役', '信藤 博之（Hiroyuki Nobuto）'],
         ['CTO', 'ナワラット・プラムクサン（Nawarat Pramuksan）'],
         ['資本金', '2,000,000 THB'],
-        ['主な事業内容', 'Webサイト企画制作・開発／展示会ブース設計・施工・PR／日系企業のタイ市場進出支援／カタログデザイン／データ分析・デジタルマーケティング／AI・システム開発／日タイビジネスツアー企画運営'],
+        ['主な事業内容', 'ウェブサイト企画制作・開発／展示会ブース設計・施工・PR／日系企業のタイ市場進出支援／カタログデザイン／データ分析・デジタルマーケティング／AI・システム開発／日タイビジネスツアー企画運営'],
         ['主要取引先', '朝日放送テレビ、大広、大広WEDO、デロイト トーマツ ベンチャーサポート、FOURDIGIT (Thailand)、福岡市、Green Carbon、博報堂プロダクツ、JETRO、JINS、カヤック、長瀬産業、Sansan Global、ベクトル、WACUL 他'],
         ['電話', '+66 (0) 2-063-8145（タイ） / +81 (0) 50-1792-1117（日本） ※平日 09:00–18:00（タイ時間）'],
         ['連絡先', 'contact@alt-design.tech'],
@@ -191,7 +191,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
@@ -340,7 +340,7 @@
             openLabel: 'マップで開く',
             officeTitle: 'バンコク本社',
             postal: 'Bangkok 10400, Thailand',
-            address: '8 Soi Pen Lea Peaun, Din Daeng, Din Daeng, Bangkok 10400, Thailand',
+            address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
           en: {
             cardTitle: 'ALT DESIGN OFFICE Co., Ltd.',
@@ -348,7 +348,7 @@
             openLabel: 'Open in Maps',
             officeTitle: 'Bangkok Head Office',
             postal: 'Bangkok 10400, Thailand',
-            address: '8 Soi Pen Lea Peaun, Din Daeng, Din Daeng, Bangkok 10400, Thailand',
+            address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
           th: {
             cardTitle: 'ALT DESIGN OFFICE Co., Ltd.',
@@ -356,13 +356,13 @@
             openLabel: 'เปิดใน Google Maps',
             officeTitle: 'สำนักงานใหญ่กรุงเทพฯ',
             postal: 'กรุงเทพมหานคร 10400',
-            address: '8 Soi Pen Lea Peaun, Din Daeng, Din Daeng, Bangkok 10400, Thailand',
+            address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
         },
         rows: {
           ja: [
             ['会社名', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">タイ本社（バンコク）</p>'],
-            ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
+            ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['設立', '2018年12月17日（タイ法人化：2021年1月22日）'],
             ['代表取締役', '信藤 博之（Hiroyuki Nobuto）'],
             ['CTO', 'Nawarat Pramuksan'],
@@ -373,7 +373,7 @@
           ],
           en: [
             ['Company Name', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">Thailand Head Office (Bangkok)</p>'],
-            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
+            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['Founded', 'December 17, 2018 (Incorporated in TH: January 22, 2021)'],
             ['CEO', 'Hiroyuki Nobuto'],
             ['CTO', 'Nawarat Pramuksan'],
@@ -384,7 +384,7 @@
           ],
           th: [
             ['ชื่อบริษัท', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</p>'],
-            ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
+            ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['ก่อตั้ง', '17 ธันวาคม 2018 (จดทะเบียนนิติบุคคลในไทย: 22 มกราคม 2021)'],
             ['CEO', 'Hiroyuki Nobuto (信藤 博之)'],
             ['CTO', 'Nawarat Pramuksan'],
@@ -430,7 +430,7 @@
         rows: {
           ja: [
             ['会社名', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">日本関連法人（東京オフィス）</p>'],
-            ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div></div>'],
+            ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['創業', '2018年12月17日'],
             ['代表取締役', '信藤 博之（Hiroyuki Nobuto, Ph.D.）'],
             ['役割・事業内容', '日タイ間のクライアント窓口、市場参入アドバイザリー、越境プロジェクト統括および産官学連携支援'],
@@ -439,7 +439,7 @@
           ],
           en: [
             ['Company Name', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">Japan Affiliate (Tokyo Office)</p>'],
-            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div></div>'],
+            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['Founded', 'December 17, 2018'],
             ['Representative', 'Hiroyuki Nobuto, Ph.D. / CEO'],
             ['Role &amp; Scope', 'Japan–Thailand client liaison, strategic market-entry advisory, cross-border project coordination, and university–industry partnerships'],
@@ -448,7 +448,7 @@
           ],
           th: [
             ['ชื่อบริษัท', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">บริษัทในเครือประเทศญี่ปุ่น (โตเกียว)</p>'],
-            ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階 (Shibuya-ku, Tokyo)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Dindaeng, Dindaeng, Bangkok, 10400 Thailand.</p></div></div>'],
+            ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階 (Shibuya-ku, Tokyo)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['ก่อตั้ง', '17 ธันวาคม 2018'],
             ['ผู้บริหาร', 'Hiroyuki Nobuto, Ph.D. / CEO'],
             ['บทบาทและขอบเขตงาน', 'ประสานงานลูกค้าไทย–ญี่ปุ่น ให้คำปรึกษากลยุทธ์เข้าสู่ตลาด บริหารโครงการข้ามพรมแดน และเชื่อมโยงภาครัฐ–มหาวิทยาลัย'],

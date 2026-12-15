@@ -13,8 +13,8 @@
   --ink-soft: #6b6a64;
   --border: #d6d4cc;
   --yellow: #f5d52b;
-  --font-en: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
-  --font-jp: 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+  --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  --font-jp: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
   --header-h: 76px;
 }
 
@@ -879,7 +879,7 @@ button {
 }
 
 .contact-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -1623,3 +1623,37 @@ body {
 @media (max-width: 768px) {
   .sd-related-all-btn { margin-left: auto !important; margin-right: 0 !important; align-self: flex-end; }
 }
+
+/* case study: show the whole image, no cropping */
+.sd-case-media { height: auto !important; max-height: none !important; align-self: start; }
+.sd-case-media img { display: block; width: 100%; height: auto; object-fit: contain; }
+
+/* Related works: card layout same as Works page (PC) */
+.sd-work-meta { display: contents; }
+.sd-work-foot { display: none; }
+@media (min-width: 721px) {
+  .sd-works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; }
+  .sd-work-card { flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: #fff !important; border: 1px solid rgba(17,17,17,0.07) !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 4px 18px rgba(17,17,17,0.04) !important; }
+  .sd-work-card:hover { transform: translateY(-5px) !important; border-color: rgba(17,17,17,0.2) !important; box-shadow: 0 16px 36px rgba(17,17,17,0.09) !important; }
+  .sd-work-card .sd-work-thumb { width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; flex: none; border-radius: 0 !important; background: #fff; }
+  .sd-work-card .sd-work-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .sd-work-card .sd-work-body { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 12px !important; padding: 18px 20px 20px !important; flex: 1; }
+  .sd-work-card .sd-work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; order: 1; }
+  .sd-work-card .sd-work-meta .sd-work-cat { order: 0; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--yellow, #ffef61); color: #111; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; }
+  .sd-work-card .sd-work-meta .sd-work-client { order: 0; flex: 0 0 100%; margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sd-work-card .sd-work-title { order: 2; width: auto; margin: 0; font-size: 0.92rem !important; font-weight: 700; line-height: 1.62; flex: 1; }
+  .sd-work-card .sd-work-foot { order: 3; display: flex; justify-content: flex-end; padding-top: 4px; }
+  .sd-work-arrow { width: 30px; height: 30px; border-radius: 50%; background: #111; color: #fff; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transition: background .22s ease, color .22s ease, transform .22s ease; }
+  .sd-work-card:hover .sd-work-arrow { background: var(--yellow, #ffef61); color: #111; transform: translateX(3px); }
+}
+
+/* case study (PC): image box matches the text column height, whole image shown on a soft blurred backdrop */
+@media (min-width: 961px) {
+  .sd-case-grid { align-items: stretch !important; }
+  .sd-case-media { position: relative; height: auto !important; align-self: stretch !important; min-height: 320px; background: #e8e7e2; }
+  .sd-case-media::before { content: ''; position: absolute; inset: -24px; background: var(--case-bg) center / cover no-repeat; filter: blur(22px) saturate(1.05); opacity: 0.55; }
+  .sd-case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+}
+
+/* mid-page consultation band: no divider lines */
+html body .sd-mid-cta { border-top: 0 !important; border-bottom: 0 !important; }

@@ -86,7 +86,7 @@
   // 3. Detailed Case Interviews Database (JP / EN / TH)
   const stories = {
     jetro: {
-      img: '../assets/images/voice/voice-01.png',
+      img: '../assets/images/voice/sansan-clean.webp',
       meta: ['2026 Series · 3 Events', '11 Pitching Companies', 'Glowfish Sathorn', 'jetro-dx.com'],
       ja: {
         cat: 'タイ進出支援',
@@ -114,7 +114,7 @@
       },
     },
     pavilion: {
-      img: '../assets/images/voice/voice-02.png',
+      img: '../assets/images/voice/hamanetsu-clean.webp',
       meta: ['Techsauce Global Summit 2025', '13 Japanese Startups', 'Tokyo · Fukuoka · JETRO', 'Sushi Pitch'],
       ja: {
         cat: '展示会・イベント',
@@ -142,7 +142,7 @@
       },
     },
     tech: {
-      img: '../assets/images/voice/voice-03.png',
+      img: '../assets/images/voice/vector-clean.webp',
       meta: ['Sansan Global', 'Zeroboard Thailand', 'Studist / Teachme Biz', 'B2B Localization'],
       ja: {
         cat: 'Web・デジタル',
@@ -299,19 +299,9 @@
   document.getElementById('closeStoryBtn')?.addEventListener('click', closeStory);
   storyModal?.addEventListener('click', (e) => { if (e.target === storyModal) closeStory(); });
 
-  // 5. Contact Modal
-  const contactModal = document.getElementById('contactModal');
-  const form = document.getElementById('contactForm');
-  const successBox = document.getElementById('formSuccess');
-  const openContact = () => { contactModal.classList.add('open'); contactModal.setAttribute('aria-hidden', 'false'); };
-  const closeContact = () => { contactModal.classList.remove('open'); contactModal.setAttribute('aria-hidden', 'true'); };
-
+  // 5. Contact: header buttons and the story CTA go to the contact page
   document.querySelectorAll('.js-open-contact').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'contact.html'; }));
-  document.querySelector('.js-story-to-contact')?.addEventListener('click', () => { closeStory(); openContact(); });
-  document.getElementById('closeContactModal')?.addEventListener('click', closeContact);
-  document.getElementById('resetContactModal')?.addEventListener('click', () => { form.reset(); form.hidden = false; successBox.hidden = true; closeContact(); });
-  contactModal?.addEventListener('click', (e) => { if (e.target === contactModal) closeContact(); });
-  form?.addEventListener('submit', (e) => { e.preventDefault(); form.hidden = true; successBox.hidden = false; });
+  document.querySelector('.js-story-to-contact')?.addEventListener('click', () => { window.location.href = 'contact.html'; });
 
   // 6. Trilingual i18n (synced with localStorage 'alt_lang')
   const i18n = {
@@ -370,8 +360,8 @@
     th: {
       nav_tagline: 'โตเกียว × กรุงเทพฯ · พันธมิตรธุรกิจไทย–ญี่ปุ่น', nav_about: 'เกี่ยวกับเรา',
       nav_message: 'สารจากผู้บริหาร', nav_service: 'บริการ',
-      nav_process: 'ขั้นตอนการทำงาน', nav_market: 'กระบวนการ', nav_works: 'ผลงาน', nav_voice: 'เสียงลูกค้า', nav_company: 'ข้อมูลบริษัท', nav_members: 'ทีมผู้บริหาร', nav_contact: 'ติดต่อเรา',
-      vp_sub: 'เสียงจากลูกค้า',
+      nav_process: 'ขั้นตอนการทำงาน', nav_market: 'กระบวนการ', nav_works: 'ผลงาน', nav_voice: 'ความคิดเห็นจากลูกค้า', nav_company: 'ข้อมูลบริษัท', nav_members: 'ทีมผู้บริหาร', nav_contact: 'ติดต่อเรา',
+      vp_sub: 'ความคิดเห็นจากลูกค้า',
       vp_lead: 'ตั้งแต่โครงการภาครัฐ งาน Japan Pavilion ไปจนถึงการขยายตลาด B2B ขององค์กรเทคโนโลยีญี่ปุ่นในไทย ดูรายละเอียดและเรื่องราวความสำเร็จของพันธมิตรที่ร่วมงานกับ ALT',
       vp_back: 'กลับไปยังส่วน VOICE หน้าแรก',
       stat_1: 'ประสบการณ์โปรเจกต์สะสมในกลุ่มบริษัท', stat_2: 'ประสบการณ์ปฏิบัติงานในไทย (ปี)', stat_3: 'เคสเสียงตอบรับจากพันธมิตร',
@@ -414,6 +404,12 @@
       const firstSpan = el.querySelector('span:first-child');
       if (firstSpan && el.classList.contains('btn')) firstSpan.textContent = dict[k];
       else el.textContent = dict[k];
+    });
+    document.querySelectorAll('.vp-card[data-story]').forEach((card) => {
+      const v = (window.VOICE_DATA || {})[card.dataset.story];
+      const org = card.querySelector('.vp-card-org');
+      const c = v && (v[lang] || v.en || v.ja);
+      if (org && c && c.company) org.textContent = c.company;
     });
     const tEl = document.querySelector('.vp-title');
     if (tEl && dict.vp_title_html) tEl.innerHTML = dict.vp_title_html;

@@ -1,53 +1,13 @@
 (() => {
   'use strict';
 
-  // Unified News Detail (shown for every News item clicked)
-  const UNIFIED_NEWS = {
-    badge: 'NEWS',
-    date: '2026.06.04',
-    website: 'https://syncforum.asia/',
-    ja: {
-      title: '代表・信藤がJTBFに寄稿｜イベントづくりから見える日タイ協力の現在地',
-      paragraphs: [
-        '日タイ・ビジネスフォーラム（JTBF）は、日タイ両国の経済・文化交流を深めることを目的に設立された組織で、2002年以降、両国間のビジネスや友好関係の発展に取り組んでいます。日系企業のタイ進出や、タイ企業の日本市場開拓を支援するプラットフォームとして、さまざまな活動を展開しています。',
-        'このたび、代表の信藤が、JTBF広報委員会のリレーエッセイ第43回に寄稿しました。',
-        '今回のエッセイでは、2026年6月26日にバンコク・サイアムパラゴンで開催される「SYNC Design & Innovation in SITE 2026」の企画・運営に携わる立場から、イベントづくりを通じて見えてきた日タイ協力の現在地について述べています。',
-        'SYNCは、タイ国家イノベーション庁（NIA）が主催する「SITE 2026」の2日目プログラムとして開催される、デザインとイノベーションをテーマにした国際イベントです。日本とタイを中心に、デザイナー、ビジネスパーソン、行政関係者、スタートアップ関係者などが集まり、知見の共有や新たな協力関係の創出を目指します。',
-        'エッセイでは、日タイ協力の形が「日本の技術やノウハウをタイへ届ける」一方向の関係から、互いの強みを持ち寄り、新しい取り組みを共に生み出す関係へと変化していることに触れています。また、イベント準備の現場を通じて、人と人との信頼関係が日タイ協力を支える大きな力であることについても述べています。',
-        '詳しい内容は、JTBF公式サイトのリレーエッセイをご覧ください。',
-      ],
-      event: 'SYNC Design & Innovation in SITE 2026',
-      dateText: '2026年6月26日',
-      venue: 'Siam Paragon Hall, Bangkok',
-    },
-    en: {
-      title: 'CEO Hiroyuki Nobuto Contributes to JTBF | The Current State of Japan–Thailand Collaboration Through Event Creation',
-      paragraphs: [
-        'The Japan–Thailand Business Forum (JTBF) was established to deepen economic and cultural exchange between Japan and Thailand, working since 2002 to advance bilateral business and friendship.',
-        'Our CEO, Hiroyuki Nobuto, recently contributed to the 43rd installment of the JTBF Public Relations Committee’s relay essay series.',
-        'In the essay, writing from the perspective of planning and operating “SYNC Design & Innovation in SITE 2026” at Siam Paragon in Bangkok on June 26, 2026, he reflects on how Japan–Thailand collaboration is evolving.',
-        'SYNC is an international event themed around design and innovation, held as Day 2 of “SITE 2026” hosted by Thailand’s National Innovation Agency (NIA), bringing together designers, business leaders, public officials, and startups from Japan and Thailand.',
-        'The essay highlights how bilateral collaboration is shifting from a one-way flow of Japanese technology into Thailand toward co-creation where both sides contribute their strengths—supported by human trust built on the ground.',
-        'For the full essay, please visit the official JTBF website.',
-      ],
-      event: 'SYNC Design & Innovation in SITE 2026',
-      dateText: 'June 26, 2026',
-      venue: 'Siam Paragon Hall, Bangkok',
-    },
-    th: {
-      title: 'ซีอีโอฮิโรยูกิ โนบุโตะ ร่วมเขียนบทความให้ JTBF | มุมมองความร่วมมือไทย–ญี่ปุ่นผ่านการจัดอีเวนต์',
-      paragraphs: [
-        'Japan–Thailand Business Forum (JTBF) ก่อตั้งขึ้นเพื่อส่งเสริมการแลกเปลี่ยนทางเศรษฐกิจและวัฒนธรรมระหว่างไทยและญี่ปุ่น โดยดำเนินกิจกรรมสนับสนุนธุรกิจและความสัมพันธ์อันดีมาตั้งแต่ปี 2002',
-        'ล่าสุด คุณฮิโรยูกิ โนบุโตะ ซีอีโอของเรา ได้ร่วมเขียนบทความในคอลัมน์ Relay Essay ครั้งที่ 43 ของคณะกรรมการประชาสัมพันธ์ JTBF',
-        'ในบทความนี้ ได้ถ่ายทอดมุมมองจากบทบาทผู้วางแผนและดำเนินงาน “SYNC Design & Innovation in SITE 2026” ที่จะจัดขึ้น ณ สยามพารากอน กรุงเทพฯ ในวันที่ 26 มิถุนายน 2026',
-        'SYNC เป็นงานระดับนานาชาติด้านดีไซน์และนวัตกรรมซึ่งจัดเป็นโปรแกรมวันที่สองของงาน “SITE 2026” โดยสำนักงานนวัตกรรมแห่งชาติ (NIA) เพื่อรวมนักออกแบบ นักธุรกิจ ภาครัฐ และสตาร์ทอัพจากไทยและญี่ปุ่นมาแลกเปลี่ยนองค์ความรู้และสร้างความร่วมมือใหม่ๆ',
-        'บทความชี้ให้เห็นว่าความร่วมมือไทย–ญี่ปุ่นกำลังเปลี่ยนจากการถ่ายทอดเทคโนโลยีจากญี่ปุ่นสู่ไทยแบบทางเดียว ไปสู่การร่วมสร้างสรรค์ (Co-creation) ที่ต่างฝ่ายต่างนำจุดแข็งมาผสานกันบนพื้นฐานของความไว้วางใจ',
-        'สามารถอ่านบทความฉบับเต็มได้ที่เว็บไซต์อย่างเป็นทางการของ JTBF',
-      ],
-      event: 'SYNC Design & Innovation in SITE 2026',
-      dateText: '26 มิถุนายน 2026',
-      venue: 'Siam Paragon Hall, Bangkok',
-    },
+  // ?id= picks the article from js/news-data.js
+  const ALL = window.ALT_NEWS || [];
+  const wanted = new URLSearchParams(location.search).get('id');
+  const NEWS = ALL.find((n) => n.id === wanted) || ALL[0];
+
+  const EVENT_INFO = {
+    '20260604': { date: { ja: '2026年6月26日', en: 'June 26, 2026', th: '26 มิถุนายน 2026' } },
   };
 
   const UI_STRINGS = {
@@ -97,7 +57,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
@@ -118,7 +78,7 @@
 
   const renderNews = () => {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ja;
-    const t = UNIFIED_NEWS[currentLang] || UNIFIED_NEWS.ja;
+    const t = NEWS[currentLang] || NEWS.ja;
 
     document.documentElement.lang = currentLang;
     document.title = `${t.title} | NEWS | ALT Design Office`;
@@ -136,30 +96,29 @@
     const bcEl = document.getElementById('ndBreadcrumbTitle');
     if (bcEl) bcEl.textContent = t.title;
     const catEl = document.getElementById('ndCategory');
-    if (catEl) catEl.textContent = UNIFIED_NEWS.badge;
+    if (catEl) catEl.textContent = (({ NEWS: { ja: 'ニュース', en: 'NEWS', th: 'ข่าวสาร' }, SEMINAR: { ja: 'セミナー', en: 'SEMINAR', th: 'สัมมนา' }, MEDIA: { ja: 'メディア', en: 'MEDIA', th: 'สื่อ' } })[NEWS.category] || {})[currentLang] || NEWS.category;
     const dateEl = document.getElementById('ndDate');
     if (dateEl) {
-      dateEl.textContent = UNIFIED_NEWS.date;
-      dateEl.setAttribute('datetime', UNIFIED_NEWS.date.replace(/\./g, '-'));
+      dateEl.textContent = NEWS.date;
+      dateEl.setAttribute('datetime', NEWS.date.replace(/\./g, '-'));
     }
     const titleEl = document.getElementById('ndTitle');
     if (titleEl) titleEl.textContent = t.title;
+    // full-width opening brackets carry a blank half-em on the left: pull the title back so it lines up
+    if (titleEl) titleEl.style.marginLeft = /^[【「『（〈《［]/.test(t.title) ? '-0.5em' : '';
 
     const pWrap = document.getElementById('ndParagraphs');
-    if (pWrap) {
-      pWrap.innerHTML = t.paragraphs.map((p) => `<p>${p}</p>`).join('');
-    }
+    if (pWrap) pWrap.innerHTML = t.body;
+    // this article only: body lines up with the title on the left
+    const layout = document.querySelector('.art-layout');
+    if (layout) layout.classList.add('is-left');
 
-    const evEl = document.getElementById('ndInfoEvent');
-    if (evEl) evEl.textContent = t.event;
-    const dEl = document.getElementById('ndInfoDate');
-    if (dEl) dEl.textContent = t.dateText;
-    const vEl = document.getElementById('ndInfoVenue');
-    if (vEl) vEl.textContent = t.venue;
-    const wEl = document.getElementById('ndInfoWebsite');
-    if (wEl) {
-      wEl.innerHTML = `<a href="${UNIFIED_NEWS.website}" target="_blank" rel="noopener noreferrer">${UNIFIED_NEWS.website}</a>`;
-    }
+    // EVENT INFO box: only for articles listed in EVENT_INFO
+    const info = EVENT_INFO[NEWS.id];
+    const side = document.getElementById('ndSidebar');
+    if (side) side.hidden = !info;
+    if (layout) layout.classList.toggle('is-single', !info);
+    if (info) document.getElementById('ndInfoDate').textContent = info.date[currentLang];
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
