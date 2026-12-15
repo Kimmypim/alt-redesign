@@ -392,7 +392,7 @@
       finishIntroImmediately();
     } else {
       const heroPreload = new Image();
-      heroPreload.src = 'assets/images/home-v2/59c89.jpg';
+      heroPreload.src = '../assets/images/home-v2/59c89.jpg';
       const readyPromise = heroPreload.decode
         ? heroPreload.decode().catch(() => { })
         : new Promise((resolve) => {
@@ -785,8 +785,8 @@
       const imgSrc = imgEl
         ? imgEl.getAttribute('src')
         : office === 'tokyo'
-          ? 'assets/images/home-v2/7ab65.jpg'
-          : 'assets/images/home-v2/15ac5.jpg';
+          ? '../assets/images/home-v2/7ab65.jpg'
+          : '../assets/images/home-v2/15ac5.jpg';
 
       const veil = document.createElement('div');
       veil.className = office === 'tokyo' ? 'circle-page-transition from-right' : 'circle-page-transition';

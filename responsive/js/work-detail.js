@@ -4,8 +4,8 @@
   // Unified Work Detail Content (Figma 1707:19290) — shown for every Work item clicked
   const UNIFIED_WORK = {
     category: 'EVENT',
-    mainImage: '../assets/images/work-detail/hero.png',
-    galleryImage: '../assets/images/work-detail/gallery.png',
+    mainImage: '../../assets/images/work-detail/hero.png',
+    galleryImage: '../../assets/images/work-detail/gallery.png',
     website: 'https://www.jetro-dx.com',
     ja: {
       title: '「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）',
@@ -33,21 +33,21 @@
   const RELATED_CARDS = [
     {
       href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-1.png',
+      image: '../../assets/images/work-detail/rel-1.png',
       tags: ['Event'],
       client: 'JETRO Bangkok Office',
       title: 'Achieving a simple and functional space with a backdrop at events that harmonizes with the environment.',
     },
     {
       href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-2.png',
+      image: '../../assets/images/work-detail/rel-2.png',
       tags: ['Event', 'Startup Support'],
       client: 'JETRO Bangkok Office',
       title: 'Business Pitching Event “Sushi Pitch” by JETRO Bangkok',
     },
     {
       href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-3.png',
+      image: '../../assets/images/work-detail/rel-3.png',
       tags: ['Event'],
       client: 'Caltex Thailand',
       title: 'Produced a public event as an immersive experience that attracted visitors, supporting everything from spatial design to event operations.',

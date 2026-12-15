@@ -91,7 +91,7 @@
   // 3. Work Detail Data & Modal
   const works = {
     sansan: {
-      img: '../assets/images/home-v2/332eb.jpg',
+      img: '../../assets/images/home-v2/332eb.jpg',
       tags: ['Website'],
       meta: ['Client: Sansan Global', '2026', 'LP Design & Development'],
       title: {
@@ -106,7 +106,7 @@
       },
     },
     recruit: {
-      img: '../assets/images/home-v2/3e747.jpg',
+      img: '../../assets/images/home-v2/3e747.jpg',
       tags: ['Website'],
       meta: ['HAMANETSU Co., Ltd.', 'UI/UX & Brand Storytelling', 'JP / EN'],
       title: {
@@ -121,7 +121,7 @@
       },
     },
     backdrop: {
-      img: '../assets/images/home-v2/f9f4f.jpg',
+      img: '../../assets/images/home-v2/f9f4f.jpg',
       tags: ['Event'],
       meta: ['JETRO Bangkok', 'Spatial & Backdrop Design', 'Conference Production'],
       title: {
@@ -136,7 +136,7 @@
       },
     },
     sync: {
-      img: '../assets/images/works-stage.jpg',
+      img: '../../assets/images/works-stage.jpg',
       tags: ['Event', 'Startup Support'],
       meta: ['26 June 2026', 'Bangkok · SITE 2026', 'NIKKEI BP · FOURDIGIT · NIA'],
       title: {
@@ -151,7 +151,7 @@
       },
     },
     techsauce: {
-      img: '../assets/images/about-japan-pavilion.jpg',
+      img: '../../assets/images/about-japan-pavilion.jpg',
       tags: ['Exhibition', 'Startup Support'],
       meta: ['13 Startups', 'Tokyo · Fukuoka · JETRO', 'Sushi Pitch'],
       title: {
@@ -166,7 +166,7 @@
       },
     },
     jetro_dx: {
-      img: '../assets/images/about-expo.jpg',
+      img: '../../assets/images/about-expo.jpg',
       tags: ['Event', 'Interpretation'],
       meta: ['JETRO Bangkok', '03 Events (2026)', '11 Pitching Companies', 'Glowfish Sathorn'],
       title: {
@@ -181,7 +181,7 @@
       },
     },
     asew: {
-      img: '../assets/images/service-group.jpg',
+      img: '../../assets/images/about-expo.jpg',
       tags: ['Exhibition', 'Sustainability'],
       meta: ['JETRO Bangkok', '09 Exhibitors', 'Decarbonization Pavilion'],
       title: {
@@ -196,7 +196,7 @@
       },
     },
     tour: {
-      img: '../assets/images/tokyo-skyline.jpg',
+      img: '../../assets/images/tokyo-skyline.jpg',
       tags: ['Business Tour', 'Sustainability'],
       meta: ['JETRO Bangkok', 'TAT License No. 11/14322', 'Japan Corporate Visits'],
       title: {
@@ -211,7 +211,7 @@
       },
     },
     interp: {
-      img: '../assets/images/service-networking.jpg',
+      img: '../../assets/images/service-networking.jpg',
       tags: ['Interpretation', 'Business Tour'],
       meta: ['JP / TH / EN', 'Executive B2B', 'On-site Coordination'],
       title: {

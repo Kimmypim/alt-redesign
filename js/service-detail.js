@@ -32,7 +32,7 @@
   };
 
   const DEFAULT_CASE = {
-    image: '../assets/images/service-case.jpg',
+    image: '../assets/images/service-detail/case-study.jpg',
     ja: {
       title: '国内トップシェアの市場調査ツールのタイ市場参入支援',
       overview: '日本国内でトップシェアを持つ市場調査ツールの、タイ市場参入を支援しました。市場調査だけで終わらせず、現地向けの訴求整理、営業資料・Webのローカライズ、展示会出展、行政機関や経営者層との接点づくりまで一体で設計し、商談機会につながる土台をつくりました。',
@@ -401,7 +401,7 @@
     },
     techsauce: {
       id: 'techsauce',
-      img: '../assets/images/service-rel-3.png',
+      img: '../assets/images/service-detail/rel-3.png',
       cat: 'EXHIBITION',
       client: '東京都・福岡市・JETRO',
       title: {
@@ -412,7 +412,7 @@
     },
     asew: {
       id: 'asew',
-      img: '../assets/images/service-rel-1.png',
+      img: '../assets/images/service-detail/rel-1.png',
       cat: 'SUSTAINABILITY',
       client: 'JETRO Bangkok',
       title: {
@@ -423,7 +423,7 @@
     },
     sansan: {
       id: 'sansan',
-      img: '../assets/images/service-rel-2.png',
+      img: '../assets/images/service-detail/rel-2.png',
       cat: 'WEBSITE',
       client: 'Sansan Global',
       title: {

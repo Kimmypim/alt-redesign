@@ -5,7 +5,7 @@
   const UNIFIED_ARTICLE = {
     slug: 'thai-performing-arts-design',
     date: '2025.11.12',
-    mainImage: '../assets/images/blog-thai-dance.jpg',
+    mainImage: '../../assets/images/blog-thai-dance.jpg',
     ja: {
       category: 'コラム',
       title: 'タイの民俗芸能に触れて、デザインの現場を考える',
@@ -224,7 +224,7 @@
   const RELATED_BLOGS = [
     {
       href: 'blog.html',
-      image: '../assets/images/blog-rel-1.jpg',
+      image: '../../assets/images/blog/blog-02.jpg',
       date: '2026.07.10',
       tag: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
       title: {
@@ -235,7 +235,7 @@
     },
     {
       href: 'blog.html',
-      image: '../assets/images/blog-rel-2.jpg',
+      image: '../../assets/images/blog/blog-03.jpg',
       date: '2026.03.14',
       tag: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
       title: {
@@ -246,7 +246,7 @@
     },
     {
       href: 'blog.html',
-      image: '../assets/images/blog-rel-3.jpg',
+      image: '../../assets/images/blog/blog-04.jpg',
       date: '2025.09.18',
       tag: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
       title: {

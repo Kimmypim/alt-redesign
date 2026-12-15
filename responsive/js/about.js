@@ -3,22 +3,22 @@
 
   const CORE_MEMBERS = [
     {
-      photo: '../assets/images/members/nobuto.jpg',
+      photo: '../../assets/images/members/nobuto.jpg',
       name: { ja: '信藤 博之', en: 'Hiroyuki Nobuto', th: 'Hiroyuki Nobuto' },
       role: { ja: '代表取締役 / UXリサーチャー', en: 'CEO / UX Researcher', th: 'CEO / UX Researcher' },
     },
     {
-      photo: '../assets/images/members/navarat.jpg',
+      photo: '../../assets/images/members/navarat.jpg',
       name: { ja: 'ナワラット', en: 'Navarat Pramuksan', th: 'นวรัตน์ ประมุขสรรค์' },
       role: { ja: 'CTO / データアナリスト', en: 'CTO / Data Analyst', th: 'CTO / Data Analyst' },
     },
     {
-      photo: '../assets/images/members/sophawara.jpg',
+      photo: '../../assets/images/members/sophawara.jpg',
       name: { ja: 'ソパワラ', en: 'Sophawara', th: 'โสภาวรา' },
       role: { ja: 'プロジェクトマネージャー', en: 'Project Manager', th: 'Project Manager' },
     },
     {
-      photo: '../assets/images/members/mind.jpg',
+      photo: '../../assets/images/members/mind.jpg',
       name: { ja: 'マインド', en: 'Mind', th: 'มายด์' },
       role: { ja: 'ブランディングプランナー', en: 'Branding Planner / Strategist', th: 'Branding Planner / Strategist' },
     },
@@ -328,7 +328,7 @@
     const av2OffImg = document.getElementById('av2OffImg');
     const OFFICES_V2 = {
       bangkok: {
-        img: '../assets/images/home-v2/15ac5.jpg',
+        img: '../../assets/images/home-v2/15ac5.jpg',
         cap: 'Bangkok Head Office — Din Daeng, Thailand',
         map: {
           embed: 'https://maps.google.com/maps?q=ALT+DESIGN+OFFICE+8+Soi+Pen+Lea+Peaun+Din+Daeng+Bangkok+10400+Thailand&t=&z=15&ie=UTF8&iwloc=&output=embed',
@@ -396,7 +396,7 @@
         },
       },
       tokyo: {
-        img: '../assets/images/home-v2/7ab65.jpg',
+        img: '../../assets/images/home-v2/7ab65.jpg',
         cap: 'Tokyo Office — Japan Affiliate',
         map: {
           embed: 'https://maps.google.com/maps?q=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%82%AA%E3%83%AB%E3%83%88%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B9+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%86%86%E5%B1%B1%E7%94%BA5-5+Navi%E6%B8%8B%E8%B0%B7V&t=&z=15&ie=UTF8&iwloc=&output=embed',

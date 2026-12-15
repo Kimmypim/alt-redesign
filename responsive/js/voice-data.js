@@ -1,7 +1,7 @@
 /* client voices from alt-design.tech/voice (ja, en); th is our translation */
 window.VOICE_DATA = {
  "sansan": {
-  "image": "../assets/images/voice/sansan.png",
+  "image": "../../assets/images/voice/sansan.png",
   "ja": {
    "paragraphs": [
     "弊社はタイとシンガポールに海外営業拠点があるため、タイ拠点でローカル事情に詳しく、多言語対応の制作実績が豊富なAlt designさんにWebサイトを手がけていただき大変助かりました。細かなリクエストに対しても、丁寧かつ迅速に対応してくださいましたし、こちらの意図を理解し、頻繁に有益な改善提案をしていただけたことも大変有り難かったです。"
@@ -34,7 +34,7 @@ window.VOICE_DATA = {
   }
  },
  "hamanetsu": {
-  "image": "../assets/images/voice/hamanetsu.png",
+  "image": "../../assets/images/voice/hamanetsu.png",
   "ja": {
    "paragraphs": [
     "担当者が前職にて取引があり、質が良いと伺っておりました。実際、オルトデザインオフィスさんとのコミュニケーションは大変円滑で、非常に満足しています。デザイナーの方が大学の先生であったり、熟練の方が多いので、コンサルティングまでしっかり行っていただける点も有難いです。",
@@ -71,7 +71,7 @@ window.VOICE_DATA = {
   }
  },
  "vector": {
-  "image": "../assets/images/voice/vector.png",
+  "image": "../../assets/images/voice/vector.png",
   "ja": {
    "paragraphs": [
     "コスト感やクライアント企業さまからの要望に、うまく対応できる制作会社を探していたなかで、デザイン性とコミュニケーションの取りやすさから選ばせていただきました。そして、オルトデザインオフィスさんにはESGサイト制作や大手企業さまのレポート作成など、いくつかの案件をお願いさせていただきました。",
@@ -106,7 +106,7 @@ window.VOICE_DATA = {
   }
  },
  "belix": {
-  "image": "../assets/images/voice/belix.png",
+  "image": "../../assets/images/voice/belix.png",
   "ja": {
    "paragraphs": [
     "このたびは、ウェブサイト制作からブランディングの強化、動画制作やコンテンツマーケティングまで幅広くご支援いただきました。特に、クリニックの強みや打ち出すべきポイントを、患者視点に立った丁寧な対話を通じて整理していただき、それがSNSマーケティングにも活かされ、大変ありがたく感じております。",
@@ -143,7 +143,7 @@ window.VOICE_DATA = {
   }
  },
  "fukutomi": {
-  "image": "../assets/images/voice/fukutomi.png",
+  "image": "../../assets/images/voice/fukutomi.png",
   "ja": {
    "paragraphs": [
     "このたびは「道の駅 湖畔の里 福富」のホームページ制作に多大なるご尽力を賜り、心より御礼申し上げます。公開後はお問い合わせや全国メディアからの取材が増加し、またデザインにおいても地域の雰囲気を的確に表現していただいたことで、利用者の皆様から「見やすい」「探しやすい」といった嬉しいお声を多数頂戴しております。",
@@ -180,7 +180,7 @@ window.VOICE_DATA = {
   }
  },
  "bquality": {
-  "image": "../assets/images/voice/bquality.png",
+  "image": "../../assets/images/voice/bquality.png",
   "ja": {
    "paragraphs": [
     "初稿から複数案をいただき、イメージを具体化しながら議論することができました。そのため、やり取りの回数が少なくても事業のポイントを的確にデザインに反映していただき、イメージ通りのアウトプットになりました。また当社があやふやな点もプロの視点から具体的にご提案いただきました。",
@@ -215,7 +215,7 @@ window.VOICE_DATA = {
   }
  },
  "sakivoice": {
-  "image": "../assets/images/voice/sakivoice.png",
+  "image": "../../assets/images/voice/sakivoice.png",
   "ja": {
    "paragraphs": [
     "イメージを伝えることでデザインの提案がしっかりと返ってきたので、丁寧に希望通りのサイトを制作していただいていることが実感できました。見やすく信頼感が高いものを制作したく、オルトデザインオフィス様に併走していただくことで要望が叶いました。",
@@ -250,7 +250,7 @@ window.VOICE_DATA = {
   }
  },
  "itomikan": {
-  "image": "../assets/images/voice/itomikan.png",
+  "image": "../../assets/images/voice/itomikan.png",
   "ja": {
    "paragraphs": [
     "知人からの紹介だったため安心感があり、きめ細やかに対応していただける印象から、仕事をお願いすることにしました。実際の進行では複数のデザイン案を提案いただき、比較しながら進められたのがとてもよかったです。修正対応も迅速で、最終的には思い描いていた通りのデザインに仕上がりました。",
@@ -288,7 +288,7 @@ window.VOICE_DATA = {
   }
  },
  "tmcl": {
-  "image": "../assets/images/voice/tmcl.png",
+  "image": "../../assets/images/voice/tmcl.png",
   "ja": {
    "paragraphs": [
     "今回のサイト制作では、まず当社の課題を丁寧にヒアリングしていただきました。その上で商品リストをカテゴリごとに再構成してくださり、これまで複雑でわかりにくかった情報が驚くほど整理されました。結果として、お客様が目的の商品をすぐに見つけられるようになり、サイト全体が格段に使いやすくなったと実感しています。",
@@ -327,7 +327,7 @@ window.VOICE_DATA = {
   }
  },
  "daiko": {
-  "image": "../assets/images/voice/daiko.jpg",
+  "image": "../../assets/images/voice/daiko.jpg",
   "ja": {
    "paragraphs": [
     "社内スタッフよりご紹介いただき、疑心暗鬼のなか依頼してみたところ、オルトデザインオフィス様への発注にはメリットしかありませんでした。事前にしっかりと要件確認を行っていただいたおかげで制作進行がしやすかったです。また、こちらが見落としていたことにも気付いてくださるなど、先回りで作業を行っていただきました。",
@@ -362,7 +362,7 @@ window.VOICE_DATA = {
   }
  },
  "emc": {
-  "image": "../assets/images/voice/emc.jpg",
+  "image": "../../assets/images/voice/emc.jpg",
   "ja": {
    "paragraphs": [
     "いままで制作会社に依頼していた大型サイトの挙動チェックでは「チェックしました」程度の報告しかなく、成果を感じることがありませんでした。オルトデザインオフィス様の場合、目視とプログラムチェックに加え、具体的で丁寧なレポートをいただけることから、作業の引き継ぎに安心感があります。",
@@ -397,7 +397,7 @@ window.VOICE_DATA = {
   }
  },
  "nt": {
-  "image": "../assets/images/voice/nt.jpg",
+  "image": "../../assets/images/voice/nt.jpg",
   "ja": {
    "paragraphs": [
     "丁寧な作業とレスの早さがあり、距離を感じさせない対応が良いと感じています。コーディング技術も高く、過去に取引していたオフショアの感覚ではないです。相談に対しての迅速な回答にも助かっており、エンドクライアントからの評判も良く、短納期案件でも安心して任せられると感じています。",

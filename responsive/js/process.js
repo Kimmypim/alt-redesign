@@ -4,7 +4,7 @@
   const STEPS = [
     {
       num: 'STEP 01',
-      image: '../assets/images/process/step-01.png',
+      image: '../../assets/images/process/step-01.png',
       title: {
         ja: 'お問い合わせ・ご相談（無料）',
         en: 'Inquiry & Consultation (Free)',
@@ -18,7 +18,7 @@
     },
     {
       num: 'STEP 02',
-      image: '../assets/images/process/step-02.png',
+      image: '../../assets/images/process/step-02.png',
       title: {
         ja: 'ご提案・お見積り',
         en: 'Proposal & Estimate',
@@ -35,12 +35,12 @@
         th: 'แผนผังความคิด (Mind Map)',
       },
       figures: [
-        { src: '../assets/images/process/mindmap.png', kind: 'is-mindmap', alt: 'Mind map planning example' },
+        { src: '../../assets/images/process/mindmap.png', kind: 'is-mindmap', alt: 'Mind map planning example' },
       ],
     },
     {
       num: 'STEP 03',
-      image: '../assets/images/process/step-03.png',
+      image: '../../assets/images/process/step-03.png',
       title: {
         ja: 'ご契約',
         en: 'Contract',
@@ -63,7 +63,7 @@
     },
     {
       num: 'STEP 04',
-      image: '../assets/images/process/step-04.png',
+      image: '../../assets/images/process/step-04.png',
       title: {
         ja: 'データ分析による構成案作成・SEOライティング',
         en: 'Data-Driven Architecture & SEO Writing',
@@ -89,13 +89,13 @@
         th: 'ตัวอย่างข้อเสนอโครงสร้าง',
       },
       figures: [
-        { src: '../assets/images/process/proposal-1.png', kind: 'is-proposal', alt: 'Structure proposal example' },
-        { src: '../assets/images/process/proposal-2.png', kind: 'is-proposal', alt: 'Layout proposal example' },
+        { src: '../../assets/images/process/proposal-1.png', kind: 'is-proposal', alt: 'Structure proposal example' },
+        { src: '../../assets/images/process/proposal-2.png', kind: 'is-proposal', alt: 'Layout proposal example' },
       ],
     },
     {
       num: 'STEP 05',
-      image: '../assets/images/process/step-05.png',
+      image: '../../assets/images/process/step-05.png',
       title: {
         ja: 'デザイン',
         en: 'Design',
@@ -109,7 +109,7 @@
     },
     {
       num: 'STEP 06',
-      image: '../assets/images/process/step-06.png',
+      image: '../../assets/images/process/step-06.png',
       title: {
         ja: 'コーディング・開発',
         en: 'Coding & Development',
@@ -132,7 +132,7 @@
     },
     {
       num: 'STEP 07',
-      image: '../assets/images/process/step-07.png',
+      image: '../../assets/images/process/step-07.png',
       title: {
         ja: '複数の第三者によるテスト検証',
         en: 'Multi-Tester Quality Assurance',
@@ -146,7 +146,7 @@
     },
     {
       num: 'STEP 08',
-      image: '../assets/images/process/step-08.png',
+      image: '../../assets/images/process/step-08.png',
       title: {
         ja: '納品・公開',
         en: 'Delivery & Launch',
@@ -160,7 +160,7 @@
     },
     {
       num: 'STEP 09',
-      image: '../assets/images/process/step-09.png',
+      image: '../../assets/images/process/step-09.png',
       title: {
         ja: '保守・運用（効果検証・PDCA）',
         en: 'Maintenance & Operations (Analytics & PDCA)',

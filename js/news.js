@@ -307,7 +307,7 @@
       id: 'pavilion',
       category: 'event',
       company: 'JAPAN PAVILION',
-      image: '../assets/images/voice-2.jpg',
+      image: '../assets/images/service-stage.jpg',
       href: 'voice-detail.html?id=pavilion',
       ja: {
         title: '「パビリオン設計・施工からSushi Pitch・商談創出まで一気通貫」',
@@ -329,7 +329,7 @@
       id: 'tech',
       category: 'web',
       company: 'TECH & B2B',
-      image: '../assets/images/voice-3.jpg',
+      image: '../assets/images/service-seminar.jpg',
       href: 'voice-detail.html?id=tech',
       ja: {
         title: '「タイ市場に根ざしたローカライズと継続的なB2B開拓を実現」',
@@ -666,7 +666,7 @@
       '../assets/images/about-expo.jpg',
       '../assets/images/works-stage.jpg',
       '../assets/images/about-japan-pavilion.jpg',
-      '../assets/images/service-group.jpg',
+      '../assets/images/about-expo.jpg',
       '../assets/images/tokyo-skyline.jpg',
       '../assets/images/blog-1.jpg',
     ];

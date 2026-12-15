@@ -32,7 +32,7 @@
   };
 
   const DEFAULT_CASE = {
-    image: '../assets/images/service-case.jpg',
+    image: '../../assets/images/service-detail/case-study.jpg',
     ja: {
       title: '国内トップシェアの市場調査ツールのタイ市場参入支援',
       overview: '日本国内でトップシェアを持つ市場調査ツールの、タイ市場参入を支援しました。市場調査だけで終わらせず、現地向けの訴求整理、営業資料・Webのローカライズ、展示会出展、行政機関や経営者層との接点づくりまで一体で設計し、商談機会につながる土台をつくりました。',
@@ -151,7 +151,7 @@
       id: 'consulting',
       num: '01',
       enLabel: 'THAILAND MARKET ENTRY',
-      image: '../assets/images/home-v2/153a0.jpg',
+      image: '../../assets/images/home-v2/153a0.jpg',
       relatedWorks: ['asew', 'sansan', 'techsauce'],
       ja: {
         title: 'タイ市場参入・事業開発',
@@ -189,7 +189,7 @@
       id: 'bd',
       num: '02',
       enLabel: 'BUSINESS DEVELOPMENT',
-      image: '../assets/images/home-v2/32a19.jpg',
+      image: '../../assets/images/home-v2/32a19.jpg',
       relatedWorks: ['jetro_dx', 'tour', 'interp'],
       ja: {
         title: '事業開発・販路開拓',
@@ -227,7 +227,7 @@
       id: 'design',
       num: '03',
       enLabel: 'DESIGN & MARKETING',
-      image: '../assets/images/home-v2/def64.jpg',
+      image: '../../assets/images/home-v2/def64.jpg',
       relatedWorks: ['sansan', 'recruit', 'backdrop'],
       ja: {
         title: 'デザイン・マーケティング',
@@ -265,7 +265,7 @@
       id: 'tech',
       num: '04',
       enLabel: 'TECHNOLOGY & AI',
-      image: '../assets/images/home-v2/a7694.jpg',
+      image: '../../assets/images/home-v2/a7694.jpg',
       relatedWorks: ['jetro_dx', 'sansan', 'recruit'],
       ja: {
         title: 'テクノロジー・AI活用',
@@ -303,7 +303,7 @@
       id: 'events',
       num: '05',
       enLabel: 'EVENTS & EXHIBITIONS',
-      image: '../assets/images/home-v2/f0934.jpg',
+      image: '../../assets/images/home-v2/f0934.jpg',
       relatedWorks: ['techsauce', 'asew', 'sync'],
       ja: {
         title: '展示会・イベント企画運営',
@@ -341,7 +341,7 @@
       id: 'research',
       num: '06',
       enLabel: 'RESEARCH & PARTNERSHIPS',
-      image: '../assets/images/home-v2/c0985.jpg',
+      image: '../../assets/images/home-v2/c0985.jpg',
       relatedWorks: ['sync', 'asew', 'tour'],
       ja: {
         title: 'リサーチ・産官学連携',
@@ -379,7 +379,7 @@
   const WORKS_BRIEF = {
     sync: {
       id: 'sync',
-      img: '../assets/images/works-stage.jpg',
+      img: '../../assets/images/works-stage.jpg',
       cat: 'CO-CREATION',
       client: 'NIKKEI BP / FOURDIGIT / NIA',
       title: {
@@ -390,7 +390,7 @@
     },
     jetro_dx: {
       id: 'jetro_dx',
-      img: '../assets/images/about-expo.jpg',
+      img: '../../assets/images/about-expo.jpg',
       cat: 'EVENT · DX & AI',
       client: 'JETRO Bangkok Office',
       title: {
@@ -401,7 +401,7 @@
     },
     techsauce: {
       id: 'techsauce',
-      img: '../assets/images/service-rel-3.png',
+      img: '../../assets/images/service-detail/rel-3.png',
       cat: 'EXHIBITION',
       client: '東京都・福岡市・JETRO',
       title: {
@@ -412,7 +412,7 @@
     },
     asew: {
       id: 'asew',
-      img: '../assets/images/service-rel-1.png',
+      img: '../../assets/images/service-detail/rel-1.png',
       cat: 'SUSTAINABILITY',
       client: 'JETRO Bangkok',
       title: {
@@ -423,7 +423,7 @@
     },
     sansan: {
       id: 'sansan',
-      img: '../assets/images/service-rel-2.png',
+      img: '../../assets/images/service-detail/rel-2.png',
       cat: 'WEBSITE',
       client: 'Sansan Global',
       title: {
@@ -434,7 +434,7 @@
     },
     recruit: {
       id: 'recruit',
-      img: '../assets/images/hero-office.jpg',
+      img: '../../assets/images/hero-office.jpg',
       cat: 'WEBSITE',
       client: 'Enterprise Client (JP / TH)',
       title: {
@@ -445,7 +445,7 @@
     },
     backdrop: {
       id: 'backdrop',
-      img: '../assets/images/service-stage.jpg',
+      img: '../../assets/images/service-stage.jpg',
       cat: 'EVENT',
       client: 'Corporate Conference (Bangkok)',
       title: {
@@ -456,7 +456,7 @@
     },
     tour: {
       id: 'tour',
-      img: '../assets/images/tokyo-skyline.jpg',
+      img: '../../assets/images/tokyo-skyline.jpg',
       cat: 'BUSINESS TOUR',
       client: 'JETRO Bangkok Office',
       title: {
@@ -467,7 +467,7 @@
     },
     interp: {
       id: 'interp',
-      img: '../assets/images/service-networking.jpg',
+      img: '../../assets/images/service-networking.jpg',
       cat: 'INTERPRETATION',
       client: 'JP / TH Executive Programs',
       title: {

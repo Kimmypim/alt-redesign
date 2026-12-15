@@ -1708,6 +1708,13 @@ body[data-company-tab="company"] .av2-comp-minimal {
   max-width: 960px;
 }
 
+@media (max-width: 720px) {
+  .av2-section-tags {
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+}
+
 @media (max-width: 640px) {
   .av2-company-hero {
     padding: 108px 0 28px;
@@ -1715,10 +1722,6 @@ body[data-company-tab="company"] .av2-comp-minimal {
 
   .av2-phil-policy {
     padding: 16px 0 64px;
-  }
-
-  .av2-section-tags {
-    margin-bottom: 28px;
   }
 
   .av2-pp-motto {

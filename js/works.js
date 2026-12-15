@@ -181,7 +181,7 @@
       },
     },
     asew: {
-      img: '../assets/images/service-group.jpg',
+      img: '../assets/images/about-expo.jpg',
       tags: ['Exhibition', 'Sustainability'],
       meta: ['JETRO Bangkok', '09 Exhibitors', 'Decarbonization Pavilion'],
       title: {

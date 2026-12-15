@@ -20,12 +20,19 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
+const SHARED_ASSETS = path.resolve(ROOT, '..', 'assets');
+
 const server = http.createServer((req, res) => {
   const [urlPath, query] = (req.url || '/').split('?');
   const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const filePath = path.resolve(ROOT, relPath);
+  let filePath = path.resolve(ROOT, relPath);
 
-  if (!filePath.startsWith(ROOT)) {
+  // Share root ../assets/ folder when running responsive/server.js standalone
+  if (relPath === 'assets' || relPath.startsWith('assets/')) {
+    filePath = path.resolve(ROOT, '..', relPath);
+  }
+
+  if (!filePath.startsWith(ROOT) && !filePath.startsWith(SHARED_ASSETS)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;

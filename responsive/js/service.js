@@ -5,7 +5,7 @@
     {
       id: 'consulting',
       kicker: '01 · BUSINESS CONSULTING',
-      image: '../assets/images/home-v2/153a0.jpg',
+      image: '../../assets/images/home-v2/153a0.jpg',
       ja: {
         title: 'ビジネスコンサルティング',
         desc: '市場調査、フィージビリティスタディ、市場参入戦略の策定、および専門家との連携調整を支援します。',
@@ -22,7 +22,7 @@
     {
       id: 'bd',
       kicker: '02 · BUSINESS DEVELOPMENT',
-      image: '../assets/images/home-v2/32a19.jpg',
+      image: '../../assets/images/home-v2/32a19.jpg',
       ja: {
         title: '事業開発・販路開拓',
         desc: '現地パートナー探索、アウトリーチ、B2B商談アレンジから継続的な市場開拓まで伴走します。',
@@ -39,7 +39,7 @@
     {
       id: 'design',
       kicker: '03 · DESIGN & MARKETING',
-      image: '../assets/images/home-v2/def64.jpg',
+      image: '../../assets/images/home-v2/def64.jpg',
       ja: {
         title: 'デザイン・マーケティング',
         desc: 'ブランド戦略、Webサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。',
@@ -56,7 +56,7 @@
     {
       id: 'tech',
       kicker: '04 · TECHNOLOGY & AI',
-      image: '../assets/images/home-v2/a7694.jpg',
+      image: '../../assets/images/home-v2/a7694.jpg',
       ja: {
         title: 'テクノロジー・AI活用',
         desc: 'デジタルトランスフォーメーション（DX）、AI活用ワークフロー、業務自動化、システム構築を推進します。',
@@ -73,7 +73,7 @@
     {
       id: 'events',
       kicker: '05 · EVENTS & EXHIBITIONS',
-      image: '../assets/images/home-v2/f0934.jpg',
+      image: '../../assets/images/home-v2/f0934.jpg',
       ja: {
         title: '展示会・イベント企画運営',
         desc: 'パビリオン、カンファレンス、ビジネスミッション、イベント制作およびビジネスマッチングを統括します。',
@@ -90,7 +90,7 @@
     {
       id: 'research',
       kicker: '06 · RESEARCH & PARTNERSHIPS',
-      image: '../assets/images/home-v2/c0985.jpg',
+      image: '../../assets/images/home-v2/c0985.jpg',
       ja: {
         title: 'リサーチ・産官学連携',
         desc: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',

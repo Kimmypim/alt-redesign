@@ -86,7 +86,7 @@
   // 3. Detailed Case Interviews Database (JP / EN / TH)
   const stories = {
     jetro: {
-      img: '../assets/images/voice/voice-01.png',
+      img: '../../assets/images/voice/sansan.png',
       meta: ['2026 Series · 3 Events', '11 Pitching Companies', 'Glowfish Sathorn', 'jetro-dx.com'],
       ja: {
         cat: 'タイ進出支援',
@@ -114,7 +114,7 @@
       },
     },
     pavilion: {
-      img: '../assets/images/voice/voice-02.png',
+      img: '../../assets/images/voice/hamanetsu.png',
       meta: ['Techsauce Global Summit 2025', '13 Japanese Startups', 'Tokyo · Fukuoka · JETRO', 'Sushi Pitch'],
       ja: {
         cat: '展示会・イベント',
@@ -142,7 +142,7 @@
       },
     },
     tech: {
-      img: '../assets/images/voice/voice-03.png',
+      img: '../../assets/images/voice/vector.png',
       meta: ['Sansan Global', 'Zeroboard Thailand', 'Studist / Teachme Biz', 'B2B Localization'],
       ja: {
         cat: 'Web・デジタル',
@@ -170,7 +170,7 @@
       },
     },
     asew: {
-      img: '../assets/images/service-group.jpg',
+      img: '../../assets/images/about-expo.jpg',
       meta: ['ASEW 2025 · 9 Exhibitors', 'JETRO Bangkok', 'Japan Business Tour', 'TAT License 11/14322'],
       ja: {
         cat: '展示会・イベント',
@@ -198,7 +198,7 @@
       },
     },
     sync: {
-      img: '../assets/images/works-stage.jpg',
+      img: '../../assets/images/works-stage.jpg',
       meta: ['26 June 2026 · Bangkok', 'Host: NIKKEI BP', 'Co-host: FOURDIGIT · NIA', 'SITE 2026'],
       ja: {
         cat: '共創プラットフォーム',
@@ -226,7 +226,7 @@
       },
     },
     enterprise: {
-      img: '../assets/images/service-networking.jpg',
+      img: '../../assets/images/service-networking.jpg',
       meta: ['SMBC Bangkok / SBCS', 'Caltex Thailand', 'Strategic Advisory', '20+ Years Experience'],
       ja: {
         cat: 'タイ進出支援',
