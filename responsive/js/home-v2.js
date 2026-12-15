@@ -775,6 +775,8 @@
   document.querySelectorAll('.js-office-jump').forEach((card) => {
     card.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      /* phones: open the page directly, without the circle transition */
+      if (window.matchMedia('(max-width: 768px)').matches) return;
       e.preventDefault();
       if (officeTransitionLocked) return;
       officeTransitionLocked = true;
@@ -1501,4 +1503,177 @@
   });
 
   applyLanguage(currentLang);
+})();
+
+/* phones: scale the desktop-width process grid to the screen (see home-v2.css) */
+(() => {
+  const grid = document.querySelector('#market-entry .hv2-v1-steps-grid');
+  if (!grid || !grid.parentElement) return;
+  const fit = () => {
+    const box = grid.parentElement;
+    const cs = getComputedStyle(box);
+    const width = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (width > 0) grid.style.setProperty('--pz', String(width / 440));
+  };
+  fit();
+  window.addEventListener('resize', fit);
+})();
+
+
+/* phones: draw the three partner cards as one SVG picture (diagonal steps) */
+(() => {
+  const stairs = document.querySelector('#partners-advisor .hv2-pa-staircase');
+  if (!stairs) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 360, CW = 184, CH = 236, GAP = 22, XS = [4, 76, 148];
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'pa-svg');
+  svg.setAttribute('role', 'img');
+  stairs.after(svg);
+
+  const add = (parent, tag, attrs, text) => {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (text !== undefined) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  };
+  const read = (card, sel) => (card.querySelector(sel)?.textContent || '').trim();
+
+  const draw = () => {
+    const cards = Array.from(stairs.querySelectorAll('.hv2-pa-card'));
+    const H = cards.length * CH + (cards.length - 1) * GAP;
+    svg.textContent = '';
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const defs = add(svg, 'defs', {});
+    const grad = add(defs, 'linearGradient', { id: 'pa-shade', x1: 0, y1: 0, x2: 0, y2: 1 });
+    add(grad, 'stop', { offset: '0.45', 'stop-color': '#18150a', 'stop-opacity': '0' });
+    add(grad, 'stop', { offset: '1', 'stop-color': '#262008', 'stop-opacity': '0.9' });
+
+    const labels = [];
+    cards.forEach((card, i) => {
+      const x = XS[i % XS.length];
+      const y = i * (CH + GAP);
+      const name = read(card, '.hv2-pa-name');
+      const role = read(card, '.hv2-pa-role');
+      const side = read(card, '.hv2-pa-vertical');
+      const clip = add(defs, 'clipPath', { id: `pa-clip-${i}` });
+      add(clip, 'rect', { x, y, width: CW, height: CH, rx: 14 });
+
+      const g = add(svg, 'g', { 'clip-path': `url(#pa-clip-${i})` });
+      add(g, 'image', { href: card.querySelector('img').getAttribute('src'), x, y, width: CW, height: CH, preserveAspectRatio: 'xMidYMin slice' });
+      add(g, 'rect', { x, y, width: CW, height: CH, fill: 'url(#pa-shade)' });
+      /* role splits at the divider, long names at the last space; stacked from the bottom */
+      const cut = name.lastIndexOf(' ');
+      const nameLines = name.length > 15 && cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name];
+      const roleLines = role.split(/\s*[｜|]\s*/);
+      let base = y + CH - 10;
+      nameLines.slice().reverse().forEach((line) => {
+        labels.push(add(g, 'text', { x: x + 12, y: base, fill: '#ffffff', 'font-size': 14, 'font-weight': 800 }, line));
+        base -= 17;
+      });
+      roleLines.slice().reverse().forEach((line) => {
+        labels.push(add(g, 'text', { x: x + 12, y: base, fill: '#ffffff', 'font-size': 10.5, 'font-weight': 500 }, line));
+        base -= 14;
+      });
+
+      const vertical = add(svg, 'text', { x: x + CW + 13, y: y + 4, fill: '#3a3935', 'font-size': 11, 'letter-spacing': '0.1em' }, side);
+      vertical.style.writingMode = 'vertical-rl';
+      vertical.style.textOrientation = (document.documentElement.lang || 'ja') === 'ja' ? 'upright' : 'mixed';
+    });
+    svg.setAttribute('aria-label', cards.map((c) => `${read(c, '.hv2-pa-name')} — ${read(c, '.hv2-pa-role')}`).join(', '));
+
+    /* squeeze any caption that is wider than its card */
+    requestAnimationFrame(() => labels.forEach((t) => {
+      if (t.getComputedTextLength() > CW - 22) {
+        t.setAttribute('textLength', CW - 22);
+        t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+    }));
+  };
+
+  draw();
+  new MutationObserver(draw).observe(stairs, { subtree: true, childList: true, characterData: true });
+  window.addEventListener('resize', draw);
+})();
+
+/* phones: endless service carousel with dots */
+(() => {
+  const track = document.querySelector('#service .hv2-service-grid');
+  if (!track) return;
+  const cards = Array.from(track.querySelectorAll('.hv2-service-card'));
+  const n = cards.length;
+  if (n < 3) return;
+
+  /* two copies on each side, so the last service peeks in before the first */
+  const copy = (card) => {
+    const c = card.cloneNode(true);
+    c.classList.remove('hv2-reveal');
+    c.classList.add('srv-clone');
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('tabindex', '-1');
+    return c;
+  };
+  const head = cards.slice(-2).map(copy);
+  const tail = cards.slice(0, 2).map(copy);
+  head.forEach((c) => track.insertBefore(c, cards[0]));
+  tail.forEach((c) => track.appendChild(c));
+  const all = [...head, ...cards, ...tail];
+
+  const dots = document.createElement('div');
+  dots.className = 'srv-dots';
+  track.after(dots);
+
+  const phone = () => window.matchMedia('(max-width: 768px)').matches;
+  const offset = (card) => {
+    const c = card.getBoundingClientRect();
+    const t = track.getBoundingClientRect();
+    return c.left + c.width / 2 - (t.left + t.width / 2);
+  };
+  const nearest = () => {
+    const d = all.map((card) => Math.abs(offset(card)));
+    return d.indexOf(Math.min(...d));
+  };
+  const real = (i) => (i - head.length + n) % n;
+  let current = 0;
+
+  const buttons = cards.map((card, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Service ${i + 1}`);
+    b.addEventListener('click', () => track.scrollBy({ left: offset(card), behavior: 'smooth' }));
+    dots.appendChild(b);
+    return b;
+  });
+  const mark = () => {
+    current = real(nearest());
+    buttons.forEach((b, i) => b.classList.toggle('is-active', i === current));
+  };
+  const jump = (card) => { track.scrollLeft += offset(card); };
+
+  /* once the swipe settles on a copy, move silently to the original */
+  let timer;
+  let touching = false;
+  const settle = () => {
+    if (touching || !phone()) return;
+    const i = nearest();
+    if (all[i].classList.contains('srv-clone')) jump(cards[real(i)]);
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(settle, 140); };
+  track.addEventListener('scroll', () => { requestAnimationFrame(mark); later(); }, { passive: true });
+  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach((type) =>
+    track.addEventListener(type, () => { touching = false; later(); }, { passive: true }));
+
+  /* start on service 01; re-centre only when the width changes */
+  let width = 0;
+  const place = () => {
+    if (!phone() || window.innerWidth === width) return;
+    width = window.innerWidth;
+    jump(cards[current]);
+    mark();
+  };
+  window.addEventListener('resize', place);
+  window.addEventListener('load', () => { width = 0; place(); });
+  place();
 })();

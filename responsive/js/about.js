@@ -49,7 +49,7 @@
       tag_philosophy: 'Our Philosophy',
       tag_company: 'Company Information',
       tag_access: 'Access',
-      mottoHtml: '世界中の誰もが平等に情報にアクセスできる<br />社会の構築',
+      mottoHtml: '<span class="nb">世界中の</span><wbr /><span class="nb">誰もが</span><wbr /><span class="nb">平等に</span><wbr /><span class="nb">情報に</span><wbr /><span class="nb">アクセスできる</span><br /><span class="nb">社会の構築</span>',
       policy_sub: '— 経営方針',
       policies: [
         {
@@ -128,7 +128,7 @@
       tag_philosophy: 'Our Philosophy',
       tag_company: 'Company Information',
       tag_access: 'Access',
-      mottoHtml: 'Toward a society where no one is left behind<br />from information.',
+      mottoHtml: 'Toward a society where no one is left behind <br />from information.',
       policy_sub: '— Management Policy',
       policies: [
         {
@@ -207,7 +207,7 @@
       tag_philosophy: 'Our Philosophy',
       tag_company: 'Company Information',
       tag_access: 'Access',
-      mottoHtml: 'มุ่งสู่สังคมที่ทุกคนเข้าถึงข้อมูลได้อย่างเท่าเทียม<br />และไม่ทิ้งใครไว้ข้างหลัง',
+      mottoHtml: '<span class="nb">มุ่งสู่สังคม</span><wbr /><span class="nb">ที่ทุกคน</span><wbr /><span class="nb">เข้าถึงข้อมูลได้</span><wbr /><span class="nb">อย่างเท่าเทียม</span><wbr /><br /><span class="nb">และไม่ทิ้งใคร</span><wbr /><span class="nb">ไว้ข้างหลัง</span>',
       policy_sub: '— นโยบายการบริหาร',
       policies: [
         {
@@ -328,7 +328,7 @@
     const av2OffImg = document.getElementById('av2OffImg');
     const OFFICES_V2 = {
       bangkok: {
-        img: '../../assets/images/home-v2/15ac5.jpg',
+        img: '../../assets/images/home-v2/15ac5-clean.jpg',
         cap: 'Bangkok Head Office — Din Daeng, Thailand',
         map: {
           embed: 'https://maps.google.com/maps?q=ALT+DESIGN+OFFICE+8+Soi+Pen+Lea+Peaun+Din+Daeng+Bangkok+10400+Thailand&t=&z=15&ie=UTF8&iwloc=&output=embed',

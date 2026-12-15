@@ -1808,3 +1808,25 @@ body[data-company-tab="company"] .av2-comp-minimal {
     transition: none !important;
   }
 }
+
+/* phones/tablets: Tokyo uses the same stacked layout as Bangkok */
+@media (max-width: 1024px) {
+  .av2-comp-minimal.is-tokyo .av2-comp-grid { grid-template-columns: minmax(0, 1fr); }
+  .av2-comp-minimal.is-tokyo .av2-comp-media { order: 0; }
+  .av2-comp-minimal.is-tokyo .av2-comp-body { order: 0; padding: 0 32px; }
+}
+@media (max-width: 600px) {
+  .av2-comp-minimal.is-tokyo .av2-comp-body { padding: 0; }
+}
+
+/* motto breaks only between phrases */
+.av2-pp-motto .nb { white-space: nowrap; }
+
+/* phones: wrap by itself in every language instead of at the desktop line break */
+@media (max-width: 768px) {
+  .av2-pp-motto br { display: none; }
+  .av2-pp-motto { text-wrap: balance; font-size: 1.4rem; word-break: keep-all; overflow-wrap: break-word; }
+}
+@media (max-width: 768px) {
+  html[lang="th"] .av2-pp-motto { font-size: 1.3rem; line-height: 1.6; letter-spacing: 0; }
+}

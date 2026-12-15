@@ -71,7 +71,7 @@
   const siteHeader = document.getElementById('siteHeader');
   if (siteHeader && siteHeader.classList.contains('hv2-header')) {
     const hasDarkHero = Boolean(
-      document.querySelector('.hero, .hv2-hero, .ct-v2-band')
+      document.querySelector('.hero, .hv2-hero, .ct-v2-band, .ct-new-hero')
     );
     if (!hasDarkHero) {
       siteHeader.classList.add('is-light-top');

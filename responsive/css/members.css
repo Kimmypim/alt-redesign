@@ -1700,3 +1700,9 @@ body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-tag {
     transition: none !important;
   }
 }
+
+/* phones: portrait-shaped member photos */
+@media (max-width: 768px) {
+  html body .mb-card .mb-photo-box { aspect-ratio: 3 / 4 !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
+  html body .mb-card.is-expanded .mb-card-visual { width: 72%; height: auto; margin-left: auto; margin-right: auto; align-self: center; }
+}

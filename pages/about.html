@@ -11,13 +11,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/about.css" />
+  <link rel="stylesheet" href="../css/about.css?v=101" />
   <link rel="stylesheet" href="../css/nav-dropdown.css" />
   <script>
     try {
       var o = sessionStorage.getItem('alt_circle_reveal');
       if (o) {
-        var img = o === 'tokyo' ? "../assets/images/home-v2/7ab65.jpg" : "../assets/images/home-v2/15ac5.jpg";
+        var img = o === 'tokyo' ? "../assets/images/home-v2/7ab65.jpg" : "../assets/images/home-v2/15ac5-clean.jpg";
         document.documentElement.style.setProperty('--arrive-img', "url('" + img + "')");
         document.documentElement.style.setProperty('--arrive-origin', o === 'tokyo' ? '100% 50%' : '0% 50%');
         document.documentElement.classList.add('is-circle-arriving');
@@ -26,7 +26,7 @@
   </script>
   <link rel="stylesheet" href="../css/hv2-navbar.css" />
   <link rel="stylesheet" href="../css/contact-footer.css" />
-  <link rel="stylesheet" href="../css/mobile-type.css?v=55" />
+  <link rel="stylesheet" href="../css/mobile-type.css?v=108" />
 </head>
 
 <body data-company-ver="v2">
@@ -161,7 +161,7 @@
 
       <div class="av2-comp-grid">
         <div class="av2-comp-media">
-          <img src="../assets/images/home-v2/15ac5.jpg" id="av2OffImg" alt="ALT Design Office — Bangkok &amp; Tokyo" />
+          <img src="../assets/images/home-v2/15ac5-clean.jpg" id="av2OffImg" alt="ALT Design Office — Bangkok &amp; Tokyo" />
         </div>
 
         <div class="av2-comp-body">
@@ -359,7 +359,7 @@
     </div>
   </div>
 
-  <script src="../js/about.js"></script>
+  <script src="../js/about.js?v=101"></script>
   <script src="../js/nav-dropdown.js" defer></script>
   <script src="../js/cat-i18n.js" defer></script>
 </body>
