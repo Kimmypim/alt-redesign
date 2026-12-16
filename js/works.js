@@ -495,10 +495,12 @@
     window.AltCMS.fetchWorks().then((remoteWorks) => {
       const grid = document.getElementById('wkGrid');
       if (!grid || !remoteWorks || !remoteWorks.length) return;
+      grid.innerHTML = '';
+      cards.length = 0;
       const frag = document.createDocumentFragment();
       remoteWorks.forEach((w) => {
         const a = document.createElement('a');
-        a.href = 'work-detail.html';
+        a.href = 'work-detail.html?cms=' + encodeURIComponent(w.id);
         a.className = 'wk-card is-anim-in';
         a.dataset.cats = w.cat || 'website';
         const titleText = w.title[currentLang] || w.title.ja || '';
@@ -510,12 +512,12 @@
               <span class="wk-client">${w.client}</span>
             </div>
             <h2>${titleText}</h2>
-            <span class="wk-arrow" aria-hidden="true">→</span>
+            <div class="wk-card-foot"><span class="wk-card-arrow" aria-hidden="true">→</span></div>
           </div>`;
-        cards.unshift(a);
+        cards.push(a);
         frag.appendChild(a);
       });
-      grid.prepend(frag);
+      grid.appendChild(frag);
       renderGridPage();
     });
   }
