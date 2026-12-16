@@ -63,7 +63,15 @@ export async function onRequestPost({ request, env }) {
   const publishedDate = String(data?.published_date || '').trim();
   const imageUrl = String(data?.image_url || '').trim();
   const imageSizeKb = Number.isFinite(Number(data?.image_size_kb)) ? Math.max(0, Math.round(Number(data.image_size_kb))) : 0;
-  const sortOrder = Number.isFinite(Number(data?.sort_order)) ? Number(data.sort_order) : 10;
+  let sortOrder = Number.isFinite(Number(data?.sort_order)) ? Number(data.sort_order) : 10;
+  if (type === 'member' && data?.sort_order === undefined) {
+    try {
+      const maxRow = await env.DB.prepare("SELECT COALESCE(MAX(sort_order), 0) AS max_order FROM cms_items WHERE type = 'member'").first();
+      sortOrder = Number(maxRow?.max_order || 0) + 1;
+    } catch (_) {
+      sortOrder = 999;
+    }
+  }
   const extraJson = typeof data?.extra_json === 'string'
     ? data.extra_json
     : JSON.stringify(data?.extra || {});
