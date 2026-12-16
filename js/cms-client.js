@@ -115,14 +115,21 @@
     const rows = await fetchType('voice');
     if (!rows) return null;
     return Promise.all(
-      rows.map(async (r) => ({
-        id: r.id,
-        cat: r.category || 'web',
-        company: r.subtitle || '',
-        image: r.image_url || '../assets/images/voice/tmcl-face.jpg',
-        headline: await localize(r.title),
-        body: await localize(r.body),
-      }))
+      rows.map(async (r) => {
+        let extra = {};
+        try { extra = JSON.parse(r.extra_json || '{}'); } catch (_) {}
+        return {
+          id: r.id,
+          cat: r.category || 'web',
+          company: r.subtitle || '',
+          website: extra.website || '',
+          location: extra.location || '',
+          services: extra.services ? await localize(extra.services) : null,
+          image: r.image_url || '../assets/images/voice/tmcl-face.jpg',
+          headline: await localize(r.title),
+          body: await localize(r.body),
+        };
+      })
     );
   }
 

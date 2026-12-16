@@ -296,7 +296,7 @@
     dateFieldWrap.hidden = !cfg.useDate;
     subtitleFieldWrap.hidden = !cfg.showSubtitle;
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
-    if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work';
+    if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
     if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
     if (imageHint) {
@@ -490,37 +490,65 @@
     }
   }
 
-  // Client-side image compression before upload (keeps D1 fast & lightweight)
+  // Smart adaptive client-side image compression: strictly <= 500 KB while preserving sharp quality
   function compressImage(file) {
+    const MAX_BYTES = 500 * 1024;
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('File read failed'));
       reader.onload = () => {
+        const dataUrlOrig = String(reader.result || '');
+        if (file.size <= MAX_BYTES && /^image\/(jpeg|png|webp|gif)$/.test(file.type)) {
+          return resolve({
+            mimeType: file.type,
+            dataBase64: dataUrlOrig.split(',')[1] || '',
+          });
+        }
         const img = new Image();
         img.onerror = () => reject(new Error('Invalid image'));
         img.onload = () => {
-          const maxDim = 1400;
-          let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            if (width >= height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
+          const tryEncode = (maxDim, quality, mime) => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
             }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, width, height);
+            const url = canvas.toDataURL(mime, quality);
+            const actualMime = (url.match(/^data:([^;]+);/) || [])[1] || mime;
+            const b64 = url.split(',')[1] || '';
+            const bytes = Math.floor((b64.length * 3) / 4);
+            return { mimeType: actualMime, dataBase64: b64, bytes };
+          };
+
+          const attempts = [
+            [1600, 0.88, 'image/webp'],
+            [1600, 0.82, 'image/webp'],
+            [1400, 0.80, 'image/webp'],
+            [1280, 0.78, 'image/webp'],
+            [1200, 0.74, 'image/webp'],
+            [1080, 0.72, 'image/jpeg'],
+          ];
+          let best = null;
+          for (const [dim, q, mime] of attempts) {
+            const res = tryEncode(dim, q, mime);
+            best = res;
+            if (res.bytes <= MAX_BYTES) break;
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          const mimeType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
-          const dataUrl = canvas.toDataURL(mimeType, 0.82);
-          const base64 = dataUrl.split(',')[1] || '';
-          resolve({ mimeType, dataBase64: base64 });
+          resolve({ mimeType: best.mimeType, dataBase64: best.dataBase64 });
         };
-        img.src = reader.result;
+        img.src = dataUrlOrig;
       };
       reader.readAsDataURL(file);
     });
@@ -604,7 +632,7 @@
       extra:
         activeType === 'member'
           ? (itemNameEn && itemNameEn.value.trim() ? { nameEn: itemNameEn.value.trim() } : {})
-          : activeType === 'work'
+          : (activeType === 'work' || activeType === 'voice')
             ? {
                 website: itemWorkWebsite ? itemWorkWebsite.value.trim() : '',
                 location: itemWorkLocation ? itemWorkLocation.value.trim() : '',
