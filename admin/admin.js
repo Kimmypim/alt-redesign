@@ -670,6 +670,49 @@
 
   cancelEditBtn.addEventListener('click', resetForm);
 
+  const previewBtn = document.getElementById('previewBtn');
+  const livePreviewModal = document.getElementById('livePreviewModal');
+  const livePreviewBody = document.getElementById('livePreviewBody');
+  const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+  const closePreview = () => {
+    if (livePreviewModal) livePreviewModal.hidden = true;
+  };
+  if (closePreviewBtn) closePreviewBtn.addEventListener('click', closePreview);
+  if (livePreviewModal) {
+    livePreviewModal.addEventListener('click', (e) => {
+      if (e.target === livePreviewModal) closePreview();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && livePreviewModal && !livePreviewModal.hidden) closePreview();
+  });
+
+  if (previewBtn && livePreviewModal && livePreviewBody) {
+    previewBtn.addEventListener('click', () => {
+      syncRteToInput();
+      const title = itemTitle.value.trim() || '（タイトル未入力）';
+      const sub = itemSubtitle.value.trim();
+      const cat = itemCategory.value || activeType;
+      const dateStr = SECTION_CONFIG[activeType].useDate ? itemDate.value : '';
+      const imgUrl = itemImageUrl.value.trim();
+      const posY = Number(itemImagePosY?.value ?? 50);
+      const bodyHtml = itemBody.value.trim() || '<p style="color:#888">（本文未入力）</p>';
+      const isPortrait = activeType === 'member';
+      livePreviewBody.innerHTML = `
+        ${imgUrl ? `<div class="pv-hero${isPortrait ? ' is-portrait' : ''}"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
+        <div class="pv-meta">
+          <span class="pv-badge">${escapeHtml(cat)}</span>
+          ${dateStr ? `<span>${escapeHtml(dateStr)}</span>` : ''}
+        </div>
+        <h2 class="pv-title">${escapeHtml(title)}</h2>
+        ${sub ? `<p class="pv-sub">${escapeHtml(sub)}</p>` : ''}
+        <div class="pv-content">${bodyHtml}</div>
+      `;
+      livePreviewModal.hidden = false;
+    });
+  }
+
   itemForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     syncRteToInput();
