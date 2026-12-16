@@ -461,7 +461,7 @@ button {
 
 /* Expanded Sideways Card State */
 .mb-card.is-expanded {
-  grid-column: 1 / -1;
+  grid-column: span 2;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
