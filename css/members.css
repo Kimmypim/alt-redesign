@@ -13,8 +13,8 @@
   --ink-soft: #6b6a64;
   --border: #d6d4cc;
   --yellow: #f5d52b;
-  --font-en: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
-  --font-jp: 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+  --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  --font-jp: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
   --header-h: 76px;
 }
 
@@ -379,18 +379,25 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 16px;
   margin-bottom: 28px;
-  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+  justify-content: flex-start;
 }
 
 .mb-sec-label {
   font-family: var(--font-en);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0;
   color: var(--ink);
 }
+
+.mb-sec-sub {
+  margin-left: 14px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.mb-sec-sub:not(:empty)::before { content: '— '; }
 
 .mb-sec-count {
   font-family: var(--font-en);
@@ -972,7 +979,7 @@ button {
 }
 
 .contact-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -1706,3 +1713,6 @@ body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-tag {
   html body .mb-card .mb-photo-box { aspect-ratio: 3 / 4 !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
   html body .mb-card.is-expanded .mb-card-visual { width: 72%; height: auto; margin-left: auto; margin-right: auto; align-self: center; }
 }
+
+#strategicGroup[hidden] { display: none !important; }
+.mb-card.is-static { cursor: default; }

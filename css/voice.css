@@ -16,8 +16,8 @@
   --radius-pill: 9999px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', -apple-system, sans-serif;
-  --font-serif: 'Noto Serif JP', Georgia, serif;
+  --font-sans: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', -apple-system, sans-serif;
+  --font-serif: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans JP', Georgia, serif;
   --container: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1046,7 +1046,7 @@ button {
 }
 
 .contact-title {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -1255,7 +1255,7 @@ button {
 }
 
 .vp-title {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif !important;
   font-size: clamp(2.15rem, 4.3vw, 3.05rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
@@ -1289,7 +1289,7 @@ button {
   justify-content: center;
   padding: 8px 20px;
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -1484,7 +1484,7 @@ button {
   border: 1px solid #e2e1dc;
   background: #ffffff;
   color: #4b4a47;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   display: inline-flex;
@@ -1719,7 +1719,7 @@ button {
 }
 
 .vp-card-org {
-  font-family: var(--font-en, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-en, 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;

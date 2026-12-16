@@ -51,7 +51,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
@@ -115,6 +115,17 @@
     if (locEl) locEl.textContent = t.location;
     const bizEl = document.getElementById('vdInfoBusiness');
     if (bizEl) bizEl.textContent = t.business || voice.en.business;
+
+    // same headings as alt-design.tech
+    const INFO_LABELS = {
+      ja: ['会社名', '制作サイト', '所在地', '事業内容'],
+      en: ['Company Name', 'Website', 'Location', 'Our Services'],
+      th: ['ชื่อบริษัท', 'เว็บไซต์ผลงาน', 'ที่ตั้ง', 'ลักษณะธุรกิจ'],
+    }[currentLang];
+    ['vdInfoCompany', 'vdInfoLocation', 'vdInfoBusiness'].forEach((id, i) => {
+      const label = document.getElementById(id)?.previousElementSibling;
+      if (label) label.textContent = [INFO_LABELS[0], INFO_LABELS[2], INFO_LABELS[3]][i];
+    });
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);

@@ -1,58 +1,18 @@
 (() => {
   'use strict';
 
-  // Unified Work Detail Content (Figma 1707:19290) — shown for every Work item clicked
-  const UNIFIED_WORK = {
-    category: 'EVENT',
-    mainImage: '../assets/images/work-detail/hero.png',
-    galleryImage: '../assets/images/work-detail/gallery.png',
-    website: 'https://www.jetro-dx.com',
-    ja: {
-      title: '「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）',
-      overview:
-        '日本企業のタイ進出・事業拡大を支援するために、情報提供・マッチング・制度活用支援を行っている公的機関。具体的には、タイ市場・制度・産業動向の調査と発信や、日系企業とタイ企業・政府機関の橋渡し、セミナーや商談会の企画・運営、投資・進出・DX・人材育成などの実務支援を通じて、日タイ間のビジネスを円滑につなぐ役割を担っている。',
-      company: '日本貿易振興機構 バンコク事務所',
-      location: '127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand',
-    },
-    en: {
-      title: 'Manufacturing DX & AI Seminar & Business Matching 2025 (Planning, Curation, Flow, Design & Operations)',
-      overview:
-        'A public organization supporting Japanese enterprises entering and expanding in Thailand through market intelligence, B2B matchmaking, and institutional support—bridging Japanese companies with Thai enterprises and government agencies via seminars, matching forums, DX, and talent development.',
-      company: 'JETRO Bangkok Office',
-      location: '127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand',
-    },
-    th: {
-      title: 'งานสัมมนาและจับคู่ธุรกิจ Manufacturing DX & AI 2025 (วางแผน คัดเลือกองค์กร ออกแบบ และดำเนินงาน)',
-      overview:
-        'หน่วยงานภาครัฐที่สนับสนุนองค์กรญี่ปุ่นในการเข้าสู่และขยายตลาดในประเทศไทย ผ่านการให้ข้อมูลเชิงลึก การจับคู่ธุรกิจ B2B และเชื่อมโยงองค์กรญี่ปุ่นกับภาคธุรกิจและภาครัฐของไทยผ่านงานสัมมนา การเจรจาธุรกิจ DX และการพัฒนาบุคลากร',
-      company: 'องค์การส่งเสริมการค้าต่างประเทศของญี่ปุ่น (JETRO กรุงเทพฯ)',
-      location: '127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand',
-    },
-  };
-
-  const RELATED_CARDS = [
-    {
-      href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-1.png',
-      tags: ['Event'],
-      client: 'JETRO Bangkok Office',
-      title: 'Achieving a simple and functional space with a backdrop at events that harmonizes with the environment.',
-    },
-    {
-      href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-2.png',
-      tags: ['Event', 'Startup Support'],
-      client: 'JETRO Bangkok Office',
-      title: 'Business Pitching Event “Sushi Pitch” by JETRO Bangkok',
-    },
-    {
-      href: 'work-detail.html',
-      image: '../assets/images/work-detail/rel-3.png',
-      tags: ['Event'],
-      client: 'Caltex Thailand',
-      title: 'Produced a public event as an immersive experience that attracted visitors, supporting everything from spatial design to event operations.',
-    },
-  ];
+  // Content of each work comes from js/work-data.js; ?id= picks the work
+  const WORKS = window.ALT_WORKS || [];
+  // ids used by older links on the home and service pages
+  const ALIAS = { sansan: 'work-1945', recruit: 'hamanetsu', jetro_dx: 'work-1829', backdrop: 'jetro-bangkok-event-space-design',
+    techsauce: 'tokyo-fukuoka-city-jetro', asew: 'jetro-bangkok', tour: 'jetro-bangkok-startup-business-tour-in-japan' };
+  const wanted = new URLSearchParams(location.search).get('id') || '';
+  const WORK = WORKS.find((w) => w.id === (ALIAS[wanted] || wanted)) || WORKS.find((w) => w.id === 'work-1829');
+  const escapeHtml = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // the three nearest works, those sharing a tag first
+  const related = WORKS.filter((w) => w !== WORK)
+    .sort((a, b) => Number(b.tags.some((t) => WORK.tags.includes(t))) - Number(a.tags.some((t) => WORK.tags.includes(t))))
+    .slice(0, 3);
 
   const UI = {
     ja: {
@@ -103,7 +63,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
@@ -125,7 +85,9 @@
 
   const render = () => {
     const ui = UI[currentLang] || UI.ja;
-    const t = UNIFIED_WORK[currentLang] || UNIFIED_WORK.ja;
+    const lang = currentLang === 'ja' ? 'ja' : 'en'; // the source site has no Thai
+    // Thai: company / location / business are translated; title and article stay English
+    const t = currentLang === 'th' && WORK.th ? Object.assign({}, WORK.en, WORK.th) : WORK[lang];
 
     document.documentElement.lang = currentLang;
     document.title = `${t.title} | ALT Design Office`;
@@ -148,44 +110,57 @@
     if (bcEl) bcEl.textContent = t.title;
 
     const catEl = document.getElementById('wdCategory');
-    if (catEl) catEl.textContent = UNIFIED_WORK.category;
+    if (catEl) catEl.textContent = WORK.tags.join(' · ');
 
     const titleEl = document.getElementById('wdTitle');
     if (titleEl) titleEl.textContent = t.title;
 
     const mainImg = document.getElementById('wdMainImage');
     if (mainImg) {
-      mainImg.src = UNIFIED_WORK.mainImage;
+      mainImg.src = WORK.image;
       mainImg.alt = t.title;
     }
 
     const galImg = document.getElementById('wdGallery1');
-    if (galImg) {
-      galImg.src = UNIFIED_WORK.galleryImage;
-      galImg.alt = t.title;
-    }
+    if (galImg) galImg.parentElement.hidden = true; // photos now sit inside the article body
 
     const ovWrap = document.getElementById('wdOverview');
-    if (ovWrap) {
-      ovWrap.innerHTML = `<p>${t.overview}</p>`;
-    }
+    if (ovWrap) ovWrap.innerHTML = t.body;
 
-    const compEl = document.getElementById('wdInfoCompany');
-    if (compEl) compEl.textContent = t.company;
-
-    const locEl = document.getElementById('wdInfoLocation');
-    if (locEl) locEl.textContent = t.location;
-
-    const webEl = document.getElementById('wdInfoWebsite');
-    if (webEl) {
-      webEl.innerHTML = `<a href="${UNIFIED_WORK.website}" target="_blank" rel="noopener noreferrer">${UNIFIED_WORK.website}</a>`;
-    }
+    const setInfo = (id, html) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = html;
+      el.parentElement.hidden = !html;
+    };
+    setInfo('wdInfoCompany', escapeHtml(t.company));
+    setInfo('wdInfoLocation', escapeHtml(t.location));
+    // the source site often fills this field in one language only, so take whichever is a real address
+    const site = [t.site, WORK.ja.site, WORK.en.site].find((v) => /^https?:\/\//.test(v || ''));
+    setInfo('wdInfoWebsite', site
+      ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(site.split('?')[0])} ↗</a>`
+      : '');
+    // one item per line: no blank gaps; several items become a tidy list
+    const bizItems = String(t.business || '').split(/\r?\n/).map((x) => x.replace(/^\s*[・\-–•]\s*/, '').trim()).filter(Boolean);
+    setInfo('wdInfoBusiness', bizItems.length > 1
+      ? `<ul class="wd-biz-list">${bizItems.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`
+      : escapeHtml(bizItems[0] || ''));
+    // same headings as alt-design.tech
+    const INFO_LABELS = {
+      ja: ['会社名', '制作サイト', '所在地', '事業内容'],
+      en: ['Company Name', 'Website', 'Location', 'Our Services'],
+      th: ['ชื่อบริษัท', 'เว็บไซต์ผลงาน', 'ที่ตั้ง', 'ลักษณะธุรกิจ'],
+    }[currentLang];
+    ['wdInfoCompany', 'wdInfoWebsite', 'wdInfoLocation', 'wdInfoBusiness'].forEach((id, i) => {
+      const label = document.getElementById(id)?.previousElementSibling;
+      if (label) label.textContent = INFO_LABELS[i];
+    });
 
     // Related works (3 exact Figma cards, all linking to work-detail.html)
     const relGrid = document.getElementById('wdRelatedGrid');
     if (relGrid) {
-      relGrid.innerHTML = RELATED_CARDS.map(
-        (card) => `
+      relGrid.innerHTML = related.map(
+        (w) => { const card = { href: `work-detail.html?id=${encodeURIComponent(w.id)}`, image: w.image, tags: w.tags, client: escapeHtml((currentLang === 'th' && w.th && w.th.company) || w[lang].company), title: escapeHtml((currentLang === 'th' && w.th && w.th.title) || w[lang].title) }; return `
           <a href="${card.href}" class="wd-rel-card">
             <div class="wd-rel-thumb">
               <img src="${card.image}" alt="${card.title.replace(/"/g, '&quot;')}" loading="lazy" />
@@ -200,7 +175,7 @@
                 <span class="wd-rel-arrow" aria-hidden="true">→</span>
               </div>
             </div>
-          </a>`
+          </a>`; }
       ).join('');
     }
   };

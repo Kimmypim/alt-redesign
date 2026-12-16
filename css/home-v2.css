@@ -11,8 +11,8 @@
   --hv2-bg-soft: #FFFFFF;
   --hv2-bg-white: #ffffff;
   --hv2-border: #d6d4cc;
-  --hv2-font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  --hv2-font-sans: 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hv2-font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --hv2-font-sans: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --hv2-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -3932,7 +3932,7 @@ body {
 .alt-footer {
   background: #0d0d0d;
   color: rgba(255, 255, 255, 0.72);
-  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
   padding: 52px 0 32px;
 }
 
@@ -4516,7 +4516,7 @@ br.m-only { display: none; }
 .pa-svg { display: none; }
 @media (max-width: 768px) {
   #partners-advisor .hv2-pa-staircase { display: none !important; }
-  #partners-advisor .pa-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; }
+  #partners-advisor .pa-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; }
 }
 
 /* phones: Voice cards full width again, with larger text */
@@ -4606,3 +4606,7 @@ br.m-only { display: none; }
   #voice .hv2-row-header .hv2-inline-arrow-link { align-self: flex-end; margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; border-radius: 999px; background: #111111; color: #ffffff; font-size: 13px; font-weight: 700; flex-direction: row-reverse; }
   #voice .hv2-row-header .hv2-inline-arrow-link .hv2-mini-circle-yellow { background: transparent; color: #ffffff; width: auto; height: auto; transform: rotate(-45deg); }
 }
+
+/* partners: keep card size, enlarge only the logo image */
+.hv2-partners-strip .hv2-partner-chip { overflow: hidden; }
+.hv2-partners-strip .hv2-partner-chip img { transform: scale(1.6); }

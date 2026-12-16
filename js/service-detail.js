@@ -1,13 +1,198 @@
 (() => {
   'use strict';
 
+  // Support Scope per service (from alt-design.tech service pages)
+  const SUPPORT_BY_SERVICE = {
+  "events": {
+    "ja": [
+      {
+        "title": "企画・コンセプト設計",
+        "desc": "イベントの目的、対象者、伝えるべきメッセージを整理し、来場者や関係者にとって魅力的に見える企画へ設計します。"
+      },
+      {
+        "title": "会場選定・空間設計",
+        "desc": "イベントの目的や来場者層に合わせて、会場候補の選定、動線、見え方、必要設備を整理します。"
+      },
+      {
+        "title": "登壇者・プログラム設計",
+        "desc": "テーマに合う登壇者候補の選定、セッション構成、タイムテーブル、交流会の流れまで設計します。"
+      },
+      {
+        "title": "関係者・業者調整",
+        "desc": "主催者、協賛企業、登壇者、会場、施工会社、印刷会社、機材業者など、関係者との調整を支援します。"
+      },
+      {
+        "title": "ブース・制作物デザイン",
+        "desc": "ブース、パネル、サイン、配布資料、告知画像、Web、申込フォームなど、イベントに必要な制作物をまとめて制作します。"
+      },
+      {
+        "title": "当日運営・通訳対応",
+        "desc": "受付、誘導、登壇者対応、通訳、進行補助など、現場で必要な運営を支援します。"
+      },
+      {
+        "title": "記録・フォローアップ",
+        "desc": "来場者情報、商談内容、当日の反応を整理し、終了後の営業・広報活動につなげます。"
+      }
+    ],
+    "en": [
+      {
+        "title": "Concept & Strategic Planning",
+        "desc": "We clarify the core objectives, target profiles, and key takeaways of your event, structuring a concept that resonates powerfully with attendees and stakeholders alike."
+      },
+      {
+        "title": "Venue Sourcing & Spatial Layout",
+        "desc": "We identify and secure ideal venues aligned with your brand image and audience size, optimizing space planning, technical logistics, and visual impacts."
+      },
+      {
+        "title": "Speaker & Program Architecture",
+        "desc": "We help identify and secure relevant speakers, structure panel themes, organize optimal timetables, and manage networking sessions."
+      },
+      {
+        "title": "Stakeholder & Vendor Alignment",
+        "desc": "We manage the moving parts across hosts, corporate sponsors, guest speakers, venues, booth contractors, printers, and technical AV vendors."
+      },
+      {
+        "title": "Booth Marketing Asset Design",
+        "desc": "provide unified creative production for everything your event demands—including custom booths, backdrops, signage, brochures, digital promotional assets, websites, and registration forms."
+      },
+      {
+        "title": "On-Site Management & Interpretation",
+        "desc": "We provide total on-the-ground execution including guest check-in, traffic direction, speaker coordination, live interpretation, and technical troubleshooting."
+      },
+      {
+        "title": "Analytics & Follow-Up Lead Management",
+        "desc": "We organize attendee data, analyze business inquiries, and synthesize guest feedback to ensure the momentum translates into direct sales pipelines or reporting metrics."
+      }
+    ],
+    "th": [
+      {
+        "title": "การวางแผนและออกแบบคอนเซ็ปต์",
+        "desc": "กำหนดวัตถุประสงค์ กลุ่มเป้าหมาย และสารสำคัญของงาน แล้วออกแบบเป็นคอนเซ็ปต์ที่ดึงดูดทั้งผู้เข้าร่วมและผู้เกี่ยวข้อง"
+      },
+      {
+        "title": "การเลือกสถานที่และออกแบบพื้นที่",
+        "desc": "คัดเลือกสถานที่ที่เหมาะกับวัตถุประสงค์และกลุ่มผู้เข้าร่วม พร้อมจัดระบบเส้นทางเดิน การมองเห็น และอุปกรณ์ที่จำเป็น"
+      },
+      {
+        "title": "การออกแบบวิทยากรและโปรแกรม",
+        "desc": "คัดเลือกวิทยากรที่เข้ากับธีม วางโครงสร้างเซสชัน ตารางเวลา และลำดับกิจกรรมเครือข่ายสัมพันธ์"
+      },
+      {
+        "title": "การประสานงานผู้เกี่ยวข้องและผู้รับเหมา",
+        "desc": "ช่วยประสานงานกับผู้จัดงาน สปอนเซอร์ วิทยากร สถานที่ ผู้รับเหมาก่อสร้าง โรงพิมพ์ และผู้ให้บริการอุปกรณ์"
+      },
+      {
+        "title": "ออกแบบบูธและสื่อสิ่งพิมพ์",
+        "desc": "จัดทำบูธ แผง ป้าย เอกสารแจก ภาพประชาสัมพันธ์ เว็บไซต์ และแบบฟอร์มลงทะเบียนที่งานต้องใช้ในที่เดียว"
+      },
+      {
+        "title": "การดำเนินงานหน้างานและล่าม",
+        "desc": "ดูแลงานหน้างาน ทั้งการต้อนรับ การนำทาง การดูแลวิทยากร ล่าม และการช่วยควบคุมลำดับงาน"
+      },
+      {
+        "title": "การบันทึกผลและการติดตามผล",
+        "desc": "รวบรวมข้อมูลผู้เข้าชม เนื้อหาการเจรจา และปฏิกิริยาในวันงาน เพื่อต่อยอดการขายและการประชาสัมพันธ์หลังงานจบ"
+      }
+    ]
+  },
+  "design": {
+    "ja": [
+      {
+        "title": "Webサイト制作・リニューアル",
+        "desc": "企業サイト、サービスサイト、採用サイト、LPなどを、目的に合わせて設計・制作します。"
+      },
+      {
+        "title": "多言語サイト制作",
+        "desc": "日本語・英語・タイ語に対応し、現地ユーザーに伝わる内容へ調整します。"
+      },
+      {
+        "title": "情報設計・ライティング改善",
+        "desc": "サービスの強みや問い合わせ導線を整理し、成果につながる構成に整えます。"
+      }
+    ],
+    "en": [
+      {
+        "title": "Website Production & Renewal",
+        "desc": "We design and build corporate sites, service platforms, recruitment pages, and landing pages tailored precisely to your business objectives."
+      },
+      {
+        "title": "Multi-lingual Website Development",
+        "desc": "Supporting Japanese, English, and Thai, we adapt and optimize your core messaging to ensure it is understood by local audiences."
+      },
+      {
+        "title": "Information Architecture & Copywriting Optimization",
+        "desc": "We clarify your unique value proposition and streamline user pathways to turn traffic into measurable business results."
+      }
+    ],
+    "th": [
+      {
+        "title": "จัดทำและปรับปรุงเว็บไซต์",
+        "desc": "ออกแบบและพัฒนาเว็บไซต์องค์กร เว็บไซต์บริการ เว็บไซต์รับสมัครงาน และแลนดิ้งเพจให้ตรงกับวัตถุประสงค์"
+      },
+      {
+        "title": "เว็บไซต์หลายภาษา",
+        "desc": "รองรับภาษาญี่ปุ่น อังกฤษ และไทย ปรับเนื้อหาให้ผู้ใช้ในพื้นที่เข้าใจได้จริง"
+      },
+      {
+        "title": "การออกแบบข้อมูลและการปรับเนื้อหา",
+        "desc": "จัดระเบียบจุดแข็งของบริการและเส้นทางการติดต่อ ให้เป็นโครงสร้างที่นำไปสู่ผลลัพธ์"
+      }
+    ]
+  },
+  "tech": {
+    "ja": [
+      {
+        "title": "WordPress・STUDIO・CMS構築",
+        "desc": "更新しやすさ、運用体制、予算に合わせて最適な制作方法をご提案します。"
+      },
+      {
+        "title": "既存サイトの改修・保守",
+        "desc": "他社制作サイトの修正、ページ追加、不具合対応、更新運用まで対応します。"
+      },
+      {
+        "title": "オフショア制作支援",
+        "desc": "日本の制作会社・広告会社向けに、デザイン、実装、多言語化、運用更新を支援します。"
+      }
+    ],
+    "en": [
+      {
+        "title": "WordPress, STUDIO, & CMS Implementation",
+        "desc": "We recommend the ideal platform based on your required update frequency, internal operational workflow, and budget."
+      },
+      {
+        "title": "Existing Website Maintenance & Optimization",
+        "desc": "From minor layout adjustments and new page additions to troubleshooting and content updates, we handle sites built by other agencies."
+      },
+      {
+        "title": "Offshore Production Support",
+        "desc": "We support Japanese production and advertising agencies by executing high-quality design, development, localization, and maintenance."
+      }
+    ],
+    "th": [
+      {
+        "title": "WordPress · STUDIO · CMS",
+        "desc": "เสนอวิธีการพัฒนาที่เหมาะสมที่สุดตามความสะดวกในการอัปเดต ทีมที่ดูแล และงบประมาณ"
+      },
+      {
+        "title": "แก้ไขและดูแลเว็บไซต์เดิม",
+        "desc": "รับแก้ไขเว็บไซต์ที่บริษัทอื่นทำไว้ เพิ่มหน้า แก้ข้อบกพร่อง และดูแลการอัปเดต"
+      },
+      {
+        "title": "สนับสนุนงานผลิตแบบออฟชอร์",
+        "desc": "สนับสนุนบริษัทผลิตและเอเจนซีโฆษณาญี่ปุ่น ทั้งงานออกแบบ พัฒนา หลายภาษา และอัปเดตดูแล"
+      }
+    ]
+  }
+};
+  const SUPPORT_SPLIT = { consulting: [0, 4, 6], bd: [1, 3], research: [2, 5] };
+
   const DEFAULT_SUPPORT = {
     ja: [
       { title: 'タイ市場の可能性検証', desc: '市場規模、競合、顧客ニーズ、導入障壁を整理し、タイで事業化できる可能性と優先すべき領域を明確にします。' },
       { title: '商談候補リストアップ', desc: '現地企業、販売代理店、業界団体、行政機関、大学、支援機関などから、商談につながる候補先を抽出します。' },
       { title: '現地ニーズヒアリング', desc: '顧客候補や関係者へのヒアリングを行い、現地で求められる価値、価格感、導入条件を確認します。' },
       { title: '商談設計・マッチング支援', desc: '候補先へのアプローチ、商談設定、提案内容の整理、当日の進行、フォローアップまで支援します。' },
-      { title: '営業資料・Webローカライズ', desc: '日本語の資料やWebサイトを、タイ市場で伝わる内容に再設計します。英語・タイ語対応も可能です。' },
+      { title: '営業資料・Webローカライズ', desc: '日本語の資料やウェブサイトを、タイ市場で伝わる内容に再設計します。英語・タイ語対応も可能です。' },
       { title: '展示会・テストマーケティング支援', desc: '展示会、セミナー、商談会を活用し、見込み顧客との接点づくりから商談化、反応検証まで支援します。' },
       { title: '伴走型プロジェクトマネジメント', desc: '週次ミーティングや日々の相談を通じて、社内説明、現地対応、次のアクション整理まで柔軟に支援します。' },
     ],
@@ -73,7 +258,7 @@
       },
       {
         q: '英語やタイ語の資料がなくても相談できますか？',
-        a: 'はい、日本語資料のみで問題ありません。タイ市場の意思決定者に響く構成へ再設計したうえで、英語・タイ語の営業資料やWebサイトへローカライズいたします。',
+        a: 'はい、日本語資料のみで問題ありません。タイ市場の意思決定者に響く構成へ再設計したうえで、英語・タイ語の営業資料やウェブサイトへローカライズいたします。',
       },
       {
         q: '展示会やイベント出展の支援もできますか？',
@@ -152,9 +337,9 @@
       num: '01',
       enLabel: 'THAILAND MARKET ENTRY',
       image: '../assets/images/home-v2/153a0.jpg',
-      relatedWorks: ['asew', 'sansan', 'techsauce'],
+      relatedWorks: ['orix', 'robit', 'itomikan'],
       ja: {
-        title: 'タイ市場参入・事業開発',
+        title: 'ビジネスコンサルティング',
         lead: 'タイで顧客・パートナー・商談機会をつくる。',
         desc: '日本企業のタイ市場参入、販路開拓、事業開発を支援する実行型チームです。AIを活用した市場・企業分析と、行政機関・業界団体・現地企業に精通した顧問ネットワークを活かし、顧客・パートナー開拓から商談、展示会出展、テストマーケティングまで伴走します。担当者に寄り添い、社内説明や現地対応の細かな課題まで柔軟に支えながら、タイでの事業展開を前へ進めます。',
         strengths: [
@@ -164,7 +349,7 @@
         ],
       },
       en: {
-        title: 'Thailand Market Entry & Consulting',
+        title: 'Business Consulting',
         lead: 'Creating real customers, partners, and B2B opportunities in Thailand.',
         desc: 'An execution-first team supporting Japanese companies entering and scaling in Thailand. Combining AI-driven market analysis with an advisor network spanning government agencies, industry associations, and local enterprises, we accompany you from partner discovery and B2B meetings to exhibitions and test marketing.',
         strengths: [
@@ -174,7 +359,7 @@
         ],
       },
       th: {
-        title: 'การเข้าสู่ตลาดไทยและที่ปรึกษาธุรกิจ',
+        title: 'ที่ปรึกษาธุรกิจ',
         lead: 'สร้างลูกค้า พันธมิตร และโอกาสเจรจาธุรกิจจริงในประเทศไทย',
         desc: 'ทีมปฏิบัติการที่สนับสนุนองค์กรญี่ปุ่นในการเข้าสู่ตลาดไทย ขยายช่องทางขาย และพัฒนาธุรกิจ ผสานการวิเคราะห์ตลาดด้วย AI เข้ากับเครือข่ายที่ปรึกษาด้านภาครัฐ สมาคมอุตสาหกรรม และองค์กรไทย ดูแลครบตั้งแต่ค้นหาพันธมิตร นัดหมายเจรจา ออกบูธแสดงสินค้า จนถึงการทดสอบตลาดจริง',
         strengths: [
@@ -190,7 +375,13 @@
       num: '02',
       enLabel: 'BUSINESS DEVELOPMENT',
       image: '../assets/images/home-v2/32a19.jpg',
-      relatedWorks: ['jetro_dx', 'tour', 'interp'],
+      caseStudy: {
+        image: "https://alt-design.tech/wp-content/uploads/2026/06/IMG_7429-rotated.jpeg",
+        ja: {"title": "製造業向けDX・AIビジネスマッチング支援", "overview": "日本企業が持つDX・AI関連ソリューションと、タイの製造業・産業支援機関をつなぐビジネスマッチングを支援しました。現地ニーズの整理から、人選、候補企業の抽出支援、セミナー・商談設計、関係機関との調整まで行い、タイ市場で商談につながる接点づくりを進めました。", "challenge": "日本企業側には、製造業向けのDX・AIソリューションや業務改善技術がある一方で、タイ市場でどの業界・企業に提案すべきか、どのような課題に対して価値を伝えるべきかを整理する必要がありました。また、タイの製造業では、省人化、品質管理、業務効率化、データ活用、人材不足への対応などに関心が高まっているものの、日本企業が直接アプローチするには、現地企業の課題感や意思決定者への接点づくりが大きな課題となっていました。", "scope": "日本企業のソリューション内容を整理し、タイ製造業側の課題や導入ニーズを調査しました。AIを活用した企業・業界分析に加え、現地の行政機関、業界団体、産業支援機関とのネットワークを活用し、商談候補となる企業・団体を抽出しました。さらに、候補企業へのアプローチ、セミナーや商談会の設計、提案内容の整理、現地関係者との調整まで対応。単なる企業リスト作成ではなく、タイ側のニーズを踏まえて、誰に、何を、どのように提案すべきかを整理しながら、ビジネスマッチングを進めました。"},
+        en: {"title": "DX & GX Business Matchmaking for the Manufacturing Sector", "overview": "We provide business matching support connecting Japanese companies' DX (Digital Transformation) and GX (Green Transformation) solutions with the Thai manufacturing industry and industrial support organizations.", "challenge": "While there is a growing interest in labor-saving, operational efficiency, energy management, and decarbonization in the Thai manufacturing industry, it was difficult for Japanese companies to determine which industries and companies to target and who they should meet. Furthermore, rather than simply creating a list of companies, there was a need to understand local needs and design ongoing touchpoints that lead to seminars and business negotiations.", "scope": "We organized the details of the Japanese companies' solutions and investigated the challenges and implementation needs of the Thai manufacturing side. By combining AI-driven company and industry analysis with our network of local government agencies, industry associations, and support organizations, we are shortlisting candidate companies and organizations for business negotiations. Additionally, with an eye toward creating touchpoints around pre-seminars, business meetings, and exhibitions, we are supporting the design of business matching by organizing who to target, what to communicate, and how to deliver the message."},
+        th: {"title": "สนับสนุนการจับคู่ธุรกิจ DX และ AI สำหรับอุตสาหกรรมการผลิต", "overview": "สนับสนุนการจับคู่ธุรกิจที่เชื่อมโซลูชัน DX และ AI ของบริษัทญี่ปุ่นกับผู้ผลิตและหน่วยงานส่งเสริมอุตสาหกรรมของไทย ตั้งแต่รวบรวมความต้องการในพื้นที่ คัดเลือกบุคคลและบริษัทเป้าหมาย ออกแบบสัมมนาและการเจรจา จนถึงประสานงานกับหน่วยงานที่เกี่ยวข้อง", "challenge": "บริษัทญี่ปุ่นมีโซลูชันและเทคโนโลยีสำหรับภาคการผลิต แต่ยังต้องจัดระเบียบว่าควรเสนอให้อุตสาหกรรมและบริษัทใดในไทย และสื่อคุณค่าต่อโจทย์ใด การเข้าถึงปัญหาจริงของบริษัทไทยและผู้มีอำนาจตัดสินใจโดยตรงจึงเป็นความท้าทายสำคัญ", "scope": "สำรวจโจทย์และความต้องการของผู้ผลิตไทย วิเคราะห์บริษัทและอุตสาหกรรมด้วย AI ร่วมกับเครือข่ายหน่วยงานรัฐและสมาคมอุตสาหกรรมเพื่อคัดเลือกผู้ที่ควรเจรจา พร้อมติดต่อประสานงาน ออกแบบสัมมนาและงานเจรจาธุรกิจ และจัดเตรียมเนื้อหาข้อเสนอ"},
+      },
+      relatedWorks: ['work-1806', 'jetro-bangkok-startup-business-tour-in-japan', 'business-pitching-event'],
       ja: {
         title: '事業開発・販路開拓',
         lead: '現地パートナー探索からB2B商談・契約獲得まで一気通貫。',
@@ -228,13 +419,19 @@
       num: '03',
       enLabel: 'DESIGN & MARKETING',
       image: '../assets/images/home-v2/def64.jpg',
-      relatedWorks: ['sansan', 'recruit', 'backdrop'],
+      caseStudy: {
+        image: "https://alt-design.tech/wp-content/uploads/2024/09/Sq-69.jpg",
+        ja: {"title": "SaaSサービスの3言語サイト制作", "overview": "専門性の高いSaaSサービスを、初めて見る企業担当者にも伝わる形に整理し、日本語・英語・タイ語の3言語サイトとして制作しました。見た目のデザインだけでなく、サービス理解、問い合わせ導線、営業活動での使いやすさまで設計。デジタルマーケティング領域で著名な上場企業との協業で培った改善視点を活かし、伝わることと成果につながることの両立を目指しました。", "challenge": "タイ進出日系企業の専門性の高いサービス内容を、国内外の企業担当者に分かりやすく伝える必要がありました。また、日本本社、海外拠点、現地企業など、異なる立場のユーザーに向けて、サービスの価値や相談導線を整理する必要がありました。", "scope": "サービス内容、対象企業、導入メリットを整理し、Webサイトの構成、デザイン、実装、多言語対応まで一貫して対応しました。また、日本語の内容をそのまま翻訳するのではなく、英語・タイ語でも伝わりやすい表現と構成に調整しています。"},
+        en: {"title": "Trilingual Website Production for Decarbonization Management Support Service", "overview": "We created a service website available in Japanese, English, and Thai for a decarbonization management support service provided by a Japanese company.", "challenge": "There was a need to clearly communicate highly specialized service content to corporate representatives both domestically and internationally. Additionally, it was necessary to organize the service's value and consultation pathways for users in different positions, such as the Japanese headquarters, overseas branches, and local companies.", "scope": "We organized the service content, target companies, and implementation benefits, providing comprehensive support that covered website structure, design, implementation, and multilingual support. Rather than simply translating the Japanese content directly, we adjusted the expressions and structure to ensure they were easily understood in English and Thai."},
+        th: {"title": "จัดทำเว็บไซต์ 3 ภาษาสำหรับบริการ SaaS", "overview": "เรียบเรียงบริการ SaaS ที่มีความเฉพาะทางสูงให้ผู้อ่านครั้งแรกเข้าใจได้ และจัดทำเป็นเว็บไซต์ภาษาญี่ปุ่น อังกฤษ และไทย โดยออกแบบทั้งความเข้าใจในบริการ เส้นทางสู่การติดต่อ และการนำไปใช้ในงานขาย", "challenge": "ต้องสื่อสารบริการเฉพาะทางของบริษัทญี่ปุ่นในไทยให้ผู้รับผิดชอบทั้งในและต่างประเทศเข้าใจง่าย และจัดระเบียบคุณค่าของบริการกับช่องทางปรึกษาสำหรับผู้ใช้ที่มีบทบาทต่างกัน ทั้งสำนักงานใหญ่ญี่ปุ่น สาขาต่างประเทศ และบริษัทท้องถิ่น", "scope": "จัดระเบียบเนื้อหาบริการ กลุ่มเป้าหมาย และประโยชน์ที่ได้รับ ดูแลครบตั้งแต่โครงสร้างเว็บ ดีไซน์ การพัฒนา และหลายภาษา โดยปรับสำนวนให้เข้าใจง่ายในภาษาอังกฤษและไทย ไม่ใช่แปลตรงตัว"},
+      },
+      relatedWorks: ['globalangle', 'hamanetsu', 'pola-sustainability-report-design'],
       ja: {
         title: 'デザイン・マーケティング',
         lead: '日本品質のブランド力を、タイ市場で伝わる体験へ。',
-        desc: 'ブランド戦略、多言語Webサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を統合的に提供します。',
+        desc: 'ブランド戦略、多言語ウェブサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を統合的に提供します。',
         strengths: [
-          { title: '多言語Webサイト・LP企画制作', desc: '日本語・タイ語・英語に対応し、JIS準拠アクセシビリティとCV導線を兼ね備えたWeb体験を構築します。' },
+          { title: '多言語ウェブサイト・LP企画制作', desc: '日本語・タイ語・英語に対応し、JIS準拠アクセシビリティとCV導線を兼ね備えたWeb体験を構築します。' },
           { title: 'ブランドローカライズ・カタログ制作', desc: '日本のブランド価値を損なわず、タイ現地の感性とビジネス文脈に響くクリエイティブへ昇華します。' },
           { title: 'デジタルマーケティング・データ解析', desc: 'GA4解析・SEO・広告運用・SNS施策を通じて、継続的なリード獲得と改善（PDCA）を支援します。' },
         ],
@@ -266,7 +463,13 @@
       num: '04',
       enLabel: 'TECHNOLOGY & AI',
       image: '../assets/images/home-v2/a7694.jpg',
-      relatedWorks: ['jetro_dx', 'sansan', 'recruit'],
+      caseStudy: {
+        image: "https://alt-design.tech/wp-content/uploads/2026/01/Instagram-post-96-1-1920x2400.jpg",
+        ja: {"title": "STUDIOを活用したランディングページ制作", "overview": "STUDIOを活用し、短期間で公開できるだけでなく、公開後も更新しやすいランディングページを制作しました。サービスの魅力が伝わる構成、デザイン、問い合わせ導線まで整理し、スピード感とデザイン品質、運用しやすさを両立。広告や営業活動にも使いやすいページとして設計しました。", "challenge": "限られた期間の中で、サービスの特徴や導入メリットを分かりやすく伝え、問い合わせにつながるページとして公開する必要がありました。また、公開後も文章修正や実績追加を社内で行えるよう、運用しやすい構成が求められていました。", "scope": "サービス内容、対象ユーザー、問い合わせ導線を整理し、ページ構成、デザイン、Studioでの実装まで対応しました。テンプレートをそのまま使うのではなく、サービスの強みが伝わるように、見出し、写真、余白、ボタン配置まで調整しました。"},
+        en: {"title": "Service Website Production Utilizing Studio", "overview": "We utilized Studio to create a service website that could be published in a short timeframe and is easy to operate.", "challenge": "We needed to clearly organize the service content and launch a website that leads to inquiries within a limited timeframe. Furthermore, there was a demand for a structure that could be easily updated internally after publication.", "scope": "We organized the service content, target audience, and inquiry pathways, handling everything from structure and design to implementation in Studio. We designed a site that balances ease of updating with visual clarity, making it easy to utilize for sales activities as well."},
+        th: {"title": "จัดทำแลนดิ้งเพจด้วย STUDIO", "overview": "จัดทำแลนดิ้งเพจด้วย STUDIO ที่เผยแพร่ได้ในเวลาสั้นและอัปเดตต่อได้ง่าย วางโครงสร้าง ดีไซน์ และเส้นทางสู่การติดต่อให้เห็นจุดเด่นของบริการ เหมาะสำหรับใช้กับโฆษณาและงานขาย", "challenge": "ต้องสื่อจุดเด่นและประโยชน์ของบริการให้เข้าใจง่ายและเปิดตัวเป็นหน้าเว็บที่นำไปสู่การติดต่อภายในเวลาจำกัด พร้อมโครงสร้างที่ทีมภายในแก้ข้อความและเพิ่มผลงานเองได้", "scope": "จัดระเบียบเนื้อหาบริการ กลุ่มผู้ใช้ และช่องทางติดต่อ ดูแลโครงสร้างหน้า ดีไซน์ และการพัฒนาบน Studio โดยไม่ใช้เทมเพลตตรง ๆ แต่ปรับหัวข้อ ภาพถ่าย ระยะห่าง และปุ่มให้สื่อจุดแข็งของบริการ"},
+      },
+      relatedWorks: ['work-1945', 'kohannosato', 'work-1800'],
       ja: {
         title: 'テクノロジー・AI活用',
         lead: '現場で使えるAIワークフローとデータ基盤を日タイ連携で実装。',
@@ -304,7 +507,13 @@
       num: '05',
       enLabel: 'EVENTS & EXHIBITIONS',
       image: '../assets/images/home-v2/f0934.jpg',
-      relatedWorks: ['techsauce', 'asew', 'sync'],
+      caseStudy: {
+        image: "https://alt-design.tech/wp-content/uploads/2026/06/image-4.jpg",
+        ja: {"title": "Techsauce Global Summit ジャパンパビリオン・サイドイベント運営支援", "overview": "東南アジア最大級のIT・スタートアップイベント「Techsauce Global Summit 2025」において、東京都・福岡市・JETROが関わるジャパンパビリオンとサイドイベントの企画・運営を支援しました。", "challenge": "東京都、福岡市、JETROの各支援枠から複数の日本スタートアップが出展するため、自治体・公的機関・出展企業・会場関係者をまたいだ調整が必要でした。 また、日本企業の技術やサービスを東南アジアの企業・投資家に魅力的に伝え、ネットワーキングや商談機会につなげる場づくりが求められていました。", "scope": "施工企画段階から参画し、ジャパンパビリオンのブース設計、3Dデザイン、空間演出、施工管理、当日運営まで一貫して対応しました。 日本スタートアップと現地大手企業・投資家をつなぐビジネスマッチング支援も行い、面談調整からフォローアップまで支援しました。 サイドイベント「SUSHI PITCH」では、ステージ設計、空間演出、運営進行に加え、マグロ解体ショーや日本酒試飲などの文化的演出も取り入れ、参加者同士が交流しやすい場を設計しました。"},
+        en: {"title": "Techsauce Global Summit: Japan Pavilion and Side Event Operations Support", "overview": "We supported the planning and operations of the Japan Pavilion and its official side events involving the Tokyo Metropolitan Government, Fukuoka City, and JETRO at \"Techsauce Global Summit 2025,\" one of Southeast Asia's largest IT and startup conferences.", "challenge": "Since multiple Japanese startups exhibited under different support tracks from Tokyo, Fukuoka, and JETRO, complex coordination was required across local governments, public organizations, exhibiting companies, and venue officials. There was a strong need to create an engaging environment that effectively communicated Japanese technologies and services to Southeast Asian corporations and investors, directly leading to networking and business opportunities.", "scope": "Joining the project from the construction planning phase, we provided end-to-end support covering booth design, 3D spatial layout, experiential production, construction management, and on-site operations for the Japan Pavilion. We facilitated business matchmaking to connect Japanese startups with prominent local enterprises and investors, managing everything from meeting coordination to post-event follow-ups. For the official side event, \"SUSHI PITCH,\" we designed the stage, managed spatial production, and directed the event flow. We also integrated cultural highlights, such as a live tuna-cutting show and sake tasting, to create an approachable and vibrant environment for networking."},
+        th: {"title": "สนับสนุนการดำเนินงาน Japan Pavilion และ Side Event ในงาน Techsauce Global Summit", "overview": "สนับสนุนการวางแผนและดำเนินงาน Japan Pavilion และกิจกรรมคู่ขนานที่มีกรุงโตเกียว เมืองฟุกุโอกะ และ JETRO เข้าร่วม ในงาน Techsauce Global Summit 2025 หนึ่งในงานไอทีและสตาร์ทอัพที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้", "challenge": "สตาร์ทอัพญี่ปุ่นหลายรายออกบูธภายใต้กรอบสนับสนุนที่ต่างกัน จึงต้องประสานงานข้ามหน่วยงานท้องถิ่น องค์กรรัฐ ผู้ออกบูธ และผู้จัดสถานที่ พร้อมสร้างพื้นที่ที่สื่อเทคโนโลยีญี่ปุ่นต่อบริษัทและนักลงทุนในภูมิภาคจนเกิดโอกาสเจรจา", "scope": "ร่วมตั้งแต่ขั้นวางแผนก่อสร้าง ดูแลออกแบบบูธ งาน 3D การจัดพื้นที่ คุมงานก่อสร้าง และดำเนินงานในวันงาน รวมถึงจับคู่ธุรกิจกับบริษัทและนักลงทุนไทย และจัดกิจกรรม SUSHI PITCH พร้อมโชว์แล่ปลาทูน่าและชิมสาเก"},
+      },
+      relatedWorks: ['jetro-bangkok-event-space-design', 'sumitomo', 'work-1358'],
       ja: {
         title: '展示会・イベント企画運営',
         lead: '空間設計から集客・ピッチ・B2B商談創出までワンストップで統括。',
@@ -342,7 +551,13 @@
       num: '06',
       enLabel: 'RESEARCH & PARTNERSHIPS',
       image: '../assets/images/home-v2/c0985.jpg',
-      relatedWorks: ['sync', 'asew', 'tour'],
+      caseStudy: {
+        image: "https://alt-design.tech/wp-content/uploads/2026/06/IMG_3134-rotated.jpeg",
+        ja: {"title": "JETROバンコク ジャパンパビリオン企画・運営支援", "overview": "東南アジア最大級のエネルギー展示会「Asia Sustainable Energy Week 2025」において、JETROバンコク主催のジャパンパビリオンを支援しました。", "challenge": "日本企業の脱炭素・エネルギー関連技術を、タイの政府機関、業界団体、現地企業に分かりやすく伝える必要がありました。複数の出展企業が参加する中で、ブース全体の見せ方、来場者導線、各社の展示内容、現場対応を短期間で整える必要がありました。", "scope": "ジャパンパビリオンの企画・コンセプト設計、ブースデザイン、施工管理、出展企業との調整、当日の現場運営まで対応しました。招待状、リーフレット、掲示物、タッチパネル内のデザイン・実装など、来場者に伝わる制作物もまとめて支援しました。また、政府機関・業界団体向けのPR活動、来場者への説明、英語・タイ語でのコミュニケーション対応も行いました。"},
+        en: {"title": "JETRO Bangkok: Japan Pavilion Planning and Operations Support", "overview": "We supported the Japan Pavilion organized by JETRO Bangkok at \"Asia Sustainable Energy Week 2025,\" one of Southeast Asia's largest energy exhibitions.", "challenge": "There was a need to effectively communicate Japanese companies' decarbonization and energy-related technologies to Thai government agencies, industry associations, and local businesses. With multiple exhibiting companies participating, we had to coordinate the overall booth presentation, visitor flow, individual corporate exhibits, and on-site operations within a short timeframe.", "scope": "We handled everything from the initial planning and conceptual design of the Japan Pavilion to booth design, construction management, coordination with exhibiting companies, and on-site operations on the days of the event. We provided comprehensive support for visitor-facing materials, including the design and implementation of invitations, leaflets, signage, and touch-screen display content. Additionally, we managed PR activities targeting government agencies and industry groups, delivered presentations to visitors, and handled communications in both English and Thai."},
+        th: {"title": "วางแผนและดำเนินงาน Japan Pavilion ให้ JETRO กรุงเทพฯ", "overview": "สนับสนุน Japan Pavilion ที่ JETRO กรุงเทพฯ จัดในงาน Asia Sustainable Energy Week 2025 งานแสดงพลังงานระดับแนวหน้าของเอเชียตะวันออกเฉียงใต้", "challenge": "ต้องสื่อเทคโนโลยีด้านลดคาร์บอนและพลังงานของบริษัทญี่ปุ่นให้หน่วยงานรัฐ สมาคมอุตสาหกรรม และบริษัทไทยเข้าใจง่าย พร้อมจัดรูปแบบบูธ เส้นทางผู้เข้าชม เนื้อหาของแต่ละบริษัท และงานหน้างานในเวลาสั้น", "scope": "ดูแลการวางแผนและคอนเซปต์ ออกแบบบูธ คุมงานก่อสร้าง ประสานผู้ออกบูธ และดำเนินงานในวันงาน รวมถึงบัตรเชิญ แผ่นพับ ป้าย หน้าจอสัมผัส งานประชาสัมพันธ์ และการสื่อสารภาษาอังกฤษและไทย"},
+      },
+      relatedWorks: ['work-1829', 'dx', 'greencarbon'],
       ja: {
         title: 'リサーチ・産官学連携',
         lead: '学術知見と現地フィールドを結び、日タイ共創エコシステムを構築。',
@@ -549,7 +764,7 @@
       nav_service: 'บริการ',
       nav_process: 'ขั้นตอนการทำงาน',
       nav_works: 'ผลงาน',
-      nav_voice: 'เสียงจากลูกค้า',
+      nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
@@ -645,7 +860,11 @@
       .join('');
 
     // Support Contents (2-col numbered 01..07)
-    const supportList = DEFAULT_SUPPORT[currentLang] || DEFAULT_SUPPORT.ja;
+    const defSupport = DEFAULT_SUPPORT[currentLang] || DEFAULT_SUPPORT.ja;
+    const ownSupport = SUPPORT_BY_SERVICE[serviceId];
+    const supportList = ownSupport
+      ? ownSupport[currentLang] || ownSupport.ja
+      : (SUPPORT_SPLIT[serviceId] || []).map((i) => defSupport[i]);
     supportGridEl.innerHTML = supportList
       .map(
         (item, idx) => `
@@ -661,10 +880,11 @@
       .join('');
 
     // Case Study
-    const cs = DEFAULT_CASE[currentLang] || DEFAULT_CASE.ja;
+    const caseData = service.caseStudy || DEFAULT_CASE;
+    const cs = caseData[currentLang] || caseData.ja;
     caseGridEl.innerHTML = `
-      <div class="sd-case-media">
-        <img src="${DEFAULT_CASE.image}" alt="${cs.title.replace(/"/g, '&quot;')}" loading="lazy" />
+      <div class="sd-case-media" style="--case-bg:url('${caseData.image}')">
+        <img src="${caseData.image}" alt="${cs.title.replace(/"/g, '&quot;')}" loading="lazy" />
       </div>
       <div class="sd-case-body">
         <h3 class="sd-case-title">${cs.title}</h3>
@@ -677,36 +897,42 @@
     `;
 
     // Related Works (3 cards)
+    const ALL_WORKS = window.ALT_WORKS || [];
     worksGridEl.innerHTML = service.relatedWorks
-      .map((wid) => WORKS_BRIEF[wid])
+      .map((wid) => ALL_WORKS.find((x) => x.id === wid))
       .filter(Boolean)
       .map((w) => {
-        const wTitle = w.title[currentLang] || w.title.ja;
+        const d = w[currentLang] || w.en || w.ja;
+        const wTitle = d.title;
+        const tagsHtml = (w.tags || []).map((tg) => `<span class="sd-work-cat">${tg}</span>`).join('');
         return `
           <a href="work-detail.html?id=${w.id}" class="sd-work-card">
             <div class="sd-work-thumb">
-              <img src="${w.img}" alt="${wTitle.replace(/"/g, '&quot;')}" loading="lazy" />
+              <img src="${w.image}" alt="${wTitle.replace(/"/g, '&quot;')}" loading="lazy" />
             </div>
             <div class="sd-work-body">
-              <span class="sd-work-cat">${w.cat}</span>
+              <div class="sd-work-meta">
+                ${tagsHtml}
+                <span class="sd-work-client">${d.company || ''}</span>
+              </div>
               <h3 class="sd-work-title">${wTitle}</h3>
-              <span class="sd-work-client">${w.client}</span>
+              <div class="sd-work-foot"><span class="sd-work-arrow" aria-hidden="true">→</span></div>
             </div>
           </a>
         `;
       })
       .join('');
 
-    // FAQs Accordion (item 0 open by default)
+    // FAQs Accordion (all closed by default)
     const faqs = DEFAULT_FAQS[currentLang] || DEFAULT_FAQS.ja;
     faqListEl.innerHTML = faqs
       .map(
         (faq, idx) => `
-          <div class="sd-faq-item${idx === 0 ? ' is-open' : ''}">
-            <button type="button" class="sd-faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+          <div class="sd-faq-item">
+            <button type="button" class="sd-faq-trigger" aria-expanded="false">
               <span class="sd-faq-q-mark" aria-hidden="true">Q</span>
               <span class="sd-faq-q-text">${faq.q}</span>
-              <span class="sd-faq-toggle" aria-hidden="true">${idx === 0 ? '−' : '+'}</span>
+              <span class="sd-faq-toggle" aria-hidden="true">+</span>
             </button>
             <div class="sd-faq-panel">
               <div class="sd-faq-panel-inner">
