@@ -441,7 +441,7 @@
         const headline = v.headline[currentLang] || v.headline.ja || '';
         const bodyPlain = (v.body[currentLang] || v.body.ja || '').replace(/<[^>]+>/g, '');
         a.innerHTML = `
-          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" /></div>
+          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position: 50% ${v.imagePosY ?? 50}%" /></div>
           <div class="vp-card-body">
             <span class="vp-card-company">${v.company}</span>
             <h2 class="vp-card-quote">${headline}</h2>

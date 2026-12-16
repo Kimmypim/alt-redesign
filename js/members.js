@@ -500,8 +500,9 @@
       card.setAttribute('aria-expanded', String(isExpanded));
       card.setAttribute('aria-label', `${name} — ${role}`);
 
+      const posStyle = m.imagePosY !== undefined ? ` style="object-position: 50% ${m.imagePosY}%"` : '';
       const mediaHtml = m.photo
-        ? `<img src="${m.photo}" alt="${name.replace(/"/g, '&quot;')}" loading="lazy" />`
+        ? `<img src="${m.photo}" alt="${name.replace(/"/g, '&quot;')}" loading="lazy"${posStyle} />`
         : `<div class="mb-monogram"><span class="mb-mono-letters">${m.initials}</span><span class="mb-mono-loc">${m.loc}</span></div>`;
 
       card.innerHTML = `

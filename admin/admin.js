@@ -101,6 +101,9 @@
   const rteBlockSelect = document.getElementById('rteBlockSelect');
   const rteLinkBtn = document.getElementById('rteLinkBtn');
   const itemImageUrl = document.getElementById('itemImageUrl');
+  const itemImagePosY = document.getElementById('itemImagePosY');
+  const imgPosVal = document.getElementById('imgPosVal');
+  const uploadPreviewFrame = document.getElementById('uploadPreviewFrame');
   const itemsPagination = document.getElementById('itemsPagination');
   const listSearchInput = document.getElementById('listSearchInput');
   const lblImage = document.getElementById('lblImage');
@@ -252,6 +255,37 @@
     }
   }
 
+  function applyImagePosY(val) {
+    const clamped = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+    if (itemImagePosY) itemImagePosY.value = String(clamped);
+    if (imgPosVal) imgPosVal.textContent = `${clamped}%`;
+    if (uploadPreviewImg) uploadPreviewImg.style.objectPosition = `50% ${clamped}%`;
+  }
+
+  if (itemImagePosY) {
+    itemImagePosY.addEventListener('input', () => applyImagePosY(itemImagePosY.value));
+  }
+
+  if (uploadPreviewFrame) {
+    let dragging = false;
+    let startY = 0;
+    let startPos = 50;
+    uploadPreviewFrame.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startY = e.clientY;
+      startPos = Number(itemImagePosY?.value ?? 50);
+      uploadPreviewFrame.setPointerCapture?.(e.pointerId);
+    });
+    uploadPreviewFrame.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dy = e.clientY - startY;
+      applyImagePosY(startPos - dy * 0.45);
+    });
+    const endDrag = () => { dragging = false; };
+    uploadPreviewFrame.addEventListener('pointerup', endDrag);
+    uploadPreviewFrame.addEventListener('pointercancel', endDrag);
+  }
+
   function resetForm() {
     itemId.value = '';
     itemTitle.value = '';
@@ -264,6 +298,7 @@
     if (rteEditor) rteEditor.innerHTML = '';
     itemDate.value = new Date().toISOString().slice(0, 10);
     currentImageSizeKb = 0;
+    applyImagePosY(50);
     setPreviewImage('');
     cancelEditBtn.hidden = true;
     const cfg = SECTION_CONFIG[activeType];
@@ -302,6 +337,7 @@
     subtitleFieldWrap.hidden = !cfg.showSubtitle;
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
+    if (uploadPreviewFrame) uploadPreviewFrame.classList.toggle('is-portrait', activeType === 'member');
     if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
     if (imageHint) {
@@ -438,6 +474,7 @@
         if (itemWorkWebsite) itemWorkWebsite.value = extra.website || '';
         if (itemWorkLocation) itemWorkLocation.value = extra.location || '';
         if (itemWorkServices) itemWorkServices.value = extra.services || '';
+        applyImagePosY(extra.imagePosY !== undefined ? extra.imagePosY : 50);
         itemSubtitle.value = found.subtitle || '';
         itemBody.value = found.body || '';
         if (rteEditor) rteEditor.innerHTML = found.body || '';
@@ -594,7 +631,7 @@
   }
 
   uploadZone.addEventListener('click', (e) => {
-    if (e.target === removeImgBtn) return;
+    if (e.target.closest('#uploadPreviewWrap')) return;
     imageFileInput.click();
   });
   uploadZone.addEventListener('dragover', (e) => {
@@ -646,16 +683,18 @@
       published_date: SECTION_CONFIG[activeType].useDate ? itemDate.value : '',
       image_url: itemImageUrl.value.trim(),
       image_size_kb: currentImageSizeKb,
-      extra:
-        activeType === 'member'
-          ? (itemNameEn && itemNameEn.value.trim() ? { nameEn: itemNameEn.value.trim() } : {})
-          : (activeType === 'work' || activeType === 'voice')
-            ? {
-                website: itemWorkWebsite ? itemWorkWebsite.value.trim() : '',
-                location: itemWorkLocation ? itemWorkLocation.value.trim() : '',
-                services: itemWorkServices ? itemWorkServices.value.trim() : '',
-              }
-            : {},
+      extra: (() => {
+        const base = { imagePosY: Number(itemImagePosY?.value ?? 50) };
+        if (activeType === 'member' && itemNameEn && itemNameEn.value.trim()) {
+          base.nameEn = itemNameEn.value.trim();
+        }
+        if (activeType === 'work' || activeType === 'voice') {
+          base.website = itemWorkWebsite ? itemWorkWebsite.value.trim() : '';
+          base.location = itemWorkLocation ? itemWorkLocation.value.trim() : '';
+          base.services = itemWorkServices ? itemWorkServices.value.trim() : '';
+        }
+        return base;
+      })(),
     };
 
     try {

@@ -104,6 +104,7 @@
           location: extra.location || '',
           services: extra.services ? await localize(extra.services) : null,
           image: r.image_url || '../assets/images/works-stage.jpg',
+          imagePosY: extra.imagePosY !== undefined ? Number(extra.imagePosY) : 50,
           title: await localize(r.title),
           body: r.body ? await localize(r.body) : null,
         };
@@ -126,6 +127,7 @@
           location: extra.location || '',
           services: extra.services ? await localize(extra.services) : null,
           image: r.image_url || '../assets/images/voice/tmcl-face.jpg',
+          imagePosY: extra.imagePosY !== undefined ? Number(extra.imagePosY) : 50,
           headline: await localize(r.title),
           body: await localize(r.body),
         };
@@ -154,6 +156,7 @@
             initials,
             loc: g === 'partners' ? 'Tokyo' : 'Bangkok',
             photo: r.image_url || '',
+            imagePosY: extra.imagePosY !== undefined ? Number(extra.imagePosY) : 50,
             name,
             role,
             bio,
