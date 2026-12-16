@@ -1,0 +1,692 @@
+(() => {
+  'use strict';
+
+  const SECTION_CONFIG = {
+    news: {
+      label: 'ニュース',
+      useDate: true,
+      showSubtitle: false,
+      titleLabel: 'タイトル（日本語）',
+      bodyLabel: '本文・概要（日本語）',
+      categories: [
+        { value: 'EVENT', label: 'EVENT（イベント）' },
+        { value: 'CO-CREATION', label: 'CO-CREATION（共創）' },
+        { value: 'WORKS', label: 'WORKS（実績）' },
+        { value: 'MEDIA', label: 'MEDIA（メディア）' },
+      ],
+    },
+    blog: {
+      label: 'ブログ',
+      useDate: true,
+      showSubtitle: false,
+      titleLabel: '記事タイトル（日本語）',
+      bodyLabel: 'リード文・本文（日本語）',
+      categories: [
+        { value: 'Co-Creation', label: 'Co-Creation' },
+        { value: 'DX & AI', label: 'DX & AI' },
+        { value: 'Exhibition', label: 'Exhibition' },
+      ],
+    },
+    work: {
+      label: '制作実績',
+      useDate: false,
+      showSubtitle: true,
+      titleLabel: '実績タイトル（日本語）',
+      subtitleLabel: 'クライアント・組織名',
+      bodyLabel: 'プロジェクト概要（日本語）',
+      categories: [
+        { value: 'website', label: 'Website' },
+        { value: 'event', label: 'Event' },
+        { value: 'startup', label: 'Startup Support' },
+        { value: 'tour', label: 'Business Tour' },
+        { value: 'sustainability', label: 'Sustainability' },
+        { value: 'exhibition', label: 'Exhibition' },
+        { value: 'interpretation', label: 'Interpretation' },
+      ],
+    },
+    voice: {
+      label: 'お客様の声',
+      useDate: false,
+      showSubtitle: true,
+      titleLabel: '見出しコメント（日本語）',
+      subtitleLabel: '企業・組織名',
+      bodyLabel: 'コメント本文（日本語）',
+      categories: [
+        { value: 'web', label: 'Web・デジタル' },
+        { value: 'market', label: 'タイ市場参入' },
+        { value: 'exhibitions', label: '展示会・イベント' },
+      ],
+    },
+    member: {
+      label: 'メンバー',
+      useDate: false,
+      showSubtitle: true,
+      titleLabel: '氏名（日本語）',
+      subtitleLabel: '役職・担当（日本語）',
+      bodyLabel: 'プロフィール詳細（日本語）',
+      categories: [
+        { value: 'bangkok', label: 'Bangkok Office' },
+        { value: 'partners', label: 'Tokyo Office / Partners' },
+        { value: 'advisors', label: 'Academic Advisors' },
+        { value: 'strategic', label: 'Strategic Partners & Advisor' },
+      ],
+    },
+  };
+
+  let activeType = 'news';
+  let allItems = [];
+
+  const loginScreen = document.getElementById('loginScreen');
+  const adminApp = document.getElementById('adminApp');
+  const loginForm = document.getElementById('loginForm');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginError = document.getElementById('loginError');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  const itemForm = document.getElementById('itemForm');
+  const itemId = document.getElementById('itemId');
+  const itemCategory = document.getElementById('itemCategory');
+  const addCustomTagBtn = document.getElementById('addCustomTagBtn');
+  const itemDate = document.getElementById('itemDate');
+  const itemTitle = document.getElementById('itemTitle');
+  const itemNameEn = document.getElementById('itemNameEn');
+  const nameEnFieldWrap = document.getElementById('nameEnFieldWrap');
+  const itemSubtitle = document.getElementById('itemSubtitle');
+  const itemBody = document.getElementById('itemBody');
+  const rteEditor = document.getElementById('rteEditor');
+  const rteBlockSelect = document.getElementById('rteBlockSelect');
+  const rteLinkBtn = document.getElementById('rteLinkBtn');
+  const itemImageUrl = document.getElementById('itemImageUrl');
+  const itemsPagination = document.getElementById('itemsPagination');
+  const listSearchInput = document.getElementById('listSearchInput');
+  const lblImage = document.getElementById('lblImage');
+  const imageHint = document.getElementById('imageHint');
+  const rteImgBtnEl = document.getElementById('rteImgBtn');
+  const PAGE_SIZE = 20;
+  let currentPage = 1;
+
+  const syncRteToInput = () => {
+    if (rteEditor && itemBody) itemBody.value = rteEditor.innerHTML.trim();
+  };
+
+  if (rteEditor) {
+    rteEditor.addEventListener('input', syncRteToInput);
+  }
+
+  document.querySelectorAll('#rteToolbar .rte-btn[data-cmd]').forEach((btn) => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      document.execCommand(btn.dataset.cmd, false, null);
+      syncRteToInput();
+    });
+  });
+
+  if (rteBlockSelect) {
+    rteBlockSelect.addEventListener('change', () => {
+      rteEditor?.focus();
+      document.execCommand('formatBlock', false, rteBlockSelect.value);
+      syncRteToInput();
+    });
+  }
+
+  if (rteLinkBtn) {
+    rteLinkBtn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const url = prompt('リンク先URLを入力してください（例: https://alt-design.tech）');
+      if (url) {
+        document.execCommand('createLink', false, url.trim());
+        syncRteToInput();
+      }
+    });
+  }
+
+  document.getElementById('rteBgColor')?.addEventListener('input', (e) => {
+    rteEditor?.focus();
+    document.execCommand('hiliteColor', false, e.target.value);
+    syncRteToInput();
+  });
+
+  document.getElementById('rteForeColor')?.addEventListener('input', (e) => {
+    rteEditor?.focus();
+    document.execCommand('foreColor', false, e.target.value);
+    syncRteToInput();
+  });
+
+  document.getElementById('rteQuoteBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    rteEditor?.focus();
+    document.execCommand('formatBlock', false, 'BLOCKQUOTE');
+    syncRteToInput();
+  });
+
+  document.getElementById('rteInlineCodeBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    rteEditor?.focus();
+    const sel = window.getSelection()?.toString() || 'code';
+    document.execCommand('insertHTML', false, `<code>${sel.replace(/</g, '&lt;')}</code>`);
+    syncRteToInput();
+  });
+
+  document.getElementById('rteCodeBlockBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    rteEditor?.focus();
+    const sel = window.getSelection()?.toString() || '// code';
+    document.execCommand('insertHTML', false, `<pre><code>${sel.replace(/</g, '&lt;')}</code></pre>`);
+    syncRteToInput();
+  });
+
+  const rteImgFileInput = document.getElementById('rteImgFileInput');
+  document.getElementById('rteImgBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    rteImgFileInput?.click();
+  });
+  rteImgFileInput?.addEventListener('change', async () => {
+    const file = rteImgFileInput.files?.[0];
+    if (!file) return;
+    try {
+      const { mimeType, dataBase64 } = await compressImage(file);
+      let imgSrc = `data:${mimeType};base64,${dataBase64}`;
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mimeType, dataBase64 }),
+        });
+        const data = await res.json();
+        if (res.ok && data?.url) imgSrc = data.url;
+      } catch (_) { }
+      rteEditor?.focus();
+      document.execCommand('insertHTML', false, `<img src="${imgSrc}" alt="" />`);
+      syncRteToInput();
+    } catch (_) { }
+    rteImgFileInput.value = '';
+  });
+
+  const dateFieldWrap = document.getElementById('dateFieldWrap');
+  const subtitleFieldWrap = document.getElementById('subtitleFieldWrap');
+  const lblTitle = document.getElementById('lblTitle');
+  const lblSubtitle = document.getElementById('lblSubtitle');
+  const lblBody = document.getElementById('lblBody');
+  const formHeading = document.getElementById('formHeading');
+  const listHeading = document.getElementById('listHeading');
+  const listCountBadge = document.getElementById('listCountBadge');
+  const itemsList = document.getElementById('itemsList');
+  const cancelEditBtn = document.getElementById('cancelEditBtn');
+  const saveBtn = document.getElementById('saveBtn');
+  const formStatus = document.getElementById('formStatus');
+
+  const uploadZone = document.getElementById('uploadZone');
+  const imageFileInput = document.getElementById('imageFileInput');
+  const uploadPreviewWrap = document.getElementById('uploadPreviewWrap');
+  const uploadPreviewImg = document.getElementById('uploadPreviewImg');
+  const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+  const removeImgBtn = document.getElementById('removeImgBtn');
+
+  function showStatus(msg, isError = false) {
+    formStatus.textContent = msg;
+    formStatus.classList.toggle('is-error', isError);
+    formStatus.hidden = false;
+    if (!isError) {
+      setTimeout(() => { formStatus.hidden = true; }, 3500);
+    }
+  }
+
+  function setPreviewImage(url) {
+    itemImageUrl.value = url || '';
+    if (url) {
+      uploadPreviewImg.src = url;
+      uploadPreviewWrap.hidden = false;
+      uploadPlaceholder.hidden = true;
+    } else {
+      uploadPreviewImg.removeAttribute('src');
+      uploadPreviewWrap.hidden = true;
+      uploadPlaceholder.hidden = false;
+    }
+  }
+
+  function resetForm() {
+    itemId.value = '';
+    itemTitle.value = '';
+    if (itemNameEn) itemNameEn.value = '';
+    itemSubtitle.value = '';
+    itemBody.value = '';
+    if (rteEditor) rteEditor.innerHTML = '';
+    itemDate.value = new Date().toISOString().slice(0, 10);
+    setPreviewImage('');
+    cancelEditBtn.hidden = true;
+    const cfg = SECTION_CONFIG[activeType];
+    if (formHeading) formHeading.textContent = `新しい${cfg.label}を追加`;
+    saveBtn.textContent = '公開';
+  }
+
+  function renderCategoryOptions(selectedVal) {
+    const cfg = SECTION_CONFIG[activeType];
+    const customFromItems = Array.from(
+      new Set(
+        allItems
+          .filter((i) => i.type === activeType && i.category)
+          .map((i) => i.category)
+      )
+    ).filter((c) => !cfg.categories.some((d) => d.value === c));
+    const allOpts = [
+      ...cfg.categories,
+      ...customFromItems.map((c) => ({ value: c, label: c })),
+    ];
+    itemCategory.innerHTML = allOpts
+      .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`)
+      .join('');
+    if (selectedVal) itemCategory.value = selectedVal;
+  }
+
+  function applySectionUI() {
+    const cfg = SECTION_CONFIG[activeType];
+    document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.type === activeType);
+    });
+    const crumbEl = document.getElementById('crumbCurrent');
+    if (crumbEl) crumbEl.textContent = cfg.label;
+    renderCategoryOptions();
+    dateFieldWrap.hidden = !cfg.useDate;
+    subtitleFieldWrap.hidden = !cfg.showSubtitle;
+    if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
+    if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
+    if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
+    if (imageHint) {
+      imageHint.textContent =
+        activeType === 'member'
+          ? 'JPG / PNG / WebP（メンバーは1枚のみ設定できます）'
+          : 'JPG / PNG / WebP（アップロード時に自動で軽量化されます）';
+    }
+    lblTitle.innerHTML = `${cfg.titleLabel} <span class="req">*</span>`;
+    if (cfg.subtitleLabel) lblSubtitle.textContent = cfg.subtitleLabel;
+    lblBody.textContent = cfg.bodyLabel;
+    listHeading.textContent = `公開中の${cfg.label}一覧`;
+    if (listSearchInput) listSearchInput.value = '';
+    currentPage = 1;
+    resetForm();
+    renderList();
+  }
+
+  if (listSearchInput) {
+    listSearchInput.addEventListener('input', () => {
+      currentPage = 1;
+      renderList();
+    });
+  }
+
+  if (addCustomTagBtn) {
+    addCustomTagBtn.addEventListener('click', () => {
+      const tag = prompt('追加する新しいタグ名を入力してください（例: AI, Event 2027, Press）');
+      const clean = (tag || '').trim();
+      if (!clean) return;
+      const exists = Array.from(itemCategory.options).some((o) => o.value === clean);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = clean;
+        opt.textContent = clean;
+        itemCategory.appendChild(opt);
+      }
+      itemCategory.value = clean;
+    });
+  }
+
+  function renderCounts() {
+    Object.keys(SECTION_CONFIG).forEach((t) => {
+      const count = allItems.filter((i) => i.type === t).length;
+      const el = document.querySelector(`[data-count="${t}"]`);
+      if (el) el.textContent = String(count);
+    });
+    const kpiTotal = document.getElementById('kpiTotal');
+    const kpiEditorial = document.getElementById('kpiEditorial');
+    const kpiWorks = document.getElementById('kpiWorks');
+    const kpiPeople = document.getElementById('kpiPeople');
+    if (kpiTotal) kpiTotal.textContent = String(allItems.length);
+    if (kpiEditorial) kpiEditorial.textContent = String(allItems.filter((i) => i.type === 'news' || i.type === 'blog').length);
+    if (kpiWorks) kpiWorks.textContent = String(allItems.filter((i) => i.type === 'work').length);
+    if (kpiPeople) kpiPeople.textContent = String(allItems.filter((i) => i.type === 'member' || i.type === 'voice').length);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderList() {
+    const q = (listSearchInput?.value || '').trim().toLowerCase();
+    const list = allItems.filter((i) => {
+      if (i.type !== activeType) return false;
+      if (!q) return true;
+      const hay = `${i.title || ''} ${i.subtitle || ''} ${i.category || ''} ${i.published_date || ''} ${i.extra_json || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    listCountBadge.textContent = `${list.length} 件`;
+    if (!list.length) {
+      itemsList.innerHTML = q
+        ? `<p class="empty-state">「${escapeHtml(q)}」に一致する${SECTION_CONFIG[activeType].label}が見つかりませんでした。</p>`
+        : `<p class="empty-state">まだ登録された${SECTION_CONFIG[activeType].label}はありません。<br/>上のフォームから追加できます。</p>`;
+      if (itemsPagination) {
+        itemsPagination.innerHTML = '';
+        itemsPagination.hidden = true;
+      }
+      return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+    const startIdx = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+    itemsList.innerHTML = pageItems
+      .map((item) => {
+        const thumb = item.image_url
+          ? `<img class="item-thumb" src="${escapeHtml(item.image_url)}" alt="" />`
+          : `<div class="item-thumb"></div>`;
+        const metaRight = item.published_date ? escapeHtml(item.published_date) : '';
+        return `
+          <div class="item-row" data-id="${escapeHtml(item.id)}">
+            ${thumb}
+            <div class="item-info">
+              <div class="item-meta">
+                <span class="item-badge">${escapeHtml(item.category || activeType)}</span>
+                <span>${metaRight}</span>
+              </div>
+              <p class="item-title">${escapeHtml(item.title)}</p>
+              ${item.subtitle ? `<p class="item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn-sm js-edit" data-id="${escapeHtml(item.id)}">編集</button>
+              <button type="button" class="btn-sm is-danger js-delete" data-id="${escapeHtml(item.id)}">削除</button>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    itemsList.querySelectorAll('.js-edit').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = allItems.find((x) => x.id === btn.dataset.id);
+        if (!found) return;
+        itemId.value = found.id;
+        renderCategoryOptions(found.category || itemCategory.options[0]?.value || '');
+        itemDate.value = found.published_date || new Date().toISOString().slice(0, 10);
+        itemTitle.value = found.title || '';
+        if (itemNameEn) {
+          let nameEn = '';
+          try { nameEn = JSON.parse(found.extra_json || '{}').nameEn || ''; } catch (_) { }
+          itemNameEn.value = nameEn;
+        }
+        itemSubtitle.value = found.subtitle || '';
+        itemBody.value = found.body || '';
+        if (rteEditor) rteEditor.innerHTML = found.body || '';
+        setPreviewImage(found.image_url || '');
+        if (formHeading) formHeading.textContent = `${SECTION_CONFIG[activeType].label}を編集`;
+        saveBtn.textContent = '更新';
+        cancelEditBtn.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    itemsList.querySelectorAll('.js-delete').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('この項目を削除しますか？')) return;
+        const res = await fetch(`/api/items/${encodeURIComponent(btn.dataset.id)}`, {
+          method: 'DELETE',
+        });
+        if (res.ok) {
+          await loadItems();
+          showStatus('削除しました。');
+        } else {
+          showStatus('削除に失敗しました。', true);
+        }
+      });
+    });
+
+    if (itemsPagination) {
+      if (totalPages <= 1) {
+        itemsPagination.innerHTML = '';
+        itemsPagination.hidden = true;
+      } else {
+        itemsPagination.hidden = false;
+        let html = `<button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>‹</button>`;
+        for (let p = 1; p <= totalPages; p += 1) {
+          html += `<button type="button" class="page-btn${p === currentPage ? ' is-active' : ''}" data-page="${p}">${p}</button>`;
+        }
+        html += `<button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>›</button>`;
+        itemsPagination.innerHTML = html;
+        itemsPagination.querySelectorAll('.page-btn[data-page]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = Number(btn.dataset.page);
+            if (!Number.isFinite(target) || target < 1 || target > totalPages || target === currentPage) return;
+            currentPage = target;
+            renderList();
+            document.querySelector('.cms-list-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+    }
+  }
+
+  async function loadItems() {
+    try {
+      const res = await fetch('/api/items');
+      const data = await res.json();
+      allItems = Array.isArray(data?.items) ? data.items : [];
+      renderCounts();
+      renderList();
+    } catch (_) {
+      itemsList.innerHTML = '<p class="empty-state">データの読み込みに失敗しました。</p>';
+    }
+  }
+
+  // Client-side image compression before upload (keeps D1 fast & lightweight)
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('File read failed'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image'));
+        img.onload = () => {
+          const maxDim = 1400;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const mimeType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+          const dataUrl = canvas.toDataURL(mimeType, 0.82);
+          const base64 = dataUrl.split(',')[1] || '';
+          resolve({ mimeType, dataBase64: base64 });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFileUpload(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showStatus('画像ファイルを選択してください。', true);
+      return;
+    }
+    showStatus('画像を最適化してアップロード中...');
+    try {
+      const { mimeType, dataBase64 } = await compressImage(file);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mimeType, dataBase64 }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        showStatus(data?.error || '画像のアップロードに失敗しました。', true);
+        return;
+      }
+      setPreviewImage(data.url);
+      showStatus('画像をアップロードしました！');
+    } catch (_) {
+      showStatus('画像の処理に失敗しました。', true);
+    }
+  }
+
+  uploadZone.addEventListener('click', (e) => {
+    if (e.target === removeImgBtn) return;
+    imageFileInput.click();
+  });
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('is-drag');
+  });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('is-drag'));
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('is-drag');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleFileUpload(file);
+  });
+  imageFileInput.addEventListener('change', () => {
+    const file = imageFileInput.files?.[0];
+    if (file) handleFileUpload(file);
+    imageFileInput.value = '';
+  });
+  removeImgBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setPreviewImage('');
+  });
+
+  document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeType = btn.dataset.type;
+      document.getElementById('adminSidebar')?.classList.remove('is-open');
+      applySectionUI();
+    });
+  });
+
+  document.getElementById('sidebarToggleBtn')?.addEventListener('click', () => {
+    document.getElementById('adminSidebar')?.classList.toggle('is-open');
+  });
+
+  cancelEditBtn.addEventListener('click', resetForm);
+
+  itemForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    saveBtn.disabled = true;
+    const payload = {
+      type: activeType,
+      category: itemCategory.value,
+      title: itemTitle.value.trim(),
+      subtitle: itemSubtitle.value.trim(),
+      body: itemBody.value.trim(),
+      published_date: SECTION_CONFIG[activeType].useDate ? itemDate.value : '',
+      image_url: itemImageUrl.value.trim(),
+      extra: activeType === 'member' && itemNameEn && itemNameEn.value.trim()
+        ? { nameEn: itemNameEn.value.trim() }
+        : {},
+    };
+
+    try {
+      const isEdit = Boolean(itemId.value);
+      const url = isEdit ? `/api/items/${encodeURIComponent(itemId.value)}` : '/api/items';
+      const res = await fetch(url, {
+        method: isEdit ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showStatus(data?.error || '保存に失敗しました。', true);
+      } else {
+        resetForm();
+        await loadItems();
+        showStatus(isEdit ? '変更を保存しました！' : '公開しました！Webサイトに反映されます。');
+      }
+    } catch (_) {
+      showStatus('通信エラーが発生しました。', true);
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.hidden = true;
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: loginPassword.value }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      loginPassword.value = '';
+      loginScreen.hidden = true;
+      adminApp.hidden = false;
+      applySectionUI();
+      await loadItems();
+    } else {
+      loginError.textContent = data?.error || 'ログインに失敗しました。';
+      loginError.hidden = false;
+    }
+  });
+
+  logoutBtn.addEventListener('click', async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    adminApp.hidden = true;
+    loginScreen.hidden = false;
+  });
+
+  // Initial auth check (supports ?preview=1 on localhost only to preview dashboard UI)
+  const isLocalPreview =
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    new URLSearchParams(window.location.search).get('preview') === '1';
+
+  if (isLocalPreview) {
+    loginScreen.hidden = true;
+    adminApp.hidden = false;
+    fetch('seed-preview.json')
+      .then((r) => r.json())
+      .then((rows) => {
+        allItems = Array.isArray(rows) ? rows : [];
+        applySectionUI();
+        renderCounts();
+        renderList();
+      })
+      .catch(() => {
+        allItems = [];
+        applySectionUI();
+        renderCounts();
+        renderList();
+      });
+  } else {
+    (async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (data?.authenticated) {
+          loginScreen.hidden = true;
+          adminApp.hidden = false;
+          applySectionUI();
+          await loadItems();
+        } else {
+          loginScreen.hidden = false;
+          adminApp.hidden = true;
+        }
+      } catch (_) {
+        loginScreen.hidden = false;
+        adminApp.hidden = true;
+      }
+    })();
+  }
+})();

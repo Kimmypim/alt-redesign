@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ALT Design Office — CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <!-- ========== GLASSMORPHISM LOGIN SCREEN ========== -->
+  <section id="loginScreen" class="login-screen" hidden>
+    <div class="login-glow login-glow-1" aria-hidden="true"></div>
+    <div class="login-glow login-glow-2" aria-hidden="true"></div>
+    <div class="login-glass-card">
+      <div class="login-logo-circle">
+        <img src="../assets/images/alt-logo.png" alt="ALT Design Office" class="login-logo" />
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="login-input-wrap">
+          <span class="login-icon" aria-hidden="true">👤</span>
+          <input type="text" id="loginUser" value="ALT Admin" readonly aria-label="Username" />
+        </div>
+        <div class="login-input-wrap">
+          <span class="login-icon" aria-hidden="true">🔒</span>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Password" required />
+        </div>
+        <label class="login-remember">
+          <input type="checkbox" checked />
+          <span>Remember me</span>
+        </label>
+        <p id="loginError" class="form-error" hidden></p>
+        <button type="submit" class="login-submit-btn" id="loginBtn">LOGIN</button>
+      </form>
+      <a href="/" class="login-back">← サイトトップに戻る</a>
+    </div>
+  </section>
+
+  <!-- ========== CLEAN EDITORIAL CMS WORKSPACE (MICROCMS STYLE · ALT THEME) ========== -->
+  <div id="adminApp" class="cms-shell" hidden>
+    <!-- Clean Light Sidebar (Text-Only, No Icons) -->
+    <aside class="cms-sidebar" id="adminSidebar">
+      <div class="cms-brand">
+        <a href="/" class="cms-brand-logo">
+          <img src="../assets/images/alt-logo.png" alt="ALT Design Office" />
+        </a>
+        <div class="cms-brand-sub">alt-design.tech</div>
+      </div>
+
+      <div class="cms-env-row">本番環境</div>
+
+      <div class="cms-nav-scroll">
+        <div class="cms-nav-heading">コンテンツ</div>
+        <nav class="cms-nav" id="adminTabs" role="tablist">
+          <button type="button" class="side-link is-active" data-type="news">
+            <span>ニュース</span>
+            <span class="side-badge" data-count="news">0</span>
+          </button>
+          <button type="button" class="side-link" data-type="blog">
+            <span>ブログ</span>
+            <span class="side-badge" data-count="blog">0</span>
+          </button>
+          <button type="button" class="side-link" data-type="work">
+            <span>制作実績</span>
+            <span class="side-badge" data-count="work">0</span>
+          </button>
+          <button type="button" class="side-link" data-type="voice">
+            <span>お客様の声</span>
+            <span class="side-badge" data-count="voice">0</span>
+          </button>
+          <button type="button" class="side-link" data-type="member">
+            <span>メンバー</span>
+            <span class="side-badge" data-count="member">0</span>
+          </button>
+        </nav>
+
+        <div class="cms-nav-heading" style="margin-top: 28px;">その他</div>
+        <div class="cms-nav">
+          <a href="/" target="_blank" rel="noopener" class="side-link">サイトを見る ↗</a>
+          <button type="button" id="logoutBtn" class="side-link">ログアウト</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Pure-White Editorial Workspace -->
+    <div class="cms-main">
+      <!-- Top Action Bar -->
+      <header class="cms-topbar">
+        <div class="cms-topbar-left">
+          <button type="button" class="topbar-menu-btn" id="sidebarToggleBtn" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="cms-page-title" id="crumbCurrent">ニュース</h1>
+            <p class="cms-page-desc">日本語で入力して「公開」を押すと、Webサイトの日・英・タイ語へ自動反映されます。</p>
+          </div>
+        </div>
+        <div class="cms-topbar-actions">
+          <button type="button" id="cancelEditBtn" class="btn-outline" hidden>新規作成に戻る</button>
+          <button type="submit" form="itemForm" class="btn-publish" id="saveBtn">公開</button>
+        </div>
+      </header>
+
+      <!-- Editorial Form Body -->
+      <main class="cms-editor-wrap">
+        <form id="itemForm" class="cms-editor-form">
+          <input type="hidden" id="itemId" />
+          <p id="formStatus" class="form-status" hidden></p>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="itemCategory" id="lblCategory">カテゴリー・タグ <span class="req">*</span></label>
+              <div class="cat-input-row">
+                <select id="itemCategory"></select>
+                <button type="button" id="addCustomTagBtn" class="btn-add-tag">＋ タグ追加</button>
+              </div>
+            </div>
+            <div class="field" id="dateFieldWrap">
+              <label for="itemDate">公開日 <span class="req">*</span></label>
+              <input type="date" id="itemDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemTitle" id="lblTitle">タイトル <span class="req">*</span></label>
+            <span class="field-hint">Webサイトの一覧および詳細ページの見出しとして表示されます。</span>
+            <input type="text" id="itemTitle" required placeholder="日本語で入力してください" />
+          </div>
+
+          <div class="field" id="nameEnFieldWrap" hidden>
+            <label for="itemNameEn">氏名（英語・任意）</label>
+            <span class="field-hint">空欄のままでも保存できます（入力すると英語・タイ語表記に優先使用されます）。</span>
+            <input type="text" id="itemNameEn" placeholder="例: Hiroyuki Nobuto" />
+          </div>
+
+          <div class="field" id="subtitleFieldWrap" hidden>
+            <label for="itemSubtitle" id="lblSubtitle">クライアント・企業名 / 役職</label>
+            <input type="text" id="itemSubtitle" placeholder="例: JETRO Bangkok Office" />
+          </div>
+
+          <div class="field">
+            <label for="rteEditor" id="lblBody">本文</label>
+            <span class="field-hint">日本語で入力すると、英語・タイ語へ自動翻訳されます。</span>
+            <div class="rte-box">
+              <div class="rte-toolbar" id="rteToolbar" role="toolbar" aria-label="書式ツールバー">
+                <select id="rteBlockSelect" class="rte-select" aria-label="段落スタイル">
+                  <option value="P">段落</option>
+                  <option value="H1">見出し 1</option>
+                  <option value="H2">見出し 2</option>
+                  <option value="H3">見出し 3</option>
+                  <option value="BLOCKQUOTE">引用</option>
+                </select>
+                <span class="rte-sep" aria-hidden="true"></span>
+                <button type="button" class="rte-btn" data-cmd="bold" title="太字"><strong>B</strong></button>
+                <button type="button" class="rte-btn" data-cmd="italic" title="斜体"><em>I</em></button>
+                <button type="button" class="rte-btn" data-cmd="underline" title="下線"><u>U</u></button>
+                <button type="button" class="rte-btn" data-cmd="strikeThrough" title="打ち消し線"><s>S</s></button>
+                <button type="button" class="rte-btn" id="rteInlineCodeBtn" title="インラインコード">&lt;/&gt;</button>
+                <label class="rte-color-btn" title="背景色（マーカー）">
+                  <span class="rte-bg-a">A</span>
+                  <input type="color" id="rteBgColor" value="#fff5bf" />
+                </label>
+                <label class="rte-color-btn" title="文字色">
+                  <span class="rte-fg-a">A</span>
+                  <input type="color" id="rteForeColor" value="#111111" />
+                </label>
+                <button type="button" class="rte-btn" data-cmd="justifyLeft" title="左揃え">≡</button>
+                <button type="button" class="rte-btn" data-cmd="justifyCenter" title="中央揃え">≣</button>
+                <button type="button" class="rte-btn" data-cmd="justifyRight" title="右揃え">≢</button>
+                <span class="rte-sep" aria-hidden="true"></span>
+                <button type="button" class="rte-btn" id="rteQuoteBtn" title="引用">”</button>
+                <button type="button" class="rte-btn" id="rteCodeBlockBtn" title="コードブロック">{ }</button>
+                <span class="rte-sep" aria-hidden="true"></span>
+                <button type="button" class="rte-btn" data-cmd="insertOrderedList" title="番号付きリスト">1.</button>
+                <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="箇条書き">•≡</button>
+                <button type="button" class="rte-btn" data-cmd="outdent" title="インデント解除">⇤</button>
+                <button type="button" class="rte-btn" data-cmd="indent" title="インデント">⇥</button>
+                <span class="rte-sep" aria-hidden="true"></span>
+                <button type="button" class="rte-btn" id="rteLinkBtn" title="リンク挿入">🔗</button>
+                <button type="button" class="rte-btn" id="rteImgBtn" title="本文に画像を挿入">🖼</button>
+                <input type="file" id="rteImgFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="区切り線">―</button>
+                <span class="rte-sep" aria-hidden="true"></span>
+                <button type="button" class="rte-btn" data-cmd="removeFormat" title="書式クリア">Tₓ</button>
+              </div>
+              <div id="rteEditor" class="rte-editor" contenteditable="true" data-placeholder="記事本文や概要を入力してください"></div>
+            </div>
+            <textarea id="itemBody" hidden></textarea>
+          </div>
+
+          <div class="field">
+            <label id="lblImage">画像</label>
+            <span class="field-hint" id="imageHint">JPG / PNG / WebP（アップロード時に自動で軽量化されます）</span>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+              <div id="uploadPreviewWrap" class="upload-preview" hidden>
+                <img id="uploadPreviewImg" alt="プレビュー" />
+                <button type="button" id="removeImgBtn" class="btn-remove-img">画像を削除</button>
+              </div>
+              <div id="uploadPlaceholder" class="upload-placeholder">
+                <span>クリックまたはドラッグ＆ドロップで画像を選択</span>
+              </div>
+            </div>
+            <input type="hidden" id="itemImageUrl" />
+          </div>
+        </form>
+
+        <!-- Clean Published List Below -->
+        <section class="cms-list-section">
+          <div class="cms-list-head">
+            <h2 id="listHeading">公開中のニュース一覧</h2>
+            <div class="cms-list-tools">
+              <input type="search" id="listSearchInput" class="list-search-input" placeholder="タイトル・タグ・名前で検索..." />
+              <span id="listCountBadge" class="pill-muted">0 件</span>
+            </div>
+          </div>
+          <div id="itemsList" class="items-list">
+            <p class="empty-state">読み込み中...</p>
+          </div>
+          <div id="itemsPagination" class="cms-pagination" hidden></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>

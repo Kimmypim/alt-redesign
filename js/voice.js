@@ -426,4 +426,29 @@
   if (hashKey && stories[hashKey]) {
     setTimeout(() => openStory(hashKey), 250);
   }
+
+  if (window.AltCMS && typeof window.AltCMS.fetchVoices === 'function') {
+    window.AltCMS.fetchVoices().then((remoteVoices) => {
+      const grid = document.getElementById('vpGrid');
+      if (!grid || !remoteVoices || !remoteVoices.length) return;
+      const frag = document.createDocumentFragment();
+      remoteVoices.forEach((v) => {
+        const a = document.createElement('a');
+        a.href = 'voice-detail.html';
+        a.className = 'vp-card is-anim-in';
+        a.dataset.cat = v.cat || 'web';
+        const headline = v.headline[currentLang] || v.headline.ja || '';
+        const body = v.body[currentLang] || v.body.ja || '';
+        a.innerHTML = `
+          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" /></div>
+          <div class="vp-card-body">
+            <span class="vp-card-company">${v.company}</span>
+            <h2 class="vp-card-quote">${headline}</h2>
+            <p class="vp-card-desc">${body}</p>
+          </div>`;
+        frag.appendChild(a);
+      });
+      grid.prepend(frag);
+    });
+  }
 })();

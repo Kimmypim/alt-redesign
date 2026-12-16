@@ -628,4 +628,22 @@
   }
 
   renderUI();
+
+  if (window.AltCMS) {
+    Promise.all([
+      window.AltCMS.fetchNews ? window.AltCMS.fetchNews() : null,
+      window.AltCMS.fetchBlogs ? window.AltCMS.fetchBlogs() : null,
+    ]).then(([remoteNews, remoteBlogs]) => {
+      let changed = false;
+      if (remoteNews && remoteNews.length && typeof NEWS_ITEMS !== 'undefined') {
+        NEWS_ITEMS.unshift(...remoteNews);
+        changed = true;
+      }
+      if (remoteBlogs && remoteBlogs.length && typeof BLOG_ITEMS !== 'undefined') {
+        BLOG_ITEMS.unshift(...remoteBlogs);
+        changed = true;
+      }
+      if (changed) renderUI();
+    });
+  }
 })();

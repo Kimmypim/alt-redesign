@@ -1,0 +1,302 @@
+[
+  {
+    "id": "member-nobuto",
+    "type": "member",
+    "category": "bangkok",
+    "title": "信藤博之",
+    "subtitle": "代表取締役 / UXリサーチャー",
+    "body": "国際交流基金バンコク支部および慶應義塾大学での勤務を経て、日本とタイの両国で、企業・行政・大学をつなぐ多様なプロジェクトを企画・推進している。戦略設計からWeb制作、展示会設計、DX支援まで幅広く手がける一方で、研究者として、アートとデザインを通じた社会的包摂や地域再生のあり方を探究している。",
+    "published_date": "",
+    "image_url": "/assets/images/members/nobuto-hd.jpg"
+  },
+  {
+    "id": "member-navarat",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ナワラット",
+    "subtitle": "CTO / データアナリスト",
+    "body": "マヒドン大学卒業後、英国で修士号を取得。セントラルグループにてデータ分析部門マネージャーを務め、ECサイトの行動分析と最適化を推進。分析・実装・マネジメントを統合し、技術で課題を解決するプロジェクトマネージャーとして日系・現地双方の案件をリード。タイCTO。",
+    "published_date": "",
+    "image_url": "/assets/images/members/navarat.jpg"
+  },
+  {
+    "id": "member-sophawara",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ソファワラ",
+    "subtitle": "プロジェクトマネージャー",
+    "body": "マヒドン大学で情報通信技術を専攻し、タマサート大学大学院にて情報システム管理の修士号を取得。FWD InsuranceおよびSiam Commercial BankにてFintech分野のデジタルプロダクト開発を推進し、要件定義から開発マネジメントまでを統括。ビジネスと技術の架け橋として組織のDXをリードしている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/sophawara.jpg"
+  },
+  {
+    "id": "member-mind",
+    "type": "member",
+    "category": "bangkok",
+    "title": "マインド",
+    "subtitle": "ブランディングプランナー",
+    "body": "タマサート大学デザインスクールでデザインビジネスとテクノロジーマネジメントを専攻。観察力・創造力・課題解決力を掛け合わせ、アイデアを実際の成果につなげる本質的な解決策を導き出している。ビジネス課題とデザイン思考を結びつけ、ブランド価値を高める戦略設計を得意とする。",
+    "published_date": "",
+    "image_url": "/assets/images/members/mind.jpg"
+  },
+  {
+    "id": "member-panjarin",
+    "type": "member",
+    "category": "bangkok",
+    "title": "パンヴァリン",
+    "subtitle": "マーケティングディレクター",
+    "body": "マヒドン大学卒業後、ビジネスモデリングを専攻し修士号を取得。シティバンクおよびカシコン銀行で富裕層向け資産運用を担当し、データと顧客行動に基づく戦略設計を実践。金融分野で培った分析力をもとに、ローカル市場の消費者理解とブランディングを融合させたマーケティングを得意とする。中国語・英語・タイ語に堪能。マーケティング歴15年。",
+    "published_date": "",
+    "image_url": "/assets/images/members/panjarin.jpg"
+  },
+  {
+    "id": "member-nutthiya",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ティティマ",
+    "subtitle": "シニア UX/UIデザイナー",
+    "body": "シラパコーン大学でデザインを学び、卒業後は一貫してUX/UIデザイナーとして制作会社に勤務。日本の文化に深い理解があり、クライアントの意図を正確に汲み取りながら、伝わるデザインを形にしている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/nutthiya.jpg"
+  },
+  {
+    "id": "member-minto",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ミント",
+    "subtitle": "UX/UIデザイナー",
+    "body": "泰日工業大学で情報工学修士を取得後、デンマーク企業でデザインとフロントエンド開発を担当。その後、国内外の制作会社でUX/UI設計からSEO運用まで幅広く経験を積む。現在は博士課程（コミュニケーション学）にも在籍し、理論的な視点と実務経験を融合させたアプローチでプロジェクトをリードしている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/minto.jpg"
+  },
+  {
+    "id": "member-yonamine",
+    "type": "member",
+    "category": "bangkok",
+    "title": "カタロエック",
+    "subtitle": "フルスタックエンジニア",
+    "body": "マヒドン大学音楽学部でクラシックギターを学んだ後、米国Full Sail Universityでデジタルメディアを専攻。UX/UIデザインからフロントエンド開発まで幅広く手がけ、感性とロジックを融合させた制作に強みを持つ。アーティストの視点とエンジニアの技術を掛け合わせ、ブランドの世界観を「体験」として形にしている。エンジニア歴22年。創業メンバー。",
+    "published_date": "",
+    "image_url": "/assets/images/members/yonamine.jpg"
+  },
+  {
+    "id": "member-mai",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ワラ",
+    "subtitle": "テクニカルリード",
+    "body": "ナレースアン大学でコンピュータ工学を専攻後、約15年にわたりWebおよびクラウド領域の開発に従事。AWSサーバーレス、React、Django、WordPressなど多様な技術を駆使し、要件定義からシステム設計・実装・運用までを統括。現在はテクニカルリードとして、設計思想からコード品質まで、開発全体をリードしている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/mai.jpg"
+  },
+  {
+    "id": "member-pao",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ベン",
+    "subtitle": "フロントエンドエンジニア",
+    "body": "コーディング、アニメーション実装、CMS構築など、幅広い領域に対応できる柔軟なスキルを持つ。どのプロジェクトでも的確にタスクを遂行し、仕上がりの品質とスピードの両立に定評がある。",
+    "published_date": "",
+    "image_url": "/assets/images/members/pao.jpg"
+  },
+  {
+    "id": "member-pong",
+    "type": "member",
+    "category": "bangkok",
+    "title": "ネン",
+    "subtitle": "ITサポート / 総務・経理",
+    "body": "カセサート大学で経済学を専攻。卒業後、PAUL Bakeryのマーケティング部門で社内調整・研修企画・品質管理を担当。その後、金融・メディア・サービス業など多様な職場で経験を積み、現在は総務としてチーム運営の基盤を支えている。創業メンバー。",
+    "published_date": "",
+    "image_url": "/assets/images/members/pong.jpg"
+  },
+  {
+    "id": "member-p1",
+    "type": "member",
+    "category": "partners",
+    "title": "松川祐子",
+    "subtitle": "デザイナー / ディレクター",
+    "body": "お茶の水女子大学卒業後、NTTデータ本社での勤務を経て、情報科学芸術アカデミーを卒業。東京藝術大学と武蔵野美術大学で非常勤講師を務める。デザイナー歴22年。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p1.jpg"
+  },
+  {
+    "id": "member-p2",
+    "type": "member",
+    "category": "partners",
+    "title": "荒木由香里",
+    "subtitle": "デザイナー / ディレクター",
+    "body": "株式会社ソフトディバイスでUI/UX・グラフィックデザイナーとしてのキャリアを積んだのち参画。東京農業大学で非常勤講師を務める。デザイナー歴21年。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p2.png"
+  },
+  {
+    "id": "member-p3",
+    "type": "member",
+    "category": "partners",
+    "title": "加藤亮",
+    "subtitle": "イベント・展示会ディレクター",
+    "body": "大手広告代理店やプロモーション企業のプロジェクトを通じ、在タイ官公庁の小〜大規模イベントブース施工や日本事務局の運営、日本最大規模の音楽フェスにおけるディレクションなど、多様な現場で経験を重ねてきた。現在は弊社にてウェブ制作のディレクションも担当し、確かな実務力と誠実な対応で顧客から信頼を得ている。創業メンバー。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p3.jpg"
+  },
+  {
+    "id": "member-p4",
+    "type": "member",
+    "category": "partners",
+    "title": "川島美桜",
+    "subtitle": "デザイナー",
+    "body": "デザイン業務を中心に、WebサイトやアプリのUI設計・ビジュアル制作を担当。\n多様な制作現場で培った対応力と、ノーコードツールをはじめとする新しい技術への理解を活かし、効率的かつ柔軟なアプローチで、目的に合ったデザインを形にしている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p4.png"
+  },
+  {
+    "id": "member-p5",
+    "type": "member",
+    "category": "partners",
+    "title": "飯野篤志",
+    "subtitle": "フロントエンドエンジニア",
+    "body": "",
+    "published_date": "",
+    "image_url": "/assets/images/members/p5.png"
+  },
+  {
+    "id": "member-p6",
+    "type": "member",
+    "category": "partners",
+    "title": "波形理世",
+    "subtitle": "空間デザイナー",
+    "body": "UCバークレー、東京大学大学院で建築を学び、空間設計やビジュアルデザインに携わる。アカデミア領域にも精通し、リサーチデザインを手がけるほか、DTPや3D制作にも強みを持つ。建築的な思考を生かし、構造と美しさの両立を意識したデザインを追求している。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p6.jpg"
+  },
+  {
+    "id": "member-p7",
+    "type": "member",
+    "category": "partners",
+    "title": "丸山裕子",
+    "subtitle": "イラストレーター",
+    "body": "20年以上にわたり、イラストや漫画、キャラクターデザインなど幅広いジャンルを手がけてきた。やわらかな表情づくりから緻密な構図まで自在に描き分け、経験豊富な職人として、どんな案件にも丁寧に向き合い、チームの安心感を支えている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p7.jpg"
+  },
+  {
+    "id": "member-p8",
+    "type": "member",
+    "category": "partners",
+    "title": "赤垣敬典",
+    "subtitle": "エンジニア / ディレクター",
+    "body": "フロントエンドからバックエンドまで幅広く対応し、システム設計から運用まで一貫して支えるエンジニア。丁寧な設計と安定したコードに加え、複雑な内容もわかりやすく伝えるコミュニケーション力に定評がある。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p8.jpg"
+  },
+  {
+    "id": "member-p9",
+    "type": "member",
+    "category": "partners",
+    "title": "広江彩子",
+    "subtitle": "SEOエンジニア",
+    "body": "",
+    "published_date": "",
+    "image_url": "/assets/images/members/p9.jpg"
+  },
+  {
+    "id": "member-p10",
+    "type": "member",
+    "category": "partners",
+    "title": "フィオナ・ツォイ",
+    "subtitle": "SEOプランナー / ライター",
+    "body": "創業時より弊社を支え、コンテンツライティングからブランド設計まで数多くのプロジェクトを手がけてきた実力派。緻密なリサーチと構成力で、伝えるべき価値を的確に言語化することに定評。創業メンバー。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p10.jpg"
+  },
+  {
+    "id": "member-p11",
+    "type": "member",
+    "category": "partners",
+    "title": "江尻亜由子",
+    "subtitle": "編集 / ライター",
+    "body": "",
+    "published_date": "",
+    "image_url": "/assets/images/members/p11.jpg"
+  },
+  {
+    "id": "member-p12",
+    "type": "member",
+    "category": "partners",
+    "title": "喜多二三雄",
+    "subtitle": "カメラマン",
+    "body": "",
+    "published_date": "",
+    "image_url": "/assets/images/members/p12.jpg"
+  },
+  {
+    "id": "member-p13",
+    "type": "member",
+    "category": "partners",
+    "title": "森小百合",
+    "subtitle": "デザイナー / 総務",
+    "body": "京都造形芸術大学でキャラクターデザインを学んだのち、ECサイト制作会社での勤務を経て現職。制作補助から総務・経理まで幅広く担当し、クリエイティブと運営の両面からチームを支えている。創業メンバー。",
+    "published_date": "",
+    "image_url": "/assets/images/members/p13.jpg"
+  },
+  {
+    "id": "member-matsuda",
+    "type": "member",
+    "category": "advisors",
+    "title": "長田元気",
+    "subtitle": "テクノロジー開発・AI活用領域（LINEヤフー研究所）",
+    "body": "博士（工学）。教師なし学習（Unsupervised Machine Learning）を専門とし、密度推定・潜在空間・多様性モデルを中心にAIの理論研究を行う。Alt Design Officeでは、AI開発・技術戦略アドバイザーとして、生成AI・機械学習を活用したWeb最適化や業務自動化システムの開発を監修。現在は、生成AIによるWeb制作プロセスの最適化と自動化設計に関する共同研究を推進しており、研究成果を企業のDX実装に還元している。",
+    "published_date": "",
+    "image_url": "/assets/images/members/matsuda.jpg"
+  },
+  {
+    "id": "member-fujie",
+    "type": "member",
+    "category": "advisors",
+    "title": "マトゥラダー",
+    "subtitle": "ブランディング・デザイン戦略領域（RMUTR）",
+    "body": "ロンドン芸術大学で修士号、ブルネル大学で博士号（デザイン学）を取得。デザインリサーチとブランディング戦略を専門とし、コ・デザインや社会包摂の観点から、行政・大学・地域・民間企業を横断するプロジェクトを推進している。Alt Design Officeでは、ブランディングや展示デザイン事業において、戦略設計とリサーチの両面からチームを支援。また、社会共創・地域デザインをテーマにした共創型ブランディングの研究を共同で行い、行政・教育・地域を横断したデザインモデルの実装を進めている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/fujie.jpg"
+  },
+  {
+    "id": "member-haji",
+    "type": "member",
+    "category": "advisors",
+    "title": "ミザヌール",
+    "subtitle": "教育DX・ナレッジデザイン領域（BRUR）",
+    "body": "日本の国立情報学研究所にて博士号（情報学）を取得。ベグム・ロケヤ大学 工学技術学部 学部長。セマンティックWeb、ナレッジグラフ、時間情報検索など知識構造化技術を専門とする。Alt Design Officeでは、教育AI「MathAssist」を中心に、AIを活用した教材自動生成や学習支援システムの研究開発を推進。特に、AIによる学習支援と教育DXに関する国際共同研究を展開し、教育現場への導入とアジア地域での人材育成支援を進めている。",
+    "published_date": "",
+    "image_url": "/assets/images/members/haji.png"
+  },
+  {
+    "id": "member-parin",
+    "type": "member",
+    "category": "strategic",
+    "title": "Parin Sarasin",
+    "subtitle": "戦略パートナー｜Glowfish",
+    "body": "経営層とのリレーション、事業開発、コミュニティ形成。",
+    "published_date": "",
+    "image_url": "/assets/images/home-v2/partner-parin.jpg"
+  },
+  {
+    "id": "member-chinnatip",
+    "type": "member",
+    "category": "strategic",
+    "title": "Chinnatip Phornprapha",
+    "subtitle": "戦略パートナー｜CEO, Siam Kokopelli",
+    "body": "事業連携、現地市場開拓、越境リレーションシップ。",
+    "published_date": "",
+    "image_url": "/assets/images/home-v2/partner-chinnatip.jpg"
+  },
+  {
+    "id": "member-nares",
+    "type": "member",
+    "category": "strategic",
+    "title": "Dr. Nares Damrongchai",
+    "subtitle": "戦略アドバイザー｜TCELS 元CEO",
+    "body": "サイエンス、イノベーション、ライフサイエンス、産業エコシステムの専門知識。",
+    "published_date": "",
+    "image_url": "/assets/images/home-v2/partner-nares.jpg"
+  }
+]

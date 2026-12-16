@@ -22,7 +22,12 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const [urlPath, query] = (req.url || '/').split('?');
-  const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const relPath =
+    urlPath === '/'
+      ? 'index.html'
+      : (urlPath === '/admin' || urlPath === '/admin/')
+        ? 'admin/index.html'
+        : urlPath.replace(/^\/+/, '');
   const filePath = path.resolve(ROOT, relPath);
 
   if (!filePath.startsWith(ROOT)) {

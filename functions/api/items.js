@@ -1,0 +1,82 @@
+import { isAuthenticated, jsonResponse } from './_auth.js';
+
+const VALID_TYPES = new Set(['news', 'blog', 'work', 'voice', 'member']);
+
+export async function onRequestGet({ request, env }) {
+  if (!env.DB) {
+    return jsonResponse({ items: [], warning: 'D1 database binding (DB) not configured.' }, 200);
+  }
+
+  const url = new URL(request.url);
+  const type = url.searchParams.get('type');
+
+  try {
+    let stmt;
+    if (type && VALID_TYPES.has(type)) {
+      stmt = env.DB.prepare(
+        `SELECT id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order, created_at, updated_at
+         FROM cms_items
+         WHERE type = ?
+         ORDER BY created_at ASC`
+      ).bind(type);
+    } else {
+      stmt = env.DB.prepare(
+        `SELECT id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order, created_at, updated_at
+         FROM cms_items
+         ORDER BY created_at ASC`
+      );
+    }
+    const { results } = await stmt.all();
+    return jsonResponse({ items: results || [] }, 200, {
+      'Cache-Control': 'public, max-age=30',
+    });
+  } catch (err) {
+    return jsonResponse({ error: 'Database query failed', detail: String(err?.message || err) }, 500);
+  }
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!(await isAuthenticated(request, env))) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: 'D1 database binding (DB) not configured.' }, 500);
+  }
+
+  let data;
+  try {
+    data = await request.json();
+  } catch (_) {
+    return jsonResponse({ error: 'Invalid JSON body' }, 400);
+  }
+
+  const type = String(data?.type || '');
+  const title = String(data?.title || '').trim();
+  if (!VALID_TYPES.has(type) || !title) {
+    return jsonResponse({ error: 'type and title are required' }, 400);
+  }
+
+  const id = crypto.randomUUID();
+  const category = String(data?.category || '').trim();
+  const subtitle = String(data?.subtitle || '').trim();
+  const body = String(data?.body || '').trim();
+  const publishedDate = String(data?.published_date || '').trim();
+  const imageUrl = String(data?.image_url || '').trim();
+  const sortOrder = Number.isFinite(Number(data?.sort_order)) ? Number(data.sort_order) : 10;
+  const extraJson = typeof data?.extra_json === 'string'
+    ? data.extra_json
+    : JSON.stringify(data?.extra || {});
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO cms_items (id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(id, type, category, title, subtitle, body, publishedDate, imageUrl, extraJson, sortOrder)
+      .run();
+
+    return jsonResponse({ ok: true, id }, 201);
+  } catch (err) {
+    return jsonResponse({ error: 'Failed to create item', detail: String(err?.message || err) }, 500);
+  }
+}

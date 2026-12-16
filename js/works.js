@@ -490,4 +490,33 @@
     const saved = localStorage.getItem('alt_lang');
     if (saved && i18n[saved] && saved !== 'ja') applyLang(saved);
   } catch (_) { }
+
+  if (window.AltCMS && typeof window.AltCMS.fetchWorks === 'function') {
+    window.AltCMS.fetchWorks().then((remoteWorks) => {
+      const grid = document.getElementById('wkGrid');
+      if (!grid || !remoteWorks || !remoteWorks.length) return;
+      const frag = document.createDocumentFragment();
+      remoteWorks.forEach((w) => {
+        const a = document.createElement('a');
+        a.href = 'work-detail.html';
+        a.className = 'wk-card is-anim-in';
+        a.dataset.cats = w.cat || 'website';
+        const titleText = w.title[currentLang] || w.title.ja || '';
+        a.innerHTML = `
+          <div class="wk-thumb"><img src="${w.image}" alt="${titleText.replace(/"/g, '&quot;')}" loading="lazy" /></div>
+          <div class="wk-body">
+            <div class="wk-card-meta">
+              <span class="wk-tag">${(w.cat || 'website').toUpperCase()}</span>
+              <span class="wk-client">${w.client}</span>
+            </div>
+            <h2>${titleText}</h2>
+            <span class="wk-arrow" aria-hidden="true">→</span>
+          </div>`;
+        cards.unshift(a);
+        frag.appendChild(a);
+      });
+      grid.prepend(frag);
+      renderGridPage();
+    });
+  }
 })();
