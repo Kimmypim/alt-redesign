@@ -6,8 +6,10 @@
   // ids used by older links on the home and service pages
   const ALIAS = { sansan: 'work-1945', recruit: 'hamanetsu', jetro_dx: 'work-1829', backdrop: 'jetro-bangkok-event-space-design',
     techsauce: 'tokyo-fukuoka-city-jetro', asew: 'jetro-bangkok', tour: 'jetro-bangkok-startup-business-tour-in-japan' };
-  const wanted = new URLSearchParams(location.search).get('id') || '';
-  const WORK = WORKS.find((w) => w.id === (ALIAS[wanted] || wanted)) || WORKS.find((w) => w.id === 'work-1829');
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('id') || '';
+  const cmsId = params.get('cms') || '';
+  let WORK = WORKS.find((w) => w.id === (ALIAS[wanted] || wanted)) || WORKS.find((w) => w.id === 'work-1829');
   const escapeHtml = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // the three nearest works, those sharing a tag first
   const related = WORKS.filter((w) => w !== WORK)
@@ -218,4 +220,36 @@
   });
 
   render();
+
+  if (cmsId) {
+    fetch('/api/items?type=work', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rows = Array.isArray(data?.items) ? data.items : [];
+        const found = rows.find((r) => r.id === cmsId);
+        if (!found) return;
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const slug = cmsId.replace(/^work-/, '');
+        const fallback = WORKS.find((w) => w.id === slug);
+        const content = {
+          title: found.title || (fallback?.ja?.title || ''),
+          body: found.body || (fallback?.ja?.body || ''),
+          company: found.subtitle || (fallback?.ja?.company || ''),
+          location: extra.location || (fallback?.ja?.location || ''),
+          business: extra.services || (fallback?.ja?.business || ''),
+        };
+        WORK = {
+          id: found.id,
+          tags: [found.category || 'website'],
+          image: found.image_url || (fallback?.image || ''),
+          website: extra.website || (fallback?.website || ''),
+          ja: content,
+          en: content,
+          th: content,
+        };
+        render();
+      })
+      .catch(() => {});
+  }
 })();
