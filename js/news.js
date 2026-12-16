@@ -640,7 +640,7 @@
         changed = true;
       }
       if (remoteBlogs && remoteBlogs.length && typeof BLOG_ITEMS !== 'undefined') {
-        BLOG_ITEMS.unshift(...remoteBlogs);
+        BLOG_ITEMS.splice(0, BLOG_ITEMS.length, ...remoteBlogs);
         changed = true;
       }
       if (changed) renderUI();

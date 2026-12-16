@@ -431,24 +431,25 @@
     window.AltCMS.fetchVoices().then((remoteVoices) => {
       const grid = document.getElementById('vpGrid');
       if (!grid || !remoteVoices || !remoteVoices.length) return;
+      grid.innerHTML = '';
       const frag = document.createDocumentFragment();
       remoteVoices.forEach((v) => {
         const a = document.createElement('a');
-        a.href = 'voice-detail.html';
+        a.href = 'voice-detail.html?cms=' + encodeURIComponent(v.id);
         a.className = 'vp-card is-anim-in';
         a.dataset.cat = v.cat || 'web';
         const headline = v.headline[currentLang] || v.headline.ja || '';
-        const body = v.body[currentLang] || v.body.ja || '';
+        const bodyPlain = (v.body[currentLang] || v.body.ja || '').replace(/<[^>]+>/g, '');
         a.innerHTML = `
           <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" /></div>
           <div class="vp-card-body">
             <span class="vp-card-company">${v.company}</span>
             <h2 class="vp-card-quote">${headline}</h2>
-            <p class="vp-card-desc">${body}</p>
+            <p class="vp-card-desc">${bodyPlain}</p>
           </div>`;
         frag.appendChild(a);
       });
-      grid.prepend(frag);
+      grid.appendChild(frag);
     });
   }
 })();
