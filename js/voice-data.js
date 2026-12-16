@@ -341,7 +341,7 @@ window.VOICE_DATA = {
   }
  },
  "daiko": {
-  "image": "../assets/images/voice/daiko.jpg",
+  "image": "../assets/images/logos/wedo-update.jpg",
   "ja": {
    "paragraphs": [
     "社内スタッフよりご紹介いただき、疑心暗鬼のなか依頼してみたところ、オルトデザインオフィス様への発注にはメリットしかありませんでした。事前にしっかりと要件確認を行っていただいたおかげで制作進行がしやすかったです。また、こちらが見落としていたことにも気付いてくださるなど、先回りで作業を行っていただきました。",
@@ -377,7 +377,7 @@ window.VOICE_DATA = {
   }
  },
  "emc": {
-  "image": "../assets/images/voice/emc.jpg",
+  "image": "../assets/images/logos/emc-update.jpg",
   "ja": {
    "paragraphs": [
     "いままで制作会社に依頼していた大型サイトの挙動チェックでは「チェックしました」程度の報告しかなく、成果を感じることがありませんでした。オルトデザインオフィス様の場合、目視とプログラムチェックに加え、具体的で丁寧なレポートをいただけることから、作業の引き継ぎに安心感があります。",

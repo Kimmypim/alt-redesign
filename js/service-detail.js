@@ -965,7 +965,7 @@
       { sel: '#sdCaseGrid .sd-case-media, #sdCaseGrid .sd-case-body', step: 0.16 },
       { sel: '.sd-mid-cta-inner', step: 0 },
       { sel: '#sdWorksGrid .sd-work-card', step: 0.13 },
-      { sel: '#sdFaqList .sd-faq-item', step: 0.06 },
+      { sel: '#sdFaqList', step: 0 },
     ];
 
     const targets = [];
