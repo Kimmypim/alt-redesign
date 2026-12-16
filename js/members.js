@@ -684,14 +684,14 @@
   if (window.AltCMS && typeof window.AltCMS.fetchMembers === 'function') {
     window.AltCMS.fetchMembers().then((remote) => {
       if (!remote) return;
-      let changed = false;
-      ['bangkok', 'partners', 'advisors', 'strategic'].forEach((k) => {
-        if (remote[k] && remote[k].length) {
-          ROSTER[k] = [...remote[k], ...ROSTER[k]];
-          changed = true;
-        }
-      });
-      if (changed) renderAll();
+      const totalRemote = ['bangkok', 'partners', 'advisors', 'strategic']
+        .reduce((sum, k) => sum + (remote[k] ? remote[k].length : 0), 0);
+      if (totalRemote > 0) {
+        ['bangkok', 'partners', 'advisors', 'strategic'].forEach((k) => {
+          ROSTER[k] = remote[k] || [];
+        });
+        renderAll();
+      }
     });
   }
 })();

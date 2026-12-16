@@ -93,13 +93,21 @@
     const rows = await fetchType('work');
     if (!rows) return null;
     return Promise.all(
-      rows.map(async (r) => ({
-        id: r.id,
-        cat: r.category || 'website',
-        client: r.subtitle || '',
-        image: r.image_url || '../assets/images/works-stage.jpg',
-        title: await localize(r.title),
-      }))
+      rows.map(async (r) => {
+        let extra = {};
+        try { extra = JSON.parse(r.extra_json || '{}'); } catch (_) {}
+        return {
+          id: r.id,
+          cat: r.category || 'website',
+          client: r.subtitle || '',
+          website: extra.website || '',
+          location: extra.location || '',
+          services: extra.services ? await localize(extra.services) : null,
+          image: r.image_url || '../assets/images/works-stage.jpg',
+          title: await localize(r.title),
+          body: r.body ? await localize(r.body) : null,
+        };
+      })
     );
   }
 

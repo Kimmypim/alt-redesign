@@ -91,6 +91,10 @@
   const itemTitle = document.getElementById('itemTitle');
   const itemNameEn = document.getElementById('itemNameEn');
   const nameEnFieldWrap = document.getElementById('nameEnFieldWrap');
+  const workMetaFieldsWrap = document.getElementById('workMetaFieldsWrap');
+  const itemWorkWebsite = document.getElementById('itemWorkWebsite');
+  const itemWorkLocation = document.getElementById('itemWorkLocation');
+  const itemWorkServices = document.getElementById('itemWorkServices');
   const itemSubtitle = document.getElementById('itemSubtitle');
   const itemBody = document.getElementById('itemBody');
   const rteEditor = document.getElementById('rteEditor');
@@ -248,6 +252,9 @@
     itemId.value = '';
     itemTitle.value = '';
     if (itemNameEn) itemNameEn.value = '';
+    if (itemWorkWebsite) itemWorkWebsite.value = '';
+    if (itemWorkLocation) itemWorkLocation.value = '';
+    if (itemWorkServices) itemWorkServices.value = '';
     itemSubtitle.value = '';
     itemBody.value = '';
     if (rteEditor) rteEditor.innerHTML = '';
@@ -289,6 +296,7 @@
     dateFieldWrap.hidden = !cfg.useDate;
     subtitleFieldWrap.hidden = !cfg.showSubtitle;
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
+    if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work';
     if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
     if (imageHint) {
@@ -413,11 +421,12 @@
         renderCategoryOptions(found.category || itemCategory.options[0]?.value || '');
         itemDate.value = found.published_date || new Date().toISOString().slice(0, 10);
         itemTitle.value = found.title || '';
-        if (itemNameEn) {
-          let nameEn = '';
-          try { nameEn = JSON.parse(found.extra_json || '{}').nameEn || ''; } catch (_) { }
-          itemNameEn.value = nameEn;
-        }
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) { }
+        if (itemNameEn) itemNameEn.value = extra.nameEn || '';
+        if (itemWorkWebsite) itemWorkWebsite.value = extra.website || '';
+        if (itemWorkLocation) itemWorkLocation.value = extra.location || '';
+        if (itemWorkServices) itemWorkServices.value = extra.services || '';
         itemSubtitle.value = found.subtitle || '';
         itemBody.value = found.body || '';
         if (rteEditor) rteEditor.innerHTML = found.body || '';
@@ -592,9 +601,16 @@
       body: itemBody.value.trim(),
       published_date: SECTION_CONFIG[activeType].useDate ? itemDate.value : '',
       image_url: itemImageUrl.value.trim(),
-      extra: activeType === 'member' && itemNameEn && itemNameEn.value.trim()
-        ? { nameEn: itemNameEn.value.trim() }
-        : {},
+      extra:
+        activeType === 'member'
+          ? (itemNameEn && itemNameEn.value.trim() ? { nameEn: itemNameEn.value.trim() } : {})
+          : activeType === 'work'
+            ? {
+                website: itemWorkWebsite ? itemWorkWebsite.value.trim() : '',
+                location: itemWorkLocation ? itemWorkLocation.value.trim() : '',
+                services: itemWorkServices ? itemWorkServices.value.trim() : '',
+              }
+            : {},
     };
 
     try {
