@@ -62,6 +62,7 @@ export async function onRequestPost({ request, env }) {
   const body = String(data?.body || '').trim();
   const publishedDate = String(data?.published_date || '').trim();
   const imageUrl = String(data?.image_url || '').trim();
+  const imageSizeKb = Number.isFinite(Number(data?.image_size_kb)) ? Math.max(0, Math.round(Number(data.image_size_kb))) : 0;
   const sortOrder = Number.isFinite(Number(data?.sort_order)) ? Number(data.sort_order) : 10;
   const extraJson = typeof data?.extra_json === 'string'
     ? data.extra_json
@@ -69,10 +70,10 @@ export async function onRequestPost({ request, env }) {
 
   try {
     await env.DB.prepare(
-      `INSERT INTO cms_items (id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO cms_items (id, type, category, title, subtitle, body, published_date, image_url, image_size_kb, extra_json, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-      .bind(id, type, category, title, subtitle, body, publishedDate, imageUrl, extraJson, sortOrder)
+      .bind(id, type, category, title, subtitle, body, publishedDate, imageUrl, imageSizeKb, extraJson, sortOrder)
       .run();
 
     return jsonResponse({ ok: true, id }, 201);

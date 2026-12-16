@@ -109,6 +109,7 @@
   const rteImgBtnEl = document.getElementById('rteImgBtn');
   const PAGE_SIZE = 20;
   let currentPage = 1;
+  let currentImageSizeKb = 0;
 
   const syncRteToInput = () => {
     if (rteEditor && itemBody) itemBody.value = rteEditor.innerHTML.trim();
@@ -262,6 +263,7 @@
     itemBody.value = '';
     if (rteEditor) rteEditor.innerHTML = '';
     itemDate.value = new Date().toISOString().slice(0, 10);
+    currentImageSizeKb = 0;
     setPreviewImage('');
     cancelEditBtn.hidden = true;
     const cfg = SECTION_CONFIG[activeType];
@@ -439,6 +441,7 @@
         itemSubtitle.value = found.subtitle || '';
         itemBody.value = found.body || '';
         if (rteEditor) rteEditor.innerHTML = found.body || '';
+        currentImageSizeKb = Number(found.image_size_kb) || 0;
         setPreviewImage(found.image_url || '');
         if (formHeading) formHeading.textContent = `${SECTION_CONFIG[activeType].label}を編集`;
         saveBtn.textContent = '更新';
@@ -571,6 +574,7 @@
     showStatus('画像を最適化してアップロード中...');
     try {
       const { mimeType, dataBase64 } = await compressImage(file);
+      const sizeKb = Math.max(1, Math.round(((dataBase64.length * 3) / 4) / 1024));
       const res = await fetch('/api/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -581,8 +585,9 @@
         showStatus(data?.error || '画像のアップロードに失敗しました。', true);
         return;
       }
+      currentImageSizeKb = sizeKb;
       setPreviewImage(data.url);
-      showStatus('画像をアップロードしました！');
+      showStatus(`画像をアップロードしました！（${sizeKb} KB）`);
     } catch (_) {
       showStatus('画像の処理に失敗しました。', true);
     }
@@ -610,6 +615,7 @@
   });
   removeImgBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    currentImageSizeKb = 0;
     setPreviewImage('');
   });
 
@@ -639,6 +645,7 @@
       body: itemBody.value.trim(),
       published_date: SECTION_CONFIG[activeType].useDate ? itemDate.value : '',
       image_url: itemImageUrl.value.trim(),
+      image_size_kb: currentImageSizeKb,
       extra:
         activeType === 'member'
           ? (itemNameEn && itemNameEn.value.trim() ? { nameEn: itemNameEn.value.trim() } : {})

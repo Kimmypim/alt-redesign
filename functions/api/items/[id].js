@@ -26,6 +26,7 @@ export async function onRequestPut({ request, env, params }) {
   const body = String(data?.body || '').trim();
   const publishedDate = String(data?.published_date || '').trim();
   const imageUrl = String(data?.image_url || '').trim();
+  const imageSizeKb = Number.isFinite(Number(data?.image_size_kb)) ? Math.max(0, Math.round(Number(data.image_size_kb))) : 0;
   const sortOrder = Number.isFinite(Number(data?.sort_order)) ? Number(data.sort_order) : 10;
   const extraJson = typeof data?.extra_json === 'string'
     ? data.extra_json
@@ -34,10 +35,10 @@ export async function onRequestPut({ request, env, params }) {
   try {
     await env.DB.prepare(
       `UPDATE cms_items
-       SET category = ?, title = ?, subtitle = ?, body = ?, published_date = ?, image_url = ?, extra_json = ?, sort_order = ?, updated_at = datetime('now')
+       SET category = ?, title = ?, subtitle = ?, body = ?, published_date = ?, image_url = ?, image_size_kb = ?, extra_json = ?, sort_order = ?, updated_at = datetime('now')
        WHERE id = ?`
     )
-      .bind(category, title, subtitle, body, publishedDate, imageUrl, extraJson, sortOrder, id)
+      .bind(category, title, subtitle, body, publishedDate, imageUrl, imageSizeKb, extraJson, sortOrder, id)
       .run();
 
     return jsonResponse({ ok: true, id }, 200);

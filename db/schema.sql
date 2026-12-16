@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS cms_items (
   body TEXT DEFAULT '',        -- Summary / bio / testimonial
   published_date TEXT DEFAULT '',
   image_url TEXT DEFAULT '',
+  image_size_kb INTEGER DEFAULT 0,
   extra_json TEXT DEFAULT '{}', -- Optional extra metadata (e.g. externalUrl, group, tags)
   sort_order INTEGER DEFAULT 10,
   created_at TEXT DEFAULT (datetime('now')),
