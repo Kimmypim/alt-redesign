@@ -636,7 +636,7 @@
     ]).then(([remoteNews, remoteBlogs]) => {
       let changed = false;
       if (remoteNews && remoteNews.length && typeof NEWS_ITEMS !== 'undefined') {
-        NEWS_ITEMS.unshift(...remoteNews);
+        NEWS_ITEMS.splice(0, NEWS_ITEMS.length, ...remoteNews);
         changed = true;
       }
       if (remoteBlogs && remoteBlogs.length && typeof BLOG_ITEMS !== 'undefined') {

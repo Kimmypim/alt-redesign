@@ -67,7 +67,7 @@
         id: r.id,
         category: r.category || 'EVENT',
         date: fmtDateDot(r.published_date) || '2026.12.16',
-        href: 'news-detail.html',
+        href: 'news-detail.html?cms=' + encodeURIComponent(r.id),
         ...(await localize(r.title)),
       }))
     );
