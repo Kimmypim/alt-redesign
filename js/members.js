@@ -522,7 +522,7 @@
           </div>
           <span class="mb-inline-name">${name}</span>
           ${m.plain ? '' : `<span class="mb-inline-catch">${catchText}</span>`}
-          <p class="mb-inline-bio">${bio.replace(/\n/g, '<br><br>')}</p>
+          <div class="mb-inline-bio">${bio.replace(/\n/g, '<br><br>')}</div>
         </div>
       `;
 

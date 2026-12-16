@@ -105,6 +105,7 @@
   const listSearchInput = document.getElementById('listSearchInput');
   const lblImage = document.getElementById('lblImage');
   const imageHint = document.getElementById('imageHint');
+  const bodyHint = document.getElementById('bodyHint');
   const rteImgBtnEl = document.getElementById('rteImgBtn');
   const PAGE_SIZE = 20;
   let currentPage = 1;
@@ -115,6 +116,8 @@
 
   if (rteEditor) {
     rteEditor.addEventListener('input', syncRteToInput);
+    rteEditor.addEventListener('blur', syncRteToInput);
+    rteEditor.addEventListener('keyup', syncRteToInput);
   }
 
   document.querySelectorAll('#rteToolbar .rte-btn[data-cmd]').forEach((btn) => {
@@ -308,6 +311,12 @@
     lblTitle.innerHTML = `${cfg.titleLabel} <span class="req">*</span>`;
     if (cfg.subtitleLabel) lblSubtitle.textContent = cfg.subtitleLabel;
     lblBody.textContent = cfg.bodyLabel;
+    if (bodyHint) {
+      bodyHint.textContent =
+        activeType === 'blog'
+          ? '日本語で入力すると英語・タイ語へ自動翻訳されます。「見出し 2 (H2)」または「見出し 3 (H3)」に設定した行が、記事右側の「目次 (01, 02...)」へ自動生成されます。'
+          : '日本語で入力すると、英語・タイ語へ自動翻訳されます。';
+    }
     listHeading.textContent = `公開中の${cfg.label}一覧`;
     if (listSearchInput) listSearchInput.value = '';
     currentPage = 1;
@@ -620,6 +629,7 @@
 
   itemForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    syncRteToInput();
     saveBtn.disabled = true;
     const payload = {
       type: activeType,
