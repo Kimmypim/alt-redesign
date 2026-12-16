@@ -83,7 +83,7 @@
         tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
         date: fmtDateDot(r.published_date) || '2026.12.16',
         image: r.image_url || '../assets/images/blog/live/0927c2ae00.jpg',
-        href: 'blog.html',
+        href: 'blog.html?cms=' + encodeURIComponent(r.id),
         ...(await localize(r.title)),
       }))
     );

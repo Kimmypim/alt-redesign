@@ -3,8 +3,10 @@
 
   // ?id= picks the post from js/blog-data.js
   const ALL = window.ALT_BLOG || [];
-  const wanted = new URLSearchParams(location.search).get('id');
-  const POST = ALL.find((p) => p.id === wanted) || ALL[0];
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('id');
+  const cmsId = params.get('cms');
+  let POST = ALL.find((p) => p.id === wanted) || ALL[0];
   const CATS = { COLUMN: 'Column', CONFERENCE: 'Conference Presentations' };
 
   const UI_STRINGS = {
@@ -100,7 +102,7 @@
     const dateEl = document.getElementById('artDate');
     dateEl.textContent = POST.date;
     dateEl.setAttribute('datetime', POST.date.replace(/\./g, '-'));
-    document.getElementById('artCategory').textContent = CATS[POST.category];
+    document.getElementById('artCategory').textContent = CATS[POST.category] || POST.category || 'Column';
     document.getElementById('artTitle').textContent = t.title;
     const heroEl = document.getElementById('artHero');
     if (heroEl) {
@@ -204,4 +206,27 @@
   });
 
   renderArticle();
+
+  if (cmsId) {
+    fetch('/api/items?type=blog', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rows = Array.isArray(data?.items) ? data.items : [];
+        const found = rows.find((r) => r.id === cmsId);
+        if (!found) return;
+        const fmtDate = (found.published_date || '').replace(/-/g, '.') || '2026.12.16';
+        const content = { title: found.title || '', body: found.body || '' };
+        POST = {
+          id: found.id,
+          category: found.category || 'COLUMN',
+          date: fmtDate,
+          image: found.image_url || '',
+          ja: content,
+          en: content,
+          th: content,
+        };
+        renderArticle();
+      })
+      .catch(() => {});
+  }
 })();
