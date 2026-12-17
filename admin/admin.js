@@ -496,14 +496,21 @@
     const startIdx = (currentPage - 1) * PAGE_SIZE;
     const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
 
+    const canReorder = activeType === 'member' && !q;
+
     itemsList.innerHTML = pageItems
-      .map((item) => {
+      .map((item, idx) => {
+        const globalIdx = startIdx + idx;
         const thumb = item.image_url
           ? `<img class="item-thumb" src="${escapeHtml(item.image_url)}" alt="" />`
           : `<div class="item-thumb"></div>`;
         const metaRight = item.published_date ? escapeHtml(item.published_date) : '';
+        const reorderBtns = canReorder
+          ? `<button type="button" class="btn-sm js-move-up" data-idx="${globalIdx}" title="上へ移動" ${globalIdx === 0 ? 'disabled' : ''}>↑</button>
+             <button type="button" class="btn-sm js-move-down" data-idx="${globalIdx}" title="下へ移動" ${globalIdx === list.length - 1 ? 'disabled' : ''}>↓</button>`
+          : '';
         return `
-          <div class="item-row" data-id="${escapeHtml(item.id)}">
+          <div class="item-row${canReorder ? ' is-draggable' : ''}" data-id="${escapeHtml(item.id)}" data-idx="${globalIdx}" ${canReorder ? 'draggable="true"' : ''}>
             ${thumb}
             <div class="item-info">
               <div class="item-meta">
@@ -514,12 +521,78 @@
               ${item.subtitle ? `<p class="item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
             </div>
             <div class="item-actions">
+              ${reorderBtns}
               <button type="button" class="btn-sm js-edit" data-id="${escapeHtml(item.id)}">編集</button>
               <button type="button" class="btn-sm is-danger js-delete" data-id="${escapeHtml(item.id)}">削除</button>
             </div>
           </div>`;
       })
       .join('');
+
+    if (canReorder) {
+      const commitReorder = async (fromIdx, toIdx) => {
+        if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= list.length || toIdx >= list.length) return;
+        const reordered = list.slice();
+        const [moved] = reordered.splice(fromIdx, 1);
+        reordered.splice(toIdx, 0, moved);
+        reordered.forEach((m, i) => { m.sort_order = i + 1; });
+        const others = allItems.filter((i) => i.type !== 'member');
+        allItems = [...others, ...reordered];
+        renderList();
+        try {
+          const res = await fetch('/api/items/reorder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: reordered.map((m) => m.id) }),
+          });
+          if (res.ok) {
+            showStatus('メンバーの並び順を更新しました！');
+          } else {
+            showStatus('並び順の保存に失敗しました。', true);
+          }
+        } catch (_) {
+          showStatus('並び順の保存中に通信エラーが発生しました。', true);
+        }
+      };
+
+      itemsList.querySelectorAll('.js-move-up').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          commitReorder(idx, idx - 1);
+        });
+      });
+
+      itemsList.querySelectorAll('.js-move-down').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          commitReorder(idx, idx + 1);
+        });
+      });
+
+      let dragFromIdx = null;
+      itemsList.querySelectorAll('.item-row.is-draggable').forEach((row) => {
+        row.addEventListener('dragstart', (e) => {
+          dragFromIdx = Number(row.dataset.idx);
+          row.style.opacity = '0.45';
+          if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+        });
+        row.addEventListener('dragend', () => {
+          row.style.opacity = '';
+          dragFromIdx = null;
+        });
+        row.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        });
+        row.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const toIdx = Number(row.dataset.idx);
+          if (dragFromIdx !== null && dragFromIdx !== toIdx) {
+            commitReorder(dragFromIdx, toIdx);
+          }
+        });
+      });
+    }
 
     itemsList.querySelectorAll('.js-edit').forEach((btn) => {
       btn.addEventListener('click', () => {
