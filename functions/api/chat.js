@@ -264,10 +264,10 @@ export async function onRequestPost({ request, env }) {
 
   const langHint =
     body?.lang === 'ja'
-      ? '\n[Current user language: Japanese — reply strictly in Japanese]'
+      ? '\n[Current user language: Japanese — reply strictly in natural, polite Japanese business prose. NEVER mix Korean Hangul or Thai characters.]'
       : body?.lang === 'en'
-        ? '\n[Current user language: English — reply strictly in English]'
-        : '\n[Current user language: Thai — reply strictly in Thai]';
+        ? '\n[Current user language: English — reply strictly in clear, natural business English. NEVER mix Korean Hangul, Japanese, or Thai characters.]'
+        : '\n[Current user language: Thai — ตอบด้วยภาษาไทยล้วนที่สละสลวย เป็นธรรมชาติเหมือนคนไทยมืออาชีพคุยกับลูกค้า (ใช้ครับอย่างสุภาพ) แปลชื่อตำแหน่งงานและรายละเอียดเป็นภาษาไทยทั้งหมด ห้ามมีตัวอักษรเกาหลี (한글) หรือภาษาญี่ปุ่นปนในประโยคเด็ดขาด]';
 
   const payload = {
     systemInstruction: {
@@ -275,42 +275,54 @@ export async function onRequestPost({ request, env }) {
     },
     contents,
     generationConfig: {
-      temperature: 0.4,
+      temperature: 0.15,
       maxOutputTokens: 1500,
     },
   };
 
+  const hasKoreanLeak = (txt) => /[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/.test(txt);
+  const extractText = (d) =>
+    d?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim() || '';
+
   try {
     const candidates = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
     let res = null;
+    let data = null;
+    let rawText = '';
     let lastModel = '';
+
     for (const m of candidates) {
       lastModel = m;
       res = await callGeminiModel(m, apiKey, payload);
-      if (res.ok) break;
+      if (res.ok) {
+        data = await res.json().catch(() => null);
+        rawText = extractText(data);
+        if (rawText && !hasKoreanLeak(rawText)) break;
+        // If Hangul leaked into Thai/EN/JA text, fail over to the next smarter model
+        res = null;
+        rawText = '';
+        continue;
+      }
       if (res.status === 401 || res.status === 403 || res.status === 400) break;
     }
 
-    if (!res || !res.ok) {
+    if (!rawText) {
       const discovered = await pickAvailableFlashModels(apiKey);
       for (const m of discovered) {
         if (candidates.includes(m)) continue;
         lastModel = m;
         res = await callGeminiModel(m, apiKey, payload);
-        if (res.ok) break;
+        if (res.ok) {
+          data = await res.json().catch(() => null);
+          rawText = extractText(data);
+          if (rawText && !hasKoreanLeak(rawText)) break;
+          rawText = '';
+        }
       }
     }
 
-    if (!res || !res.ok) {
-      return json({ fallback: true, status: res?.status || 500, model: lastModel }, 200);
-    }
-
-    const data = await res.json();
-    const rawText =
-      data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim() || '';
-
     if (!rawText) {
-      return json({ fallback: true, reason: 'Empty model output' }, 200);
+      return json({ fallback: true, status: res?.status || 500, model: lastModel }, 200);
     }
 
     const suggestContact = rawText.includes('[CONTACT_CTA]');
