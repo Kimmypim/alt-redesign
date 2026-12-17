@@ -79,30 +79,20 @@
   const loginScreen = document.getElementById('loginScreen');
   const adminApp = document.getElementById('adminApp');
 
-  // Flowing golden-yellow 3D mesh ribbon wave behind the frosted Login card (ALT theme)
+  // Static golden-yellow 3D mesh ribbon wave behind the frosted Login card (0% CPU, no lag)
   (function initLoginWave() {
     const canvas = document.getElementById('loginWaveCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let rafId = 0;
-    let t = 0;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener('resize', resize);
 
     const draw = () => {
-      if (loginScreen && loginScreen.hidden) {
-        rafId = 0;
-        return;
-      }
+      if (loginScreen && loginScreen.hidden) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
       const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
       const grad = ctx.createLinearGradient(0, h, w, 0);
@@ -122,11 +112,10 @@
         for (let s = 0; s <= steps; s++) {
           const u = s / steps;
           const x = -w * 0.08 + u * w * 1.16;
-          // Diagonal sweep from bottom-left to top-right with organic twisting ribbon waves
           const baseDiag = h * (0.94 - u * 0.84);
-          const wave1 = Math.sin(u * 4.4 + t + ratio * 1.55) * (64 + ratio * 38);
-          const wave2 = Math.cos(u * 2.6 - t * 0.7 + ratio * 2.2) * 34;
-          const twist = Math.sin(u * 3.1 + t * 0.45) * spread;
+          const wave1 = Math.sin(u * 4.4 + 0.8 + ratio * 1.55) * (64 + ratio * 38);
+          const wave2 = Math.cos(u * 2.6 - 0.5 + ratio * 2.2) * 34;
+          const twist = Math.sin(u * 3.1 + 0.35) * spread;
           const y = baseDiag + wave1 + wave2 + twist;
           if (s === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -136,18 +125,14 @@
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      t += 0.0045;
-      rafId = requestAnimationFrame(draw);
     };
 
+    window.addEventListener('resize', draw);
     const observer = new MutationObserver(() => {
-      if (!loginScreen.hidden && !rafId) {
-        resize();
-        rafId = requestAnimationFrame(draw);
-      }
+      if (!loginScreen.hidden) draw();
     });
     observer.observe(loginScreen, { attributes: true, attributeFilter: ['hidden'] });
-    if (!loginScreen.hidden) rafId = requestAnimationFrame(draw);
+    draw();
   })();
   const loginForm = document.getElementById('loginForm');
   const loginPassword = document.getElementById('loginPassword');
