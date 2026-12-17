@@ -505,12 +505,18 @@
           ? `<img class="item-thumb" src="${escapeHtml(item.image_url)}" alt="" />`
           : `<div class="item-thumb"></div>`;
         const metaRight = item.published_date ? escapeHtml(item.published_date) : '';
-        const reorderBtns = canReorder
-          ? `<button type="button" class="btn-sm js-move-up" data-idx="${globalIdx}" title="上へ移動" ${globalIdx === 0 ? 'disabled' : ''}>↑</button>
-             <button type="button" class="btn-sm js-move-down" data-idx="${globalIdx}" title="下へ移動" ${globalIdx === list.length - 1 ? 'disabled' : ''}>↓</button>`
+        const dragHandle = canReorder
+          ? `<span class="drag-handle" title="ドラッグして並び替え" aria-hidden="true">
+               <svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor">
+                 <circle cx="4" cy="4" r="1.5"></circle><circle cx="10" cy="4" r="1.5"></circle>
+                 <circle cx="4" cy="9" r="1.5"></circle><circle cx="10" cy="9" r="1.5"></circle>
+                 <circle cx="4" cy="14" r="1.5"></circle><circle cx="10" cy="14" r="1.5"></circle>
+               </svg>
+             </span>`
           : '';
         return `
           <div class="item-row${canReorder ? ' is-draggable' : ''}" data-id="${escapeHtml(item.id)}" data-idx="${globalIdx}" ${canReorder ? 'draggable="true"' : ''}>
+            ${dragHandle}
             ${thumb}
             <div class="item-info">
               <div class="item-meta">
@@ -521,7 +527,6 @@
               ${item.subtitle ? `<p class="item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
             </div>
             <div class="item-actions">
-              ${reorderBtns}
               <button type="button" class="btn-sm js-edit" data-id="${escapeHtml(item.id)}">編集</button>
               <button type="button" class="btn-sm is-danger js-delete" data-id="${escapeHtml(item.id)}">削除</button>
             </div>
@@ -555,37 +560,31 @@
         }
       };
 
-      itemsList.querySelectorAll('.js-move-up').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.idx);
-          commitReorder(idx, idx - 1);
-        });
-      });
-
-      itemsList.querySelectorAll('.js-move-down').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.idx);
-          commitReorder(idx, idx + 1);
-        });
-      });
-
       let dragFromIdx = null;
       itemsList.querySelectorAll('.item-row.is-draggable').forEach((row) => {
         row.addEventListener('dragstart', (e) => {
           dragFromIdx = Number(row.dataset.idx);
-          row.style.opacity = '0.45';
+          row.classList.add('is-dragging');
           if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
         });
         row.addEventListener('dragend', () => {
-          row.style.opacity = '';
+          row.classList.remove('is-dragging');
+          itemsList.querySelectorAll('.is-drag-over').forEach((el) => el.classList.remove('is-drag-over'));
           dragFromIdx = null;
         });
         row.addEventListener('dragover', (e) => {
           e.preventDefault();
           if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          if (Number(row.dataset.idx) !== dragFromIdx) {
+            row.classList.add('is-drag-over');
+          }
+        });
+        row.addEventListener('dragleave', () => {
+          row.classList.remove('is-drag-over');
         });
         row.addEventListener('drop', (e) => {
           e.preventDefault();
+          row.classList.remove('is-drag-over');
           const toIdx = Number(row.dataset.idx);
           if (dragFromIdx !== null && dragFromIdx !== toIdx) {
             commitReorder(dragFromIdx, toIdx);

@@ -1231,6 +1231,31 @@ body {
   display: none !important;
 }
 
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  color: #a3a29a;
+  cursor: grab;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.item-row.is-draggable:hover .drag-handle {
+  color: var(--ink);
+}
+
+.item-row.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.item-row.is-drag-over {
+  border-top: 2.5px solid var(--yellow);
+  background: #fffdf0;
+}
+
 @media (max-width: 820px) {
   .cms-shell {
     overflow-x: hidden;
