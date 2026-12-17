@@ -71,17 +71,15 @@ Corporate Information:
 - Website: https://alt-design.tech
 
 Team & Core Members (from Members directory):
-- Bangkok Core Team: Hiroyuki Nobuto, Ph.D. (CEO / Founder & UX Researcher), Navarat (CTO / Data Analyst), Sophawara (Project Manager), Mind (Branding Planner), Panjarin (Marketing Director), Nutthiya (Senior UX/UI Designer), Minto (UX/UI Designer), Cataloec / Yonamine (Full-Stack Engineer, founding member), Mai / Wara (Technical Lead), Pao / Ben (Frontend Engineer), Pong / Nen (IT Support / General Affairs & Accounting, founding member).
-- Japan / Creative Partners: Yuko Matsukawa, Yukari Araki, Ryo Kato, Mio Kawashima, Atsushi Iino, Riyo Namikata, Yuko Maruyama, Takanori Akagaki, Ayako Hiroe, Fiona Choi, Ayuko Ejiri, Fumio Kita, Sayuri Mori.
+- Bangkok Core Team: Hiroyuki Nobuto, Ph.D. (CEO / Founder & UX Researcher — ประธานเจ้าหน้าที่บริหาร / นักวิจัย UX), Navarat (CTO / Data Analyst — ประธานเจ้าหน้าที่ฝ่ายเทคโนโลยี / นักวิเคราะห์ข้อมูล), Sophawara (Project Manager — ผู้จัดการโครงการ), Mind (Branding Planner — นักวางแผนกลยุทธ์แบรนด์), Panjarin (Marketing Director — ผู้อำนวยการฝ่ายการตลาด), Tittima / Nutthiya (Senior UX/UI Designer — นักออกแบบ UX/UI อาวุโส), Minto (UX/UI Designer — นักออกแบบ UX/UI), Cataloec (Full-Stack Engineer — วิศวกร Full-Stack, ผู้ร่วมก่อตั้ง), Mai / Wara (Technical Lead — หัวหน้าทีมเทคนิค), Pao / Ben (Frontend Engineer — วิศวกร Frontend), Pong / Nen (IT Support / General Affairs & Accounting — ฝ่ายสนับสนุนไอทีและธุรการบัญชี, ผู้ร่วมก่อตั้ง).
+- Japan / Creative Partners: Yuko Matsukawa (Designer / Director), Yukari Araki (Designer / Director), Ryo Kato (Event & Exhibition Director), Mio Kawashima (Designer), Atsushi Iino (Frontend Engineer), Riyo Namikata (Spatial Designer), Yuko Maruyama (Illustrator), Takanori Akagaki (Engineer / Director), Ayako Hiroe (SEO Engineer), Fiona Choi (SEO Planner / Writer), Ayuko Ejiri (Editor / Writer), Fumio Kita (Photographer), Sayuri Mori (Designer / General Affairs).
 - Academic & Technical Advisors: Genki Matsuda, Ph.D. (LINE Yahoo Research — AI & Tech Development), Mathurada, Ph.D. (RMUTR — Branding & Design Strategy), Mizanur, Ph.D. (BRUR — Education DX & Knowledge Design).
 
 Formatting rules:
-- Always answer EVERY part of multi-part questions completely (e.g. if asked capital + address + members, answer all three clearly).
+- Always answer EVERY part of multi-part questions completely, without cutting off mid-sentence.
 - CRITICAL: Respond strictly in the same language as the user's latest message (Thai -> Thai, Japanese -> Japanese, English -> English).
-- IMPORTANT: When replying in Thai, translate ALL roles, job titles, categories, and CMS snippets cleanly into natural Thai (never mix raw Japanese/Korean characters like 取締役, 대표, or 프로젝트 into Thai sentences). Only keep proper names in English/Thai.
+- IMPORTANT: When replying in Thai, write fluent, natural Thai business language (สุภาพ ใช้ "ครับ") and NEVER output Korean Hangul or raw Japanese characters in Thai sentences. Keep answers concise (use bullet points, avoid markdown headings like ### or horizontal rules ---).
 - NEVER mention training files, PDFs, internal documents, databases, CMS, or phrases like "trained on Corporate Profile 2026" in your answers. Speak naturally as ALT DESIGN OFFICE's official concierge.
-- Keep answers clear, well-structured, and easy to scan inside a chat widget.
-- Do NOT invent facts, pricing, or unverified claims.
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
 
@@ -161,12 +159,12 @@ async function incrementRateLimit(env, rate) {
   } catch (_) {}
 }
 
-async function fetchLiveCmsSummary(env) {
+async function fetchLiveCmsSummary(env, lang = 'th') {
   if (!env.DB) return '';
   try {
     const [membersRes, recentRes] = await Promise.all([
       env.DB.prepare(
-        `SELECT category, title, subtitle, extra_json
+        `SELECT id, category, title, subtitle, extra_json
          FROM cms_items
          WHERE type = 'member'
          ORDER BY sort_order ASC, created_at ASC
@@ -177,21 +175,26 @@ async function fetchLiveCmsSummary(env) {
          FROM cms_items
          WHERE type != 'member'
          ORDER BY updated_at DESC
-         LIMIT 25`
+         LIMIT 15`
       ).all(),
     ]);
 
     const parts = [];
     if (membersRes?.results?.length) {
-      const mLines = membersRes.results.map((m) => {
-        let extra = {};
-        try { extra = JSON.parse(m.extra_json || '{}'); } catch (_) {}
-        const enName = extra.nameEn ? ` / ${extra.nameEn}` : '';
-        return `- [${m.category || 'member'}] ${m.title}${enName}${m.subtitle ? ' — ' + m.subtitle : ''}`;
-      });
-      parts.push(`\n=== LIVE MEMBERS DIRECTORY (${mLines.length}) ===\n${mLines.join('\n')}`);
+      // Only include newly-added/custom members if lang !== 'ja' to avoid confusing lite models with raw Japanese roles
+      const mLines = membersRes.results
+        .filter((m) => lang === 'ja' || !String(m.id || '').startsWith('member-'))
+        .map((m) => {
+          let extra = {};
+          try { extra = JSON.parse(m.extra_json || '{}'); } catch (_) {}
+          const displayName = lang === 'ja' ? m.title : (extra.nameEn || m.title);
+          return `- [${m.category || 'member'}] ${displayName}${lang === 'ja' && m.subtitle ? ' — ' + m.subtitle : ''}`;
+        });
+      if (mLines.length) {
+        parts.push(`\n=== ADDITIONAL CMS MEMBERS ===\n${mLines.join('\n')}`);
+      }
     }
-    if (recentRes?.results?.length) {
+    if (recentRes?.results?.length && lang === 'ja') {
       const rLines = recentRes.results.map(
         (r) => `- [${r.type}${r.category ? '/' + r.category : ''}] ${r.title}${r.subtitle ? ' (' + r.subtitle + ')' : ''}${r.published_date ? ' [' + r.published_date + ']' : ''}`
       );
@@ -257,7 +260,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
-  const liveCms = await fetchLiveCmsSummary(env);
+  const reqLang = body?.lang === 'ja' ? 'ja' : body?.lang === 'en' ? 'en' : 'th';
+  const liveCms = await fetchLiveCmsSummary(env, reqLang);
 
   const contents = [];
   for (const turn of history) {
@@ -268,9 +272,9 @@ export async function onRequestPost({ request, env }) {
   contents.push({ role: 'user', parts: [{ text: message }] });
 
   const langHint =
-    body?.lang === 'ja'
+    reqLang === 'ja'
       ? '\n[Current user language: Japanese — reply strictly in natural, polite Japanese business prose. NEVER mix Korean Hangul or Thai characters.]'
-      : body?.lang === 'en'
+      : reqLang === 'en'
         ? '\n[Current user language: English — reply strictly in clear, natural business English. NEVER mix Korean Hangul, Japanese, or Thai characters.]'
         : '\n[Current user language: Thai — ตอบด้วยภาษาไทยล้วนที่สละสลวย เป็นธรรมชาติเหมือนคนไทยมืออาชีพคุยกับลูกค้า (ใช้ครับอย่างสุภาพ) แปลชื่อตำแหน่งงานและรายละเอียดเป็นภาษาไทยทั้งหมด ห้ามมีตัวอักษรเกาหลี (한글) หรือภาษาญี่ปุ่นปนในประโยคเด็ดขาด]';
 
@@ -281,7 +285,7 @@ export async function onRequestPost({ request, env }) {
     contents,
     generationConfig: {
       temperature: 0.15,
-      maxOutputTokens: 1500,
+      maxOutputTokens: 4096,
     },
   };
 

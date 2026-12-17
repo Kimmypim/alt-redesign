@@ -1443,9 +1443,11 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
       return esc(rawText)
+        .replace(/^\s*---+\s*$/gm, '<hr style="border:none;border-top:1px solid rgba(17,17,17,0.1);margin:8px 0;"/>')
+        .replace(/^\s*#{1,4}\s+(.+)$/gm, '<strong>$1</strong>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
-        .replace(/^\s*[-•]\s+/gm, '• ')
+        .replace(/^\s*[-*•]\s+/gm, '• ')
         .replace(/\r?\n/g, '<br/>');
     };
 
