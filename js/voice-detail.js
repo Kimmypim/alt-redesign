@@ -67,10 +67,14 @@
     if (saved && UI_STRINGS[saved]) currentLang = saved;
   } catch (_) {}
 
+  let cmsVoiceOverride = null;
+
   const renderVoice = () => {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ja;
-    const id = new URLSearchParams(window.location.search).get('id');
-    const voice = (window.VOICE_DATA || {})[id] || (window.VOICE_DATA || {}).tmcl;
+    const params = new URLSearchParams(window.location.search);
+    const cmsId = params.get('cms') || '';
+    const id = params.get('id') || cmsId.replace(/^voice-/, '');
+    const voice = cmsVoiceOverride || (window.VOICE_DATA || {})[id] || (window.VOICE_DATA || {}).tmcl;
     const t = voice[currentLang] || voice.ja;
 
     document.documentElement.lang = currentLang;
@@ -169,4 +173,37 @@
   });
 
   renderVoice();
+
+  const cmsId = new URLSearchParams(window.location.search).get('cms');
+  if (cmsId) {
+    fetch('/api/items?type=voice', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rows = Array.isArray(data?.items) ? data.items : [];
+        const found = rows.find((r) => r.id === cmsId);
+        if (!found) return;
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const slug = cmsId.replace(/^voice-/, '');
+        const fallback = (window.VOICE_DATA || {})[slug]?.ja || {};
+        const paras = found.body
+          ? found.body.replace(/<\/p>\s*<p>/gi, '\n').replace(/<[^>]+>/g, '').split(/\n+/).filter(Boolean)
+          : (fallback.paragraphs || []);
+        const content = {
+          title: found.title || fallback.title || '',
+          company: found.subtitle || fallback.company || '',
+          location: extra.location || fallback.location || '',
+          business: extra.services || fallback.business || '',
+          paragraphs: paras,
+        };
+        cmsVoiceOverride = {
+          image: found.image_url || '',
+          ja: content,
+          en: content,
+          th: content,
+        };
+        renderVoice();
+      })
+      .catch(() => {});
+  }
 })();
