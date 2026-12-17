@@ -79,7 +79,7 @@
   const loginScreen = document.getElementById('loginScreen');
   const adminApp = document.getElementById('adminApp');
 
-  // Static golden-yellow infinity (∞) 3D mesh ribbon behind the frosted Login card (0% CPU)
+  // Static golden-yellow 3D mesh ribbon wave behind the frosted Login card (0% CPU, no lag)
   (function initLoginWave() {
     const canvas = document.getElementById('loginWaveCanvas');
     if (!canvas) return;
@@ -95,45 +95,33 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const rx = Math.max(w * 0.44, 340);
-      const ry = Math.max(h * 0.36, 220);
+      const grad = ctx.createLinearGradient(0, h, w, 0);
+      grad.addColorStop(0, 'rgba(245, 158, 11, 0.85)');
+      grad.addColorStop(0.38, 'rgba(255, 214, 10, 0.65)');
+      grad.addColorStop(0.72, 'rgba(254, 240, 138, 0.55)');
+      grad.addColorStop(1, 'rgba(255, 214, 10, 0.9)');
 
-      const grad = ctx.createLinearGradient(cx - rx, cy + ry * 0.4, cx + rx, cy - ry * 0.4);
-      grad.addColorStop(0, 'rgba(245, 158, 11, 0.9)');
-      grad.addColorStop(0.32, 'rgba(255, 214, 10, 0.72)');
-      grad.addColorStop(0.5, 'rgba(254, 240, 138, 0.55)');
-      grad.addColorStop(0.72, 'rgba(255, 214, 10, 0.78)');
-      grad.addColorStop(1, 'rgba(245, 158, 11, 0.92)');
-
-      const lines = 48;
-      const steps = 160;
-      ctx.lineWidth = 0.85;
+      const lines = 56;
+      const steps = 72;
+      ctx.lineWidth = 0.9;
 
       for (let i = 0; i < lines; i++) {
         const ratio = i / (lines - 1);
-        const offset = (ratio - 0.5) * 2; // -1 to +1
-        const scaleX = 1 + offset * 0.16;
-        const scaleY = 1 + offset * 0.34;
-        const rot = -0.14 + offset * 0.12;
-        const cosR = Math.cos(rot);
-        const sinR = Math.sin(rot);
-
+        const spread = (ratio - 0.5) * Math.max(360, h * 0.56);
         ctx.beginPath();
         for (let s = 0; s <= steps; s++) {
-          const theta = (s / steps) * Math.PI * 2;
-          // Lemniscate of Gerono (smooth ∞ figure-8) with subtle organic ribbon flare
-          const lx = Math.cos(theta) * rx * scaleX;
-          const ly = (Math.sin(theta * 2) * 0.52 + Math.sin(theta) * offset * 0.14) * ry * scaleY;
-          const x = cx + lx * cosR - ly * sinR;
-          const y = cy + lx * sinR + ly * cosR;
+          const u = s / steps;
+          const x = -w * 0.1 + u * w * 1.2;
+          const baseDiag = h * (0.98 - u * 0.92);
+          const wave1 = Math.sin(u * 4.1 + 0.7 + ratio * 1.85) * (95 + ratio * 75);
+          const wave2 = Math.cos(u * 2.4 - 0.6 + ratio * 2.5) * 58;
+          const twist = Math.sin(u * 2.8 + 0.45) * spread + (ratio - 0.5) * 120 * Math.cos(u * 1.9);
+          const y = baseDiag + wave1 + wave2 + twist;
           if (s === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.closePath();
         ctx.strokeStyle = grad;
-        ctx.globalAlpha = 0.12 + Math.sin(ratio * Math.PI) * 0.46;
+        ctx.globalAlpha = 0.14 + Math.sin(ratio * Math.PI) * 0.44;
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
