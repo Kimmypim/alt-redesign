@@ -205,10 +205,10 @@ async function callGeminiModel(modelName, apiKey, payload) {
   });
 }
 
-async function pickAvailableFlashModel(apiKey) {
+async function pickAvailableFlashModels(apiKey) {
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-    if (!res.ok) return null;
+    if (!res.ok) return [];
     const data = await res.json();
     const models = Array.isArray(data?.models) ? data.models : [];
     const usable = models.filter(
@@ -217,14 +217,12 @@ async function pickAvailableFlashModel(apiKey) {
         m.supportedGenerationMethods.includes('generateContent') &&
         /gemini/i.test(m.name) &&
         /flash/i.test(m.name) &&
-        !/tts|audio|image|vision|live/i.test(m.name)
+        !/tts|audio|image|vision|live|embedding/i.test(m.name)
     );
-    if (!usable.length) return null;
-    // Prefer newest flash model
     usable.sort((a, b) => String(b.name).localeCompare(String(a.name)));
-    return String(usable[0].name).replace(/^models\//, '');
+    return usable.map((m) => String(m.name).replace(/^models\//, ''));
   } catch (_) {
-    return null;
+    return [];
   }
 }
 
@@ -281,23 +279,28 @@ export async function onRequestPost({ request, env }) {
   };
 
   try {
-    const candidates = ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    const candidates = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
     let res = null;
+    let lastModel = '';
     for (const m of candidates) {
+      lastModel = m;
       res = await callGeminiModel(m, apiKey, payload);
       if (res.ok) break;
-      if (res.status !== 404) break;
+      if (res.status === 401 || res.status === 403 || res.status === 400) break;
     }
 
-    if (res && res.status === 404) {
-      const discovered = await pickAvailableFlashModel(apiKey);
-      if (discovered && !candidates.includes(discovered)) {
-        res = await callGeminiModel(discovered, apiKey, payload);
+    if (!res || !res.ok) {
+      const discovered = await pickAvailableFlashModels(apiKey);
+      for (const m of discovered) {
+        if (candidates.includes(m)) continue;
+        lastModel = m;
+        res = await callGeminiModel(m, apiKey, payload);
+        if (res.ok) break;
       }
     }
 
     if (!res || !res.ok) {
-      return json({ fallback: true, status: res?.status || 500 }, 200);
+      return json({ fallback: true, status: res?.status || 500, model: lastModel }, 200);
     }
 
     const data = await res.json();
