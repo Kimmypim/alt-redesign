@@ -78,6 +78,77 @@
 
   const loginScreen = document.getElementById('loginScreen');
   const adminApp = document.getElementById('adminApp');
+
+  // Flowing golden-yellow 3D mesh ribbon wave behind the frosted Login card (ALT theme)
+  (function initLoginWave() {
+    const canvas = document.getElementById('loginWaveCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let rafId = 0;
+    let t = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const draw = () => {
+      if (loginScreen && loginScreen.hidden) {
+        rafId = 0;
+        return;
+      }
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createLinearGradient(0, h, w, 0);
+      grad.addColorStop(0, 'rgba(245, 158, 11, 0.85)');
+      grad.addColorStop(0.38, 'rgba(255, 214, 10, 0.65)');
+      grad.addColorStop(0.72, 'rgba(254, 240, 138, 0.55)');
+      grad.addColorStop(1, 'rgba(255, 214, 10, 0.9)');
+
+      const lines = 44;
+      const steps = 64;
+      ctx.lineWidth = 0.85;
+
+      for (let i = 0; i < lines; i++) {
+        const ratio = i / (lines - 1);
+        const spread = (ratio - 0.5) * 190;
+        ctx.beginPath();
+        for (let s = 0; s <= steps; s++) {
+          const u = s / steps;
+          const x = -w * 0.08 + u * w * 1.16;
+          // Diagonal sweep from bottom-left to top-right with organic twisting ribbon waves
+          const baseDiag = h * (0.94 - u * 0.84);
+          const wave1 = Math.sin(u * 4.4 + t + ratio * 1.55) * (64 + ratio * 38);
+          const wave2 = Math.cos(u * 2.6 - t * 0.7 + ratio * 2.2) * 34;
+          const twist = Math.sin(u * 3.1 + t * 0.45) * spread;
+          const y = baseDiag + wave1 + wave2 + twist;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = 0.16 + Math.sin(ratio * Math.PI) * 0.42;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      t += 0.0045;
+      rafId = requestAnimationFrame(draw);
+    };
+
+    const observer = new MutationObserver(() => {
+      if (!loginScreen.hidden && !rafId) {
+        resize();
+        rafId = requestAnimationFrame(draw);
+      }
+    });
+    observer.observe(loginScreen, { attributes: true, attributeFilter: ['hidden'] });
+    if (!loginScreen.hidden) rafId = requestAnimationFrame(draw);
+  })();
   const loginForm = document.getElementById('loginForm');
   const loginPassword = document.getElementById('loginPassword');
   const loginError = document.getElementById('loginError');
