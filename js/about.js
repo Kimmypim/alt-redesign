@@ -134,7 +134,7 @@
         {
           num: '01',
           title: 'Accessibility for All',
-          desc: 'We strive to create environments where everyone can access information smoothly—designing inclusive experiences for users of all ages and abilities.',
+          desc: 'We strive to create environments where everyone can access information smoothly, and we design inclusive experiences for users of all ages and abilities.',
         },
         {
           num: '02',
@@ -144,7 +144,7 @@
         {
           num: '03',
           title: 'Hospitality Through Creative Work',
-          desc: 'We see creativity as a form of hospitality—delivering thoughtful design and meaningful results that build lasting trust and satisfaction.',
+          desc: 'We see creativity as a form of hospitality. We deliver thoughtful design and meaningful results that build lasting trust and satisfaction.',
         },
       ],
       info_sub: '— Corporate Profile',

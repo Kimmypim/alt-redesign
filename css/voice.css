@@ -1784,10 +1784,9 @@ button {
   html body .vp-archive .vp-filters { margin-bottom: 24px !important; }
 }
 
-/* phones: no description on voice cards, so the remaining lines sit together */
+/* phones: voice cards sized to their text */
 @media (max-width: 768px) {
   html body .vp-grid .vp-card { height: auto; min-height: 0; }
-  html body .vp-grid .vp-card .vp-card-desc { display: none !important; }
   html body .vp-grid .vp-card .vp-card-body { flex: 0 0 auto; padding-bottom: 16px !important; }
   html body .vp-grid .vp-card .vp-card-body h3 { margin-bottom: 0 !important; }
   html body .vp-grid .vp-card .vp-card-foot { margin-top: 10px; }

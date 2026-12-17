@@ -90,7 +90,7 @@
       ph_phone: 'e.g. +66 2 000 0000',
       ph_msg: 'Tell us what you would like to discuss',
       hero_sub: 'Inquiries & Free Consultation',
-      hero_lead: 'Initial consultations for Thailand market entry, exhibitions, UX design, or AI development are free. Our Bangkok or Tokyo team replies within 1 business day.',
+      hero_lead: 'Initial consultations for Thailand market entry, exhibitions, UX design, or AI development are free. Our Bangkok or Tokyo team replies within 1\u00a0business\u00a0day.',
       lbl_name: 'Your Name',
       lbl_company: 'Company Name',
       lbl_role: 'Department / Title',

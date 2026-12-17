@@ -1,4 +1,4 @@
-/* client voices from alt-design.tech/voice (ja, en); th is our translation */
+/* client voices from alt-design.tech/voice (ja, en); th is our translation */
 window.VOICE_DATA = {
  "sansan": {
   "image": "../assets/images/voice/sansan-clean.webp",
@@ -186,7 +186,7 @@ window.VOICE_DATA = {
    "business": "สถานีริมทางตั้งอยู่ริมทะเลสาบเขื่อนฟุกุโทมิ (ทะเลสาบชาคุนาเงะ) มีสิ่งอำนวยความสะดวกที่สนุกได้ตั้งแต่เด็กจนถึงผู้ใหญ่ ทั้งลานเครื่องเล่นขนาดใหญ่ พื้นที่แคมป์ไลฟ์แบบวันเดียว อาคารชุมชนที่มีร้านจำหน่ายสินค้าท้องถิ่น ร้านอาหาร และห้องเรียนรู้แบบลงมือทำ พร้อมจัดกิจกรรมตามฤดูกาลตลอดปี ทุกครั้งที่มาเยือนจึงพบสิ่งใหม่ ๆ"
   }
  },
- "bquality": {
+ "bequality": {
   "image": "../assets/images/voice/bquality-clean.webp",
   "ja": {
    "paragraphs": [

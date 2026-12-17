@@ -335,7 +335,7 @@
     consulting: {
       id: 'consulting',
       num: '01',
-      enLabel: 'THAILAND MARKET ENTRY',
+      enLabel: 'BUSINESS CONSULTING',
       image: '../assets/images/home-v2/153a0.jpg',
       relatedWorks: ['orix', 'robit', 'itomikan'],
       ja: {

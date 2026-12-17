@@ -37,7 +37,8 @@
         "これからも、デザイン、テクノロジー、研究、そしてタイでの実務経験を活かしながら、日本企業とタイ市場のあいだに、意味のある出会いと前進のきっかけを生み出してまいります。",
       ],
       sigRole: 'オルトデザインオフィス代表取締役',
-      sigJp: '信藤 博之',
+      sigJp: '信藤 博之, Ph.D.',
+      sigEn: '',
       val_1: '伝える',
       val_2: 'つなぐ',
       val_3: '動かす',
@@ -103,7 +104,8 @@
         "We will continue to use design, technology, research, and our practical experience in Thailand to create meaningful encounters and opportunities for Japanese companies and the Thai market to move forward.",
       ],
       sigRole: 'Founder & CEO, ALT Design Office',
-      sigJp: 'Hiroyuki Nobuto',
+      sigJp: 'Hiroyuki Nobuto, Ph.D.',
+      sigEn: '',
       val_1: 'Communicate',
       val_2: 'Connect',
       val_3: 'Move Forward',
@@ -169,7 +171,8 @@
         "ต่อจากนี้ เราจะใช้การออกแบบ เทคโนโลยี งานวิจัย และประสบการณ์ภาคปฏิบัติในประเทศไทย สร้างการพบกันที่มีความหมายและจุดเริ่มต้นของการก้าวไปข้างหน้า ระหว่างบริษัทญี่ปุ่นกับตลาดไทยต่อไป",
       ],
       sigRole: 'ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร ALT Design Office',
-      sigJp: 'ฮิโรยูกิ โนบุโตะ',
+      sigJp: 'ฮิโรยูกิ โนบุโตะ, Ph.D.',
+      sigEn: '',
       val_1: 'สื่อสาร',
       val_2: 'เชื่อมโยง',
       val_3: 'ขับเคลื่อน',
@@ -238,6 +241,10 @@
 
     document.getElementById('msgSigRole').textContent = t.sigRole;
     document.getElementById('msgSigJp').textContent = t.sigJp;
+    const sigEn = document.getElementById('msgSigEn');
+    const sigEnText = t.sigEn === undefined ? 'NOBUTO Hiroyuki, Ph.D.' : t.sigEn;
+    sigEn.textContent = sigEnText;
+    sigEn.hidden = !sigEnText;
 
     const affilList = document.getElementById('msgAffilList');
     affilList.innerHTML = '';
