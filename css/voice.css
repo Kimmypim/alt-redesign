@@ -1804,3 +1804,20 @@ button {
   html body .vp-grid .vp-card .vp-card-org { font-size: 12px !important; }
   html body .vp-grid .vp-card .vp-card-body::after { content: '→'; align-self: flex-end; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-top: 12px; border-radius: 50%; background: #111111; color: #ffffff; font-size: 0.82rem; }
 }
+
+/* Match Works card typography for CMS-rendered Voice cards */
+.vp-grid .vp-card .vp-card-company {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7a7972;
+  margin-bottom: 6px;
+}
+
+.vp-grid .vp-card .vp-card-quote {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.58;
+  color: #111111;
+}

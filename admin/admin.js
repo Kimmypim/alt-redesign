@@ -92,6 +92,7 @@
   const itemNameEn = document.getElementById('itemNameEn');
   const nameEnFieldWrap = document.getElementById('nameEnFieldWrap');
   const workMetaFieldsWrap = document.getElementById('workMetaFieldsWrap');
+  const workWebsiteFieldWrap = document.getElementById('workWebsiteFieldWrap');
   const itemWorkWebsite = document.getElementById('itemWorkWebsite');
   const itemWorkLocation = document.getElementById('itemWorkLocation');
   const itemWorkServices = document.getElementById('itemWorkServices');
@@ -340,6 +341,7 @@
     subtitleFieldWrap.hidden = !cfg.showSubtitle;
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
+    if (workWebsiteFieldWrap) workWebsiteFieldWrap.hidden = activeType !== 'work';
     if (uploadPreviewFrame) uploadPreviewFrame.classList.toggle('is-portrait', activeType === 'member');
     if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
