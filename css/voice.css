@@ -1808,7 +1808,7 @@ button {
 /* Match Works card typography for CMS-rendered Voice cards */
 .vp-grid .vp-card .vp-card-company {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.72rem !important;
   font-weight: 600;
   color: #7a7972;
   margin-bottom: 6px;
@@ -1816,7 +1816,7 @@ button {
 
 .vp-grid .vp-card .vp-card-quote {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.92rem !important;
   font-weight: 700;
   line-height: 1.58;
   color: #111111;

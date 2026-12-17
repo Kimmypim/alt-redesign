@@ -739,6 +739,9 @@ body {
 }
 
 /* Row 1: Logo + Page Top */
+.alt-ft-pagetop {
+  display: none !important;
+}
 .alt-ft-top {
   display: flex;
   align-items: center;
