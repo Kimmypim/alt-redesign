@@ -1417,7 +1417,7 @@
     };
 
     const chatHistory = [];
-    const CHAT_DAILY_LIMIT = 20;
+    const CHAT_DAILY_LIMIT = 40;
 
     const getClientAiCount = () => {
       try {

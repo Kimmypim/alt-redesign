@@ -85,8 +85,8 @@ Formatting rules:
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
 
-const DAILY_IP_LIMIT = 20;
-const COOLDOWN_MS = 2500;
+const DAILY_IP_LIMIT = 40;
+const COOLDOWN_MS = 1500;
 const MAX_MESSAGE_CHARS = 350;
 
 function json(data, status = 200) {
@@ -104,7 +104,7 @@ async function sha256Hex(str) {
     .join('');
 }
 
-async function checkAndIncrementRateLimit(request, env) {
+async function checkRateLimit(request, env) {
   if (!env.DB) return { allowed: true };
   const clientIp =
     request.headers.get('CF-Connecting-IP') ||
@@ -141,19 +141,24 @@ async function checkAndIncrementRateLimit(request, env) {
       return { allowed: false, reason: 'daily_limit' };
     }
 
+    return { allowed: true, ipHash, dayKey, nowMs };
+  } catch (_) {
+    return { allowed: true };
+  }
+}
+
+async function incrementRateLimit(env, rate) {
+  if (!env.DB || !rate?.ipHash) return;
+  try {
     await env.DB.prepare(
       `INSERT INTO chat_rate_limits (ip_hash, day_key, count, last_ts)
        VALUES (?, ?, 1, ?)
        ON CONFLICT(ip_hash, day_key)
        DO UPDATE SET count = count + 1, last_ts = excluded.last_ts`
     )
-      .bind(ipHash, dayKey, nowMs)
+      .bind(rate.ipHash, rate.dayKey, rate.nowMs)
       .run();
-
-    return { allowed: true, remaining: DAILY_IP_LIMIT - (count + 1) };
-  } catch (_) {
-    return { allowed: true };
-  }
+  } catch (_) {}
 }
 
 async function fetchLiveCmsSummary(env) {
@@ -246,7 +251,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Empty message' }, 400);
   }
 
-  const rate = await checkAndIncrementRateLimit(request, env);
+  const rate = await checkRateLimit(request, env);
   if (!rate.allowed) {
     return json({ fallback: true, rateLimited: true, reason: rate.reason }, 200);
   }
@@ -325,6 +330,7 @@ export async function onRequestPost({ request, env }) {
       return json({ fallback: true, status: res?.status || 500, model: lastModel }, 200);
     }
 
+    await incrementRateLimit(env, rate);
     const suggestContact = rawText.includes('[CONTACT_CTA]');
     const replyText = rawText.replace(/\[CONTACT_CTA\]/g, '').trim();
     return json({ reply: replyText, suggestContact }, 200);
