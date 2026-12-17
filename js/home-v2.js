@@ -1060,9 +1060,9 @@
           ],
         },
         answer: {
-          th: 'สวัสดีครับ! ผมคือ <strong>ALT Concierge</strong> ผู้ช่วย AI ที่เทรนข้อมูลจาก <em>ALT Corporate Profile 2026</em> ครบทุกหน้าครับ<br/>สอบถามได้หมดเลยครับ ทั้ง <strong>6 บริการหลัก</strong>, <strong>ขั้นตอนขยายตลาด</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>โครงการ JETRO DX / SITE 2026 / Techsauce</strong>, <strong>ผู้บริหารและพาร์ตเนอร์</strong> หรือ <strong>ข้อมูลนิติบุคคล</strong>',
-          en: 'Hello! I am <strong>ALT Concierge</strong>, trained on the full <em>ALT Corporate Profile 2026</em>.<br/>Ask me anything about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Thailand &amp; Japan clients</strong>, <strong>JETRO DX / SITE 2026 / Techsauce projects</strong>, <strong>leadership &amp; partners</strong>, or <strong>corporate details</strong>.',
-          ja: 'こんにちは！<strong>ALT Concierge</strong>です。<em>ALT Corporate Profile 2026</em>の全データをもとにご案内します。<br/><strong>6つの提供領域</strong>、<strong>市場参入プロセス</strong>、<strong>日タイ実績・クライアント</strong>、<strong>JETRO DX / SITE 2026 / Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>など何でもお尋ねください。',
+          th: 'สวัสดีครับ! ผมคือ <strong>ALT Concierge</strong> ผู้ช่วยจาก <strong>ALT DESIGN OFFICE</strong> (Bangkok &amp; Tokyo)<br/>สอบถามได้หมดเลยครับ ทั้ง <strong>6 บริการหลัก</strong>, <strong>ขั้นตอนขยายตลาด</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>โครงการ JETRO DX / SITE 2026 / Techsauce</strong>, <strong>ผู้บริหารและพาร์ตเนอร์</strong> หรือ <strong>ข้อมูลบริษัท</strong>',
+          en: 'Hello! I am <strong>ALT Concierge</strong> from <strong>ALT DESIGN OFFICE</strong> (Bangkok &amp; Tokyo).<br/>Ask me anything about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Thailand &amp; Japan clients</strong>, <strong>JETRO DX / SITE 2026 / Techsauce projects</strong>, <strong>leadership &amp; partners</strong>, or <strong>corporate details</strong>.',
+          ja: 'こんにちは！<strong>ALT DESIGN OFFICE</strong>（バンコク・東京）の <strong>ALT Concierge</strong> です。<br/><strong>6つの提供領域</strong>、<strong>市場参入プロセス</strong>、<strong>日タイ実績・クライアント</strong>、<strong>JETRO DX / SITE 2026 / Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>など何でもお尋ねください。',
         },
       },
       {
