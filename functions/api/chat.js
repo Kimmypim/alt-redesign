@@ -208,11 +208,18 @@ async function fetchLiveCmsSummary(env, lang = 'th') {
 
 async function callGeminiModel(modelName, apiKey, payload) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  return fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    return await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function pickAvailableFlashModels(apiKey) {
@@ -256,7 +263,7 @@ export async function onRequestPost({ request, env }) {
 
   const rate = await checkRateLimit(request, env);
   if (!rate.allowed) {
-    return json({ fallback: true, rateLimited: true, reason: rate.reason }, 200);
+    return json({ errorType: rate.reason || 'daily_limit' }, 429);
   }
 
   const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
@@ -294,44 +301,34 @@ export async function onRequestPost({ request, env }) {
     d?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim() || '';
 
   try {
-    const candidates = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+    const candidates = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     let res = null;
     let data = null;
     let rawText = '';
-    let lastModel = '';
+    let lastStatus = 500;
 
     for (const m of candidates) {
-      lastModel = m;
-      res = await callGeminiModel(m, apiKey, payload);
-      if (res.ok) {
-        data = await res.json().catch(() => null);
-        rawText = extractText(data);
-        if (rawText && !hasKoreanLeak(rawText)) break;
-        // If Hangul leaked into Thai/EN/JA text, fail over to the next smarter model
-        res = null;
-        rawText = '';
-        continue;
-      }
-      if (res.status === 401 || res.status === 403 || res.status === 400) break;
-    }
-
-    if (!rawText) {
-      const discovered = await pickAvailableFlashModels(apiKey);
-      for (const m of discovered) {
-        if (candidates.includes(m)) continue;
-        lastModel = m;
+      try {
         res = await callGeminiModel(m, apiKey, payload);
+        lastStatus = res.status;
         if (res.ok) {
           data = await res.json().catch(() => null);
           rawText = extractText(data);
           if (rawText && !hasKoreanLeak(rawText)) break;
           rawText = '';
+          continue;
         }
+        if (res.status === 401 || res.status === 403 || res.status === 400) break;
+      } catch (_) {
+        lastStatus = 504;
       }
     }
 
     if (!rawText) {
-      return json({ fallback: true, status: res?.status || 500, model: lastModel }, 200);
+      if (lastStatus === 429) {
+        return json({ errorType: 'global_quota', status: 429 }, 429);
+      }
+      return json({ errorType: 'busy', status: lastStatus }, 503);
     }
 
     await incrementRateLimit(env, rate);
@@ -339,6 +336,6 @@ export async function onRequestPost({ request, env }) {
     const replyText = rawText.replace(/\[CONTACT_CTA\]/g, '').trim();
     return json({ reply: replyText, suggestContact }, 200);
   } catch (_) {
-    return json({ fallback: true, reason: 'Network error' }, 200);
+    return json({ errorType: 'busy', status: 503 }, 503);
   }
 }

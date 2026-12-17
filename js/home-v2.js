@@ -1034,386 +1034,38 @@
       return `<br/><button type="button" class="chat-action-btn js-chat-open-contact">${label}</button>`;
     };
 
-    const pdfKnowledgeBase = [
-      {
-        id: 'greeting',
-        exact: ['hi', 'hello', 'hey', 'สวัสดี', 'หวัดดี', 'ดีครับ', 'ดีค่ะ', 'こんにちは', 'はじめまして', 'おはよう'],
-        keywords: [],
-        followUps: {
-          th: [
-            { q: 'service', label: '6 บริการหลัก' },
-            { q: 'market', label: 'Market Entry 4 ขั้นตอน' },
-            { q: 'clients', label: 'รายชื่อลูกค้าและผลงาน' },
-            { q: 'office', label: 'ข้อมูลบริษัท' },
-          ],
-          en: [
-            { q: 'service', label: 'Six Capabilities' },
-            { q: 'market', label: '4-Step Market Entry' },
-            { q: 'clients', label: 'Clients & Track Record' },
-            { q: 'office', label: 'Corporate Info' },
-          ],
-          ja: [
-            { q: 'service', label: '6つの提供領域' },
-            { q: 'market', label: 'Market Entry 4ステップ' },
-            { q: 'clients', label: '実績・クライアント' },
-            { q: 'office', label: '会社概要' },
-          ],
-        },
-        answer: {
-          th: 'สวัสดีครับ! ผมคือ <strong>ALT Concierge</strong> ผู้ช่วยจาก <strong>ALT DESIGN OFFICE</strong> (Bangkok &amp; Tokyo)<br/>สอบถามได้หมดเลยครับ ทั้ง <strong>6 บริการหลัก</strong>, <strong>ขั้นตอนขยายตลาด</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>โครงการ JETRO DX / SITE 2026 / Techsauce</strong>, <strong>ผู้บริหารและพาร์ตเนอร์</strong> หรือ <strong>ข้อมูลบริษัท</strong>',
-          en: 'Hello! I am <strong>ALT Concierge</strong> from <strong>ALT DESIGN OFFICE</strong> (Bangkok &amp; Tokyo).<br/>Ask me anything about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Thailand &amp; Japan clients</strong>, <strong>JETRO DX / SITE 2026 / Techsauce projects</strong>, <strong>leadership &amp; partners</strong>, or <strong>corporate details</strong>.',
-          ja: 'こんにちは！<strong>ALT DESIGN OFFICE</strong>（バンコク・東京）の <strong>ALT Concierge</strong> です。<br/><strong>6つの提供領域</strong>、<strong>市場参入プロセス</strong>、<strong>日タイ実績・クライアント</strong>、<strong>JETRO DX / SITE 2026 / Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>など何でもお尋ねください。',
-        },
-      },
-      {
-        id: 'about',
-        keywords: ['who we are', 'about', 'คือใคร', 'เกี่ยวกับ', 'ประสบการณ์', 'กี่ปี', 'กี่โปรเจกต์', '450', '2004', 'overview', 'profile', '会社について', 'どんな会社', '実績数', 'beyond borders'],
-        followUps: {
-          th: [
-            { q: 'service', label: '6 บริการหลัก' },
-            { q: 'team', label: 'ผู้ก่อตั้ง & พาร์ตเนอร์' },
-            { q: 'clients', label: 'รายชื่อลูกค้าจริง' },
-            { q: 'office', label: 'ข้อมูลนิติบุคคล' },
-          ],
-          en: [
-            { q: 'service', label: 'Six Capabilities' },
-            { q: 'team', label: 'Founder & Partners' },
-            { q: 'clients', label: 'Selected Clients' },
-            { q: 'office', label: 'Corporate Info' },
-          ],
-          ja: [
-            { q: 'service', label: '6つの提供領域' },
-            { q: 'team', label: '代表・パートナー' },
-            { q: 'clients', label: '主要クライアント' },
-            { q: 'office', label: '会社概要' },
-          ],
-        },
-        answer: {
-          th: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>เราเป็นพันธมิตรธุรกิจข้ามพรมแดนญี่ปุ่น–ไทย (Bangkok &amp; Tokyo) ที่เชื่อม <strong>กลยุทธ์ธุรกิจเข้ากับการลงมือทำจริงในพื้นที่</strong>:<br/>• <strong>450+ โปรเจกต์</strong> ประสบการณ์สะสมภายในกลุ่มบริษัท<br/>• <strong>20+ ปี</strong> ประสบการณ์วิจัยและปฏิบัติงานในไทยของผู้ก่อตั้ง (ตั้งแต่ปี 2004)<br/>• สนับสนุนทั้งภาคเอกชนและหน่วยงานภาครัฐในการเข้าตลาดใหม่ สร้างพันธมิตร และขับเคลื่อนโครงการเติบโต',
-          en: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>A Japan–Thailand business partner based in <strong>Bangkok and Tokyo</strong>, connecting business strategy directly with local execution:<br/>• <strong>450+</strong> cumulative group project experience<br/>• <strong>20+ years</strong> of our founder’s research and professional activity in Thailand (since 2004)<br/>• Supporting companies and institutions entering new markets, developing partnerships, and implementing growth initiatives.',
-          ja: '<strong>ALT DESIGN OFFICE — Business beyond borders.</strong><br/>バンコクと東京を拠点に、<strong>ビジネス戦略と現地実行を直結させる日タイ越境パートナー</strong>です。<br/>• <strong>450+件</strong> グループ累計プロジェクト実績<br/>• <strong>20年以上</strong> 代表のタイでの研究・実務経験（2004年〜）<br/>• 企業・公的機関の新規市場参入、パートナー構築、成長プロジェクト実行を一貫支援しています。',
-        },
-      },
-      {
-        id: 'service',
-        keywords: ['service', 'what we do', 'capabilit', 'บริการ', 'ทำอะไร', 'รับทำ', 'ช่วยอะไร', 'サービス', '事業内容', '支援内容', 'consulting', 'consult', 'ที่ปรึกษา'],
-        followUps: {
-          th: [
-            { q: 'market', label: 'Market Entry 4 ขั้นตอน' },
-            { q: 'tech', label: 'Technology & AI' },
-            { q: 'events', label: 'Events & Exhibitions' },
-            { q: 'contact', label: 'ขอคำปรึกษาฟรี' },
-          ],
-          en: [
-            { q: 'market', label: '4-Step Market Entry' },
-            { q: 'tech', label: 'Technology & AI' },
-            { q: 'events', label: 'Events & Exhibitions' },
-            { q: 'contact', label: 'Start Consultation' },
-          ],
-          ja: [
-            { q: 'market', label: 'Market Entry 4ステップ' },
-            { q: 'tech', label: 'テクノロジー・AI' },
-            { q: 'events', label: '展示会・イベント' },
-            { q: 'contact', label: '無料相談' },
-          ],
-        },
-        answer: {
-          th: '<strong>What We Do — 6 ความเชี่ยวชาญหลัก (Six Capabilities)</strong>:<br/>01. <strong>Business consulting</strong> — วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าตลาด และประสานงานผู้เชี่ยวชาญ<br/>02. <strong>Business development</strong> — ค้นหาพันธมิตร ติดต่อเชิงรุก นัดเจรจา B2B และพัฒนาตลาดต่อเนื่อง<br/>03. <strong>Design &amp; marketing</strong> — กลยุทธ์แบรนด์ เว็บไซต์ โลคัลไลเซชัน สร้างลีด และการสื่อสาร<br/>04. <strong>Technology &amp; AI</strong> — DX, AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>05. <strong>Events &amp; exhibitions</strong> — พาวิลเลียน งานสัมมนา คณะดูงานธุรกิจ ผลิตงานอีเวนต์ และจับคู่ธุรกิจ<br/>06. <strong>Research &amp; partnerships</strong> — วิจัยอุตสาหกรรม ความร่วมมือมหาวิทยาลัย และระบบนิเวศนวัตกรรม',
-          en: '<strong>What We Do — Six Capabilities (One Integrated Approach)</strong>:<br/>01. <strong>Business consulting</strong> — Market research, feasibility studies, entry strategy &amp; specialist coordination<br/>02. <strong>Business development</strong> — Partner discovery, outreach, B2B meetings &amp; continued market development<br/>03. <strong>Design &amp; marketing</strong> — Brand strategy, websites, localization, lead generation &amp; communications<br/>04. <strong>Technology &amp; AI</strong> — Digital transformation, AI-enabled workflows, automation &amp; systems<br/>05. <strong>Events &amp; exhibitions</strong> — Pavilions, conferences, business missions, event production &amp; matching<br/>06. <strong>Research &amp; partnerships</strong> — Industry research, academic collaboration &amp; innovation ecosystems',
-          ja: '<strong>What We Do — 6つの統合領域（Six Capabilities）</strong>：<br/>01. <strong>Business consulting</strong> — 市場調査、FS、市場参入戦略、専門家連携<br/>02. <strong>Business development</strong> — パートナー探索、アウトリーチ、B2B商談・継続開拓<br/>03. <strong>Design &amp; marketing</strong> — ブランド戦略、Web制作、ローカライズ、リード獲得<br/>04. <strong>Technology &amp; AI</strong> — DX、AIワークフロー、業務自動化、システム構築<br/>05. <strong>Events &amp; exhibitions</strong> — パビリオン、カンファレンス、ビジネスミッション、マッチング<br/>06. <strong>Research &amp; partnerships</strong> — 産業リサーチ、大学連携、イノベーションエコシステム',
-        },
-      },
-      {
-        id: 'market',
-        keywords: ['market entry', 'market', 'ขั้นตอน', 'กระบวนการ', 'discover', 'connect', 'execute', 'ขยายตลาด', 'เข้าตลาด', 'プロセス', '進出', '参入', 'workflow'],
-        followUps: {
-          th: [
-            { q: 'jetro', label: 'โครงการ JETRO DX 2026' },
-            { q: 'clients', label: 'ลูกค้าที่เคยดูแล' },
-            { q: 'contact', label: 'ปรึกษาแผนเข้าตลาด' },
-          ],
-          en: [
-            { q: 'jetro', label: 'JETRO DX 2026 Program' },
-            { q: 'clients', label: 'Selected Clients' },
-            { q: 'contact', label: 'Discuss Market Entry' },
-          ],
-          ja: [
-            { q: 'jetro', label: 'JETRO DX 2026実績' },
-            { q: 'clients', label: '導入クライアント' },
-            { q: 'contact', label: '進出相談をする' },
-          ],
-        },
-        answer: {
-          th: '<strong>Market Entry Process 4 ขั้นตอน</strong> (<em>Strategy that moves into the market</em>):<br/>• <strong>01 DISCOVER (Insight)</strong> — วิจัยตลาด อินไซต์ลูกค้าและคู่แข่ง<br/>• <strong>02 DESIGN (Strategy)</strong> — วางกลยุทธ์การเข้าตลาดและข้อเสนอเชิงพาณิชย์<br/>• <strong>03 CONNECT (Relationships)</strong> — ค้นหาพันธมิตร เชื่อมต่อระดับผู้บริหารและคู่ค้า B2B<br/>• <strong>04 EXECUTE (Implementation)</strong> — ขับเคลื่อนกิจกรรมสู่ตลาดจริงและติดตามผลต่อเนื่อง<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
-          en: '<strong>4-Step Cross-Border Market Entry Process</strong> (<em>Strategy that moves into the market</em>):<br/>• <strong>01 DISCOVER</strong> — Market research · Customer and competitor insights<br/>• <strong>02 DESIGN</strong> — Market entry strategy · Commercial proposition<br/>• <strong>03 CONNECT</strong> — Partner identification · Executive and B2B engagement<br/>• <strong>04 EXECUTE</strong> — Market activation · Ongoing follow-through<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
-          ja: '<strong>4つの越境マーケットエントリー・プロセス</strong>：<br/>• <strong>01 DISCOVER</strong> — 市場調査・顧客/競合インサイト<br/>• <strong>02 DESIGN</strong> — 市場参入戦略・商業的価値提案<br/>• <strong>03 CONNECT</strong> — パートナー特定・経営層/B2B接続<br/>• <strong>04 EXECUTE</strong> — 市場アクティベーション・継続フォロー<br/><code>INSIGHT → STRATEGY → RELATIONSHIPS → IMPLEMENTATION</code>',
-        },
-      },
-      {
-        id: 'tech',
-        keywords: ['ai', 'dx', 'tech', 'technology', 'automation', 'web', 'website', 'design', 'marketing', 'เว็บไซต์', 'เว็บ', 'เอไอ', 'อัตโนมัติ', 'การตลาด', 'แบรนด์', 'テクノロジー', '自動化', 'デザイン'],
-        followUps: {
-          th: [
-            { q: 'jetro', label: 'โครงการ JETRO DX & AI' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'contact', label: 'ปรึกษาโปรเจกต์' },
-          ],
-          en: [
-            { q: 'jetro', label: 'JETRO DX & AI Series' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'contact', label: 'Start a Project' },
-          ],
-          ja: [
-            { q: 'jetro', label: 'JETRO製造業DX・AI' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'contact', label: 'プロジェクト相談' },
-          ],
-        },
-        answer: {
-          th: 'ด้าน <strong>Design &amp; Marketing</strong> และ <strong>Technology &amp; AI</strong> เราดูแลครบตั้งแต่:<br/>• <strong>Design &amp; Marketing</strong>: กลยุทธ์แบรนด์, พัฒนาเว็บไซต์หลายภาษา, โลคัลไลเซชันให้เหมาะกับตลาดไทย–ญี่ปุ่น, การสร้างลีด และการสื่อสาร<br/>• <strong>Technology &amp; AI</strong>: ขับเคลื่อน Digital Transformation (DX), ออกแบบ AI-enabled workflows, ระบบอัตโนมัติ และการพัฒนาระบบ<br/>พร้อมแกนทีมปฏิบัติการ 3 ด้านหลัก: <strong>Business · Creative · Technology</strong>',
-          en: 'Across <strong>Design &amp; Marketing</strong> and <strong>Technology &amp; AI</strong>, we deliver:<br/>• <strong>Design &amp; Marketing</strong>: Brand strategy, websites, localization, lead generation, and communications<br/>• <strong>Technology &amp; AI</strong>: Digital transformation (DX), AI-enabled workflows, automation, and custom systems<br/>Delivered by our three core operational pillars: <strong>Business · Creative · Technology</strong>.',
-          ja: '<strong>Design &amp; Marketing</strong>および<strong>Technology &amp; AI</strong>の領域では以下を一貫支援します：<br/>• <strong>Design &amp; Marketing</strong>：ブランド戦略、Web制作、ローカライズ、リード獲得、コミュニケーション設計<br/>• <strong>Technology &amp; AI</strong>：DX推進、AI活用ワークフロー、業務自動化、システム開発<br/><strong>Business · Creative · Technology</strong>の3本柱で実装します。',
-        },
-      },
-      {
-        id: 'jetro',
-        keywords: ['jetro', 'manufacturing', 'glowfish', 'sathorn', 'vol.2', 'vol.3', 'jetro-dx', '11', 'เจโทร', 'อุตสาหกรรมการผลิต', 'โรงงาน', '製造業'],
-        followUps: {
-          th: [
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce & ASEW 2025' },
-            { q: 'contact', label: 'สอบถามข้อมูลเพิ่มเติม' },
-          ],
-          en: [
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce & ASEW 2025' },
-            { q: 'contact', label: 'Inquire Now' },
-          ],
-          ja: [
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce・ASEW実績' },
-            { q: 'contact', label: 'お問い合わせ' },
-          ],
-        },
-        answer: {
-          th: '<strong>โครงการภาครัฐ: JETRO Bangkok Manufacturing DX &amp; AI (2026 Series)</strong><br/>• จัดต่อเนื่อง <strong>3 ครั้งในปี 2026</strong> (กันยายน / ตุลาคม / ธันวาคม)<br/>• <strong>Vol. 2</strong>: วันอังคารที่ 20 ต.ค. 2026 ณ <strong>Glowfish PLAZA Sathorn</strong> มีบริษัทญี่ปุ่นร่วม Pitch <strong>11 บริษัท</strong><br/>• <strong>Vol. 3</strong>: วันที่ <strong>3 ธ.ค. 2026</strong> ณ Glowfish Sathorn<br/>• ขอบเขตงานของ ALT: Planning / Outreach / Matching / On-site delivery / Follow-up<br/>• เว็บไซต์โครงการ: <strong>jetro-dx.com</strong> · อีเมล: <strong>dx@alt-design.tech</strong>',
-          en: '<strong>Public-Sector Project: JETRO Bangkok Manufacturing DX &amp; AI (2026 Series)</strong><br/>• <strong>03 Events</strong> in the 2026 series (September, October &amp; December)<br/>• <strong>Vol. 2</strong>: Tue 20 Oct 2026 at <strong>Glowfish PLAZA Sathorn</strong> with <strong>11 Japanese companies</strong> pitching<br/>• <strong>Vol. 3</strong>: <strong>03 Dec 2026</strong> at Glowfish Sathorn<br/>• Scope: Planning / Outreach / Matching / On-site delivery / Follow-up<br/>• Program info: <strong>jetro-dx.com</strong> · Contact: <strong>dx@alt-design.tech</strong>',
-          ja: '<strong>公的機関プロジェクト：JETROバンコク「タイ製造業DX・AI」2026シリーズ</strong><br/>• 2026年 <strong>全3回</strong> 連続開催（9月・10月・12月）<br/>• <strong>Vol. 2</strong>：2026年10月20日（火）<strong>Glowfish PLAZA Sathorn</strong>にて日本企業<strong>11社</strong>がピッチ登壇<br/>• <strong>Vol. 3</strong>：2026年<strong>12月3日</strong>（Glowfish Sathorn）<br/>• 担当領域：企画 / アウトリーチ / マッチング / 現地運営 / フォローアップ<br/>• 詳細：<strong>jetro-dx.com</strong> / <strong>dx@alt-design.tech</strong>',
-        },
-      },
-      {
-        id: 'site2026',
-        keywords: ['sync', 'site 2026', 'site2026', 'nikkei bp', 'fourdigit', 'nia', 'ambassador', 'ทูต', '26 june', 'มิถุนายน', '大使'],
-        followUps: {
-          th: [
-            { q: 'jetro', label: 'โครงการ JETRO DX 2026' },
-            { q: 'events', label: 'Techsauce & ASEW 2025' },
-            { q: 'clients', label: 'รายชื่อลูกค้าทั้งหมด' },
-          ],
-          en: [
-            { q: 'jetro', label: 'JETRO DX 2026' },
-            { q: 'events', label: 'Techsauce & ASEW 2025' },
-            { q: 'clients', label: 'All Clients' },
-          ],
-          ja: [
-            { q: 'jetro', label: 'JETRO DX 2026' },
-            { q: 'events', label: 'Techsauce・ASEW 2025' },
-            { q: 'clients', label: 'クライアント一覧' },
-          ],
-        },
-        answer: {
-          th: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong> (<em>Where design meets business.</em>)<br/>• จัดวันที่ <strong>26 มิถุนายน 2026 ณ กรุงเทพฯ</strong><br/>• แพลตฟอร์ม Co-creation เชื่อมผู้นำไทย–ญี่ปุ่นด้านธุรกิจ ดีไซน์ เทคโนโลยี และนวัตกรรม<br/>• พันธมิตรจัดงาน: <strong>NIKKEI BP</strong> (Host), <strong>FOURDIGIT</strong> (Co-host &amp; Planning/Production), <strong>NIA</strong> (Collaboration &amp; Co-host)<br/>• ไฮไลต์: งานเลี้ยงรับรอง ณ <strong>ทำเนียบเอกอัครราชทูตญี่ปุ่นประจำประเทศไทย</strong> และ Design Company Meetup',
-          en: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong> (<em>Where design meets business.</em>)<br/>• Date &amp; Location: <strong>26 June 2026 / Bangkok</strong><br/>• A co-creation platform bringing together Japanese and Thai leaders across business, design, technology, and innovation.<br/>• Partners: Host <strong>NIKKEI BP</strong> · Co-host &amp; Planning/Production <strong>FOURDIGIT</strong> · Collaboration &amp; Co-host <strong>NIA</strong><br/>• Included a reception at the <strong>Japanese Ambassador’s residence</strong> and a Design company meetup.',
-          ja: '<strong>SYNC Design &amp; Innovation at SITE 2026</strong>（<em>Where design meets business.</em>）<br/>• 開催：<strong>2026年6月26日 / バンコク</strong><br/>• ビジネス・デザイン・テクノロジー・イノベーション分野の日タイリーダーが集う共創プラットフォーム<br/>• 体制：主催 <strong>NIKKEI BP</strong> / 共催・企画制作 <strong>FOURDIGIT</strong> / 連携・共催 <strong>NIA</strong><br/>• 在タイ日本国大使公邸でのレセプションやデザイン企業ミートアップも実施しました。',
-        },
-      },
-      {
-        id: 'events',
-        keywords: ['techsauce', 'asew', 'sustainable energy', 'sushi pitch', 'pavilion', 'business tour', 'tour', 'mission', 'exhibition', 'event', 'งานแสดงสินค้า', 'บูธ', 'พาวิลเลียน', 'ดูงาน', '展示会', 'パビリオン', 'ツアー'],
-        followUps: {
-          th: [
-            { q: 'jetro', label: 'JETRO DX & AI 2026' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'office', label: 'ใบอนุญาต TAT License' },
-          ],
-          en: [
-            { q: 'jetro', label: 'JETRO DX & AI 2026' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'office', label: 'TAT Tourism License' },
-          ],
-          ja: [
-            { q: 'jetro', label: 'JETRO DX・AI 2026' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'office', label: '旅行業ライセンス情報' },
-          ],
-        },
-        answer: {
-          th: '<strong>ผลงานงานแสดงสินค้าและคณะดูงานธุรกิจ (Exhibitions &amp; Missions)</strong>:<br/>• <strong>Techsauce Global Summit 2025</strong> (<strong>13 Startups</strong> · Tokyo / Fukuoka / JETRO) — Japan Pavilion &amp; Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong> (<strong>9 Exhibitors</strong> · JETRO Bangkok) — Japan Pavilion<br/>• <strong>Japan Business Tour</strong> (JETRO Bangkok) — พาบริษัทและสตาร์ทอัพไทยดูงานองค์กรญี่ปุ่นด้าน Decarbonization <em>(มีใบอนุญาต TAT License No. 11/14322)</em>',
-          en: '<strong>Selected Exhibitions &amp; Business Missions</strong>:<br/>• <strong>Techsauce Global Summit 2025</strong> (<strong>13 Startups</strong> · Tokyo / Fukuoka / JETRO) — Japan Pavilion &amp; Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong> (<strong>09 Exhibitors</strong> · JETRO Bangkok) — Japan Pavilion<br/>• <strong>Japan Business Tour</strong> (JETRO Bangkok) — Japan corporate visits &amp; decarbonization B2B matching <em>(Licensed: TAT No. 11/14322)</em>',
-          ja: '<strong>主な展示会・ビジネスミッション実績</strong>：<br/>• <strong>Techsauce Global Summit 2025</strong>（<strong>13社</strong>・東京都 / 福岡市 / JETRO）— ジャパンパビリオン＆Sushi Pitch<br/>• <strong>Asia Sustainable Energy Week 2025</strong>（<strong>9社</strong>・JETROバンコク）— ジャパンパビリオン<br/>• <strong>Japan Business Tour</strong>（JETROバンコク）— 日本企業視察＆脱炭素マッチング<em>（TAT License No. 11/14322取得）</em>',
-        },
-      },
-      {
-        id: 'clients',
-        keywords: ['client', 'track record', 'brand', 'work', 'portfolio', 'ecosystem', 'network', 'chulalongkorn', 'sasin', 'osaka metropolitan', 'nia', 'nstda', 'nectec', 'depa', 'boi', 'gistda', 'fti', 'tpa', 'pacrim', 'nagase', 'jsip', 'siam cosmos', 'ลูกค้า', 'ผลงาน', 'แบรนด์', 'เครือข่าย', 'เคยทำกับ', 'sansan', 'zeroboard', 'studist', 'smbc', 'caltex', 'nikkei', 'orix', 'pola', 'hakuhodo', 'deloitte', 'クライアント', '導入企業', '実績'],
-        followUps: {
-          th: [
-            { q: 'jetro', label: 'โครงการ JETRO DX' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce & ASEW' },
-          ],
-          en: [
-            { q: 'jetro', label: 'JETRO DX 2026' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce & ASEW' },
-          ],
-          ja: [
-            { q: 'jetro', label: 'JETRO DX 2026' },
-            { q: 'site2026', label: 'SYNC at SITE 2026' },
-            { q: 'events', label: 'Techsauce・ASEW' },
-          ],
-        },
-        answer: {
-          th: '<strong>ผลงานและรายชื่อลูกค้า (Selected Track Record &amp; Group Experience)</strong>:<br/>🇹🇭 <strong>Thailand Clients</strong>: JETRO Bangkok, Tokyo Metropolitan Gov., Fukuoka City, Embassy of Japan in Thailand, Sansan Global, Zeroboard, Studist / Teachme Biz, SMBC Bangkok, Caltex Thailand, Belix Dental Clinic<br/>🇯🇵 <strong>Group Experience (Japan)</strong>: Nikkei Inc., ORIX, POLA, Asahi Broadcasting TV, JINS, Hakuhodo Products, Deloitte Tohmatsu Venture Support, Infomart, Nagase &amp; Co. ฯลฯ',
-          en: '<strong>Selected Track Record &amp; Group Experience</strong>:<br/>🇹🇭 <strong>Thailand Clients</strong>: JETRO Bangkok, Tokyo Metropolitan Gov., Fukuoka City, Embassy of Japan in Thailand, Sansan Global, Zeroboard, Studist / Teachme Biz, SMBC Bangkok, Caltex Thailand, Belix Dental Clinic<br/>🇯🇵 <strong>Group Experience (Japan)</strong>: Nikkei Inc., ORIX, POLA, Asahi Broadcasting TV, JINS, Hakuhodo Products, Deloitte Tohmatsu Venture Support, Infomart, Nagase &amp; Co.',
-          ja: '<strong>主な取引先・グループ実績</strong>：<br/>🇹🇭 <strong>タイ主要クライアント</strong>：JETROバンコク、東京都、福岡市、在タイ日本国大使館、Sansan Global、Zeroboard、Studist / Teachme Biz、SMBCバンコク、Caltex Thailand<br/>🇯🇵 <strong>日本グループ実績</strong>：日本経済新聞社、オリックス、ポーラ、朝日放送テレビ、JINS、博報堂プロダクツ、デロイトトーマツベンチャーサポート、インフォマート、長瀬産業 他',
-        },
-      },
-      {
-        id: 'team',
-        keywords: ['ceo', 'founder', 'nobuto', 'hiroyuki', 'parin', 'sarasin', 'chinnatip', 'picco', 'phornprapha', 'nares', 'damrongchai', 'tcels', 'partner', 'advisor', 'team', 'leadership', 'ผู้ก่อตั้ง', 'ผู้บริหาร', 'พาร์ตเนอร์', 'ทีมงาน', 'ที่ปรึกษา', '代表', '信藤', '延藤', 'パートナー', 'チーム'],
-        followUps: {
-          th: [
-            { q: 'about', label: '450+ โปรเจกต์ / 20+ ปี' },
-            { q: 'office', label: 'ข้อมูลบริษัท' },
-            { q: 'contact', label: 'ติดต่อทีมงาน' },
-          ],
-          en: [
-            { q: 'about', label: '450+ Projects / 20+ Yrs' },
-            { q: 'office', label: 'Corporate Info' },
-            { q: 'contact', label: 'Contact Team' },
-          ],
-          ja: [
-            { q: 'about', label: '450+件 / 20年以上' },
-            { q: 'office', label: '会社概要' },
-            { q: 'contact', label: 'お問い合わせ' },
-          ],
-        },
-        answer: {
-          th: '<strong>ผู้ก่อตั้งและทีมพันธมิตรเชิงกลยุทธ์</strong>:<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong> (Founder &amp; CEO)<br/>• <strong>Parin Sarasin</strong> (Strategic Partner, <em>Glowfish</em>)<br/>• <strong>Chinnatip Phornprapha (Picco)</strong> (Strategic Partner, <em>Siam Kokopelli</em>)<br/>• <strong>Dr. Nares Damrongchai</strong> (Strategic Advisor, <em>Former CEO, TCELS</em>)',
-          en: '<strong>Founder, Strategic Partners &amp; Advisor</strong>:<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong> (Founder &amp; CEO)<br/>• <strong>Parin Sarasin</strong> (Strategic Partner, <em>Glowfish</em>)<br/>• <strong>Chinnatip Phornprapha (Picco)</strong> (Strategic Partner, <em>Siam Kokopelli</em>)<br/>• <strong>Dr. Nares Damrongchai</strong> (Strategic Advisor, <em>Former CEO, TCELS</em>)',
-          ja: '<strong>代表・戦略パートナー・アドバイザー</strong>：<br/>• <strong>Hiroyuki Nobuto, Ph.D.</strong>（Founder &amp; CEO）<br/>• <strong>Parin Sarasin</strong>（Strategic Partner / <em>Glowfish</em>）<br/>• <strong>Chinnatip Phornprapha (Picco)</strong>（Strategic Partner / <em>Siam Kokopelli</em>）<br/>• <strong>Dr. Nares Damrongchai</strong>（Strategic Advisor / <em>元TCELS CEO</em>）',
-        },
-      },
-      {
-        id: 'office',
-        keywords: ['office', 'corporate', 'address', 'location', 'capital', 'tax', 'license', 'tat', 'founded', 'incorporat', 'din daeng', 'bangkok', 'tokyo', 'สำนักงาน', 'บริษัท', 'ที่อยู่', 'ทุนจดทะเบียน', 'เลขผู้เสียภาษี', 'ใบอนุญาต', 'ก่อตั้ง', 'ดินแดง', 'กรุงเทพ', 'โตเกียว', '会社概要', '所在地', '資本金', '東京', 'バンコク'],
-        followUps: {
-          th: [
-            { q: 'team', label: 'ผู้ก่อตั้ง & พาร์ตเนอร์' },
-            { q: 'service', label: '6 บริการหลัก' },
-            { q: 'contact', label: 'ติดต่อทีมงาน' },
-          ],
-          en: [
-            { q: 'team', label: 'Founder & Partners' },
-            { q: 'service', label: 'Six Capabilities' },
-            { q: 'contact', label: 'Contact ALT' },
-          ],
-          ja: [
-            { q: 'team', label: '代表・パートナー' },
-            { q: 'service', label: '6つの提供領域' },
-            { q: 'contact', label: 'お問い合わせ' },
-          ],
-        },
-        answer: {
-          th: '<strong>ข้อมูลบริษัทอย่างเป็นทางการ (Corporate Information)</strong>:<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong> (Head Office)<br/>• ที่อยู่: <strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• ทุนจดทะเบียน: <strong>THB 2,000,000</strong> · TAT License: <strong>11/14322</strong><br/>• โทร: <strong>+66 (0)2 063 8145</strong> · อีเมล: <strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>Japan Affiliate</strong>: <strong>Alt Design Office, Inc.</strong> (〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階)',
-          en: '<strong>Official Corporate Information</strong>:<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong> (Head Office)<br/>• Address: <strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• Capital: <strong>THB 2,000,000</strong> · TAT License: <strong>11/14322</strong><br/>• Phone: <strong>+66 (0)2 063 8145</strong> · Email: <strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>Japan Affiliate</strong>: <strong>Alt Design Office, Inc.</strong> (Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo)',
-          ja: '<strong>会社概要（Corporate Information）</strong>：<br/>🇹🇭 <strong>ALT DESIGN OFFICE Co., Ltd.</strong>（バンコク本社）<br/>• 所在地：<strong>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</strong><br/>• 資本金：<strong>THB 2,000,000</strong> / TAT License：<strong>11/14322</strong><br/>• TEL：<strong>+66 (0)2 063 8145</strong> / Mail：<strong>contact@alt-design.tech</strong><br/>🇯🇵 <strong>日本関連法人</strong>：<strong>Alt Design Office, Inc.</strong>（〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階）',
-        },
-      },
-      {
-        id: 'contact',
-        keywords: ['contact', 'email', 'phone', 'tel', 'call', 'price', 'cost', 'quote', 'budget', 'consult', 'ติดต่อ', 'เบอร์', 'โทร', 'อีเมล', 'ปรึกษา', 'ราคา', 'ค่าใช้จ่าย', 'ใบเสนอราคา', '問い合わせ', '連絡', '電話', 'メール', '費用', '見積', '相談'],
-        followUps: {
-          th: [
-            { q: 'service', label: 'ดู 6 บริการหลัก' },
-            { q: 'office', label: 'ที่อยู่สำนักงาน' },
-          ],
-          en: [
-            { q: 'service', label: 'View Six Capabilities' },
-            { q: 'office', label: 'Office Address' },
-          ],
-          ja: [
-            { q: 'service', label: '6つの提供領域' },
-            { q: 'office', label: '会社概要・所在地' },
-          ],
-        },
-        answer: {
-          th: 'สามารถติดต่อหรือนัดปรึกษาเบื้องต้นกับทีม <strong>ALT DESIGN OFFICE</strong> ได้ที่:<br/>• อีเมล: <strong>contact@alt-design.tech</strong><br/>• โทรศัพท์: <strong>+66 (0)2 063 8145</strong><br/>ทีมงานกรุงเทพฯ/โตเกียวจะติดต่อกลับภายใน 1 วันทำการครับ',
-          en: 'Reach the <strong>ALT DESIGN OFFICE</strong> team directly:<br/>• Email: <strong>contact@alt-design.tech</strong><br/>• Phone: <strong>+66 (0)2 063 8145</strong><br/>Our Bangkok/Tokyo team responds within 1 business day.',
-          ja: '<strong>ALT DESIGN OFFICE</strong>へのお問い合わせ・無料相談はこちら：<br/>• メール：<strong>contact@alt-design.tech</strong><br/>• 電話：<strong>+66 (0)2 063 8145</strong><br/>バンコク・東京拠点の担当者より1営業日以内にご連絡いたします。',
-        },
-        withContactBtn: true,
-      },
-    ];
+    const defaultChips = {
+      th: [
+        '6 บริการหลักของ ALT',
+        'ขั้นตอน Market Entry 4 ขั้นตอน',
+        'รายชื่อลูกค้าและผลงาน',
+        'ข้อมูลบริษัทและช่องทางติดต่อ',
+      ],
+      en: [
+        'Six Capabilities',
+        '4-Step Market Entry',
+        'Clients & Track Record',
+        'Corporate Info & Contact',
+      ],
+      ja: [
+        '6つの提供領域',
+        'Market Entry 4ステップ',
+        '実績・クライアント',
+        '会社概要・お問い合わせ',
+      ],
+    };
 
-    const renderFollowUpChips = (chips) => {
-      if (!chatChips || !chips || !chips.length) return;
-      chatChips.innerHTML = chips
-        .map((c) => `<button type="button" class="chat-chip" data-q="${c.q}">${c.label}</button>`)
+    const renderFollowUpChips = (lang) => {
+      if (!chatChips) return;
+      const list = defaultChips[lang] || defaultChips.th;
+      chatChips.innerHTML = list
+        .map((label) => `<button type="button" class="chat-chip">${label}</button>`)
         .join('');
       chatChips.querySelectorAll('.chat-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
-          sendUserQuery(chip.textContent, chip.dataset.q);
+          sendUserQuery(chip.textContent);
         });
       });
-    };
-
-    const getBotReply = (text, keyOverride = null) => {
-      const lang = detectChatLang(text);
-      const q = (keyOverride || text).toLowerCase().trim();
-
-      const direct = pdfKnowledgeBase.find((item) => item.id === q);
-      if (direct) {
-        const html = direct.answer[lang] + (direct.withContactBtn ? contactBtnHtml(lang) : '');
-        return { html, followUps: direct.followUps[lang] };
-      }
-
-      const greetingItem = pdfKnowledgeBase[0];
-      if (greetingItem.exact.some((g) => q === g || q.startsWith(g + ' '))) {
-        return { html: greetingItem.answer[lang], followUps: greetingItem.followUps[lang] };
-      }
-
-      const scored = pdfKnowledgeBase
-        .filter((item) => item.id !== 'greeting')
-        .map((item) => {
-          let score = 0;
-          item.keywords.forEach((kw) => {
-            if (q.includes(kw)) score += kw.length >= 6 ? 3 : 2;
-          });
-          return { item, score };
-        })
-        .filter((r) => r.score > 0)
-        .sort((a, b) => b.score - a.score);
-
-      if (scored.length > 0) {
-        const top = scored[0].item;
-        let html = top.answer[lang];
-        if (scored.length > 1 && scored[1].score >= 2 && scored[1].item.id !== top.id) {
-          html += '<hr style="border:none;border-top:1px solid rgba(17,17,17,0.1);margin:10px 0;"/>' + scored[1].item.answer[lang];
-        }
-        if (top.withContactBtn || (scored[1] && scored[1].item.withContactBtn)) {
-          html += contactBtnHtml(lang);
-        }
-        return { html, followUps: top.followUps[lang] };
-      }
-
-      const fallback = {
-        th: 'ขออภัยครับ ผมยังไม่พบข้อมูลที่ตรงกับคำถามนี้โดยตรง ลองถามเกี่ยวกับ <strong>6 บริการหลัก</strong>, <strong>Market Entry 4 ขั้นตอน</strong>, <strong>ลูกค้าในไทย/ญี่ปุ่น</strong>, <strong>JETRO DX 2026</strong>, <strong>SITE 2026</strong>, <strong>Techsauce</strong>, <strong>ผู้บริหาร</strong> หรือ <strong>ข้อมูลบริษัท</strong> ได้เลยครับ' + contactBtnHtml('th'),
-        en: 'I couldn’t find an exact match for that question. Try asking about our <strong>Six Capabilities</strong>, <strong>4-Step Market Entry</strong>, <strong>Clients</strong>, <strong>JETRO DX 2026</strong>, <strong>SITE 2026</strong>, <strong>Techsauce 2025</strong>, <strong>Founder &amp; Partners</strong>, or <strong>Corporate Info</strong>:' + contactBtnHtml('en'),
-        ja: '該当する情報を特定できませんでした。<strong>6つの提供領域</strong>、<strong>Market Entry 4ステップ</strong>、<strong>実績・クライアント</strong>、<strong>JETRO DX 2026</strong>、<strong>SITE 2026</strong>、<strong>Techsauce</strong>、<strong>代表・パートナー</strong>、<strong>会社概要</strong>などについてお尋ねください。' + contactBtnHtml('ja'),
-      };
-      return { html: fallback[lang], followUps: greetingItem.followUps[lang] };
     };
 
     const chatHistory = [];
@@ -1436,6 +1088,33 @@
       } catch (_) {}
     };
 
+    const getQuotaMessage = (errorType, lang) => {
+      const msgs = {
+        daily_limit: {
+          th: 'ขออภัยครับ วันนี้คุณใช้งานครบโควตาการถาม AI แล้ว (40 คำถาม/วัน)<br/>ระบบจะรีเซ็ตโควตาใหม่ทุกวันเวลา <strong>07:00 น. (เวลาประเทศไทย)</strong> ครับ หากต้องการสอบถามเร่งด่วน ติดต่อทีมงานโดยตรงได้เลยครับ' + contactBtnHtml('th'),
+          en: 'You have reached today’s AI question limit (40 questions/day).<br/>Quota resets daily at <strong>07:00 Bangkok time (00:00 UTC)</strong>. For urgent inquiries, please reach our team directly:' + contactBtnHtml('en'),
+          ja: '本日のAI質問上限（1日40回）に達しました。<br/>毎日 <strong>日本時間 09:00（タイ時間 07:00）</strong> にリセットされます。お急ぎの場合は直接お問い合わせください。' + contactBtnHtml('ja'),
+        },
+        global_quota: {
+          th: 'ขออภัยครับ ขณะนี้โควตาการใช้งาน AI ของวันนี้เต็มแล้ว<br/>ระบบจะรีเซ็ตใหม่ในวันถัดไปเวลา <strong>15:00 น. (เวลาประเทศไทย)</strong> ครับ สามารถติดต่อทีมงานโดยตรงได้ที่ปุ่มด้านล่างครับ' + contactBtnHtml('th'),
+          en: 'Today’s AI service quota is currently full.<br/>It resets tomorrow at <strong>15:00 Bangkok time (00:00 PT)</strong>. You can contact our team directly below:' + contactBtnHtml('en'),
+          ja: '本日のAI利用上限に達しました。<br/>翌日 <strong>日本時間 17:00（タイ時間 15:00）</strong> にリセットされます。直接のお問い合わせは下記よりお願いいたします。' + contactBtnHtml('ja'),
+        },
+        cooldown: {
+          th: 'กรุณารอสักครู่ (ประมาณ 2 วินาที) แล้วส่งคำถามใหม่อีกครั้งครับ',
+          en: 'Please wait a moment (about 2 seconds) before sending another question.',
+          ja: '少し時間をおいて（約2秒後）もう一度送信してください。',
+        },
+        busy: {
+          th: 'ขออภัยครับ ขณะนี้ระบบ AI กำลังมีผู้ใช้งานหนาแน่น กรุณาลองส่งคำถามใหม่อีกครั้งในอีกสักครู่ หรือติดต่อทีมงานโดยตรงครับ' + contactBtnHtml('th'),
+          en: 'The AI assistant is temporarily busy. Please try again in a moment or contact our team directly:' + contactBtnHtml('en'),
+          ja: '現在AIサーバーが混み合っております。しばらくしてから再度お試しいただくか、直接お問い合わせください。' + contactBtnHtml('ja'),
+        },
+      };
+      const bucket = msgs[errorType] || msgs.busy;
+      return bucket[lang] || bucket.th;
+    };
+
     const formatAiTextToHtml = (rawText) => {
       const esc = (s) =>
         String(s || '')
@@ -1451,8 +1130,8 @@
         .replace(/\r?\n/g, '<br/>');
     };
 
-    const sendUserQuery = async (displayText, keyOverride = null) => {
-      const trimmed = displayText.trim();
+    const sendUserQuery = async (displayText) => {
+      const trimmed = String(displayText || '').trim();
       if (!trimmed) return;
       appendMessage(trimmed, 'user');
 
@@ -1464,15 +1143,10 @@
 
       const lang = detectChatLang(trimmed);
 
-      if (keyOverride || getClientAiCount() >= CHAT_DAILY_LIMIT) {
-        window.setTimeout(() => {
-          typingEl.remove();
-          const reply = getBotReply(trimmed, keyOverride);
-          appendMessage(reply.html, 'bot');
-          renderFollowUpChips(reply.followUps);
-          chatHistory.push({ role: 'user', text: trimmed });
-          chatHistory.push({ role: 'model', text: reply.html.replace(/<[^>]+>/g, ' ').trim() });
-        }, 320);
+      if (getClientAiCount() >= CHAT_DAILY_LIMIT) {
+        typingEl.remove();
+        appendMessage(getQuotaMessage('daily_limit', lang), 'bot');
+        renderFollowUpChips(lang);
         return;
       }
 
@@ -1487,26 +1161,27 @@
           }),
         });
         const data = await res.json().catch(() => null);
-        if (res.ok && data && data.reply && !data.fallback) {
+        typingEl.remove();
+
+        if (res.ok && data && data.reply) {
           incClientAiCount();
-          typingEl.remove();
           let html = formatAiTextToHtml(data.reply);
           if (data.suggestContact) html += contactBtnHtml(lang);
           appendMessage(html, 'bot');
           chatHistory.push({ role: 'user', text: trimmed });
           chatHistory.push({ role: 'model', text: data.reply });
-          const fallbackMatch = getBotReply(trimmed, null);
-          renderFollowUpChips(fallbackMatch.followUps);
+          renderFollowUpChips(lang);
           return;
         }
-      } catch (_) {}
 
-      typingEl.remove();
-      const reply = getBotReply(trimmed, null);
-      appendMessage(reply.html, 'bot');
-      renderFollowUpChips(reply.followUps);
-      chatHistory.push({ role: 'user', text: trimmed });
-      chatHistory.push({ role: 'model', text: reply.html.replace(/<[^>]+>/g, ' ').trim() });
+        const errType = data?.errorType || (res.status === 429 ? 'global_quota' : 'busy');
+        appendMessage(getQuotaMessage(errType, lang), 'bot');
+        renderFollowUpChips(lang);
+      } catch (_) {
+        typingEl.remove();
+        appendMessage(getQuotaMessage('busy', lang), 'bot');
+        renderFollowUpChips(lang);
+      }
     };
 
     chatForm.addEventListener('submit', (e) => {
