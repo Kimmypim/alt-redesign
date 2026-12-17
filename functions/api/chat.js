@@ -70,8 +70,15 @@ Corporate Information:
 - Contact: +66 (0)2 063 8145 / contact@alt-design.tech
 - Website: https://alt-design.tech
 
+Team & Core Members (from Members directory):
+- Bangkok Core Team: Hiroyuki Nobuto, Ph.D. (CEO / Founder & UX Researcher), Navarat (CTO / Data Analyst), Sophawara (Project Manager), Mind (Branding Planner), Panjarin (Marketing Director), Nutthiya (Senior UX/UI Designer), Minto (UX/UI Designer), Cataloec / Yonamine (Full-Stack Engineer, founding member), Mai / Wara (Technical Lead), Pao / Ben (Frontend Engineer), Pong / Nen (IT Support / General Affairs & Accounting, founding member).
+- Japan / Creative Partners: Yuko Matsukawa, Yukari Araki, Ryo Kato, Mio Kawashima, Atsushi Iino, Riyo Namikata, Yuko Maruyama, Takanori Akagaki, Ayako Hiroe, Fiona Choi, Ayuko Ejiri, Fumio Kita, Sayuri Mori.
+- Academic & Technical Advisors: Genki Matsuda, Ph.D. (LINE Yahoo Research — AI & Tech Development), Mathurada, Ph.D. (RMUTR — Branding & Design Strategy), Mizanur, Ph.D. (BRUR — Education DX & Knowledge Design).
+
 Formatting rules:
-- Keep answers concise, clear, and easy to scan inside a small chat widget (2–6 short sentences or a compact bullet list).
+- Always answer EVERY part of multi-part questions completely (e.g. if asked capital + address + members, answer all three clearly).
+- CRITICAL: Respond strictly in the same language as the user's latest message (Thai -> Thai, Japanese -> Japanese, English -> English).
+- Keep answers clear, well-structured, and easy to scan inside a chat widget.
 - Do NOT invent facts, pricing, or unverified claims.
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
@@ -150,19 +157,74 @@ async function checkAndIncrementRateLimit(request, env) {
 async function fetchLiveCmsSummary(env) {
   if (!env.DB) return '';
   try {
-    const { results } = await env.DB.prepare(
-      `SELECT type, category, title, subtitle, published_date
-       FROM cms_items
-       ORDER BY updated_at DESC
-       LIMIT 30`
-    ).all();
-    if (!results || !results.length) return '';
-    const lines = results.map(
-      (r) => `- [${r.type}${r.category ? '/' + r.category : ''}] ${r.title}${r.subtitle ? ' (' + r.subtitle + ')' : ''}${r.published_date ? ' [' + r.published_date + ']' : ''}`
-    );
-    return `\n=== LIVE WEBSITE CMS UPDATES ===\n${lines.join('\n')}\n`;
+    const [membersRes, recentRes] = await Promise.all([
+      env.DB.prepare(
+        `SELECT category, title, subtitle, extra_json
+         FROM cms_items
+         WHERE type = 'member'
+         ORDER BY sort_order ASC, created_at ASC
+         LIMIT 60`
+      ).all(),
+      env.DB.prepare(
+        `SELECT type, category, title, subtitle, published_date
+         FROM cms_items
+         WHERE type != 'member'
+         ORDER BY updated_at DESC
+         LIMIT 25`
+      ).all(),
+    ]);
+
+    const parts = [];
+    if (membersRes?.results?.length) {
+      const mLines = membersRes.results.map((m) => {
+        let extra = {};
+        try { extra = JSON.parse(m.extra_json || '{}'); } catch (_) {}
+        const enName = extra.nameEn ? ` / ${extra.nameEn}` : '';
+        return `- [${m.category || 'member'}] ${m.title}${enName}${m.subtitle ? ' — ' + m.subtitle : ''}`;
+      });
+      parts.push(`\n=== LIVE MEMBERS DIRECTORY (${mLines.length}) ===\n${mLines.join('\n')}`);
+    }
+    if (recentRes?.results?.length) {
+      const rLines = recentRes.results.map(
+        (r) => `- [${r.type}${r.category ? '/' + r.category : ''}] ${r.title}${r.subtitle ? ' (' + r.subtitle + ')' : ''}${r.published_date ? ' [' + r.published_date + ']' : ''}`
+      );
+      parts.push(`\n=== LIVE WEBSITE NEWS / BLOG / WORKS / VOICE ===\n${rLines.join('\n')}`);
+    }
+    return parts.join('\n');
   } catch (_) {
     return '';
+  }
+}
+
+async function callGeminiModel(modelName, apiKey, payload) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  return fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+async function pickAvailableFlashModel(apiKey) {
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const models = Array.isArray(data?.models) ? data.models : [];
+    const usable = models.filter(
+      (m) =>
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent') &&
+        /gemini/i.test(m.name) &&
+        /flash/i.test(m.name) &&
+        !/tts|audio|image|vision|live/i.test(m.name)
+    );
+    if (!usable.length) return null;
+    // Prefer newest flash model
+    usable.sort((a, b) => String(b.name).localeCompare(String(a.name)));
+    return String(usable[0].name).replace(/^models\//, '');
+  } catch (_) {
+    return null;
   }
 }
 
@@ -200,25 +262,42 @@ export async function onRequestPost({ request, env }) {
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: CORPORATE_PROFILE_CONTEXT + liveCms }],
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 600,
-        },
-      }),
-    });
+  const langHint =
+    body?.lang === 'ja'
+      ? '\n[Current user language: Japanese — reply strictly in Japanese]'
+      : body?.lang === 'en'
+        ? '\n[Current user language: English — reply strictly in English]'
+        : '\n[Current user language: Thai — reply strictly in Thai]';
 
-    if (!res.ok) {
-      return json({ fallback: true, status: res.status }, 200);
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: CORPORATE_PROFILE_CONTEXT + liveCms + langHint }],
+    },
+    contents,
+    generationConfig: {
+      temperature: 0.4,
+      maxOutputTokens: 1500,
+    },
+  };
+
+  try {
+    const candidates = ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    let res = null;
+    for (const m of candidates) {
+      res = await callGeminiModel(m, apiKey, payload);
+      if (res.ok) break;
+      if (res.status !== 404) break;
+    }
+
+    if (res && res.status === 404) {
+      const discovered = await pickAvailableFlashModel(apiKey);
+      if (discovered && !candidates.includes(discovered)) {
+        res = await callGeminiModel(discovered, apiKey, payload);
+      }
+    }
+
+    if (!res || !res.ok) {
+      return json({ fallback: true, status: res?.status || 500 }, 200);
     }
 
     const data = await res.json();
