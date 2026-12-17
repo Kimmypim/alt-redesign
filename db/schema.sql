@@ -27,3 +27,11 @@ CREATE TABLE IF NOT EXISTS cms_media (
   size_bytes INTEGER NOT NULL,
   created_at TEXT DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS chat_rate_limits (
+  ip_hash TEXT NOT NULL,
+  day_key TEXT NOT NULL,
+  count INTEGER DEFAULT 0,
+  last_ts INTEGER DEFAULT 0,
+  PRIMARY KEY (ip_hash, day_key)
+);

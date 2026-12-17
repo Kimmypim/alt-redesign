@@ -1255,7 +1255,7 @@
       },
       {
         id: 'clients',
-        keywords: ['client', 'track record', 'brand', 'work', 'portfolio', 'ลูกค้า', 'ผลงาน', 'แบรนด์', 'เคยทำกับ', 'sansan', 'zeroboard', 'studist', 'smbc', 'caltex', 'nikkei', 'orix', 'pola', 'hakuhodo', 'deloitte', 'クライアント', '導入企業', '実績'],
+        keywords: ['client', 'track record', 'brand', 'work', 'portfolio', 'ecosystem', 'network', 'chulalongkorn', 'sasin', 'osaka metropolitan', 'nia', 'nstda', 'nectec', 'depa', 'boi', 'gistda', 'fti', 'tpa', 'pacrim', 'nagase', 'jsip', 'siam cosmos', 'ลูกค้า', 'ผลงาน', 'แบรนด์', 'เครือข่าย', 'เคยทำกับ', 'sansan', 'zeroboard', 'studist', 'smbc', 'caltex', 'nikkei', 'orix', 'pola', 'hakuhodo', 'deloitte', 'クライアント', '導入企業', '実績'],
         followUps: {
           th: [
             { q: 'jetro', label: 'โครงการ JETRO DX' },
@@ -1416,7 +1416,40 @@
       return { html: fallback[lang], followUps: greetingItem.followUps[lang] };
     };
 
-    const sendUserQuery = (displayText, keyOverride = null) => {
+    const chatHistory = [];
+    const CHAT_DAILY_LIMIT = 20;
+
+    const getClientAiCount = () => {
+      try {
+        const day = new Date().toISOString().slice(0, 10);
+        const saved = JSON.parse(localStorage.getItem('alt_chat_quota') || '{}');
+        return saved.day === day ? Number(saved.count || 0) : 0;
+      } catch (_) {
+        return 0;
+      }
+    };
+
+    const incClientAiCount = () => {
+      try {
+        const day = new Date().toISOString().slice(0, 10);
+        localStorage.setItem('alt_chat_quota', JSON.stringify({ day, count: getClientAiCount() + 1 }));
+      } catch (_) {}
+    };
+
+    const formatAiTextToHtml = (rawText) => {
+      const esc = (s) =>
+        String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      return esc(rawText)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/^\s*[-•]\s+/gm, '• ')
+        .replace(/\r?\n/g, '<br/>');
+    };
+
+    const sendUserQuery = async (displayText, keyOverride = null) => {
       const trimmed = displayText.trim();
       if (!trimmed) return;
       appendMessage(trimmed, 'user');
@@ -1427,12 +1460,51 @@
       chatMessages.appendChild(typingEl);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
-      window.setTimeout(() => {
-        typingEl.remove();
-        const reply = getBotReply(trimmed, keyOverride);
-        appendMessage(reply.html, 'bot');
-        renderFollowUpChips(reply.followUps);
-      }, 420);
+      const lang = detectChatLang(trimmed);
+
+      if (keyOverride || getClientAiCount() >= CHAT_DAILY_LIMIT) {
+        window.setTimeout(() => {
+          typingEl.remove();
+          const reply = getBotReply(trimmed, keyOverride);
+          appendMessage(reply.html, 'bot');
+          renderFollowUpChips(reply.followUps);
+          chatHistory.push({ role: 'user', text: trimmed });
+          chatHistory.push({ role: 'model', text: reply.html.replace(/<[^>]+>/g, ' ').trim() });
+        }, 320);
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: trimmed.slice(0, 350),
+            history: chatHistory.slice(-8),
+            lang,
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.reply && !data.fallback) {
+          incClientAiCount();
+          typingEl.remove();
+          let html = formatAiTextToHtml(data.reply);
+          if (data.suggestContact) html += contactBtnHtml(lang);
+          appendMessage(html, 'bot');
+          chatHistory.push({ role: 'user', text: trimmed });
+          chatHistory.push({ role: 'model', text: data.reply });
+          const fallbackMatch = getBotReply(trimmed, null);
+          renderFollowUpChips(fallbackMatch.followUps);
+          return;
+        }
+      } catch (_) {}
+
+      typingEl.remove();
+      const reply = getBotReply(trimmed, null);
+      appendMessage(reply.html, 'bot');
+      renderFollowUpChips(reply.followUps);
+      chatHistory.push({ role: 'user', text: trimmed });
+      chatHistory.push({ role: 'model', text: reply.html.replace(/<[^>]+>/g, ' ').trim() });
     };
 
     chatForm.addEventListener('submit', (e) => {
