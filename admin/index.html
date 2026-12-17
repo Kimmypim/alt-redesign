@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=5" />
+  <link rel="stylesheet" href="admin.css?v=6" />
 </head>
 
 <body>
@@ -214,27 +214,37 @@
           <div class="field">
             <label id="lblImage">画像</label>
             <span class="field-hint" id="imageHint">JPG / PNG / WebP（アップロード時に自動で軽量化されます）</span>
-            <div class="upload-zone" id="uploadZone">
-              <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
-              <div id="uploadPreviewWrap" class="upload-preview" hidden>
-                <div id="uploadPreviewFrame" class="upload-preview-frame">
-                  <img id="uploadPreviewImg" alt="プレビュー" draggable="false" />
-                </div>
-                <div class="img-pos-control" id="imgPosControl">
-                  <div class="img-pos-head">
-                    <span>表示位置（上下）— ドラッグまたはスライダーで調整</span>
-                    <strong id="imgPosVal">50%</strong>
+            <div class="upload-action-row">
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <div id="uploadPreviewWrap" class="upload-preview" hidden>
+                  <div id="uploadPreviewFrame" class="upload-preview-frame">
+                    <img id="uploadPreviewImg" alt="プレビュー" draggable="false" />
                   </div>
-                  <div class="img-pos-slider-row">
-                    <span>上</span>
-                    <input type="range" id="itemImagePosY" min="0" max="100" value="50" />
-                    <span>下</span>
+                  <div class="img-pos-control" id="imgPosControl">
+                    <div class="img-pos-head">
+                      <span>表示位置（上下）— ドラッグまたはスライダーで調整</span>
+                      <strong id="imgPosVal">50%</strong>
+                    </div>
+                    <div class="img-pos-slider-row">
+                      <span>上</span>
+                      <input type="range" id="itemImagePosY" min="0" max="100" value="50" />
+                      <span>下</span>
+                    </div>
                   </div>
+                  <button type="button" id="removeImgBtn" class="btn-remove-img">画像を削除</button>
                 </div>
-                <button type="button" id="removeImgBtn" class="btn-remove-img">画像を削除</button>
+                <div id="uploadPlaceholder" class="upload-placeholder">
+                  <svg class="upload-camera-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>画像を選択</span>
+                </div>
               </div>
-              <div id="uploadPlaceholder" class="upload-placeholder">
-                <span>クリックまたはドラッグ＆ドロップで画像を選択</span>
+              <div class="upload-side-actions">
+                <button type="button" id="previewBtnBottom" class="btn-outline">プレビュー</button>
+                <button type="submit" form="itemForm" class="btn-publish" id="saveBtnBottom">公開</button>
               </div>
             </div>
             <input type="hidden" id="itemImageUrl" />
@@ -270,7 +280,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=9"></script>
+  <script src="admin.js?v=10"></script>
 </body>
 
 </html>

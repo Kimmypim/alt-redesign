@@ -244,6 +244,7 @@
 
   function setPreviewImage(url) {
     itemImageUrl.value = url || '';
+    uploadZone?.classList.toggle('has-image', Boolean(url));
     if (url) {
       uploadPreviewImg.src = url;
       uploadPreviewWrap.hidden = false;
@@ -304,6 +305,8 @@
     const cfg = SECTION_CONFIG[activeType];
     if (formHeading) formHeading.textContent = `新しい${cfg.label}を追加`;
     saveBtn.textContent = '公開';
+    const saveBtnBottom = document.getElementById('saveBtnBottom');
+    if (saveBtnBottom) saveBtnBottom.textContent = '公開';
   }
 
   function renderCategoryOptions(selectedVal) {
@@ -482,6 +485,8 @@
         setPreviewImage(found.image_url || '');
         if (formHeading) formHeading.textContent = `${SECTION_CONFIG[activeType].label}を編集`;
         saveBtn.textContent = '更新';
+        const saveBtnBottom = document.getElementById('saveBtnBottom');
+        if (saveBtnBottom) saveBtnBottom.textContent = '更新';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -671,6 +676,10 @@
   cancelEditBtn.addEventListener('click', resetForm);
 
   const previewBtn = document.getElementById('previewBtn');
+  const previewBtnBottom = document.getElementById('previewBtnBottom');
+  if (previewBtnBottom && previewBtn) {
+    previewBtnBottom.addEventListener('click', () => previewBtn.click());
+  }
   const livePreviewModal = document.getElementById('livePreviewModal');
   const livePreviewBody = document.getElementById('livePreviewBody');
   const closePreviewBtn = document.getElementById('closePreviewBtn');
