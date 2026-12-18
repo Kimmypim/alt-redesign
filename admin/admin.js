@@ -513,7 +513,7 @@
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
     if (workWebsiteFieldWrap) workWebsiteFieldWrap.hidden = activeType !== 'work';
     if (uploadPreviewFrame) uploadPreviewFrame.classList.toggle('is-portrait', activeType === 'member');
-    if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member' || activeType === 'news';
+    if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     const hideUpload = activeType === 'news';
     if (lblImage) lblImage.hidden = hideUpload;
     if (imageHint) imageHint.hidden = hideUpload;
