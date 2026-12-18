@@ -607,21 +607,26 @@ button {
   display: none;
 }
 
-.vp-card-img {
+.vp-card-img,
+.vp-card-thumb {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #e6e4de;
 }
 
-.vp-card-img img {
+.vp-card-img img,
+.vp-card-thumb img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
   transition: transform 0.65s var(--ease);
 }
 
-.vp-card:hover .vp-card-img img {
+.vp-card:hover .vp-card-img img,
+.vp-card:hover .vp-card-thumb img {
   transform: scale(1.05);
 }
 
