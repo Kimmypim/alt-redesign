@@ -442,9 +442,8 @@
         a.innerHTML = `
           <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position: 50% ${v.imagePosY ?? 50}%" /></div>
           <div class="vp-card-body">
-            <p class="vp-card-quote">${headline}</p>
             <span class="vp-card-company">${v.company}</span>
-            <span class="vp-card-arrow" aria-hidden="true">›</span>
+            <h2 class="vp-card-quote">${headline}</h2>
           </div>`;
         frag.appendChild(a);
       });
