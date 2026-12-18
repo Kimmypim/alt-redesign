@@ -393,14 +393,29 @@ html body:has(.hv2-mobile-drawer.open) header.hv2-header.hv2-header .hv2-lang-sw
 }
 
 /* every category tag uses the colours of the Works tag */
-html body :is(.hv2-wa-pill, .hv2-news-cat, .hv2-blog-cat, .wk-tag, .nc-ed-cat, .nc-cat-tag,
-  .nc-wk-tag, .nc-news-cat, .nc-blog-tag, .sd-work-cat, .art-cat-pill, .art-related-badge, .vd-yellow-pill,
+html body :is(.hv2-wa-pill, .hv2-blog-cat, .wk-tag, .nc-ed-cat, .nc-cat-tag,
+  .nc-wk-tag, .nc-blog-tag, .sd-work-cat, .art-cat-pill, .art-related-badge, .vd-yellow-pill,
   .wd-cat-badge, .wd-rel-cat, .wd-rel-tag, .vp-feat-badge, .vp-cat-tag, .vp-card-cat, .vp-tag,
   .story-modal-cat, .mb-inline-tag, .pm-tag):not(#_):not(#_) {
   background: #f5d52b !important;
   color: #111111 !important;
   border-color: transparent !important;
   border-radius: 999px !important;
+}
+
+/* News pills (Home + News subpage): crisp white outlined pill */
+html body :is(.hv2-news-cat, .nc-news-cat):not(#_):not(#_) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 4px 14px;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #222222 !important;
+  border-radius: 999px !important;
+  font-weight: 700;
+  text-align: center;
 }
 /* plain-text categories get the same pill shape */
 html body :is(.sd-work-cat, .wd-rel-cat):not(#_) { display: inline-block; width: fit-content; padding: 3px 10px; }
