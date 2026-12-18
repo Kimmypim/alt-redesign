@@ -506,13 +506,7 @@
           : `<div class="item-thumb"></div>`;
         const metaRight = item.published_date ? escapeHtml(item.published_date) : '';
         const dragHandle = canReorder
-          ? `<span class="drag-handle" title="ドラッグして並び替え" aria-hidden="true">
-               <svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor">
-                 <circle cx="4" cy="4" r="1.5"></circle><circle cx="10" cy="4" r="1.5"></circle>
-                 <circle cx="4" cy="9" r="1.5"></circle><circle cx="10" cy="9" r="1.5"></circle>
-                 <circle cx="4" cy="14" r="1.5"></circle><circle cx="10" cy="14" r="1.5"></circle>
-               </svg>
-             </span>`
+          ? `<span class="drag-handle" title="ドラッグして並び替え" aria-hidden="true"><svg viewBox="0 0 12 20" width="12" height="20" fill="currentColor"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg></span>`
           : '';
         return `
           <div class="item-row${canReorder ? ' is-draggable' : ''}" data-id="${escapeHtml(item.id)}" data-idx="${globalIdx}" ${canReorder ? 'draggable="true"' : ''}>
@@ -575,7 +569,7 @@
         row.addEventListener('dragover', (e) => {
           e.preventDefault();
           if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-          if (Number(row.dataset.idx) !== dragFromIdx) {
+          if (dragFromIdx !== null && Number(row.dataset.idx) !== dragFromIdx) {
             row.classList.add('is-drag-over');
           }
         });
