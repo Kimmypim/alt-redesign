@@ -1068,8 +1068,40 @@
       });
     };
 
+    const welcomeMsgs = {
+      ja: 'こんにちは！<strong>ALT DESIGN OFFICE</strong> のAIアシスタントです。<br/>日タイ事業支援、制作実績、会社概要など、何でもお気軽にご質問ください。',
+      en: 'Hello! I’m the AI assistant for <strong>ALT DESIGN OFFICE</strong>.<br/>Feel free to ask about our Japan–Thailand services, track record, or corporate info.',
+      th: 'สวัสดีครับ! ผมคือผู้ช่วย AI ของ <strong>ALT DESIGN OFFICE</strong><br/>สอบถามเรื่องบริการเชื่อมธุรกิจไทย–ญี่ปุ่น ผลงาน หรือข้อมูลบริษัทได้เลยครับ',
+    };
+
+    const syncChatLocale = (lang) => {
+      const l = lang === 'en' ? 'en' : lang === 'th' ? 'th' : 'ja';
+      if (chatMessages && chatHistory.length === 0) {
+        const firstBot = chatMessages.querySelector('.chat-msg.bot');
+        if (firstBot) firstBot.innerHTML = welcomeMsgs[l];
+      }
+      if (chatInput) {
+        chatInput.placeholder =
+          l === 'en' ? 'Ask a question...' : l === 'th' ? 'พิมพ์คำถามของคุณที่นี่...' : 'ご質問を入力してください...';
+      }
+      if (chatHistory.length === 0) renderFollowUpChips(l);
+    };
+
     const chatHistory = [];
-    const CHAT_DAILY_LIMIT = 40;
+    const CHAT_DAILY_LIMIT = 20;
+
+    const getChatClientId = () => {
+      try {
+        let cid = localStorage.getItem('alt_chat_client_id');
+        if (!cid) {
+          cid = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`);
+          localStorage.setItem('alt_chat_client_id', cid);
+        }
+        return cid;
+      } catch (_) {
+        return '';
+      }
+    };
 
     const getClientAiCount = () => {
       try {
@@ -1091,9 +1123,9 @@
     const getQuotaMessage = (errorType, lang) => {
       const msgs = {
         daily_limit: {
-          th: 'ขออภัยครับ วันนี้คุณใช้งานครบโควตาการถาม AI แล้ว (40 คำถาม/วัน)<br/>ระบบจะรีเซ็ตโควตาใหม่ทุกวันเวลา <strong>07:00 น. (เวลาประเทศไทย)</strong> ครับ หากต้องการสอบถามเร่งด่วน ติดต่อทีมงานโดยตรงได้เลยครับ' + contactBtnHtml('th'),
-          en: 'You have reached today’s AI question limit (40 questions/day).<br/>Quota resets daily at <strong>07:00 Bangkok time (00:00 UTC)</strong>. For urgent inquiries, please reach our team directly:' + contactBtnHtml('en'),
-          ja: '本日のAI質問上限（1日40回）に達しました。<br/>毎日 <strong>日本時間 09:00（タイ時間 07:00）</strong> にリセットされます。お急ぎの場合は直接お問い合わせください。' + contactBtnHtml('ja'),
+          th: 'ขออภัยครับ วันนี้คุณใช้งานครบโควตาการถาม AI แล้ว (20 คำถาม/วัน)<br/>ระบบจะรีเซ็ตโควตาใหม่ทุกวันเวลา <strong>07:00 น. (เวลาประเทศไทย)</strong> ครับ หากต้องการสอบถามเร่งด่วน ติดต่อทีมงานโดยตรงได้เลยครับ' + contactBtnHtml('th'),
+          en: 'You have reached today’s AI question limit (20 questions/day).<br/>Quota resets daily at <strong>07:00 Bangkok time (00:00 UTC)</strong>. For urgent inquiries, please reach our team directly:' + contactBtnHtml('en'),
+          ja: '本日のAI質問上限（1日20回）に達しました。<br/>毎日 <strong>日本時間 09:00（タイ時間 07:00）</strong> にリセットされます。お急ぎの場合は直接お問い合わせください。' + contactBtnHtml('ja'),
         },
         global_quota: {
           th: 'ขออภัยครับ ขณะนี้โควตาการใช้งาน AI ของวันนี้เต็มแล้ว<br/>ระบบจะรีเซ็ตใหม่ในวันถัดไปเวลา <strong>15:00 น. (เวลาประเทศไทย)</strong> ครับ สามารถติดต่อทีมงานโดยตรงได้ที่ปุ่มด้านล่างครับ' + contactBtnHtml('th'),
@@ -1158,6 +1190,7 @@
             message: trimmed.slice(0, 350),
             history: chatHistory.slice(-8),
             lang,
+            clientId: getChatClientId(),
           }),
         });
         const data = await res.json().catch(() => null);
@@ -1183,6 +1216,13 @@
         renderFollowUpChips(lang);
       }
     };
+
+    syncChatLocale(document.documentElement.lang || localStorage.getItem('alt_lang') || 'ja');
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => syncChatLocale(btn.dataset.lang || document.documentElement.lang || 'ja'), 0);
+      });
+    });
 
     chatForm.addEventListener('submit', (e) => {
       e.preventDefault();

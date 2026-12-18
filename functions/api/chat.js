@@ -87,9 +87,28 @@ Formatting & Accuracy Rules (STRICT — 100% FACTUAL):
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
 
-const DAILY_IP_LIMIT = 20;
+const DAILY_DEVICE_LIMIT = 20;
+const DAILY_IP_CAP = 100;
 const COOLDOWN_MS = 1500;
 const MAX_MESSAGE_CHARS = 350;
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return (
+      host === 'alt-redesign.pages.dev' ||
+      host.endsWith('.alt-redesign.pages.dev') ||
+      host === 'alt-design.tech' ||
+      host === 'www.alt-design.tech' ||
+      host === 'localhost' ||
+      host === '127.0.0.1'
+    );
+  } catch (_) {
+    return false;
+  }
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -106,14 +125,18 @@ async function sha256Hex(str) {
     .join('');
 }
 
-async function checkRateLimit(request, env) {
+async function checkRateLimit(request, env, clientId) {
   if (!env.DB) return { allowed: true };
   const clientIp =
     request.headers.get('CF-Connecting-IP') ||
     request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
     'unknown';
   const dayKey = new Date().toISOString().slice(0, 10);
-  const ipHash = await sha256Hex(`${dayKey}:${clientIp}:${env.SESSION_SECRET || 'alt'}`);
+  const secret = env.SESSION_SECRET || 'alt';
+  const cleanClientId = String(clientId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  const deviceKey = cleanClientId ? `dev:${cleanClientId}` : `ip:${clientIp}`;
+  const deviceHash = await sha256Hex(`${dayKey}:${deviceKey}:${secret}`);
+  const ipHash = await sha256Hex(`${dayKey}:ipcap:${clientIp}:${secret}`);
   const nowMs = Date.now();
 
   try {
@@ -127,39 +150,46 @@ async function checkRateLimit(request, env) {
        )`
     ).run();
 
-    const row = await env.DB.prepare(
-      `SELECT count, last_ts FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`
-    )
-      .bind(ipHash, dayKey)
-      .first();
+    const [devRow, ipRow] = await Promise.all([
+      env.DB.prepare(`SELECT count, last_ts FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`)
+        .bind(deviceHash, dayKey)
+        .first(),
+      env.DB.prepare(`SELECT count FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`)
+        .bind(ipHash, dayKey)
+        .first(),
+    ]);
 
-    const count = Number(row?.count || 0);
-    const lastTs = Number(row?.last_ts || 0);
+    const devCount = Number(devRow?.count || 0);
+    const lastTs = Number(devRow?.last_ts || 0);
+    const ipCount = Number(ipRow?.count || 0);
 
     if (nowMs - lastTs < COOLDOWN_MS) {
       return { allowed: false, reason: 'cooldown' };
     }
-    if (count >= DAILY_IP_LIMIT) {
+    if (devCount >= DAILY_DEVICE_LIMIT) {
+      return { allowed: false, reason: 'daily_limit' };
+    }
+    if (ipCount >= DAILY_IP_CAP) {
       return { allowed: false, reason: 'daily_limit' };
     }
 
-    return { allowed: true, ipHash, dayKey, nowMs };
+    return { allowed: true, deviceHash, ipHash, dayKey, nowMs };
   } catch (_) {
     return { allowed: true };
   }
 }
 
 async function incrementRateLimit(env, rate) {
-  if (!env.DB || !rate?.ipHash) return;
+  if (!env.DB || !rate?.deviceHash) return;
   try {
-    await env.DB.prepare(
-      `INSERT INTO chat_rate_limits (ip_hash, day_key, count, last_ts)
+    const stmt = `INSERT INTO chat_rate_limits (ip_hash, day_key, count, last_ts)
        VALUES (?, ?, 1, ?)
        ON CONFLICT(ip_hash, day_key)
-       DO UPDATE SET count = count + 1, last_ts = excluded.last_ts`
-    )
-      .bind(rate.ipHash, rate.dayKey, rate.nowMs)
-      .run();
+       DO UPDATE SET count = count + 1, last_ts = excluded.last_ts`;
+    await Promise.all([
+      env.DB.prepare(stmt).bind(rate.deviceHash, rate.dayKey, rate.nowMs).run(),
+      env.DB.prepare(stmt).bind(rate.ipHash, rate.dayKey, rate.nowMs).run(),
+    ]);
   } catch (_) {}
 }
 
@@ -248,6 +278,9 @@ async function pickAvailableFlashModels(apiKey) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (!isAllowedOrigin(request)) {
+    return json({ error: 'Forbidden origin' }, 403);
+  }
   const apiKey = env.GEMINI_API_KEY;
   if (!apiKey) {
     return json({ fallback: true, reason: 'GEMINI_API_KEY not configured' }, 200);
@@ -265,7 +298,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Empty message' }, 400);
   }
 
-  const rate = await checkRateLimit(request, env);
+  const rate = await checkRateLimit(request, env, body?.clientId);
   if (!rate.allowed) {
     return json({ errorType: rate.reason || 'daily_limit' }, 429);
   }
