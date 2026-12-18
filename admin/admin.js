@@ -640,7 +640,7 @@
         const dots = coords
           .map(
             (p) =>
-              `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#111111" stroke="#ffd60a" stroke-width="2.5"/><text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#111111" font-family="Plus Jakarta Sans, sans-serif">${p.v}</text><text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a7972" font-family="Plus Jakarta Sans, sans-serif">${p.day}</text>`
+              `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffffff" stroke="#e5b800" stroke-width="2.5"/><text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#111111" font-family="Plus Jakarta Sans, sans-serif">${p.v}</text><text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a7972" font-family="Plus Jakarta Sans, sans-serif">${p.day}</text>`
           )
           .join('');
 
@@ -654,7 +654,7 @@
             </defs>
             ${gridLines}
             <path d="${areaPath}" fill="url(#altAreaGrad)"/>
-            <path d="${linePath}" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="${linePath}" fill="none" stroke="#e5b800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
             ${dots}
           </svg>`;
       }
