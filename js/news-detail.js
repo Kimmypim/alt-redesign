@@ -182,13 +182,22 @@
         const list = Array.isArray(data) ? data : (data?.items || []);
         const row = list.find((r) => String(r.id) === String(cmsId));
         if (row) {
+          let extra = {};
+          try { extra = JSON.parse(row.extra_json || '{}'); } catch (_) {}
+          const i18n = extra.i18n || {};
+          const titleJa = row.title || '';
+          const bodyJa = row.body || '';
+          const titleEn = i18n.en?.title || titleJa;
+          const bodyEn = i18n.en?.body || bodyJa;
+          const titleTh = i18n.th?.title || titleJa;
+          const bodyTh = i18n.th?.body || bodyJa;
           NEWS = {
             id: String(row.id),
             category: String(row.category || 'NEWS').toUpperCase(),
             date: String(row.published_date || '').replace(/-/g, '.'),
-            ja: { title: row.title_ja || '', body: formatCmsBody(row.body_ja) },
-            en: { title: row.title_en || row.title_ja || '', body: formatCmsBody(row.body_en || row.body_ja) },
-            th: { title: row.title_th || row.title_ja || '', body: formatCmsBody(row.body_th || row.body_ja) },
+            ja: { title: titleJa, body: formatCmsBody(bodyJa) },
+            en: { title: titleEn, body: formatCmsBody(bodyEn) },
+            th: { title: titleTh, body: formatCmsBody(bodyTh) },
           };
         } else {
           NEWS = ALL[0] || null;
