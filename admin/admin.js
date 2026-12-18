@@ -527,16 +527,61 @@
     const isEn = adminLang === 'en';
     const totalEl = document.getElementById('dashTotalContent');
     if (totalEl) totalEl.textContent = String(allItems.length);
+    const membersEl = document.getElementById('dashTotalMembers');
+    if (membersEl) membersEl.textContent = String(allItems.filter((i) => i.type === 'member').length);
+
+    // SVG Donut Chart + Clickable Legend for Content Breakdown
     const grid = document.getElementById('dashContentGrid');
     if (grid) {
-      grid.innerHTML = ['news', 'blog', 'work', 'voice', 'member']
-        .map((t) => {
-          const count = allItems.filter((i) => i.type === t).length;
-          const lbl = isEn ? EN_MAP.sections[t] : SECTION_CONFIG[t].label;
-          return `<button type="button" class="dash-content-card" data-jump="${t}"><span>${escapeHtml(lbl)}</span><strong>${count}</strong></button>`;
+      const palette = {
+        news: '#111111',
+        work: '#ffd60a',
+        member: '#f59e0b',
+        voice: '#6b6a63',
+        blog: '#c7c5bc',
+      };
+      const types = ['news', 'work', 'member', 'voice', 'blog'];
+      const counts = types.map((t) => ({
+        type: t,
+        label: isEn ? EN_MAP.sections[t] : SECTION_CONFIG[t].label,
+        count: allItems.filter((i) => i.type === t).length,
+        color: palette[t],
+      }));
+      const total = Math.max(1, counts.reduce((s, c) => s + c.count, 0));
+      const r = 54;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const rings = counts
+        .filter((c) => c.count > 0)
+        .map((c) => {
+          const seg = (c.count / total) * circ;
+          const dash = `${seg} ${circ - seg}`;
+          const el = `<circle cx="74" cy="74" r="${r}" fill="none" stroke="${c.color}" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 74 74)"/>`;
+          offset += seg;
+          return el;
         })
         .join('');
-      grid.querySelectorAll('.dash-content-card[data-jump]').forEach((btn) => {
+
+      grid.innerHTML = `
+        <svg class="dash-donut-svg" viewBox="0 0 148 148" aria-label="Content Distribution">
+          <circle cx="74" cy="74" r="${r}" fill="none" stroke="#f0efe9" stroke-width="18"/>
+          ${rings}
+          <text x="74" y="71" text-anchor="middle" font-size="22" font-weight="800" fill="#111111" font-family="Plus Jakarta Sans, sans-serif">${allItems.length}</text>
+          <text x="74" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#7a7972">${isEn ? 'TOTAL' : '合計'}</text>
+        </svg>
+        <div class="dash-donut-legend">
+          ${counts
+            .map(
+              (c) => `
+            <button type="button" class="dash-legend-item" data-jump="${c.type}">
+              <span class="dash-legend-left"><span class="dash-legend-dot" style="background:${c.color}"></span>${escapeHtml(c.label)}</span>
+              <span class="dash-legend-val">${c.count}</span>
+            </button>`
+            )
+            .join('')}
+        </div>`;
+
+      grid.querySelectorAll('.dash-legend-item[data-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeType = btn.dataset.jump;
           applySectionUI();
@@ -551,28 +596,96 @@
 
     const paintAnalytics = (a) => {
       if (!a) return;
-      if (totalViewsEl) totalViewsEl.textContent = Number(a.totalViews || 0).toLocaleString();
+      const totV = Number(a.totalViews || 0);
+      if (totalViewsEl) totalViewsEl.textContent = totV.toLocaleString();
       if (todayViewsEl) todayViewsEl.textContent = Number(a.todayViews || 0).toLocaleString();
+
+      // Smooth SVG Area Line Chart
       if (chartEl && Array.isArray(a.last7Days)) {
-        const maxV = Math.max(1, ...a.last7Days.map((d) => d.views));
-        chartEl.innerHTML = a.last7Days
-          .map((d) => {
-            const pct = Math.max(6, Math.round((d.views / maxV) * 100));
-            const shortDay = d.day.slice(5).replace('-', '/');
-            return `<div class="dash-bar-col"><span class="dash-bar-val">${d.views}</span><div class="dash-bar-fill" style="height:${pct}%"></div><span class="dash-bar-day">${shortDay}</span></div>`;
+        const pts = a.last7Days;
+        const W = 520;
+        const H = 200;
+        const padL = 34;
+        const padR = 18;
+        const padT = 20;
+        const padB = 30;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const maxV = Math.max(4, ...pts.map((d) => d.views));
+
+        const coords = pts.map((d, i) => {
+          const x = padL + (pts.length > 1 ? (i / (pts.length - 1)) * innerW : innerW / 2);
+          const y = padT + innerH - (d.views / maxV) * innerH;
+          return { x, y, v: d.views, day: d.day.slice(5).replace('-', '/') };
+        });
+
+        const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + innerH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`;
+
+        const gridLines = [0, 0.5, 1]
+          .map((t) => {
+            const y = padT + innerH * (1 - t);
+            const val = Math.round(maxV * t);
+            return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#ecebe4" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#8b8a82" font-family="Plus Jakarta Sans, sans-serif">${val}</text>`;
           })
           .join('');
+
+        const dots = coords
+          .map(
+            (p) =>
+              `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#111111" stroke="#ffd60a" stroke-width="2.5"/><text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#111111" font-family="Plus Jakarta Sans, sans-serif">${p.v}</text><text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a7972" font-family="Plus Jakarta Sans, sans-serif">${p.day}</text>`
+          )
+          .join('');
+
+        chartEl.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="altAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd60a" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ffd60a" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <path d="${areaPath}" fill="url(#altAreaGrad)"/>
+            <path d="${linePath}" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            ${dots}
+          </svg>`;
       }
+
+      // Full-Width Dark-Header Data Table
       if (topEl) {
         const pages = Array.isArray(a.topPages) ? a.topPages : [];
-        topEl.innerHTML = pages.length
-          ? pages
-              .map(
-                (p) =>
-                  `<div class="dash-page-row"><span class="dash-page-path">${escapeHtml(p.path)}</span><span class="dash-page-views">${p.views.toLocaleString()}</span></div>`
-              )
-              .join('')
-          : `<p class="empty-state" style="padding:16px 0;">${isEn ? 'No page views recorded yet.' : 'まだアクセスデータがありません。'}</p>`;
+        if (!pages.length) {
+          topEl.innerHTML = `<p class="empty-state" style="padding:18px 0;">${isEn ? 'No page views recorded yet.' : 'まだアクセスデータがありません。'}</p>`;
+        } else {
+          topEl.innerHTML = `
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${isEn ? 'Page Path' : 'ページパス'}</th>
+                  <th>${isEn ? 'Views' : 'アクセス数'}</th>
+                  <th>${isEn ? 'Share' : '割合'}</th>
+                  <th>${isEn ? 'Status' : 'ステータス'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pages
+                  .map((p, idx) => {
+                    const share = totV > 0 ? Math.round((p.views / totV) * 100) : 0;
+                    return `
+                      <tr>
+                        <td><strong>${String(idx + 1).padStart(2, '0')}</strong></td>
+                        <td style="font-family:var(--font-en);font-weight:600;">${escapeHtml(p.path)}</td>
+                        <td><strong>${p.views.toLocaleString()}</strong></td>
+                        <td>${share}%</td>
+                        <td><span class="dash-status-pill">Active</span></td>
+                      </tr>`;
+                  })
+                  .join('')}
+              </tbody>
+            </table>`;
+        }
       }
     };
 

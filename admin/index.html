@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=17" />
+  <link rel="stylesheet" href="admin.css?v=18" />
 </head>
 
 <body>
@@ -115,40 +115,71 @@
 
       <!-- Editorial Form Body -->
       <main class="cms-editor-wrap">
-        <!-- Overview & Analytics Dashboard View -->
+        <!-- Overview & Analytics Dashboard View (Modern SaaS Layout · ALT Theme) -->
         <section id="dashboardView" class="dash-view" hidden>
-          <div class="dash-kpi-grid">
-            <div class="dash-kpi-card is-accent">
-              <span class="dash-kpi-label" data-dash-i18n="total_views">累計アクセス数</span>
-              <strong class="dash-kpi-num" id="dashTotalViews">0</strong>
-              <span class="dash-kpi-sub" data-dash-i18n="all_time">全期間合計</span>
+          <!-- Row 1: 4 Gradient KPI Cards with Circular Icon Badges -->
+          <div class="dash-kpi-grid-4">
+            <div class="dash-kpi-card is-dark">
+              <div class="dash-kpi-text">
+                <strong class="dash-kpi-num" id="dashTotalViews">0</strong>
+                <span class="dash-kpi-label" data-dash-i18n="total_views">累計アクセス数</span>
+              </div>
+              <div class="dash-kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
             </div>
-            <div class="dash-kpi-card">
-              <span class="dash-kpi-label" data-dash-i18n="today_views">本日のアクセス</span>
-              <strong class="dash-kpi-num" id="dashTodayViews">0</strong>
-              <span class="dash-kpi-sub" data-dash-i18n="today_sub">今日 (UTC)</span>
+            <div class="dash-kpi-card is-yellow">
+              <div class="dash-kpi-text">
+                <strong class="dash-kpi-num" id="dashTodayViews">0</strong>
+                <span class="dash-kpi-label" data-dash-i18n="today_views">本日のアクセス</span>
+              </div>
+              <div class="dash-kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
             </div>
-            <div class="dash-kpi-card">
-              <span class="dash-kpi-label" data-dash-i18n="total_content">公開コンテンツ総数</span>
-              <strong class="dash-kpi-num" id="dashTotalContent">0</strong>
-              <span class="dash-kpi-sub" data-dash-i18n="all_sections">全5カテゴリー合計</span>
+            <div class="dash-kpi-card is-charcoal">
+              <div class="dash-kpi-text">
+                <strong class="dash-kpi-num" id="dashTotalContent">0</strong>
+                <span class="dash-kpi-label" data-dash-i18n="total_content">公開コンテンツ総数</span>
+              </div>
+              <div class="dash-kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+            </div>
+            <div class="dash-kpi-card is-amber">
+              <div class="dash-kpi-text">
+                <strong class="dash-kpi-num" id="dashTotalMembers">0</strong>
+                <span class="dash-kpi-label" data-dash-i18n="total_members">メンバー数</span>
+              </div>
+              <div class="dash-kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
             </div>
           </div>
 
-          <div class="dash-block">
-            <h2 class="dash-block-title" data-dash-i18n="content_summary">コンテンツ別件数</h2>
-            <div class="dash-content-grid" id="dashContentGrid"></div>
-          </div>
-
+          <!-- Row 2: Area Line Chart (Left) + Donut Content Breakdown (Right) -->
           <div class="dash-charts-grid">
             <div class="dash-block">
-              <h2 class="dash-block-title" data-dash-i18n="views_7d">直近7日間のアクセス推移</h2>
-              <div class="dash-bar-chart" id="dashBarChart"></div>
+              <div class="dash-block-head">
+                <h2 class="dash-block-title" data-dash-i18n="views_7d">直近7日間のアクセス推移</h2>
+                <span class="dash-pill-muted">7 DAYS</span>
+              </div>
+              <div class="dash-line-chart" id="dashBarChart"></div>
             </div>
             <div class="dash-block">
-              <h2 class="dash-block-title" data-dash-i18n="top_pages">よく見られているページ</h2>
-              <div class="dash-top-pages" id="dashTopPages"></div>
+              <div class="dash-block-head">
+                <h2 class="dash-block-title" data-dash-i18n="content_summary">コンテンツ構成</h2>
+              </div>
+              <div class="dash-donut-wrap" id="dashContentGrid"></div>
             </div>
+          </div>
+
+          <!-- Row 3: Full-Width Clean Table for Top Visited Pages -->
+          <div class="dash-block dash-table-block">
+            <div class="dash-block-head">
+              <h2 class="dash-block-title" data-dash-i18n="top_pages">よく見られているページ</h2>
+            </div>
+            <div class="dash-table-wrap" id="dashTopPages"></div>
           </div>
         </section>
 
@@ -326,7 +357,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=25"></script>
+  <script src="admin.js?v=26"></script>
 </body>
 
 </html>
