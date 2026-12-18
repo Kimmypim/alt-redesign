@@ -1027,10 +1027,15 @@
       list.sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0) || String(a.created_at || '').localeCompare(String(b.created_at || '')));
     } else {
       const getKey = (item) => String(item.published_date || item.created_at || '');
-      list.sort((a, b) => {
-        const cmp = getKey(a).localeCompare(getKey(b)) || String(a.created_at || '').localeCompare(String(b.created_at || ''));
-        return sortDir === 'oldest' ? cmp : -cmp;
+      const indexed = list.map((item, idx) => ({ item, idx }));
+      indexed.sort((a, b) => {
+        const keyCmp =
+          getKey(a.item).localeCompare(getKey(b.item)) ||
+          String(a.item.created_at || '').localeCompare(String(b.item.created_at || ''));
+        if (keyCmp !== 0) return sortDir === 'oldest' ? keyCmp : -keyCmp;
+        return sortDir === 'oldest' ? b.idx - a.idx : a.idx - b.idx;
       });
+      list.splice(0, list.length, ...indexed.map((x) => x.item));
     }
     listCountBadge.textContent = `${list.length} 件`;
     if (!list.length) {
