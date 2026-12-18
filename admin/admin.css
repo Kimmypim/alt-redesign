@@ -1684,6 +1684,12 @@ body {
 }
 
 /* ========== OVERVIEW & ANALYTICS DASHBOARD (MODERN SAAS · ALT THEME) ========== */
+.cms-editor-wrap:has(#dashboardView:not([hidden])) {
+  max-width: 1480px;
+  width: 100%;
+  padding: 28px 36px 48px;
+}
+
 .dash-view {
   display: flex;
   flex-direction: column;
