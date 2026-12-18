@@ -699,6 +699,61 @@ body {
   color: #44433e;
 }
 
+.rte-import-btn {
+  width: auto !important;
+  padding: 0 10px !important;
+  gap: 5px;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  border: 1px solid #dedcd5 !important;
+  background: #ffffff !important;
+  color: #2b2b28 !important;
+}
+
+.rte-import-btn:hover {
+  border-color: #d6a400 !important;
+  background: #fffbeb !important;
+  color: #111111 !important;
+}
+
+.rte-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.86rem;
+}
+
+.rte-editor caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #3a3934;
+}
+
+.rte-editor th,
+.rte-editor td {
+  border: 1px solid #dedcd5;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rte-editor th {
+  background: #f7f6f2;
+  font-weight: 700;
+}
+
+.rte-editor figure {
+  margin: 14px 0;
+}
+
+.rte-editor figcaption {
+  font-size: 0.8rem;
+  color: #6b6a64;
+  margin-top: 4px;
+}
+
 .upload-action-row {
   display: flex;
   align-items: flex-end;

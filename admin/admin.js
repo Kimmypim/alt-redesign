@@ -402,6 +402,123 @@
     rteImgFileInput.value = '';
   });
 
+  const rteImportFileInput = document.getElementById('rteImportFileInput');
+  document.getElementById('rteImportFileBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    rteImportFileInput?.click();
+  });
+
+  function sanitizeImportedHtml(rawHtml) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(rawHtml, 'text/html');
+    doc.querySelectorAll('script, style, iframe, object, embed, link, meta').forEach((el) => el.remove());
+    doc.body.querySelectorAll('*').forEach((el) => {
+      Array.from(el.attributes).forEach((attr) => {
+        if (/^on/i.test(attr.name) || (/^(href|src)$/i.test(attr.name) && /^\s*javascript:/i.test(attr.value))) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    return doc.body.innerHTML.trim();
+  }
+
+  function convertMarkdownToHtml(md) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const inline = (s) =>
+      esc(s)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    const lines = md.replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    let inUl = false;
+    let inOl = false;
+    const closeLists = () => {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (inOl) { out.push('</ol>'); inOl = false; }
+    };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { closeLists(); continue; }
+      if (/^###\s+/.test(line)) { closeLists(); out.push(`<h3>${inline(line.replace(/^###\s+/, ''))}</h3>`); }
+      else if (/^##\s+/.test(line)) { closeLists(); out.push(`<h2>${inline(line.replace(/^##\s+/, ''))}</h2>`); }
+      else if (/^#\s+/.test(line)) { closeLists(); out.push(`<h1>${inline(line.replace(/^#\s+/, ''))}</h1>`); }
+      else if (/^[-*]\s+/.test(line)) {
+        if (inOl) { out.push('</ol>'); inOl = false; }
+        if (!inUl) { out.push('<ul>'); inUl = true; }
+        out.push(`<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`);
+      } else if (/^\d+\.\s+/.test(line)) {
+        if (inUl) { out.push('</ul>'); inUl = false; }
+        if (!inOl) { out.push('<ol>'); inOl = true; }
+        out.push(`<li>${inline(line.replace(/^\d+\.\s+/, ''))}</li>`);
+      } else if (/^>\s+/.test(line)) {
+        closeLists();
+        out.push(`<blockquote>${inline(line.replace(/^>\s+/, ''))}</blockquote>`);
+      } else {
+        closeLists();
+        out.push(`<p>${inline(line)}</p>`);
+      }
+    }
+    closeLists();
+    return out.join('\n');
+  }
+
+  function convertTextToHtml(txt) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return txt
+      .replace(/\r\n?/g, '\n')
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `<p>${esc(p).replace(/\n/g, '<br />')}</p>`)
+      .join('\n');
+  }
+
+  rteImportFileInput?.addEventListener('change', async () => {
+    const file = rteImportFileInput.files?.[0];
+    if (!file || !rteEditor) return;
+    try {
+      const text = await file.text();
+      const name = file.name.toLowerCase();
+      let html = '';
+      if (name.endsWith('.html') || name.endsWith('.htm') || /<(article|section|h[1-6]|p|table|ul|ol|div)\b/i.test(text)) {
+        html = sanitizeImportedHtml(text);
+      } else if (name.endsWith('.md') || name.endsWith('.markdown')) {
+        html = convertMarkdownToHtml(text);
+      } else {
+        html = convertTextToHtml(text);
+      }
+      if (!html) {
+        setStatus(adminLang === 'en' ? 'The selected file is empty.' : 'ファイルの内容が空です。', 'error');
+        rteImportFileInput.value = '';
+        return;
+      }
+      const hasExisting = rteEditor.innerText.trim().length > 0;
+      if (hasExisting) {
+        const msg =
+          adminLang === 'en'
+            ? 'Replace current body content with the imported file?\n(Click Cancel to append at the end instead)'
+            : '現在の本文を上書きしてファイルを読み込みますか？\n（キャンセルを押すと末尾に追加します）';
+        if (confirm(msg)) {
+          rteEditor.innerHTML = html;
+        } else {
+          rteEditor.innerHTML = `${rteEditor.innerHTML.trim()}\n${html}`;
+        }
+      } else {
+        rteEditor.innerHTML = html;
+      }
+      syncRteToInput();
+      setStatus(
+        adminLang === 'en' ? `Imported "${file.name}" into editor.` : `「${file.name}」を本文に読み込みました。`,
+        'ok'
+      );
+    } catch (_) {
+      setStatus(adminLang === 'en' ? 'Failed to read the file.' : 'ファイルの読み込みに失敗しました。', 'error');
+    }
+    rteImportFileInput.value = '';
+  });
+
   const dateFieldWrap = document.getElementById('dateFieldWrap');
   const subtitleFieldWrap = document.getElementById('subtitleFieldWrap');
   const lblTitle = document.getElementById('lblTitle');

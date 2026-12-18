@@ -87,7 +87,7 @@ Formatting & Accuracy Rules (STRICT — 100% FACTUAL):
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
 
-const DAILY_IP_LIMIT = 40;
+const DAILY_IP_LIMIT = 20;
 const COOLDOWN_MS = 1500;
 const MAX_MESSAGE_CHARS = 350;
 

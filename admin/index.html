@@ -294,6 +294,16 @@
                 <button type="button" class="rte-btn" id="rteLinkBtn" title="リンク挿入">🔗</button>
                 <button type="button" class="rte-btn" id="rteImgBtn" title="本文に画像を挿入">🖼</button>
                 <input type="file" id="rteImgFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <button type="button" class="rte-btn rte-import-btn" id="rteImportFileBtn" title="HTML / Markdown / テキストファイルから本文を読み込む">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <path d="M12 18v-6"></path>
+                    <polyline points="9 15 12 12 15 15"></polyline>
+                  </svg>
+                  <span id="rteImportFileLabel">ファイル読込</span>
+                </button>
+                <input type="file" id="rteImportFileInput" accept=".html,.htm,.md,.markdown,.txt" hidden />
                 <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="区切り線">―</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" data-cmd="removeFormat" title="書式クリア">Tₓ</button>
@@ -375,7 +385,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=31"></script>
+  <script src="admin.js?v=32"></script>
 </body>
 
 </html>
