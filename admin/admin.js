@@ -562,7 +562,7 @@
             </div>
             <div class="item-actions">
               <button type="button" class="btn-sm js-edit" data-id="${escapeHtml(item.id)}">編集</button>
-              <button type="button" class="btn-sm is-danger js-delete" data-id="${escapeHtml(item.id)}">削除</button>
+              <button type="button" class="btn-sm is-danger js-delete" data-id="${escapeHtml(item.id)}" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
             </div>
           </div>`;
       })

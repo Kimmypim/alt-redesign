@@ -1116,14 +1116,20 @@ body {
 }
 
 .btn-sm.is-danger {
-  color: var(--muted);
-  border-color: var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-sm.is-danger:hover {
-  color: var(--danger);
-  background: #fef2f2;
-  border-color: var(--danger);
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
 }
 
 .cms-pagination {
