@@ -161,8 +161,12 @@
           <div class="dash-charts-grid">
             <div class="dash-block">
               <div class="dash-block-head">
-                <h2 class="dash-block-title" data-dash-i18n="views_7d">直近7日間のアクセス推移</h2>
-                <span class="dash-pill-muted">7 DAYS</span>
+                <h2 class="dash-block-title" data-dash-i18n="views_7d">アクセス推移</h2>
+                <select id="dashRangeSelect" class="list-tag-filter" aria-label="Range">
+                  <option value="7d">7 Days</option>
+                  <option value="month">Month</option>
+                  <option value="year">Year</option>
+                </select>
               </div>
               <div class="dash-line-chart" id="dashBarChart"></div>
             </div>
@@ -357,7 +361,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=28"></script>
+  <script src="admin.js?v=29"></script>
 </body>
 
 </html>

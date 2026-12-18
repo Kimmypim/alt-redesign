@@ -48,20 +48,15 @@ export async function onRequestGet({ request, env }) {
 
   try {
     await ensureTable(env);
+    const url = new URL(request.url);
+    const range = url.searchParams.get('range') || '7d';
     const todayKey = new Date().toISOString().slice(0, 10);
 
-    const [totalRow, todayRow, dailyRes, topRes] = await Promise.all([
+    const [totalRow, todayRow, topRes] = await Promise.all([
       env.DB.prepare('SELECT COALESCE(SUM(views), 0) AS total FROM site_views').first(),
       env.DB.prepare('SELECT COALESCE(SUM(views), 0) AS today FROM site_views WHERE day_key = ?')
         .bind(todayKey)
         .first(),
-      env.DB.prepare(
-        `SELECT day_key, SUM(views) AS views
-         FROM site_views
-         GROUP BY day_key
-         ORDER BY day_key DESC
-         LIMIT 7`
-      ).all(),
       env.DB.prepare(
         `SELECT path, SUM(views) AS views
          FROM site_views
@@ -71,11 +66,38 @@ export async function onRequestGet({ request, env }) {
       ).all(),
     ]);
 
-    const dailyMap = new Map((dailyRes?.results || []).map((r) => [r.day_key, Number(r.views || 0)]));
-    const last7Days = [];
-    for (let i = 6; i >= 0; i -= 1) {
-      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-      last7Days.push({ day: d, views: dailyMap.get(d) || 0 });
+    const series = [];
+    if (range === 'year') {
+      const monthRes = await env.DB.prepare(
+        `SELECT substr(day_key, 1, 7) AS ym, SUM(views) AS views
+         FROM site_views
+         GROUP BY ym
+         ORDER BY ym DESC
+         LIMIT 12`
+      ).all();
+      const map = new Map((monthRes?.results || []).map((r) => [r.ym, Number(r.views || 0)]));
+      const now = new Date();
+      for (let i = 11; i >= 0; i -= 1) {
+        const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+        const ym = d.toISOString().slice(0, 7);
+        series.push({ label: ym.slice(5) + '月', views: map.get(ym) || 0 });
+      }
+    } else {
+      const days = range === 'month' ? 30 : 7;
+      const dailyRes = await env.DB.prepare(
+        `SELECT day_key, SUM(views) AS views
+         FROM site_views
+         GROUP BY day_key
+         ORDER BY day_key DESC
+         LIMIT ?`
+      )
+        .bind(days)
+        .all();
+      const map = new Map((dailyRes?.results || []).map((r) => [r.day_key, Number(r.views || 0)]));
+      for (let i = days - 1; i >= 0; i -= 1) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        series.push({ label: d.slice(5).replace('-', '/'), views: map.get(d) || 0 });
+      }
     }
 
     let aiTodayUsed = 0;
@@ -94,9 +116,10 @@ export async function onRequestGet({ request, env }) {
     } catch (_) {}
 
     return jsonResponse({
+      range,
       totalViews: Number(totalRow?.total || 0),
       todayViews: Number(todayRow?.today || 0),
-      last7Days,
+      series,
       topPages: (topRes?.results || []).map((r) => ({ path: r.path, views: Number(r.views || 0) })),
       aiQuota: {
         todayUsed: aiTodayUsed,

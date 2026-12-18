@@ -98,7 +98,7 @@
       ai_quota: ['AIチャット本日枠', 'AI Chat Quota Today'],
       all_sections: ['全5カテゴリー合計', 'Across all 5 sections'],
       content_summary: ['コンテンツ別件数', 'Content Breakdown'],
-      views_7d: ['直近7日間のアクセス推移', 'Last 7 Days Views'],
+      views_7d: ['アクセス推移', 'Traffic Overview'],
       top_pages: ['よく見られているページ', 'Top Visited Pages'],
     },
     titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Card Summary Comment (Japanese)', member: 'Name (Japanese)' },
@@ -607,14 +607,14 @@
         aiQuotaEl.textContent = `${used.toLocaleString()} / ${limit}`;
       }
 
-      // Smooth SVG Area Line Chart
-      if (chartEl && Array.isArray(a.last7Days)) {
-        const pts = a.last7Days;
+      // Smooth Cubic Bezier Wave Area Chart (No Circle Dots)
+      const pts = Array.isArray(a.series) ? a.series : (Array.isArray(a.last7Days) ? a.last7Days.map((d) => ({ label: d.day.slice(5).replace('-', '/'), views: d.views })) : []);
+      if (chartEl && pts.length) {
         const W = 520;
         const H = 200;
         const padL = 34;
-        const padR = 18;
-        const padT = 20;
+        const padR = 16;
+        const padT = 18;
         const padB = 30;
         const innerW = W - padL - padR;
         const innerH = H - padT - padB;
@@ -623,24 +623,38 @@
         const coords = pts.map((d, i) => {
           const x = padL + (pts.length > 1 ? (i / (pts.length - 1)) * innerW : innerW / 2);
           const y = padT + innerH - (d.views / maxV) * innerH;
-          return { x, y, v: d.views, day: d.day.slice(5).replace('-', '/') };
+          return { x, y, v: d.views, label: d.label };
         });
 
-        const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        // Build smooth cubic Bezier path
+        let linePath = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const p0 = coords[Math.max(0, i - 1)];
+          const p1 = coords[i];
+          const p2 = coords[i + 1];
+          const p3 = coords[Math.min(coords.length - 1, i + 2)];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = Math.max(padT, Math.min(padT + innerH, p1.y + (p2.y - p0.y) / 6));
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = Math.max(padT, Math.min(padT + innerH, p2.y - (p3.y - p1.y) / 6));
+          linePath += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
         const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + innerH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`;
 
         const gridLines = [0, 0.5, 1]
           .map((t) => {
             const y = padT + innerH * (1 - t);
             const val = Math.round(maxV * t);
-            return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#ecebe4" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#8b8a82" font-family="Plus Jakarta Sans, sans-serif">${val}</text>`;
+            return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#f0efe9" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#9a9990" font-family="Plus Jakarta Sans, sans-serif">${val}</text>`;
           })
           .join('');
 
-        const dots = coords
+        const labelStep = coords.length > 12 ? 5 : 1;
+        const xLabels = coords
+          .filter((_, idx) => idx % labelStep === 0 || idx === coords.length - 1)
           .map(
             (p) =>
-              `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffffff" stroke="#e5b800" stroke-width="2.5"/><text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#111111" font-family="Plus Jakarta Sans, sans-serif">${p.v}</text><text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a7972" font-family="Plus Jakarta Sans, sans-serif">${p.day}</text>`
+              `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8b8a82" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>`
           )
           .join('');
 
@@ -648,14 +662,14 @@
           <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
             <defs>
               <linearGradient id="altAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffd60a" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#ffd60a" stop-opacity="0.02"/>
+                <stop offset="0%" stop-color="#f2cc38" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#f2cc38" stop-opacity="0.01"/>
               </linearGradient>
             </defs>
             ${gridLines}
             <path d="${areaPath}" fill="url(#altAreaGrad)"/>
             <path d="${linePath}" fill="none" stroke="#e5b800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-            ${dots}
+            ${xLabels}
           </svg>`;
       }
 
@@ -696,8 +710,15 @@
       }
     };
 
-    if (cachedAnalytics) paintAnalytics(cachedAnalytics);
-    fetch('/api/analytics')
+    const rangeSelect = document.getElementById('dashRangeSelect');
+    const selectedRange = rangeSelect ? rangeSelect.value : '7d';
+    if (rangeSelect && !rangeSelect.dataset.bound) {
+      rangeSelect.dataset.bound = '1';
+      rangeSelect.addEventListener('change', () => renderDashboard());
+    }
+
+    if (cachedAnalytics && cachedAnalytics.range === selectedRange) paintAnalytics(cachedAnalytics);
+    fetch(`/api/analytics?range=${encodeURIComponent(selectedRange)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) {
