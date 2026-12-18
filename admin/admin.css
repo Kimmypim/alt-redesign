@@ -1701,78 +1701,62 @@ body {
 }
 
 .dash-kpi-card {
-  padding: 20px 22px;
+  position: relative;
+  padding: 20px 22px 22px;
   border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e6e4dd;
+  color: #111111;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  min-height: 112px;
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .dash-kpi-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.12);
-}
-
-.dash-kpi-card.is-dark {
-  background: linear-gradient(135deg, #1b1b18 0%, #0b0b0a 100%);
-  color: #ffffff;
-}
-
-.dash-kpi-card.is-yellow {
-  background: linear-gradient(135deg, #f7e48b 0%, #ecd266 100%);
-  color: #181816;
-}
-
-.dash-kpi-card.is-charcoal {
-  background: linear-gradient(135deg, #33312b 0%, #1c1b18 100%);
-  color: #ffffff;
-}
-
-.dash-kpi-card.is-amber {
-  background: linear-gradient(135deg, #4b4328 0%, #242116 100%);
-  color: #ffffff;
+  border-color: #d7d3c8;
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.06);
 }
 
 .dash-kpi-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
   min-width: 0;
+  padding-right: 42px;
 }
 
 .dash-kpi-num {
   font-family: var(--font-en);
-  font-size: 1.65rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
+  color: #111111;
   white-space: nowrap;
 }
 
 .dash-kpi-label {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  opacity: 0.84;
+  color: #6b6a64;
 }
 
 .dash-kpi-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  color: #111111;
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f7f6f1;
+  color: #8b887d;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
-
-.dash-kpi-card.is-yellow .dash-kpi-icon {
-  background: #181816;
-  color: #f7e48b;
 }
 
 .dash-block {

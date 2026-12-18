@@ -117,42 +117,42 @@
       <main class="cms-editor-wrap">
         <!-- Overview & Analytics Dashboard View (Modern SaaS Layout · ALT Theme) -->
         <section id="dashboardView" class="dash-view" hidden>
-          <!-- Row 1: 4 Gradient KPI Cards with Circular Icon Badges -->
+          <!-- Row 1: 4 Minimal KPI Cards with Bottom-Right Icon -->
           <div class="dash-kpi-grid-4">
-            <div class="dash-kpi-card is-dark">
+            <div class="dash-kpi-card">
               <div class="dash-kpi-text">
-                <strong class="dash-kpi-num" id="dashTotalViews">0</strong>
                 <span class="dash-kpi-label" data-dash-i18n="total_views">累計アクセス数</span>
+                <strong class="dash-kpi-num" id="dashTotalViews">0</strong>
               </div>
               <div class="dash-kpi-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </div>
             </div>
-            <div class="dash-kpi-card is-yellow">
+            <div class="dash-kpi-card">
               <div class="dash-kpi-text">
-                <strong class="dash-kpi-num" id="dashTodayViews">0</strong>
                 <span class="dash-kpi-label" data-dash-i18n="today_views">本日のアクセス</span>
+                <strong class="dash-kpi-num" id="dashTodayViews">0</strong>
               </div>
               <div class="dash-kpi-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
             </div>
-            <div class="dash-kpi-card is-charcoal">
+            <div class="dash-kpi-card">
               <div class="dash-kpi-text">
-                <strong class="dash-kpi-num" id="dashTotalContent">0</strong>
                 <span class="dash-kpi-label" data-dash-i18n="total_content">公開コンテンツ総数</span>
+                <strong class="dash-kpi-num" id="dashTotalContent">0</strong>
               </div>
               <div class="dash-kpi-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               </div>
             </div>
-            <div class="dash-kpi-card is-amber">
+            <div class="dash-kpi-card">
               <div class="dash-kpi-text">
-                <strong class="dash-kpi-num" id="dashAiQuota">0 / 500</strong>
                 <span class="dash-kpi-label" data-dash-i18n="ai_quota">AIチャット本日枠</span>
+                <strong class="dash-kpi-num" id="dashAiQuota">0 / 500</strong>
               </div>
               <div class="dash-kpi-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
             </div>
           </div>
@@ -294,7 +294,7 @@
                 <button type="button" class="rte-btn" id="rteLinkBtn" title="リンク挿入">🔗</button>
                 <button type="button" class="rte-btn" id="rteImgBtn" title="本文に画像を挿入">🖼</button>
                 <input type="file" id="rteImgFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
-                <button type="button" class="rte-btn rte-import-btn" id="rteImportFileBtn" title="Word / PDF / HTML / Markdown / テキストから本文を読み込む">
+                <label class="rte-btn rte-import-btn" id="rteImportFileBtn" for="rteImportFileInput" title="Word / PDF / HTML / Markdown / テキストから本文を読み込む">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
@@ -302,8 +302,8 @@
                     <polyline points="9 15 12 12 15 15"></polyline>
                   </svg>
                   <span id="rteImportFileLabel">ファイル読込</span>
-                </button>
-                <input type="file" id="rteImportFileInput" accept=".docx,.pdf,.html,.htm,.md,.markdown,.txt" hidden />
+                </label>
+                <input type="file" id="rteImportFileInput" accept=".docx,.pdf,.html,.htm,.md,.markdown,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
                 <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="区切り線">―</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" data-cmd="removeFormat" title="書式クリア">Tₓ</button>
@@ -390,7 +390,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=34"></script>
+  <script src="admin.js?v=35"></script>
 </body>
 
 </html>

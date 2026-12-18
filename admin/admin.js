@@ -418,10 +418,6 @@
   });
 
   const rteImportFileInput = document.getElementById('rteImportFileInput');
-  document.getElementById('rteImportFileBtn')?.addEventListener('mousedown', (e) => {
-    e.preventDefault();
-    rteImportFileInput?.click();
-  });
 
   function sanitizeImportedHtml(rawHtml) {
     const parser = new DOMParser();
