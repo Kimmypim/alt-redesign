@@ -207,7 +207,7 @@
 
           <div class="field">
             <label for="itemTitle" id="lblTitle">タイトル <span class="req">*</span></label>
-            <span class="field-hint">Webサイトの一覧および詳細ページの見出しとして表示されます。</span>
+            <span class="field-hint" id="titleHint">Webサイトの一覧および詳細ページの見出しとして表示されます。</span>
             <input type="text" id="itemTitle" required placeholder="日本語で入力してください" />
           </div>
 
@@ -366,7 +366,7 @@
               <select id="listTagFilter" class="list-tag-filter" aria-label="タグで絞り込み">
                 <option value="">すべてのタグ</option>
               </select>
-              <input type="search" id="listSearchInput" class="list-search-input" placeholder="タイトル・タグ・名前で検索..." />
+              <input type="search" id="listSearchInput" class="list-search-input" aria-label="検索" placeholder="タイトル・タグ・名前で検索..." />
               <span id="listCountBadge" class="pill-muted">0 件</span>
             </div>
           </div>
@@ -390,7 +390,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=37"></script>
+  <script src="admin.js?v=38"></script>
 </body>
 
 </html>

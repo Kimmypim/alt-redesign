@@ -146,7 +146,21 @@
     if (previewBtnEl) previewBtnEl.textContent = isEn ? 'Preview' : 'プレビュー';
     if (saveBtn) saveBtn.textContent = itemId.value ? (isEn ? 'Update' : '更新') : (isEn ? 'Publish' : '公開');
     if (addCustomTagBtn) addCustomTagBtn.textContent = isEn ? '+ Add Tag' : '＋ タグ追加';
-    if (listSearchInput) listSearchInput.placeholder = isEn ? 'Search title, tag, or name...' : 'タイトル・タグ・名前で検索...';
+    if (listSearchInput) {
+      listSearchInput.placeholder = isEn ? 'Search title, tag, or name...' : 'タイトル・タグ・名前で検索...';
+      listSearchInput.setAttribute('aria-label', isEn ? 'Search items' : '項目を検索');
+    }
+    const titleHintEl = document.getElementById('titleHint');
+    if (titleHintEl) {
+      titleHintEl.textContent = isEn
+        ? 'Displayed as the heading on the website list and detail pages.'
+        : 'Webサイトの一覧および詳細ページの見出しとして表示されます。';
+    }
+    if (bodyHint) {
+      bodyHint.textContent = isEn
+        ? 'Enter in Japanese to auto-translate into English and Thai.'
+        : '日本語で入力すると、英語・タイ語へ自動翻訳されます。';
+    }
     if (listSortFilter) {
       const optNew = listSortFilter.querySelector('option[value="newest"]');
       const optOld = listSortFilter.querySelector('option[value="oldest"]');
@@ -501,7 +515,7 @@
         html = convertTextToHtml(text);
       }
       if (!html) {
-        setStatus(adminLang === 'en' ? 'The selected file is empty.' : 'ファイルの内容が空です。', 'error');
+        showStatus(adminLang === 'en' ? 'The selected file is empty.' : 'ファイルの内容が空です。', true);
         rteImportFileInput.value = '';
         return;
       }
@@ -520,12 +534,11 @@
         rteEditor.innerHTML = html;
       }
       syncRteToInput();
-      setStatus(
-        adminLang === 'en' ? `Imported "${file.name}" into editor.` : `「${file.name}」を本文に読み込みました。`,
-        'ok'
+      showStatus(
+        adminLang === 'en' ? `Imported "${file.name}" into editor.` : `「${file.name}」を本文に読み込みました。`
       );
     } catch (_) {
-      setStatus(adminLang === 'en' ? 'Failed to read the file.' : 'ファイルの読み込みに失敗しました。', 'error');
+      showStatus(adminLang === 'en' ? 'Failed to read the file.' : 'ファイルの読み込みに失敗しました。', true);
     }
     rteImportFileInput.value = '';
   });
@@ -623,21 +636,21 @@
     setPreviewImage('');
     cancelEditBtn.hidden = true;
     const cfg = SECTION_CONFIG[activeType];
-    if (formHeading) formHeading.textContent = `新しい${cfg.label}を追加`;
-    saveBtn.textContent = '公開';
+    const isEn = adminLang === 'en';
+    if (formHeading) formHeading.textContent = isEn ? `Add New ${cfg.labelEn || cfg.label}` : `新しい${cfg.label}を追加`;
+    saveBtn.textContent = isEn ? 'Publish' : '公開';
     const saveBtnBottom = document.getElementById('saveBtnBottom');
-    if (saveBtnBottom) saveBtnBottom.textContent = '公開';
+    if (saveBtnBottom) saveBtnBottom.textContent = isEn ? 'Publish' : '公開';
   }
 
   function renderCategoryOptions(selectedVal) {
     const cfg = SECTION_CONFIG[activeType];
-    const customFromItems = Array.from(
-      new Set(
-        allItems
-          .filter((i) => i.type === activeType && i.category)
-          .map((i) => i.category)
-      )
-    ).filter((c) => !cfg.categories.some((d) => d.value === c));
+    const typeItems = allItems.filter((i) => i.type === activeType);
+    const tagCounts = {};
+    typeItems.forEach((i) => {
+      if (i.category) tagCounts[i.category] = (tagCounts[i.category] || 0) + 1;
+    });
+    const customFromItems = Object.keys(tagCounts).filter((c) => !cfg.categories.some((d) => d.value === c));
     const allOpts = [
       ...cfg.categories,
       ...customFromItems.map((c) => ({ value: c, label: c })),
@@ -649,10 +662,14 @@
     if (listTagFilter) {
       const prev = listTagFilter.value;
       const allLabel = adminLang === 'en' ? 'All Tags' : 'すべてのタグ';
+      const usedOpts = allOpts.filter((c) => (tagCounts[c.value] || 0) > 0);
       listTagFilter.innerHTML =
         `<option value="">${allLabel}</option>` +
-        allOpts.map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(getCategoryLabel(activeType, c.value))}</option>`).join('');
-      if (allOpts.some((c) => c.value === prev)) listTagFilter.value = prev;
+        usedOpts
+          .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(getCategoryLabel(activeType, c.value))} (${tagCounts[c.value]})</option>`)
+          .join('');
+      if (usedOpts.some((c) => c.value === prev)) listTagFilter.value = prev;
+      else listTagFilter.value = '';
     }
   }
 
@@ -1037,11 +1054,20 @@
       });
       list.splice(0, list.length, ...indexed.map((x) => x.item));
     }
-    listCountBadge.textContent = `${list.length} 件`;
+    listCountBadge.textContent = adminLang === 'en' ? `${list.length} items` : `${list.length} 件`;
     if (!list.length) {
-      itemsList.innerHTML = q
-        ? `<p class="empty-state">「${escapeHtml(q)}」に一致する${SECTION_CONFIG[activeType].label}が見つかりませんでした。</p>`
-        : `<p class="empty-state">まだ登録された${SECTION_CONFIG[activeType].label}はありません。<br/>上のフォームから追加できます。</p>`;
+      const isEn = adminLang === 'en';
+      const secLabel = isEn ? (SECTION_CONFIG[activeType].labelEn || SECTION_CONFIG[activeType].label) : SECTION_CONFIG[activeType].label;
+      if (q || tagVal) {
+        const filterText = q ? q : getCategoryLabel(activeType, tagVal);
+        itemsList.innerHTML = isEn
+          ? `<p class="empty-state">No matching ${escapeHtml(secLabel)} found for "${escapeHtml(filterText)}".</p>`
+          : `<p class="empty-state">「${escapeHtml(filterText)}」に一致する${secLabel}が見つかりませんでした。</p>`;
+      } else {
+        itemsList.innerHTML = isEn
+          ? `<p class="empty-state">No ${escapeHtml(secLabel)} registered yet.<br/>You can add one from the form above.</p>`
+          : `<p class="empty-state">まだ登録された${secLabel}はありません。<br/>上のフォームから追加できます。</p>`;
+      }
       if (itemsPagination) {
         itemsPagination.innerHTML = '';
         itemsPagination.hidden = true;
@@ -1112,12 +1138,12 @@
             body: JSON.stringify({ ids: reordered.map((m) => m.id) }),
           });
           if (res.ok) {
-            showStatus('メンバーの並び順を更新しました！');
+            showStatus(adminLang === 'en' ? 'Member order updated!' : 'メンバーの並び順を更新しました！');
           } else {
-            showStatus('並び順の保存に失敗しました。', true);
+            showStatus(adminLang === 'en' ? 'Failed to save member order.' : '並び順の保存に失敗しました。', true);
           }
         } catch (_) {
-          showStatus('並び順の保存中に通信エラーが発生しました。', true);
+          showStatus(adminLang === 'en' ? 'Network error while saving order.' : '並び順の保存中に通信エラーが発生しました。', true);
         }
       };
 
@@ -1179,10 +1205,11 @@
         if (rteEditor) rteEditor.innerHTML = found.body || '';
         currentImageSizeKb = Number(found.image_size_kb) || 0;
         setPreviewImage(found.image_url || '');
-        if (formHeading) formHeading.textContent = `${SECTION_CONFIG[activeType].label}を編集`;
-        saveBtn.textContent = '更新';
+        const isEn = adminLang === 'en';
+        if (formHeading) formHeading.textContent = isEn ? `Edit ${SECTION_CONFIG[activeType].labelEn || SECTION_CONFIG[activeType].label}` : `${SECTION_CONFIG[activeType].label}を編集`;
+        saveBtn.textContent = isEn ? 'Update' : '更新';
         const saveBtnBottom = document.getElementById('saveBtnBottom');
-        if (saveBtnBottom) saveBtnBottom.textContent = '更新';
+        if (saveBtnBottom) saveBtnBottom.textContent = isEn ? 'Update' : '更新';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -1190,15 +1217,20 @@
 
     itemsList.querySelectorAll('.js-delete').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!confirm('この項目を削除しますか？')) return;
-        const res = await fetch(`/api/items/${encodeURIComponent(btn.dataset.id)}`, {
-          method: 'DELETE',
-        });
-        if (res.ok) {
-          await loadItems();
-          showStatus('削除しました。');
-        } else {
-          showStatus('削除に失敗しました。', true);
+        const isEn = adminLang === 'en';
+        if (!confirm(isEn ? 'Are you sure you want to delete this item?' : 'この項目を削除しますか？')) return;
+        try {
+          const res = await fetch(`/api/items/${encodeURIComponent(btn.dataset.id)}`, {
+            method: 'DELETE',
+          });
+          if (res.ok) {
+            await loadItems();
+            showStatus(isEn ? 'Deleted successfully.' : '削除しました。');
+          } else {
+            showStatus(isEn ? 'Failed to delete item.' : '削除に失敗しました。', true);
+          }
+        } catch (_) {
+          showStatus(isEn ? 'Network error while deleting.' : '削除中に通信エラーが発生しました。', true);
         }
       });
     });
@@ -1306,11 +1338,12 @@
   }
 
   async function handleFileUpload(file) {
+    const isEn = adminLang === 'en';
     if (!file || !file.type.startsWith('image/')) {
-      showStatus('画像ファイルを選択してください。', true);
+      showStatus(isEn ? 'Please select an image file.' : '画像ファイルを選択してください。', true);
       return;
     }
-    showStatus('画像を最適化してアップロード中...');
+    showStatus(isEn ? 'Optimizing and uploading image...' : '画像を最適化してアップロード中...');
     try {
       const { mimeType, dataBase64 } = await compressImage(file);
       const sizeKb = Math.max(1, Math.round(((dataBase64.length * 3) / 4) / 1024));
@@ -1321,14 +1354,14 @@
       });
       const data = await res.json();
       if (!res.ok || !data.url) {
-        showStatus(data?.error || '画像のアップロードに失敗しました。', true);
+        showStatus(data?.error || (isEn ? 'Image upload failed.' : '画像のアップロードに失敗しました。'), true);
         return;
       }
       currentImageSizeKb = sizeKb;
       setPreviewImage(data.url);
-      showStatus(`画像をアップロードしました！（${sizeKb} KB）`);
+      showStatus(isEn ? `Image uploaded! (${sizeKb} KB)` : `画像をアップロードしました！（${sizeKb} KB）`);
     } catch (_) {
-      showStatus('画像の処理に失敗しました。', true);
+      showStatus(isEn ? 'Failed to process image.' : '画像の処理に失敗しました。', true);
     }
   }
 
@@ -1525,14 +1558,18 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        showStatus(data?.error || '保存に失敗しました。', true);
+        showStatus(data?.error || (adminLang === 'en' ? 'Failed to save.' : '保存に失敗しました。'), true);
       } else {
         resetForm();
         await loadItems();
-        showStatus(isEdit ? '変更を保存しました！' : '公開しました！Webサイトに反映されます。');
+        showStatus(
+          adminLang === 'en'
+            ? (isEdit ? 'Changes saved!' : 'Published! Live on the website.')
+            : (isEdit ? '変更を保存しました！' : '公開しました！Webサイトに反映されます。')
+        );
       }
     } catch (_) {
-      showStatus('通信エラーが発生しました。', true);
+      showStatus(adminLang === 'en' ? 'Network error occurred.' : '通信エラーが発生しました。', true);
     } finally {
       saveBtn.disabled = false;
     }
@@ -1542,23 +1579,28 @@
     e.preventDefault();
     loginError.hidden = true;
     const loginUserEl = document.getElementById('loginUser');
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        username: loginUserEl ? loginUserEl.value.trim() : '',
-        password: loginPassword.value,
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.ok) {
-      loginPassword.value = '';
-      loginScreen.hidden = true;
-      adminApp.hidden = false;
-      applySectionUI();
-      await loadItems();
-    } else {
-      loginError.textContent = data?.error || 'ログインに失敗しました。';
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: loginUserEl ? loginUserEl.value.trim() : '',
+          password: loginPassword.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        loginPassword.value = '';
+        loginScreen.hidden = true;
+        adminApp.hidden = false;
+        applySectionUI();
+        await loadItems();
+      } else {
+        loginError.textContent = data?.error || (adminLang === 'en' ? 'Login failed.' : 'ログインに失敗しました。');
+        loginError.hidden = false;
+      }
+    } catch (_) {
+      loginError.textContent = adminLang === 'en' ? 'Network error. Please check your connection and try again.' : '通信エラーが発生しました。接続を確認して再度お試しください。';
       loginError.hidden = false;
     }
   });
