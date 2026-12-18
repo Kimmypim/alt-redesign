@@ -1589,84 +1589,77 @@ body {
 
 .dash-kpi-card {
   padding: 20px 22px;
-  border-radius: 16px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid #ecebe4;
-  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.03);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .dash-kpi-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.06);
-  border-color: #dcdbd2;
+  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.12);
 }
 
 .dash-kpi-card.is-dark {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f7f3 100%);
-  color: #181816;
+  background: linear-gradient(135deg, #1b1b18 0%, #0b0b0a 100%);
+  color: #ffffff;
 }
 
 .dash-kpi-card.is-yellow {
-  background: linear-gradient(135deg, #fffdf0 0%, #fff5cc 100%);
-  border-color: #f3e4a4;
+  background: linear-gradient(135deg, #f7e48b 0%, #ecd266 100%);
   color: #181816;
 }
 
 .dash-kpi-card.is-charcoal {
-  background: linear-gradient(135deg, #fafaf8 0%, #f1f0eb 100%);
-  color: #181816;
+  background: linear-gradient(135deg, #33312b 0%, #1c1b18 100%);
+  color: #ffffff;
 }
 
 .dash-kpi-card.is-amber {
-  background: linear-gradient(135deg, #fdfaf2 0%, #f7efe0 100%);
-  border-color: #ede2cc;
-  color: #181816;
+  background: linear-gradient(135deg, #4b4328 0%, #242116 100%);
+  color: #ffffff;
 }
 
 .dash-kpi-text {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
 .dash-kpi-num {
   font-family: var(--font-en);
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   font-weight: 800;
   line-height: 1.15;
   white-space: nowrap;
-  color: #181816;
 }
 
 .dash-kpi-label {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #6e6d66;
+  opacity: 0.84;
 }
 
 .dash-kpi-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.06);
-  color: #2b2a26;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111111;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .dash-kpi-card.is-yellow .dash-kpi-icon {
-  background: #ffd60a;
-  border-color: transparent;
-  color: #181816;
+  background: #181816;
+  color: #f7e48b;
 }
 
 .dash-block {
@@ -1793,14 +1786,13 @@ body {
 }
 
 .dash-table thead th {
-  background: #f7f6f2;
-  color: #5c5b55;
+  background: #111111;
+  color: #ffffff;
   font-weight: 700;
   text-align: left;
   padding: 11px 14px;
   font-size: 0.74rem;
   letter-spacing: 0.03em;
-  border-bottom: 1px solid #e7e6df;
 }
 
 .dash-table thead th:first-child {
