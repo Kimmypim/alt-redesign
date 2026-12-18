@@ -80,6 +80,94 @@
 
   let activeType = 'news';
   let allItems = [];
+  let adminLang = 'ja';
+  try {
+    const savedLang = localStorage.getItem('alt_admin_lang');
+    if (savedLang === 'en' || savedLang === 'ja') adminLang = savedLang;
+  } catch (_) {}
+
+  const EN_MAP = {
+    sections: { news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members' },
+    titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Headline Quote (Japanese)', member: 'Name (Japanese)' },
+    subtitleLabel: { work: 'Client / Organization', voice: 'Company / Organization', member: 'Role / Position (Japanese)' },
+    bodyLabel: { news: 'Body / Summary (Japanese)', blog: 'Lead & Body (Japanese)', work: 'Project Overview (Japanese)', voice: 'Testimonial Body (Japanese)', member: 'Profile Bio (Japanese)' },
+    catLabels: {
+      NEWS: 'News', EVENT: 'Event', SEMINAR: 'Seminar', 'CO-CREATION': 'Co-Creation', WORKS: 'Works', MEDIA: 'Media',
+      COLUMN: 'Column', CONFERENCE: 'Conference', 'Co-Creation': 'Co-Creation', 'DX & AI': 'DX & AI', Exhibition: 'Exhibition',
+      website: 'Website', event: 'Event', startup: 'Startup Support', tour: 'Business Tour', sustainability: 'Sustainability', exhibition: 'Exhibition', interpretation: 'Interpretation', print: 'Print / Editorial',
+      web: 'Web & Digital', market: 'Market Entry', exhibitions: 'Exhibitions & Events',
+      bangkok: 'Bangkok Office', partners: 'Tokyo Office & Partners', advisors: 'Advisors', strategic: 'Strategic Partners',
+    },
+  };
+
+  function applyAdminLang(lang) {
+    adminLang = lang === 'en' ? 'en' : 'ja';
+    try { localStorage.setItem('alt_admin_lang', adminLang); } catch (_) {}
+    document.querySelectorAll('.admin-lang-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.lang === adminLang);
+    });
+    const isEn = adminLang === 'en';
+    const navHeadings = document.querySelectorAll('.cms-nav-heading');
+    if (navHeadings[0]) navHeadings[0].textContent = isEn ? 'CONTENT' : 'コンテンツ';
+    if (navHeadings[1]) navHeadings[1].textContent = isEn ? 'OTHER' : 'その他';
+    document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
+      const t = btn.dataset.type;
+      const sp = btn.querySelector('span:first-child');
+      if (sp) sp.textContent = isEn ? EN_MAP.sections[t] : SECTION_CONFIG[t].label;
+    });
+    const viewSiteLink = document.querySelector('.cms-nav a.side-link');
+    if (viewSiteLink) viewSiteLink.textContent = isEn ? 'View Site ↗' : 'サイトを見る ↗';
+    if (logoutBtn) logoutBtn.textContent = isEn ? 'Log out' : 'ログアウト';
+    const pageDesc = document.querySelector('.cms-page-desc');
+    if (pageDesc) {
+      pageDesc.textContent = isEn
+        ? 'Enter in Japanese and click Publish to auto-sync JP / EN / TH on the website.'
+        : '日本語で入力して「公開」を押すと、Webサイトの日・英・タイ語へ自動反映されます。';
+    }
+    if (cancelEditBtn) cancelEditBtn.textContent = isEn ? 'Back to New' : '新規作成に戻る';
+    const previewBtnEl = document.getElementById('previewBtn');
+    if (previewBtnEl) previewBtnEl.textContent = isEn ? 'Preview' : 'プレビュー';
+    if (saveBtn) saveBtn.textContent = itemId.value ? (isEn ? 'Update' : '更新') : (isEn ? 'Publish' : '公開');
+    if (addCustomTagBtn) addCustomTagBtn.textContent = isEn ? '+ Add Tag' : '＋ タグ追加';
+    if (listSearchInput) listSearchInput.placeholder = isEn ? 'Search title, tag, or name...' : 'タイトル・タグ・名前で検索...';
+    const catLbl = document.querySelector('label[for="itemCategory"]');
+    if (catLbl) catLbl.innerHTML = `${isEn ? 'Category / Tag' : 'カテゴリー・タグ'} <span class="req">*</span>`;
+    const dateLbl = document.querySelector('label[for="itemDate"]');
+    if (dateLbl) dateLbl.innerHTML = `${isEn ? 'Published Date' : '公開日'} <span class="req">*</span>`;
+    const nameEnLbl = document.querySelector('label[for="itemNameEn"]');
+    if (nameEnLbl) nameEnLbl.textContent = isEn ? 'Name (English, Optional)' : '氏名（英語・任意）';
+    const phSpan = document.querySelector('#uploadPlaceholder span');
+    if (phSpan) phSpan.textContent = isEn ? 'Choose Image' : '画像を選択';
+    if (removeImgBtn) removeImgBtn.textContent = isEn ? 'Remove Image' : '画像を削除';
+    const crumbEl = document.getElementById('crumbCurrent');
+    if (crumbEl) crumbEl.textContent = isEn ? EN_MAP.sections[activeType] : SECTION_CONFIG[activeType].label;
+    lblTitle.innerHTML = `${isEn ? EN_MAP.titleLabel[activeType] : SECTION_CONFIG[activeType].titleLabel} <span class="req">*</span>`;
+    if (SECTION_CONFIG[activeType].showSubtitle) {
+      lblSubtitle.textContent = isEn ? EN_MAP.subtitleLabel[activeType] : SECTION_CONFIG[activeType].subtitleLabel;
+    }
+    lblBody.textContent = isEn ? EN_MAP.bodyLabel[activeType] : SECTION_CONFIG[activeType].bodyLabel;
+    if (lblImage) {
+      lblImage.textContent = isEn
+        ? (activeType === 'member' ? 'Profile Image (1 only)' : 'Image')
+        : (activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像');
+    }
+    if (imageHint) {
+      imageHint.textContent = isEn
+        ? (activeType === 'member'
+            ? 'Recommended: Portrait 4:5 (e.g. 800×1000px) · JPG / PNG / WebP (auto-optimized ≤ 500KB · 1 image)'
+            : 'Recommended: Landscape 16:10 (e.g. 1200×750px) · JPG / PNG / WebP (auto-optimized ≤ 500KB)')
+        : (activeType === 'member'
+            ? '推奨: 縦長 4:5（例: 800×1000px）・JPG / PNG / WebP（500KB以下に自動最適化・1枚のみ）'
+            : '推奨: 横長 16:10（例: 1200×750px）・JPG / PNG / WebP（500KB以下に自動最適化）');
+    }
+    listHeading.textContent = isEn ? `Published ${EN_MAP.sections[activeType]}` : `公開中の${SECTION_CONFIG[activeType].label}一覧`;
+    renderCategoryOptions(itemCategory?.value);
+    renderList();
+  }
+
+  document.querySelectorAll('.admin-lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyAdminLang(btn.dataset.lang));
+  });
 
   const loginScreen = document.getElementById('loginScreen');
   const adminApp = document.getElementById('adminApp');
@@ -386,19 +474,21 @@
       ...customFromItems.map((c) => ({ value: c, label: c })),
     ];
     itemCategory.innerHTML = allOpts
-      .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`)
+      .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(getCategoryLabel(activeType, c.value))}</option>`)
       .join('');
     if (selectedVal) itemCategory.value = selectedVal;
     if (listTagFilter) {
       const prev = listTagFilter.value;
+      const allLabel = adminLang === 'en' ? 'All Tags' : 'すべてのタグ';
       listTagFilter.innerHTML =
-        '<option value="">すべてのタグ</option>' +
-        allOpts.map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`).join('');
+        `<option value="">${allLabel}</option>` +
+        allOpts.map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(getCategoryLabel(activeType, c.value))}</option>`).join('');
       if (allOpts.some((c) => c.value === prev)) listTagFilter.value = prev;
     }
   }
 
   function getCategoryLabel(type, value) {
+    if (adminLang === 'en' && EN_MAP.catLabels[value]) return EN_MAP.catLabels[value];
     const cfg = SECTION_CONFIG[type];
     const hit = cfg?.categories?.find((c) => c.value === value);
     return hit ? hit.label : (value || type);
@@ -449,7 +539,11 @@
     if (listTagFilter) listTagFilter.value = '';
     currentPage = 1;
     resetForm();
-    renderList();
+    if (adminLang === 'en') {
+      applyAdminLang('en');
+    } else {
+      renderList();
+    }
   }
 
   if (listSearchInput) {
