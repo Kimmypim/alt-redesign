@@ -78,8 +78,9 @@
     },
   };
 
-  let activeType = 'news';
+  let activeType = 'dashboard';
   let allItems = [];
+  let cachedAnalytics = null;
   let adminLang = 'ja';
   try {
     const savedLang = localStorage.getItem('alt_admin_lang');
@@ -87,7 +88,18 @@
   } catch (_) {}
 
   const EN_MAP = {
-    sections: { news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members' },
+    sections: { dashboard: 'Dashboard', news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members' },
+    dash: {
+      total_views: ['累計アクセス数', 'Total Website Views'],
+      all_time: ['全期間合計', 'All-time page views'],
+      today_views: ['本日のアクセス', "Today's Views"],
+      today_sub: ['今日 (UTC)', 'Today (UTC)'],
+      total_content: ['公開コンテンツ総数', 'Total Published Content'],
+      all_sections: ['全5カテゴリー合計', 'Across all 5 sections'],
+      content_summary: ['コンテンツ別件数', 'Content Breakdown'],
+      views_7d: ['直近7日間のアクセス推移', 'Last 7 Days Views'],
+      top_pages: ['よく見られているページ', 'Top Visited Pages'],
+    },
     titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Card Summary Comment (Japanese)', member: 'Name (Japanese)' },
     subtitleLabel: { work: 'Client / Organization', voice: 'Company / Organization', member: 'Role / Position (Japanese)' },
     bodyLabel: { news: 'Body / Summary (Japanese)', blog: 'Lead & Body (Japanese)', work: 'Project Overview (Japanese)', voice: 'Testimonial Body (Japanese)', member: 'Profile Bio (Japanese)' },
@@ -113,7 +125,11 @@
     document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
       const t = btn.dataset.type;
       const sp = btn.querySelector('span:first-child');
-      if (sp) sp.textContent = isEn ? EN_MAP.sections[t] : SECTION_CONFIG[t].label;
+      if (sp) sp.textContent = isEn ? EN_MAP.sections[t] : (t === 'dashboard' ? 'ダッシュボード' : SECTION_CONFIG[t].label);
+    });
+    document.querySelectorAll('[data-dash-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-dash-i18n');
+      if (EN_MAP.dash[k]) el.textContent = EN_MAP.dash[k][isEn ? 1 : 0];
     });
     const viewSiteLink = document.querySelector('.cms-nav a.side-link');
     if (viewSiteLink) viewSiteLink.textContent = isEn ? 'View Site ↗' : 'サイトを見る ↗';
@@ -140,7 +156,15 @@
     if (phSpan) phSpan.textContent = isEn ? 'Choose Image' : '画像を選択';
     if (removeImgBtn) removeImgBtn.textContent = isEn ? 'Remove Image' : '画像を削除';
     const crumbEl = document.getElementById('crumbCurrent');
-    if (crumbEl) crumbEl.textContent = isEn ? EN_MAP.sections[activeType] : SECTION_CONFIG[activeType].label;
+    if (crumbEl) {
+      crumbEl.textContent = isEn
+        ? EN_MAP.sections[activeType]
+        : (activeType === 'dashboard' ? 'ダッシュボード' : SECTION_CONFIG[activeType].label);
+    }
+    if (activeType === 'dashboard') {
+      renderDashboard();
+      return;
+    }
     lblTitle.innerHTML = `${isEn ? EN_MAP.titleLabel[activeType] : SECTION_CONFIG[activeType].titleLabel} <span class="req">*</span>`;
     if (SECTION_CONFIG[activeType].showSubtitle) {
       lblSubtitle.textContent = isEn ? EN_MAP.subtitleLabel[activeType] : SECTION_CONFIG[activeType].subtitleLabel;
@@ -499,11 +523,89 @@
     return String(str).replace(/-/g, '/');
   }
 
+  function renderDashboard() {
+    const isEn = adminLang === 'en';
+    const totalEl = document.getElementById('dashTotalContent');
+    if (totalEl) totalEl.textContent = String(allItems.length);
+    const grid = document.getElementById('dashContentGrid');
+    if (grid) {
+      grid.innerHTML = ['news', 'blog', 'work', 'voice', 'member']
+        .map((t) => {
+          const count = allItems.filter((i) => i.type === t).length;
+          const lbl = isEn ? EN_MAP.sections[t] : SECTION_CONFIG[t].label;
+          return `<button type="button" class="dash-content-card" data-jump="${t}"><span>${escapeHtml(lbl)}</span><strong>${count}</strong></button>`;
+        })
+        .join('');
+      grid.querySelectorAll('.dash-content-card[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeType = btn.dataset.jump;
+          applySectionUI();
+        });
+      });
+    }
+
+    const totalViewsEl = document.getElementById('dashTotalViews');
+    const todayViewsEl = document.getElementById('dashTodayViews');
+    const chartEl = document.getElementById('dashBarChart');
+    const topEl = document.getElementById('dashTopPages');
+
+    const paintAnalytics = (a) => {
+      if (!a) return;
+      if (totalViewsEl) totalViewsEl.textContent = Number(a.totalViews || 0).toLocaleString();
+      if (todayViewsEl) todayViewsEl.textContent = Number(a.todayViews || 0).toLocaleString();
+      if (chartEl && Array.isArray(a.last7Days)) {
+        const maxV = Math.max(1, ...a.last7Days.map((d) => d.views));
+        chartEl.innerHTML = a.last7Days
+          .map((d) => {
+            const pct = Math.max(6, Math.round((d.views / maxV) * 100));
+            const shortDay = d.day.slice(5).replace('-', '/');
+            return `<div class="dash-bar-col"><span class="dash-bar-val">${d.views}</span><div class="dash-bar-fill" style="height:${pct}%"></div><span class="dash-bar-day">${shortDay}</span></div>`;
+          })
+          .join('');
+      }
+      if (topEl) {
+        const pages = Array.isArray(a.topPages) ? a.topPages : [];
+        topEl.innerHTML = pages.length
+          ? pages
+              .map(
+                (p) =>
+                  `<div class="dash-page-row"><span class="dash-page-path">${escapeHtml(p.path)}</span><span class="dash-page-views">${p.views.toLocaleString()}</span></div>`
+              )
+              .join('')
+          : `<p class="empty-state" style="padding:16px 0;">${isEn ? 'No page views recorded yet.' : 'まだアクセスデータがありません。'}</p>`;
+      }
+    };
+
+    if (cachedAnalytics) paintAnalytics(cachedAnalytics);
+    fetch('/api/analytics')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data) {
+          cachedAnalytics = data;
+          paintAnalytics(data);
+        }
+      })
+      .catch(() => {});
+  }
+
   function applySectionUI() {
-    const cfg = SECTION_CONFIG[activeType];
+    const dashboardView = document.getElementById('dashboardView');
+    const listSection = document.querySelector('.cms-list-section');
     document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.type === activeType);
     });
+    const isDash = activeType === 'dashboard';
+    if (dashboardView) dashboardView.hidden = !isDash;
+    if (itemForm) itemForm.hidden = isDash;
+    if (listSection) listSection.hidden = isDash;
+    if (cancelEditBtn && isDash) cancelEditBtn.hidden = true;
+    if (isDash) {
+      const crumbEl = document.getElementById('crumbCurrent');
+      if (crumbEl) crumbEl.textContent = adminLang === 'en' ? 'Dashboard' : 'ダッシュボード';
+      renderDashboard();
+      return;
+    }
+    const cfg = SECTION_CONFIG[activeType];
     const crumbEl = document.getElementById('crumbCurrent');
     if (crumbEl) crumbEl.textContent = cfg.label;
     renderCategoryOptions();
@@ -796,7 +898,8 @@
       const data = await res.json();
       allItems = Array.isArray(data?.items) ? data.items : [];
       renderCounts();
-      renderList();
+      if (activeType === 'dashboard') renderDashboard();
+      else renderList();
     } catch (_) {
       itemsList.innerHTML = '<p class="empty-state">データの読み込みに失敗しました。</p>';
     }

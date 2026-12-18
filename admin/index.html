@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=14" />
+  <link rel="stylesheet" href="admin.css?v=15" />
 </head>
 
 <body>
@@ -60,7 +60,10 @@
       <div class="cms-nav-scroll">
         <div class="cms-nav-heading">コンテンツ</div>
         <nav class="cms-nav" id="adminTabs" role="tablist">
-          <button type="button" class="side-link is-active" data-type="news">
+          <button type="button" class="side-link is-active" data-type="dashboard">
+            <span>ダッシュボード</span>
+          </button>
+          <button type="button" class="side-link" data-type="news">
             <span>ニュース</span>
             <span class="side-badge" data-count="news">0</span>
           </button>
@@ -112,6 +115,43 @@
 
       <!-- Editorial Form Body -->
       <main class="cms-editor-wrap">
+        <!-- Overview & Analytics Dashboard View -->
+        <section id="dashboardView" class="dash-view" hidden>
+          <div class="dash-kpi-grid">
+            <div class="dash-kpi-card is-accent">
+              <span class="dash-kpi-label" data-dash-i18n="total_views">累計アクセス数</span>
+              <strong class="dash-kpi-num" id="dashTotalViews">0</strong>
+              <span class="dash-kpi-sub" data-dash-i18n="all_time">全期間合計</span>
+            </div>
+            <div class="dash-kpi-card">
+              <span class="dash-kpi-label" data-dash-i18n="today_views">本日のアクセス</span>
+              <strong class="dash-kpi-num" id="dashTodayViews">0</strong>
+              <span class="dash-kpi-sub" data-dash-i18n="today_sub">今日 (UTC)</span>
+            </div>
+            <div class="dash-kpi-card">
+              <span class="dash-kpi-label" data-dash-i18n="total_content">公開コンテンツ総数</span>
+              <strong class="dash-kpi-num" id="dashTotalContent">0</strong>
+              <span class="dash-kpi-sub" data-dash-i18n="all_sections">全5カテゴリー合計</span>
+            </div>
+          </div>
+
+          <div class="dash-block">
+            <h2 class="dash-block-title" data-dash-i18n="content_summary">コンテンツ別件数</h2>
+            <div class="dash-content-grid" id="dashContentGrid"></div>
+          </div>
+
+          <div class="dash-charts-grid">
+            <div class="dash-block">
+              <h2 class="dash-block-title" data-dash-i18n="views_7d">直近7日間のアクセス推移</h2>
+              <div class="dash-bar-chart" id="dashBarChart"></div>
+            </div>
+            <div class="dash-block">
+              <h2 class="dash-block-title" data-dash-i18n="top_pages">よく見られているページ</h2>
+              <div class="dash-top-pages" id="dashTopPages"></div>
+            </div>
+          </div>
+        </section>
+
         <form id="itemForm" class="cms-editor-form">
           <input type="hidden" id="itemId" />
           <p id="formStatus" class="form-status" hidden></p>
@@ -286,7 +326,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=24"></script>
+  <script src="admin.js?v=25"></script>
 </body>
 
 </html>

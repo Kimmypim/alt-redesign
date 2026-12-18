@@ -1532,3 +1532,7 @@
   translateUi();
   translatePrivacy();
 })();
+
+
+// Lightweight anonymous page-view counter for Admin Dashboard
+(() => { try { if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: location.pathname }), keepalive: true }).catch(() => {}); } } catch (_) {} })();
