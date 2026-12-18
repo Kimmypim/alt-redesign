@@ -152,7 +152,7 @@
                 <strong class="dash-kpi-num" id="dashAiQuota">0 / 500</strong>
               </div>
               <div class="dash-kpi-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               </div>
             </div>
           </div>
@@ -294,7 +294,7 @@
                 <button type="button" class="rte-btn" id="rteLinkBtn" title="リンク挿入">🔗</button>
                 <button type="button" class="rte-btn" id="rteImgBtn" title="本文に画像を挿入">🖼</button>
                 <input type="file" id="rteImgFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
-                <label class="rte-btn rte-import-btn" id="rteImportFileBtn" for="rteImportFileInput" title="Word / PDF / HTML / Markdown / テキストから本文を読み込む">
+                <label class="rte-btn rte-import-btn" id="rteImportFileBtn" for="rteImportFileInput" title="HTML / Markdown / テキストから本文を読み込む">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
@@ -303,14 +303,14 @@
                   </svg>
                   <span id="rteImportFileLabel">ファイル読込</span>
                 </label>
-                <input type="file" id="rteImportFileInput" accept=".docx,.pdf,.html,.htm,.md,.markdown,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+                <input type="file" id="rteImportFileInput" accept=".html,.htm,.md,.markdown,.txt" hidden />
                 <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="区切り線">―</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" data-cmd="removeFormat" title="書式クリア">Tₓ</button>
               </div>
               <div id="rteEditor" class="rte-editor" contenteditable="true" data-placeholder="記事本文や概要を入力してください"></div>
             </div>
-            <span class="field-hint" id="rteImportNote">※ファイル読込は、テキストと画像を中心としたファイル（Word / PDF / HTML / Markdown / TXT）をご使用ください。読み込み後も自由に編集できます。</span>
+            <span class="field-hint" id="rteImportNote">※ファイル読込は、テキストと画像を中心としたファイル（HTML / Markdown / TXT）をご使用ください。読み込み後も自由に編集できます。</span>
             <textarea id="itemBody" hidden></textarea>
           </div>
 
@@ -390,7 +390,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=35"></script>
+  <script src="admin.js?v=36"></script>
 </body>
 
 </html>

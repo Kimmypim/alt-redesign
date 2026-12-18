@@ -158,8 +158,8 @@
     const importNote = document.getElementById('rteImportNote');
     if (importNote) {
       importNote.textContent = isEn
-        ? 'Note: Please upload files focused on text and images (Word / PDF / HTML / Markdown / TXT). You can freely edit the content after importing.'
-        : '※ファイル読込は、テキストと画像を中心としたファイル（Word / PDF / HTML / Markdown / TXT）をご使用ください。読み込み後も自由に編集できます。';
+        ? 'Note: Please upload files focused on text and images (HTML / Markdown / TXT). You can freely edit the content after importing.'
+        : '※ファイル読込は、テキストと画像を中心としたファイル（HTML / Markdown / TXT）をご使用ください。読み込み後も自由に編集できます。';
     }
     const catLbl = document.querySelector('label[for="itemCategory"]');
     if (catLbl) catLbl.innerHTML = `${isEn ? 'Category / Tag' : 'カテゴリー・タグ'} <span class="req">*</span>`;
@@ -486,80 +486,19 @@
       .join('\n');
   }
 
-  const loadedScripts = {};
-  function loadExternalScript(src) {
-    if (loadedScripts[src]) return loadedScripts[src];
-    loadedScripts[src] = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error(`Failed to load ${src}`));
-      document.head.appendChild(s);
-    });
-    return loadedScripts[src];
-  }
-
-  async function convertDocxToHtml(file) {
-    if (!window.mammoth) {
-      await loadExternalScript('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js');
-    }
-    const arrayBuffer = await file.arrayBuffer();
-    const result = await window.mammoth.convertToHtml({ arrayBuffer });
-    return sanitizeImportedHtml(result?.value || '');
-  }
-
-  async function convertPdfToHtml(file) {
-    if (!window.pdfjsLib) {
-      await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
-    }
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const blocks = [];
-    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-      const page = await pdf.getPage(pageNum);
-      const content = await page.getTextContent();
-      let lastY = null;
-      let line = '';
-      for (const item of content.items) {
-        const str = item.str || '';
-        const y = item.transform ? Math.round(item.transform[5]) : null;
-        if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
-          if (line.trim()) blocks.push(`<p>${esc(line.trim())}</p>`);
-          line = str;
-        } else {
-          line += (line && str && !line.endsWith(' ') && !str.startsWith(' ') ? ' ' : '') + str;
-        }
-        if (y !== null) lastY = y;
-      }
-      if (line.trim()) blocks.push(`<p>${esc(line.trim())}</p>`);
-    }
-    return blocks.join('\n');
-  }
-
   rteImportFileInput?.addEventListener('change', async () => {
     const file = rteImportFileInput.files?.[0];
     if (!file || !rteEditor) return;
     try {
+      const text = await file.text();
       const name = file.name.toLowerCase();
       let html = '';
-      if (name.endsWith('.docx')) {
-        setStatus(adminLang === 'en' ? 'Reading Word document...' : 'Wordファイルを読み込み中...', 'ok');
-        html = await convertDocxToHtml(file);
-      } else if (name.endsWith('.pdf')) {
-        setStatus(adminLang === 'en' ? 'Reading PDF document...' : 'PDFファイルを読み込み中...', 'ok');
-        html = await convertPdfToHtml(file);
+      if (name.endsWith('.html') || name.endsWith('.htm') || /<(article|section|h[1-6]|p|table|ul|ol|div)\b/i.test(text)) {
+        html = sanitizeImportedHtml(text);
+      } else if (name.endsWith('.md') || name.endsWith('.markdown')) {
+        html = convertMarkdownToHtml(text);
       } else {
-        const text = await file.text();
-        if (name.endsWith('.html') || name.endsWith('.htm') || /<(article|section|h[1-6]|p|table|ul|ol|div)\b/i.test(text)) {
-          html = sanitizeImportedHtml(text);
-        } else if (name.endsWith('.md') || name.endsWith('.markdown')) {
-          html = convertMarkdownToHtml(text);
-        } else {
-          html = convertTextToHtml(text);
-        }
+        html = convertTextToHtml(text);
       }
       if (!html) {
         setStatus(adminLang === 'en' ? 'The selected file is empty.' : 'ファイルの内容が空です。', 'error');
