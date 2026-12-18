@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=10" />
+  <link rel="stylesheet" href="admin.css?v=11" />
 </head>
 
 <body>
@@ -34,11 +34,13 @@
           <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Password" required />
         </div>
         <label class="login-remember">
-          <input type="checkbox" checked />
+          <input type="checkbox" id="loginRemember" />
           <span>Remember me</span>
         </label>
         <p id="loginError" class="form-error" hidden></p>
         <button type="submit" class="login-submit-btn" id="loginBtn">LOGIN</button>
+        <button type="button" id="forgotPwBtn" class="login-forgot">パスワードをお忘れですか？</button>
+        <p id="forgotPwHint" class="login-forgot-hint" hidden>Cloudflare Pages → Settings → Variables and Secrets の <code>ADMIN_PASSWORD</code> から再設定できます。</p>
       </form>
       <a href="/" class="login-back">← サイトトップに戻る</a>
     </div>
@@ -255,6 +257,9 @@
           <div class="cms-list-head">
             <h2 id="listHeading">公開中のニュース一覧</h2>
             <div class="cms-list-tools">
+              <select id="listTagFilter" class="list-tag-filter" aria-label="タグで絞り込み">
+                <option value="">すべてのタグ</option>
+              </select>
               <input type="search" id="listSearchInput" class="list-search-input" placeholder="タイトル・タグ・名前で検索..." />
               <span id="listCountBadge" class="pill-muted">0 件</span>
             </div>
@@ -279,7 +284,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=16"></script>
+  <script src="admin.js?v=17"></script>
 </body>
 
 </html>

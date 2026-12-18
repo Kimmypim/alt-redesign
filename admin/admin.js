@@ -9,10 +9,12 @@
       titleLabel: 'タイトル（日本語）',
       bodyLabel: '本文・概要（日本語）',
       categories: [
-        { value: 'EVENT', label: 'EVENT（イベント）' },
-        { value: 'CO-CREATION', label: 'CO-CREATION（共創）' },
-        { value: 'WORKS', label: 'WORKS（実績）' },
-        { value: 'MEDIA', label: 'MEDIA（メディア）' },
+        { value: 'NEWS', label: 'NEWS' },
+        { value: 'EVENT', label: 'EVENT' },
+        { value: 'SEMINAR', label: 'SEMINAR' },
+        { value: 'CO-CREATION', label: 'CO-CREATION' },
+        { value: 'WORKS', label: 'WORKS' },
+        { value: 'MEDIA', label: 'MEDIA' },
       ],
     },
     blog: {
@@ -22,6 +24,8 @@
       titleLabel: '記事タイトル（日本語）',
       bodyLabel: 'リード文・本文（日本語）',
       categories: [
+        { value: 'COLUMN', label: 'Column' },
+        { value: 'CONFERENCE', label: 'Conference' },
         { value: 'Co-Creation', label: 'Co-Creation' },
         { value: 'DX & AI', label: 'DX & AI' },
         { value: 'Exhibition', label: 'Exhibition' },
@@ -42,6 +46,7 @@
         { value: 'sustainability', label: 'Sustainability' },
         { value: 'exhibition', label: 'Exhibition' },
         { value: 'interpretation', label: 'Interpretation' },
+        { value: 'print', label: 'Print / Editorial' },
       ],
     },
     voice: {
@@ -163,6 +168,14 @@
   const uploadPreviewFrame = document.getElementById('uploadPreviewFrame');
   const itemsPagination = document.getElementById('itemsPagination');
   const listSearchInput = document.getElementById('listSearchInput');
+  const listTagFilter = document.getElementById('listTagFilter');
+  const forgotPwBtn = document.getElementById('forgotPwBtn');
+  const forgotPwHint = document.getElementById('forgotPwHint');
+  if (forgotPwBtn && forgotPwHint) {
+    forgotPwBtn.addEventListener('click', () => {
+      forgotPwHint.hidden = !forgotPwHint.hidden;
+    });
+  }
   const lblImage = document.getElementById('lblImage');
   const imageHint = document.getElementById('imageHint');
   const bodyHint = document.getElementById('bodyHint');
@@ -383,6 +396,24 @@
       .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`)
       .join('');
     if (selectedVal) itemCategory.value = selectedVal;
+    if (listTagFilter) {
+      const prev = listTagFilter.value;
+      listTagFilter.innerHTML =
+        '<option value="">すべてのタグ</option>' +
+        allOpts.map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`).join('');
+      if (allOpts.some((c) => c.value === prev)) listTagFilter.value = prev;
+    }
+  }
+
+  function getCategoryLabel(type, value) {
+    const cfg = SECTION_CONFIG[type];
+    const hit = cfg?.categories?.find((c) => c.value === value);
+    return hit ? hit.label : (value || type);
+  }
+
+  function fmtListDate(str) {
+    if (!str) return '';
+    return String(str).replace(/-/g, '/');
   }
 
   function applySectionUI() {
@@ -399,13 +430,17 @@
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
     if (workWebsiteFieldWrap) workWebsiteFieldWrap.hidden = activeType !== 'work';
     if (uploadPreviewFrame) uploadPreviewFrame.classList.toggle('is-portrait', activeType === 'member');
-    if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
+    if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member' || activeType === 'news';
+    const hideUpload = activeType === 'news';
+    if (lblImage) lblImage.hidden = hideUpload;
+    if (imageHint) imageHint.hidden = hideUpload;
+    if (uploadZone) uploadZone.hidden = hideUpload;
     if (lblImage) lblImage.textContent = activeType === 'member' ? 'プロフィール画像（1枚のみ）' : '画像';
     if (imageHint) {
       imageHint.textContent =
         activeType === 'member'
-          ? 'JPG / PNG / WebP（メンバーは1枚のみ設定できます）'
-          : 'JPG / PNG / WebP（アップロード時に自動で軽量化されます）';
+          ? '推奨: 縦長 4:5（例: 800×1000px）・JPG / PNG / WebP（500KB以下に自動最適化・1枚のみ）'
+          : '推奨: 横長 16:10（例: 1200×750px）・JPG / PNG / WebP（500KB以下に自動最適化）';
     }
     lblTitle.innerHTML = `${cfg.titleLabel} <span class="req">*</span>`;
     if (cfg.subtitleLabel) lblSubtitle.textContent = cfg.subtitleLabel;
@@ -418,6 +453,7 @@
     }
     listHeading.textContent = `公開中の${cfg.label}一覧`;
     if (listSearchInput) listSearchInput.value = '';
+    if (listTagFilter) listTagFilter.value = '';
     currentPage = 1;
     resetForm();
     renderList();
@@ -425,6 +461,13 @@
 
   if (listSearchInput) {
     listSearchInput.addEventListener('input', () => {
+      currentPage = 1;
+      renderList();
+    });
+  }
+
+  if (listTagFilter) {
+    listTagFilter.addEventListener('change', () => {
       currentPage = 1;
       renderList();
     });
@@ -472,10 +515,12 @@
 
   function renderList() {
     const q = (listSearchInput?.value || '').trim().toLowerCase();
+    const tagVal = (listTagFilter?.value || '').trim();
     const list = allItems.filter((i) => {
       if (i.type !== activeType) return false;
+      if (tagVal && i.category !== tagVal) return false;
       if (!q) return true;
-      const hay = `${i.title || ''} ${i.subtitle || ''} ${i.category || ''} ${i.published_date || ''} ${i.extra_json || ''}`.toLowerCase();
+      const hay = `${i.title || ''} ${i.subtitle || ''} ${i.category || ''} ${getCategoryLabel(activeType, i.category)} ${i.published_date || ''} ${i.extra_json || ''}`.toLowerCase();
       return hay.includes(q);
     });
     listCountBadge.textContent = `${list.length} 件`;
@@ -496,15 +541,17 @@
     const startIdx = (currentPage - 1) * PAGE_SIZE;
     const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
 
-    const canReorder = activeType === 'member' && !q;
+    const canReorder = activeType === 'member' && !q && !tagVal;
 
     itemsList.innerHTML = pageItems
       .map((item, idx) => {
         const globalIdx = startIdx + idx;
-        const thumb = item.image_url
-          ? `<img class="item-thumb" src="${escapeHtml(item.image_url)}" alt="" />`
-          : `<div class="item-thumb"></div>`;
-        const metaRight = item.published_date ? escapeHtml(item.published_date) : '';
+        const thumb = activeType === 'news'
+          ? ''
+          : item.image_url
+            ? `<img class="item-thumb" src="${escapeHtml(item.image_url)}" alt="" />`
+            : `<div class="item-thumb"></div>`;
+        const metaRight = item.published_date ? escapeHtml(fmtListDate(item.published_date)) : '';
         const dragHandle = canReorder
           ? `<span class="drag-handle" title="ドラッグして並び替え" aria-hidden="true"><svg viewBox="0 0 12 20" width="12" height="20" fill="currentColor"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg></span>`
           : '';
@@ -514,7 +561,7 @@
             ${thumb}
             <div class="item-info">
               <div class="item-meta">
-                <span class="item-badge">${escapeHtml(item.category || activeType)}</span>
+                <span class="item-badge">${escapeHtml(getCategoryLabel(activeType, item.category))}</span>
                 <span>${metaRight}</span>
               </div>
               <p class="item-title">${escapeHtml(item.title)}</p>
