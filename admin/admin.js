@@ -960,22 +960,87 @@
       syncRteToInput();
       const title = itemTitle.value.trim() || '（タイトル未入力）';
       const sub = itemSubtitle.value.trim();
-      const cat = itemCategory.value || activeType;
-      const dateStr = SECTION_CONFIG[activeType].useDate ? itemDate.value : '';
+      const catLabel = getCategoryLabel(activeType, itemCategory.value || activeType);
+      const dateStr = SECTION_CONFIG[activeType].useDate ? fmtListDate(itemDate.value) : '';
       const imgUrl = itemImageUrl.value.trim();
       const posY = Number(itemImagePosY?.value ?? 50);
       const bodyHtml = itemBody.value.trim() || '<p style="color:#888">（本文未入力）</p>';
-      const isPortrait = activeType === 'member';
-      livePreviewBody.innerHTML = `
-        ${imgUrl ? `<div class="pv-hero${isPortrait ? ' is-portrait' : ''}"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
-        <div class="pv-meta">
-          <span class="pv-badge">${escapeHtml(cat)}</span>
-          ${dateStr ? `<span>${escapeHtml(dateStr)}</span>` : ''}
-        </div>
-        <h2 class="pv-title">${escapeHtml(title)}</h2>
-        ${sub ? `<p class="pv-sub">${escapeHtml(sub)}</p>` : ''}
-        <div class="pv-content">${bodyHtml}</div>
-      `;
+
+      if (activeType === 'member') {
+        const loc = itemCategory.value === 'partners' ? 'Tokyo' : 'Bangkok';
+        const nameEn = itemNameEn ? itemNameEn.value.trim() : '';
+        livePreviewBody.innerHTML = `
+          <div class="pv-section-label">メンバー詳細カード（Webサイト表示プレビュー）</div>
+          <div class="pv-member-card">
+            <div class="pv-member-photo">
+              ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" />` : '<div class="pv-no-img">No Image</div>'}
+              <span class="pv-member-badge">プロフィール</span>
+            </div>
+            <div class="pv-member-detail">
+              <span class="pv-member-role">${escapeHtml(sub || '役職未入力')} · ${loc}</span>
+              <h2 class="pv-member-name">${escapeHtml(title)}${nameEn ? ` <small class="pv-member-en">${escapeHtml(nameEn)}</small>` : ''}</h2>
+              <div class="pv-content">${bodyHtml}</div>
+            </div>
+          </div>`;
+      } else if (activeType === 'news') {
+        livePreviewBody.innerHTML = `
+          <div class="pv-section-label">ニュース一覧での表示</div>
+          <div class="pv-news-row">
+            <span class="pv-news-date">${escapeHtml(dateStr || '2026/12/18')}</span>
+            <span class="pv-news-pill">${escapeHtml(catLabel)}</span>
+            <span class="pv-news-row-title">${escapeHtml(title)}</span>
+          </div>
+          <div class="pv-section-label" style="margin-top:8px;">ニュース詳細ページでの表示</div>
+          <div class="pv-article-box">
+            <div class="pv-meta">
+              <span class="pv-news-pill">${escapeHtml(catLabel)}</span>
+              <span>${escapeHtml(dateStr)}</span>
+            </div>
+            <h2 class="pv-title">${escapeHtml(title)}</h2>
+            <div class="pv-content">${bodyHtml}</div>
+          </div>`;
+      } else if (activeType === 'blog') {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = bodyHtml;
+        const heads = Array.from(tmp.querySelectorAll('h2, h3, h4')).map((h) => h.textContent.trim()).filter(Boolean);
+        const tocHtml = heads.length
+          ? `<aside class="pv-sidebar-card">
+               <div class="pv-sidebar-title">目次</div>
+               <ol class="pv-toc-list">${heads.map((h, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(h)}</li>`).join('')}</ol>
+             </aside>`
+          : '';
+        livePreviewBody.innerHTML = `
+          <div class="pv-meta">
+            <span class="pv-badge">${escapeHtml(catLabel)}</span>
+            <span>${escapeHtml(dateStr)}</span>
+          </div>
+          <h2 class="pv-title">${escapeHtml(title)}</h2>
+          ${imgUrl ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
+          <div class="pv-two-col${tocHtml ? '' : ' is-single'}">
+            <div class="pv-content">${bodyHtml}</div>
+            ${tocHtml}
+          </div>`;
+      } else {
+        const website = itemWorkWebsite ? itemWorkWebsite.value.trim() : '';
+        const loc = itemWorkLocation ? itemWorkLocation.value.trim() : '';
+        const services = itemWorkServices ? itemWorkServices.value.trim() : '';
+        const showHero = activeType === 'work' && imgUrl;
+        livePreviewBody.innerHTML = `
+          <div class="pv-meta">
+            <span class="pv-badge">${escapeHtml(catLabel)}</span>
+          </div>
+          <h2 class="pv-title">${escapeHtml(title)}</h2>
+          ${showHero ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
+          <div class="pv-two-col">
+            <div class="pv-content">${bodyHtml}</div>
+            <aside class="pv-sidebar-card">
+              <div class="pv-info-item"><small>会社名</small><p>${escapeHtml(sub || '—')}</p></div>
+              ${activeType === 'work' && website ? `<div class="pv-info-item"><small>Webサイト</small><p>${escapeHtml(website)}</p></div>` : ''}
+              ${loc ? `<div class="pv-info-item"><small>所在地</small><p>${escapeHtml(loc)}</p></div>` : ''}
+              ${services ? `<div class="pv-info-item"><small>事業内容</small><p>${escapeHtml(services)}</p></div>` : ''}
+            </aside>
+          </div>`;
+      }
       livePreviewModal.hidden = false;
     });
   }
