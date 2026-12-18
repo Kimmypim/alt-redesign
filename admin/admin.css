@@ -1739,17 +1739,9 @@ body {
   gap: 8px;
   padding: 6px 10px;
   border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
   font-size: 0.78rem;
   color: var(--ink);
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.dash-legend-item:hover {
-  background: #fafaf8;
-  border-color: var(--border);
+  cursor: default;
 }
 
 .dash-legend-left {

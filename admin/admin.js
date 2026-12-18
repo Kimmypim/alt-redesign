@@ -574,20 +574,13 @@
           ${counts
             .map(
               (c) => `
-            <button type="button" class="dash-legend-item" data-jump="${c.type}">
+            <div class="dash-legend-item">
               <span class="dash-legend-left"><span class="dash-legend-dot" style="background:${c.color}"></span>${escapeHtml(c.label)}</span>
               <span class="dash-legend-val">${c.count}</span>
-            </button>`
+            </div>`
             )
             .join('')}
         </div>`;
-
-      grid.querySelectorAll('.dash-legend-item[data-jump]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeType = btn.dataset.jump;
-          applySectionUI();
-        });
-      });
     }
 
     const totalViewsEl = document.getElementById('dashTotalViews');
@@ -673,8 +666,32 @@
           </svg>`;
       }
 
-      // Full-Width Dark-Header Data Table
+      // Full-Width Dark-Header Data Table (Human-Friendly Page Names)
       if (topEl) {
+        const formatPageName = (rawPath) => {
+          const clean = String(rawPath || '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+          const map = {
+            '/': isEn ? 'Home' : 'ホーム',
+            '/index': isEn ? 'Home' : 'ホーム',
+            '/pages/about': isEn ? 'About Us' : '私たちについて',
+            '/pages/message': isEn ? 'CEO Message' : '代表ご挨拶',
+            '/pages/service': isEn ? 'Services' : 'サービス',
+            '/pages/service-detail': isEn ? 'Service Detail' : 'サービス詳細',
+            '/pages/process': isEn ? 'Process' : '作業の流れ',
+            '/pages/works': isEn ? 'Our Works' : '制作実績',
+            '/pages/work-detail': isEn ? 'Work Detail' : '制作実績詳細',
+            '/pages/voice': isEn ? 'Client Voices' : 'お客様の声',
+            '/pages/voice-detail': isEn ? 'Voice Detail' : 'お客様の声詳細',
+            '/pages/news': isEn ? 'News & Blog' : 'ニュース・ブログ',
+            '/pages/news-detail': isEn ? 'News Detail' : 'ニュース詳細',
+            '/pages/blog': isEn ? 'Blog Article' : 'ブログ記事',
+            '/pages/members': isEn ? 'Core Members' : 'メンバー',
+            '/pages/contact': isEn ? 'Contact' : 'お問い合わせ',
+          };
+          if (map[clean]) return map[clean];
+          const seg = clean.split('/').filter(Boolean).pop() || 'Home';
+          return seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        };
         const pages = Array.isArray(a.topPages) ? a.topPages : [];
         if (!pages.length) {
           topEl.innerHTML = `<p class="empty-state" style="padding:18px 0;">${isEn ? 'No page views recorded yet.' : 'まだアクセスデータがありません。'}</p>`;
@@ -684,7 +701,7 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>${isEn ? 'Page Path' : 'ページパス'}</th>
+                  <th>${isEn ? 'Page' : 'ページ名'}</th>
                   <th>${isEn ? 'Views' : 'アクセス数'}</th>
                   <th>${isEn ? 'Share' : '割合'}</th>
                   <th>${isEn ? 'Status' : 'ステータス'}</th>
@@ -697,7 +714,7 @@
                     return `
                       <tr>
                         <td><strong>${String(idx + 1).padStart(2, '0')}</strong></td>
-                        <td style="font-family:var(--font-en);font-weight:600;">${escapeHtml(p.path)}</td>
+                        <td style="font-weight:700;">${escapeHtml(formatPageName(p.path))}</td>
                         <td><strong>${p.views.toLocaleString()}</strong></td>
                         <td>${share}%</td>
                         <td><span class="dash-status-pill">Active</span></td>
