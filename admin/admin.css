@@ -645,6 +645,14 @@ body {
   font-size: 0.82rem;
 }
 
+.rte-editor pre code {
+  background: transparent;
+  color: #f6f6f3;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
 .rte-editor img {
   max-width: 100%;
   border-radius: 8px;
