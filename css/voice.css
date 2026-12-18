@@ -1805,19 +1805,49 @@ button {
   html body .vp-grid .vp-card .vp-card-body::after { content: '→'; align-self: flex-end; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-top: 12px; border-radius: 50%; background: #111111; color: #ffffff; font-size: 0.82rem; }
 }
 
-/* Match Works card typography for CMS-rendered Voice cards */
-.vp-grid .vp-card .vp-card-company {
-  display: block;
-  font-size: 0.72rem !important;
-  font-weight: 600;
-  color: #7a7972;
-  margin-bottom: 6px;
+/* Voice card layout matching reference: quote first, bold company below, circular arrow bottom-right */
+.vp-grid .vp-card .vp-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .vp-grid .vp-card .vp-card-quote {
   margin: 0;
-  font-size: 0.92rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #222222;
+}
+
+.vp-grid .vp-card .vp-card-company {
+  display: block;
+  font-size: 0.86rem !important;
   font-weight: 700;
-  line-height: 1.58;
   color: #111111;
+  margin-top: 18px;
+}
+
+.vp-grid .vp-card .vp-card-arrow {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-top: 16px;
+  border-radius: 50%;
+  border: 1px solid #222222;
+  color: #111111;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.vp-grid .vp-card:hover .vp-card-arrow {
+  background: #111111;
+  color: #ffffff;
 }

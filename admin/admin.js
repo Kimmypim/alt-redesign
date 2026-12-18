@@ -53,7 +53,7 @@
       label: 'お客様の声',
       useDate: false,
       showSubtitle: true,
-      titleLabel: '見出しコメント（日本語）',
+      titleLabel: 'カード表示用コメント（日本語）',
       subtitleLabel: '企業・組織名',
       bodyLabel: 'コメント本文（日本語）',
       categories: [
@@ -88,7 +88,7 @@
 
   const EN_MAP = {
     sections: { news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members' },
-    titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Headline Quote (Japanese)', member: 'Name (Japanese)' },
+    titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Card Summary Comment (Japanese)', member: 'Name (Japanese)' },
     subtitleLabel: { work: 'Client / Organization', voice: 'Company / Organization', member: 'Role / Position (Japanese)' },
     bodyLabel: { news: 'Body / Summary (Japanese)', blog: 'Lead & Body (Japanese)', work: 'Project Overview (Japanese)', voice: 'Testimonial Body (Japanese)', member: 'Profile Bio (Japanese)' },
     catLabels: {
