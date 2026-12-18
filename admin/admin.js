@@ -95,6 +95,7 @@
       today_views: ['本日のアクセス', "Today's Views"],
       today_sub: ['今日 (UTC)', 'Today (UTC)'],
       total_content: ['公開コンテンツ総数', 'Total Published Content'],
+      ai_quota: ['AIチャット本日枠', 'AI Chat Quota Today'],
       all_sections: ['全5カテゴリー合計', 'Across all 5 sections'],
       content_summary: ['コンテンツ別件数', 'Content Breakdown'],
       views_7d: ['直近7日間のアクセス推移', 'Last 7 Days Views'],
@@ -591,6 +592,7 @@
 
     const totalViewsEl = document.getElementById('dashTotalViews');
     const todayViewsEl = document.getElementById('dashTodayViews');
+    const aiQuotaEl = document.getElementById('dashAiQuota');
     const chartEl = document.getElementById('dashBarChart');
     const topEl = document.getElementById('dashTopPages');
 
@@ -599,6 +601,11 @@
       const totV = Number(a.totalViews || 0);
       if (totalViewsEl) totalViewsEl.textContent = totV.toLocaleString();
       if (todayViewsEl) todayViewsEl.textContent = Number(a.todayViews || 0).toLocaleString();
+      if (aiQuotaEl && a.aiQuota) {
+        const used = Number(a.aiQuota.todayUsed || 0);
+        const limit = Number(a.aiQuota.dailyLimit || 500);
+        aiQuotaEl.textContent = `${used.toLocaleString()} / ${limit}`;
+      }
 
       // Smooth SVG Area Line Chart
       if (chartEl && Array.isArray(a.last7Days)) {

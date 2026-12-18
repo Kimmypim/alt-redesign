@@ -78,11 +78,31 @@ export async function onRequestGet({ request, env }) {
       last7Days.push({ day: d, views: dailyMap.get(d) || 0 });
     }
 
+    let aiTodayUsed = 0;
+    let aiTotalUsed = 0;
+    try {
+      const aiTodayRow = await env.DB.prepare(
+        'SELECT COALESCE(SUM(count), 0) AS used FROM chat_rate_limits WHERE day_key = ?'
+      )
+        .bind(todayKey)
+        .first();
+      const aiAllRow = await env.DB.prepare(
+        'SELECT COALESCE(SUM(count), 0) AS total FROM chat_rate_limits'
+      ).first();
+      aiTodayUsed = Number(aiTodayRow?.used || 0);
+      aiTotalUsed = Number(aiAllRow?.total || 0);
+    } catch (_) {}
+
     return jsonResponse({
       totalViews: Number(totalRow?.total || 0),
       todayViews: Number(todayRow?.today || 0),
       last7Days,
       topPages: (topRes?.results || []).map((r) => ({ path: r.path, views: Number(r.views || 0) })),
+      aiQuota: {
+        todayUsed: aiTodayUsed,
+        dailyLimit: 500,
+        totalUsed: aiTotalUsed,
+      },
     });
   } catch (err) {
     return jsonResponse({ error: 'Failed to load analytics', detail: String(err?.message || err) }, 500);
