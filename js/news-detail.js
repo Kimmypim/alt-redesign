@@ -1,10 +1,12 @@
 (() => {
   'use strict';
 
-  // ?id= picks the article from js/news-data.js
+  // ?id= picks from js/news-data.js, ?cms= fetches the exact article from D1 CMS
   const ALL = window.ALT_NEWS || [];
-  const wanted = new URLSearchParams(location.search).get('id');
-  const NEWS = ALL.find((n) => n.id === wanted) || ALL[0];
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('id');
+  const cmsId = params.get('cms');
+  let NEWS = cmsId ? null : (ALL.find((n) => n.id === wanted) || ALL[0]);
 
   const EVENT_INFO = {
     '20260604': { date: { ja: '2026年6月26日', en: 'June 26, 2026', th: '26 มิถุนายน 2026' } },
@@ -75,10 +77,7 @@
 
   const renderNews = () => {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ja;
-    const t = NEWS[currentLang] || NEWS.ja;
-
     document.documentElement.lang = currentLang;
-    document.title = `${t.title} | NEWS | ALT Design Office`;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -89,6 +88,10 @@
         el.textContent = ui[key];
       }
     });
+
+    if (!NEWS) return;
+    const t = NEWS[currentLang] || NEWS.ja;
+    document.title = `${t.title} | NEWS | ALT Design Office`;
 
     const bcEl = document.getElementById('ndBreadcrumbTitle');
     if (bcEl) bcEl.textContent = t.title;
@@ -161,5 +164,42 @@
     });
   });
 
-  renderNews();
+  const formatCmsBody = (raw) => {
+    const str = String(raw || '').trim();
+    if (!str) return '';
+    if (/<[a-z][\s\S]*>/i.test(str)) return str;
+    return str
+      .split(/\n{2,}/)
+      .map((p) => `<p>${p.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br />')}</p>`)
+      .join('');
+  };
+
+  if (cmsId) {
+    renderNews();
+    fetch('/api/items?type=news')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const list = Array.isArray(data) ? data : (data?.items || []);
+        const row = list.find((r) => String(r.id) === String(cmsId));
+        if (row) {
+          NEWS = {
+            id: String(row.id),
+            category: String(row.category || 'NEWS').toUpperCase(),
+            date: String(row.published_date || '').replace(/-/g, '.'),
+            ja: { title: row.title_ja || '', body: formatCmsBody(row.body_ja) },
+            en: { title: row.title_en || row.title_ja || '', body: formatCmsBody(row.body_en || row.body_ja) },
+            th: { title: row.title_th || row.title_ja || '', body: formatCmsBody(row.body_th || row.body_ja) },
+          };
+        } else {
+          NEWS = ALL[0] || null;
+        }
+        renderNews();
+      })
+      .catch(() => {
+        NEWS = ALL[0] || null;
+        renderNews();
+      });
+  } else {
+    renderNews();
+  }
 })();
