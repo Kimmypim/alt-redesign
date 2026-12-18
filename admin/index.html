@@ -27,7 +27,7 @@
       <form id="loginForm" class="login-form">
         <div class="login-input-wrap">
           <span class="login-icon" aria-hidden="true">👤</span>
-          <input type="text" id="loginUser" value="ALT Admin" readonly aria-label="Username" />
+          <input type="text" id="loginUser" autocomplete="username" placeholder="Username" required aria-label="Username" />
         </div>
         <div class="login-input-wrap">
           <span class="login-icon" aria-hidden="true">🔒</span>
@@ -39,8 +39,6 @@
         </label>
         <p id="loginError" class="form-error" hidden></p>
         <button type="submit" class="login-submit-btn" id="loginBtn">LOGIN</button>
-        <button type="button" id="forgotPwBtn" class="login-forgot">パスワードをお忘れですか？</button>
-        <p id="forgotPwHint" class="login-forgot-hint" hidden>Cloudflare Pages → Settings → Variables and Secrets の <code>ADMIN_PASSWORD</code> から再設定できます。</p>
       </form>
       <a href="/" class="login-back">← サイトトップに戻る</a>
     </div>
@@ -284,7 +282,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=17"></script>
+  <script src="admin.js?v=18"></script>
 </body>
 
 </html>

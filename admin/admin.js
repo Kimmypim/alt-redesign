@@ -169,13 +169,6 @@
   const itemsPagination = document.getElementById('itemsPagination');
   const listSearchInput = document.getElementById('listSearchInput');
   const listTagFilter = document.getElementById('listTagFilter');
-  const forgotPwBtn = document.getElementById('forgotPwBtn');
-  const forgotPwHint = document.getElementById('forgotPwHint');
-  if (forgotPwBtn && forgotPwHint) {
-    forgotPwBtn.addEventListener('click', () => {
-      forgotPwHint.hidden = !forgotPwHint.hidden;
-    });
-  }
   const lblImage = document.getElementById('lblImage');
   const imageHint = document.getElementById('imageHint');
   const bodyHint = document.getElementById('bodyHint');
@@ -946,10 +939,14 @@
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.hidden = true;
+    const loginUserEl = document.getElementById('loginUser');
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: loginPassword.value }),
+      body: JSON.stringify({
+        username: loginUserEl ? loginUserEl.value.trim() : '',
+        password: loginPassword.value,
+      }),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
