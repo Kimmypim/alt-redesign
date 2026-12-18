@@ -13,17 +13,23 @@ export async function onRequestGet({ request, env }) {
   try {
     let stmt;
     if (type && VALID_TYPES.has(type)) {
+      const orderClause =
+        type === 'member'
+          ? 'ORDER BY sort_order ASC, created_at ASC'
+          : type === 'news' || type === 'blog'
+            ? 'ORDER BY published_date DESC, created_at DESC'
+            : 'ORDER BY created_at DESC';
       stmt = env.DB.prepare(
         `SELECT id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order, created_at, updated_at
          FROM cms_items
          WHERE type = ?
-         ORDER BY created_at ASC`
+         ${orderClause}`
       ).bind(type);
     } else {
       stmt = env.DB.prepare(
         `SELECT id, type, category, title, subtitle, body, published_date, image_url, extra_json, sort_order, created_at, updated_at
          FROM cms_items
-         ORDER BY created_at ASC`
+         ORDER BY created_at DESC`
       );
     }
     const { results } = await stmt.all();

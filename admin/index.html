@@ -294,7 +294,7 @@
                 <button type="button" class="rte-btn" id="rteLinkBtn" title="リンク挿入">🔗</button>
                 <button type="button" class="rte-btn" id="rteImgBtn" title="本文に画像を挿入">🖼</button>
                 <input type="file" id="rteImgFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
-                <button type="button" class="rte-btn rte-import-btn" id="rteImportFileBtn" title="HTML / Markdown / テキストファイルから本文を読み込む">
+                <button type="button" class="rte-btn rte-import-btn" id="rteImportFileBtn" title="Word / PDF / HTML / Markdown / テキストから本文を読み込む">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
@@ -303,13 +303,14 @@
                   </svg>
                   <span id="rteImportFileLabel">ファイル読込</span>
                 </button>
-                <input type="file" id="rteImportFileInput" accept=".html,.htm,.md,.markdown,.txt" hidden />
+                <input type="file" id="rteImportFileInput" accept=".docx,.pdf,.html,.htm,.md,.markdown,.txt" hidden />
                 <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="区切り線">―</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" data-cmd="removeFormat" title="書式クリア">Tₓ</button>
               </div>
               <div id="rteEditor" class="rte-editor" contenteditable="true" data-placeholder="記事本文や概要を入力してください"></div>
             </div>
+            <span class="field-hint" id="rteImportNote">※ファイル読込は、テキストと画像を中心としたファイル（Word / PDF / HTML / Markdown / TXT）をご使用ください。読み込み後も自由に編集できます。</span>
             <textarea id="itemBody" hidden></textarea>
           </div>
 
@@ -358,6 +359,10 @@
           <div class="cms-list-head">
             <h2 id="listHeading">公開中のニュース一覧</h2>
             <div class="cms-list-tools">
+              <select id="listSortFilter" class="list-tag-filter" aria-label="並び替え">
+                <option value="newest">最新順</option>
+                <option value="oldest">古い順</option>
+              </select>
               <select id="listTagFilter" class="list-tag-filter" aria-label="タグで絞り込み">
                 <option value="">すべてのタグ</option>
               </select>
@@ -385,7 +390,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=32"></script>
+  <script src="admin.js?v=34"></script>
 </body>
 
 </html>
