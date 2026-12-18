@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=21" />
+  <link rel="stylesheet" href="admin.css?v=22" />
 </head>
 
 <body>
@@ -237,6 +237,20 @@
               <label for="itemWorkServices">事業内容 / 提供サービス (Our Services)</label>
               <textarea id="itemWorkServices" rows="4" placeholder="クライアントの事業内容や提供サービスを入力してください"></textarea>
             </div>
+            <div class="work-featured-row" id="workFeaturedWrap" hidden>
+              <label class="work-featured-check">
+                <input type="checkbox" id="itemWorkFeatured" />
+                <span id="lblWorkFeatured">トップページに表示（ピックアップ実績）</span>
+              </label>
+              <div class="work-featured-order" id="workFeaturedOrderWrap" hidden>
+                <label for="itemWorkFeaturedOrder" id="lblWorkFeaturedOrder">表示順</label>
+                <select id="itemWorkFeaturedOrder">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <div class="field">
@@ -361,7 +375,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=30"></script>
+  <script src="admin.js?v=31"></script>
 </body>
 
 </html>

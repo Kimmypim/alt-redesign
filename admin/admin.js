@@ -151,6 +151,10 @@
     if (catLbl) catLbl.innerHTML = `${isEn ? 'Category / Tag' : 'カテゴリー・タグ'} <span class="req">*</span>`;
     const dateLbl = document.querySelector('label[for="itemDate"]');
     if (dateLbl) dateLbl.innerHTML = `${isEn ? 'Published Date' : '公開日'} <span class="req">*</span>`;
+    const lblWorkFeatured = document.getElementById('lblWorkFeatured');
+    if (lblWorkFeatured) lblWorkFeatured.textContent = isEn ? 'Show on Home Page (Featured Work)' : 'トップページに表示（ピックアップ実績）';
+    const lblWorkFeaturedOrder = document.getElementById('lblWorkFeaturedOrder');
+    if (lblWorkFeaturedOrder) lblWorkFeaturedOrder.textContent = isEn ? 'Order' : '表示順';
     const nameEnLbl = document.querySelector('label[for="itemNameEn"]');
     if (nameEnLbl) nameEnLbl.textContent = isEn ? 'Name (English, Optional)' : '氏名（英語・任意）';
     const phSpan = document.querySelector('#uploadPlaceholder span');
@@ -270,6 +274,15 @@
   const itemWorkWebsite = document.getElementById('itemWorkWebsite');
   const itemWorkLocation = document.getElementById('itemWorkLocation');
   const itemWorkServices = document.getElementById('itemWorkServices');
+  const workFeaturedWrap = document.getElementById('workFeaturedWrap');
+  const itemWorkFeatured = document.getElementById('itemWorkFeatured');
+  const workFeaturedOrderWrap = document.getElementById('workFeaturedOrderWrap');
+  const itemWorkFeaturedOrder = document.getElementById('itemWorkFeaturedOrder');
+  if (itemWorkFeatured && workFeaturedOrderWrap) {
+    itemWorkFeatured.addEventListener('change', () => {
+      workFeaturedOrderWrap.hidden = !itemWorkFeatured.checked;
+    });
+  }
   const itemSubtitle = document.getElementById('itemSubtitle');
   const itemBody = document.getElementById('itemBody');
   const rteEditor = document.getElementById('rteEditor');
@@ -470,6 +483,9 @@
     if (itemWorkWebsite) itemWorkWebsite.value = '';
     if (itemWorkLocation) itemWorkLocation.value = '';
     if (itemWorkServices) itemWorkServices.value = '';
+    if (itemWorkFeatured) itemWorkFeatured.checked = false;
+    if (workFeaturedOrderWrap) workFeaturedOrderWrap.hidden = true;
+    if (itemWorkFeaturedOrder) itemWorkFeaturedOrder.value = '1';
     itemSubtitle.value = '';
     itemBody.value = '';
     if (rteEditor) rteEditor.innerHTML = '';
@@ -772,6 +788,7 @@
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
     if (workWebsiteFieldWrap) workWebsiteFieldWrap.hidden = activeType !== 'work';
+    if (workFeaturedWrap) workFeaturedWrap.hidden = activeType !== 'work';
     if (uploadPreviewFrame) uploadPreviewFrame.classList.toggle('is-portrait', activeType === 'member');
     if (rteImgBtnEl) rteImgBtnEl.hidden = activeType === 'member';
     const hideUpload = activeType === 'news';
@@ -902,6 +919,11 @@
         const dragHandle = canReorder
           ? `<span class="drag-handle" title="ドラッグして並び替え" aria-hidden="true"><svg viewBox="0 0 12 20" width="12" height="20" fill="currentColor"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg></span>`
           : '';
+        let extraMeta = {};
+        try { extraMeta = JSON.parse(item.extra_json || '{}'); } catch (_) {}
+        const featuredBadge = activeType === 'work' && extraMeta.featured
+          ? `<span class="item-badge is-featured">★ TOP #${Number(extraMeta.featuredOrder || 1)}</span>`
+          : '';
         return `
           <div class="item-row${canReorder ? ' is-draggable' : ''}" data-id="${escapeHtml(item.id)}" data-idx="${globalIdx}" ${canReorder ? 'draggable="true"' : ''}>
             ${dragHandle}
@@ -909,6 +931,7 @@
             <div class="item-info">
               <div class="item-meta">
                 <span class="item-badge">${escapeHtml(getCategoryLabel(activeType, item.category))}</span>
+                ${featuredBadge}
                 <span>${metaRight}</span>
               </div>
               <p class="item-title">${escapeHtml(item.title)}</p>
@@ -995,6 +1018,11 @@
         if (itemWorkWebsite) itemWorkWebsite.value = extra.website || '';
         if (itemWorkLocation) itemWorkLocation.value = extra.location || '';
         if (itemWorkServices) itemWorkServices.value = extra.services || '';
+        if (itemWorkFeatured) {
+          itemWorkFeatured.checked = Boolean(extra.featured);
+          if (workFeaturedOrderWrap) workFeaturedOrderWrap.hidden = !itemWorkFeatured.checked;
+        }
+        if (itemWorkFeaturedOrder) itemWorkFeaturedOrder.value = String(extra.featuredOrder || 1);
         applyImagePosY(extra.imagePosY !== undefined ? extra.imagePosY : 50);
         itemSubtitle.value = found.subtitle || '';
         itemBody.value = found.body || '';
@@ -1328,6 +1356,10 @@
           base.website = itemWorkWebsite ? itemWorkWebsite.value.trim() : '';
           base.location = itemWorkLocation ? itemWorkLocation.value.trim() : '';
           base.services = itemWorkServices ? itemWorkServices.value.trim() : '';
+        }
+        if (activeType === 'work') {
+          base.featured = Boolean(itemWorkFeatured?.checked);
+          base.featuredOrder = base.featured ? Number(itemWorkFeaturedOrder?.value || 1) : 0;
         }
         return base;
       })(),
