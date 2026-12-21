@@ -611,36 +611,6 @@ body {
   color: var(--ink);
 }
 
-.rte-color-btn {
-  position: relative;
-  min-width: 30px;
-  height: 28px;
-  padding: 0 7px;
-  border-radius: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #44433e;
-  font-family: var(--font-en);
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.rte-color-btn:hover {
-  background: #eeede7;
-  color: var(--ink);
-}
-
-.rte-color-btn input[type="color"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
 .rte-bg-a {
   background: var(--yellow-soft);
   padding: 0 4px;
@@ -2071,8 +2041,7 @@ body {
     gap: 16px;
   }
 
-  .cat-input-row,
-  .category-input-row {
+  .cat-input-row {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -2080,8 +2049,7 @@ body {
     width: 100%;
   }
 
-  .cat-input-row select,
-  .category-input-row select {
+  .cat-input-row select {
     width: 100%;
     min-width: 0;
   }
@@ -2124,8 +2092,7 @@ body {
     flex: 1 1 140px;
   }
 
-  .rte-btn,
-  .rte-color-btn {
+  .rte-btn {
     flex-shrink: 0;
     min-width: 34px;
     height: 32px;

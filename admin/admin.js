@@ -670,8 +670,6 @@
     const isEn = adminLang === 'en';
     if (formHeading) formHeading.textContent = isEn ? `Add New ${cfg.labelEn || cfg.label}` : `新しい${cfg.label}を追加`;
     saveBtn.textContent = isEn ? 'Publish' : '公開';
-    const saveBtnBottom = document.getElementById('saveBtnBottom');
-    if (saveBtnBottom) saveBtnBottom.textContent = isEn ? 'Publish' : '公開';
   }
 
   function renderCategoryOptions(selectedVal) {
@@ -1280,8 +1278,6 @@
         const isEn = adminLang === 'en';
         if (formHeading) formHeading.textContent = isEn ? `Edit ${SECTION_CONFIG[activeType].labelEn || SECTION_CONFIG[activeType].label}` : `${SECTION_CONFIG[activeType].label}を編集`;
         saveBtn.textContent = isEn ? 'Update' : '更新';
-        const saveBtnBottom = document.getElementById('saveBtnBottom');
-        if (saveBtnBottom) saveBtnBottom.textContent = isEn ? 'Update' : '更新';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -1683,46 +1679,23 @@
     loginScreen.hidden = false;
   });
 
-  // Initial auth check (supports ?preview=1 on localhost only to preview dashboard UI)
-  const isLocalPreview =
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
-    new URLSearchParams(window.location.search).get('preview') === '1';
-
-  if (isLocalPreview) {
-    loginScreen.hidden = true;
-    adminApp.hidden = false;
-    fetch('seed-preview.json')
-      .then((r) => r.json())
-      .then((rows) => {
-        allItems = Array.isArray(rows) ? rows : [];
+  // Initial auth check
+  (async () => {
+    try {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      if (data?.authenticated) {
+        loginScreen.hidden = true;
+        adminApp.hidden = false;
         applySectionUI();
-        renderCounts();
-        renderList();
-      })
-      .catch(() => {
-        allItems = [];
-        applySectionUI();
-        renderCounts();
-        renderList();
-      });
-  } else {
-    (async () => {
-      try {
-        const res = await fetch('/api/auth/me');
-        const data = await res.json();
-        if (data?.authenticated) {
-          loginScreen.hidden = true;
-          adminApp.hidden = false;
-          applySectionUI();
-          await loadItems();
-        } else {
-          loginScreen.hidden = false;
-          adminApp.hidden = true;
-        }
-      } catch (_) {
+        await loadItems();
+      } else {
         loginScreen.hidden = false;
         adminApp.hidden = true;
       }
-    })();
-  }
+    } catch (_) {
+      loginScreen.hidden = false;
+      adminApp.hidden = true;
+    }
+  })();
 })();
