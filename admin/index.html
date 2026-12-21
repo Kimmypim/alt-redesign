@@ -347,13 +347,18 @@
                   </div>
                   <div class="img-pos-control" id="imgPosControl">
                     <div class="img-pos-head">
-                      <span>表示位置（上下）— ドラッグまたはスライダーで調整</span>
-                      <strong id="imgPosVal">50%</strong>
+                      <span>表示位置（上下・左右）— ドラッグまたはスライダーで調整</span>
+                      <strong id="imgPosVal">50% / 50%</strong>
                     </div>
                     <div class="img-pos-slider-row">
                       <span>上</span>
                       <input type="range" id="itemImagePosY" min="0" max="100" value="50" />
                       <span>下</span>
+                    </div>
+                    <div class="img-pos-slider-row">
+                      <span>左</span>
+                      <input type="range" id="itemImagePosX" min="0" max="100" value="50" />
+                      <span>右</span>
                     </div>
                   </div>
                   <button type="button" id="removeImgBtn" class="btn-remove-img">画像を削除</button>
@@ -433,7 +438,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=42"></script>
+  <script src="admin.js?v=43"></script>
 </body>
 
 </html>

@@ -342,6 +342,7 @@
   const rteLinkBtn = document.getElementById('rteLinkBtn');
   const itemImageUrl = document.getElementById('itemImageUrl');
   const itemImagePosY = document.getElementById('itemImagePosY');
+  const itemImagePosX = document.getElementById('itemImagePosX');
   const imgPosVal = document.getElementById('imgPosVal');
   const uploadPreviewFrame = document.getElementById('uploadPreviewFrame');
   const itemsPagination = document.getElementById('itemsPagination');
@@ -617,31 +618,41 @@
     }
   }
 
-  function applyImagePosY(val) {
-    const clamped = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
-    if (itemImagePosY) itemImagePosY.value = String(clamped);
-    if (imgPosVal) imgPosVal.textContent = `${clamped}%`;
-    if (uploadPreviewImg) uploadPreviewImg.style.objectPosition = `50% ${clamped}%`;
+  function applyImagePos(xVal, yVal) {
+    const cx = Math.max(0, Math.min(100, Math.round(Number(xVal ?? itemImagePosX?.value ?? 50))));
+    const cy = Math.max(0, Math.min(100, Math.round(Number(yVal ?? itemImagePosY?.value ?? 50))));
+    if (itemImagePosX) itemImagePosX.value = String(cx);
+    if (itemImagePosY) itemImagePosY.value = String(cy);
+    if (imgPosVal) imgPosVal.textContent = `${cx}% / ${cy}%`;
+    if (uploadPreviewImg) uploadPreviewImg.style.objectPosition = `${cx}% ${cy}%`;
   }
 
   if (itemImagePosY) {
-    itemImagePosY.addEventListener('input', () => applyImagePosY(itemImagePosY.value));
+    itemImagePosY.addEventListener('input', () => applyImagePos(itemImagePosX?.value ?? 50, itemImagePosY.value));
+  }
+  if (itemImagePosX) {
+    itemImagePosX.addEventListener('input', () => applyImagePos(itemImagePosX.value, itemImagePosY?.value ?? 50));
   }
 
   if (uploadPreviewFrame) {
     let dragging = false;
+    let startX = 0;
     let startY = 0;
-    let startPos = 50;
+    let startPosX = 50;
+    let startPosY = 50;
     uploadPreviewFrame.addEventListener('pointerdown', (e) => {
       dragging = true;
+      startX = e.clientX;
       startY = e.clientY;
-      startPos = Number(itemImagePosY?.value ?? 50);
+      startPosX = Number(itemImagePosX?.value ?? 50);
+      startPosY = Number(itemImagePosY?.value ?? 50);
       uploadPreviewFrame.setPointerCapture?.(e.pointerId);
     });
     uploadPreviewFrame.addEventListener('pointermove', (e) => {
       if (!dragging) return;
+      const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-      applyImagePosY(startPos - dy * 0.45);
+      applyImagePos(startPosX - dx * 0.45, startPosY - dy * 0.45);
     });
     const endDrag = () => { dragging = false; };
     uploadPreviewFrame.addEventListener('pointerup', endDrag);
@@ -663,7 +674,7 @@
     if (rteEditor) rteEditor.innerHTML = '';
     itemDate.value = new Date().toISOString().slice(0, 10);
     currentImageSizeKb = 0;
-    applyImagePosY(50);
+    applyImagePos(50, 50);
     setPreviewImage('');
     cancelEditBtn.hidden = true;
     const cfg = SECTION_CONFIG[activeType];
@@ -1318,7 +1329,10 @@
           if (workFeaturedOrderWrap) workFeaturedOrderWrap.hidden = !itemWorkFeatured.checked;
         }
         if (itemWorkFeaturedOrder) itemWorkFeaturedOrder.value = String(extra.featuredOrder || 1);
-        applyImagePosY(extra.imagePosY !== undefined ? extra.imagePosY : 50);
+        applyImagePos(
+          extra.imagePosX !== undefined ? extra.imagePosX : 50,
+          extra.imagePosY !== undefined ? extra.imagePosY : 50
+        );
         itemSubtitle.value = found.subtitle || '';
         itemBody.value = found.body || '';
         if (rteEditor) rteEditor.innerHTML = found.body || '';
@@ -1560,6 +1574,7 @@
       const catLabel = getCategoryLabel(activeType, itemCategory.value || activeType);
       const dateStr = SECTION_CONFIG[activeType].useDate ? fmtListDate(itemDate.value) : '';
       const imgUrl = itemImageUrl.value.trim();
+      const posX = Number(itemImagePosX?.value ?? 50);
       const posY = Number(itemImagePosY?.value ?? 50);
       const bodyHtml = itemBody.value.trim() || '<p style="color:#888">（本文未入力）</p>';
 
@@ -1570,7 +1585,7 @@
           <div class="pv-section-label">メンバー詳細カード（Webサイト表示プレビュー）</div>
           <div class="pv-member-card">
             <div class="pv-member-photo">
-              ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" />` : '<div class="pv-no-img">No Image</div>'}
+              ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="" style="object-position: ${posX}% ${posY}%" />` : '<div class="pv-no-img">No Image</div>'}
               <span class="pv-member-badge">プロフィール</span>
             </div>
             <div class="pv-member-detail">
@@ -1612,7 +1627,7 @@
             <span>${escapeHtml(dateStr)}</span>
           </div>
           <h2 class="pv-title">${escapeHtml(title)}</h2>
-          ${imgUrl ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
+          ${imgUrl ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: ${posX}% ${posY}%" /></div>` : ''}
           <div class="pv-two-col${tocHtml ? '' : ' is-single'}">
             <div class="pv-content">${bodyHtml}</div>
             ${tocHtml}
@@ -1627,7 +1642,7 @@
             <span class="pv-badge">${escapeHtml(catLabel)}</span>
           </div>
           <h2 class="pv-title">${escapeHtml(title)}</h2>
-          ${showHero ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: 50% ${posY}%" /></div>` : ''}
+          ${showHero ? `<div class="pv-hero"><img src="${escapeHtml(imgUrl)}" alt="" style="object-position: ${posX}% ${posY}%" /></div>` : ''}
           <div class="pv-two-col">
             <div class="pv-content">${bodyHtml}</div>
             <aside class="pv-sidebar-card">
@@ -1656,7 +1671,10 @@
       image_url: itemImageUrl.value.trim(),
       image_size_kb: currentImageSizeKb,
       extra: (() => {
-        const base = { imagePosY: Number(itemImagePosY?.value ?? 50) };
+        const base = {
+          imagePosX: Number(itemImagePosX?.value ?? 50),
+          imagePosY: Number(itemImagePosY?.value ?? 50),
+        };
         if (activeType === 'member' && itemNameEn && itemNameEn.value.trim()) {
           base.nameEn = itemNameEn.value.trim();
         }

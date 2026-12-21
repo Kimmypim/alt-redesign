@@ -505,7 +505,7 @@
         a.dataset.cats = w.cat || 'website';
         const titleText = w.title[currentLang] || w.title.ja || '';
         a.innerHTML = `
-          <div class="wk-thumb"><img src="${w.image}" alt="${titleText.replace(/"/g, '&quot;')}" loading="lazy" style="object-position: 50% ${w.imagePosY ?? 50}%" /></div>
+          <div class="wk-thumb"><img src="${w.image}" alt="${titleText.replace(/"/g, '&quot;')}" loading="lazy" style="object-position: ${w.imagePosX ?? 50}% ${w.imagePosY ?? 50}%" /></div>
           <div class="wk-body">
             <div class="wk-card-meta">
               <span class="wk-tag">${(w.cat || 'website').toUpperCase()}</span>

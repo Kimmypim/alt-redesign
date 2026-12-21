@@ -311,6 +311,16 @@ body {
   color: var(--ink);
 }
 
+#logoutBtn.side-link {
+  color: #f87171;
+  font-weight: 600;
+}
+
+#logoutBtn.side-link:hover {
+  background: rgba(220, 38, 38, 0.22);
+  color: #fecaca;
+}
+
 /* Main Pure-White Workspace */
 .cms-main {
   flex: 1;

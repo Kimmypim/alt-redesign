@@ -440,7 +440,7 @@
         a.dataset.cat = v.cat || 'web';
         const headline = v.headline[currentLang] || v.headline.ja || '';
         a.innerHTML = `
-          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position: 50% ${v.imagePosY ?? 50}%" /></div>
+          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position: ${v.imagePosX ?? 50}% ${v.imagePosY ?? 50}%" /></div>
           <div class="vp-card-body">
             <span class="vp-card-company">${v.company}</span>
             <h2 class="vp-card-quote">${headline}</h2>
