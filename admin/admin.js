@@ -835,12 +835,20 @@
           })
           .join('');
 
+        const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const fmtChartLabel = (lbl) => {
+          if (adminLang === 'en') {
+            const m = String(lbl || '').match(/^(\d{1,2})月$/);
+            if (m) return EN_MONTHS[Number(m[1]) - 1] || lbl;
+          }
+          return lbl;
+        };
         const labelStep = coords.length > 12 ? 5 : 1;
         const xLabels = coords
           .filter((_, idx) => idx % labelStep === 0 || idx === coords.length - 1)
           .map(
             (p) =>
-              `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8b8a82" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>`
+              `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8b8a82" font-family="Plus Jakarta Sans, sans-serif">${fmtChartLabel(p.label)}</text>`
           )
           .join('');
 
