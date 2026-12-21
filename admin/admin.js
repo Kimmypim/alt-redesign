@@ -146,6 +146,7 @@
     if (previewBtnEl) previewBtnEl.textContent = isEn ? 'Preview' : 'プレビュー';
     if (saveBtn) saveBtn.textContent = itemId.value ? (isEn ? 'Update' : '更新') : (isEn ? 'Publish' : '公開');
     if (addCustomTagBtn) addCustomTagBtn.textContent = isEn ? '+ Add Tag' : '＋ タグ追加';
+    if (deleteCustomTagBtn) deleteCustomTagBtn.textContent = isEn ? 'Delete Tag' : 'タグ削除';
     if (listSearchInput) {
       listSearchInput.placeholder = isEn ? 'Search title, tag, or name...' : 'タイトル・タグ・名前で検索...';
       listSearchInput.setAttribute('aria-label', isEn ? 'Search items' : '項目を検索');
@@ -293,6 +294,29 @@
   const itemId = document.getElementById('itemId');
   const itemCategory = document.getElementById('itemCategory');
   const addCustomTagBtn = document.getElementById('addCustomTagBtn');
+  const deleteCustomTagBtn = document.getElementById('deleteCustomTagBtn');
+
+  function getHiddenTagsMap() {
+    try {
+      return JSON.parse(localStorage.getItem('alt_hidden_tags') || '{}') || {};
+    } catch (_) {
+      return {};
+    }
+  }
+  function getHiddenTags(type) {
+    const map = getHiddenTagsMap();
+    return new Set(Array.isArray(map[type]) ? map[type] : []);
+  }
+  function setTagHidden(type, tagVal, hidden) {
+    try {
+      const map = getHiddenTagsMap();
+      const set = new Set(Array.isArray(map[type]) ? map[type] : []);
+      if (hidden) set.add(tagVal);
+      else set.delete(tagVal);
+      map[type] = Array.from(set);
+      localStorage.setItem('alt_hidden_tags', JSON.stringify(map));
+    } catch (_) {}
+  }
   const itemDate = document.getElementById('itemDate');
   const itemTitle = document.getElementById('itemTitle');
   const itemNameEn = document.getElementById('itemNameEn');
@@ -650,11 +674,12 @@
     typeItems.forEach((i) => {
       if (i.category) tagCounts[i.category] = (tagCounts[i.category] || 0) + 1;
     });
+    const hiddenSet = getHiddenTags(activeType);
     const customFromItems = Object.keys(tagCounts).filter((c) => !cfg.categories.some((d) => d.value === c));
     const allOpts = [
       ...cfg.categories,
       ...customFromItems.map((c) => ({ value: c, label: c })),
-    ];
+    ].filter((c) => !hiddenSet.has(c.value) || c.value === selectedVal);
     itemCategory.innerHTML = allOpts
       .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(getCategoryLabel(activeType, c.value))}</option>`)
       .join('');
@@ -990,9 +1015,15 @@
 
   if (addCustomTagBtn) {
     addCustomTagBtn.addEventListener('click', () => {
-      const tag = prompt('追加する新しいタグ名を入力してください（例: AI, Event 2027, Press）');
+      const isEn = adminLang === 'en';
+      const tag = prompt(
+        isEn
+          ? 'Enter a new tag name (e.g. AI, Event 2027, Press)'
+          : '追加する新しいタグ名を入力してください（例: AI, Event 2027, Press）'
+      );
       const clean = (tag || '').trim();
       if (!clean) return;
+      setTagHidden(activeType, clean, false);
       const exists = Array.from(itemCategory.options).some((o) => o.value === clean);
       if (!exists) {
         const opt = document.createElement('option');
@@ -1001,6 +1032,32 @@
         itemCategory.appendChild(opt);
       }
       itemCategory.value = clean;
+      showStatus(isEn ? `Tag "${clean}" added.` : `タグ「${clean}」を追加しました。`);
+    });
+  }
+
+  if (deleteCustomTagBtn) {
+    deleteCustomTagBtn.addEventListener('click', () => {
+      const isEn = adminLang === 'en';
+      const val = itemCategory?.value;
+      if (!val) return;
+      if (itemCategory.options.length <= 1) {
+        showStatus(isEn ? 'At least one tag must remain.' : '最低1つのタグを残す必要があります。', true);
+        return;
+      }
+      const label = getCategoryLabel(activeType, val);
+      const usedCount = allItems.filter((i) => i.type === activeType && i.category === val).length;
+      const msg = usedCount > 0
+        ? (isEn
+            ? `Delete tag "${label}" from the selector?\n(${usedCount} existing item(s) still use this tag — they will remain intact.)`
+            : `タグ「${label}」を選択肢から削除しますか？\n（現在 ${usedCount} 件の記事で使用されていますが、既存記事は削除されません）`)
+        : (isEn
+            ? `Delete tag "${label}" from the selector?`
+            : `タグ「${label}」を削除しますか？`);
+      if (!confirm(msg)) return;
+      setTagHidden(activeType, val, true);
+      renderCategoryOptions();
+      showStatus(isEn ? `Tag "${label}" removed.` : `タグ「${label}」を削除しました。`);
     });
   }
 

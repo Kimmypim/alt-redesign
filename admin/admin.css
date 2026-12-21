@@ -468,6 +468,27 @@ body {
   background: var(--yellow-soft);
 }
 
+.btn-del-tag {
+  flex-shrink: 0;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #f0c2c2;
+  background: #fff8f8;
+  color: #c82333;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn-del-tag:hover {
+  border-color: #c82333;
+  background: #c82333;
+  color: #ffffff;
+}
+
 .req {
   color: var(--danger);
 }
@@ -2021,7 +2042,8 @@ body {
     min-width: 0;
   }
 
-  .btn-add-tag {
+  .btn-add-tag,
+  .btn-del-tag {
     width: 100%;
     text-align: center;
     min-height: 44px;
