@@ -166,6 +166,31 @@
     });
   };
 
+  const translatedLangs = {};
+  const ensureBlogTranslation = (lang) => {
+    if (!cmsId || !POST || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = POST[lang];
+    if (t && t.title && t.title !== POST.ja.title) {
+      translatedLangs[lang] = true;
+      return;
+    }
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cmsId, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          POST[lang] = { title: res.i18n.title || POST.ja.title, body: res.i18n.body || POST.ja.body };
+          if (currentLang === lang) renderArticle();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
+  };
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.lang;
@@ -175,6 +200,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderArticle();
+      ensureBlogTranslation(currentLang);
     });
   });
 
@@ -214,18 +240,22 @@
         const rows = Array.isArray(data?.items) ? data.items : [];
         const found = rows.find((r) => r.id === cmsId);
         if (!found) return;
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const i18n = extra.i18n || {};
         const fmtDate = (found.published_date || '').replace(/-/g, '.') || '2026.12.16';
-        const content = { title: found.title || '', body: found.body || '' };
+        const jaContent = { title: found.title || '', body: found.body || '' };
         POST = {
           id: found.id,
           category: found.category || 'COLUMN',
           date: fmtDate,
           image: found.image_url || '',
-          ja: content,
-          en: content,
-          th: content,
+          ja: jaContent,
+          en: { title: i18n.en?.title || jaContent.title, body: i18n.en?.body || jaContent.body },
+          th: { title: i18n.th?.title || jaContent.title, body: i18n.th?.body || jaContent.body },
         };
         renderArticle();
+        ensureBlogTranslation(currentLang);
       })
       .catch(() => {});
   }

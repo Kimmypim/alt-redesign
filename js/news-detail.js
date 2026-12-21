@@ -125,6 +125,34 @@
     });
   };
 
+  const translatedLangs = {};
+  const ensureNewsTranslation = (lang) => {
+    if (!cmsId || !NEWS || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = NEWS[lang];
+    if (t && t.title && t.title !== NEWS.ja.title) {
+      translatedLangs[lang] = true;
+      return;
+    }
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cmsId, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          NEWS[lang] = {
+            title: res.i18n.title || NEWS.ja.title,
+            body: formatCmsBody(res.i18n.body || NEWS.ja.body),
+          };
+          if (currentLang === lang) renderNews();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
+  };
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.lang;
@@ -134,6 +162,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderNews();
+      ensureNewsTranslation(currentLang);
     });
   });
 
@@ -203,10 +232,12 @@
           NEWS = ALL[0] || null;
         }
         renderNews();
+        ensureNewsTranslation(currentLang);
       })
       .catch(() => {
         NEWS = ALL[0] || null;
         renderNews();
+        ensureNewsTranslation(currentLang);
       });
   } else {
     renderNews();
