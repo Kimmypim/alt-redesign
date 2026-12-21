@@ -162,6 +162,20 @@
         ? 'Enter in Japanese to auto-translate into English and Thai.'
         : '日本語で入力すると、英語・タイ語へ自動翻訳されます。';
     }
+    if (rteBlockSelect) {
+      const blockLabels = isEn
+        ? { P: 'Paragraph', H1: 'Heading 1', H2: 'Heading 2', H3: 'Heading 3', BLOCKQUOTE: 'Quote' }
+        : { P: '段落', H1: '見出し 1', H2: '見出し 2', H3: '見出し 3', BLOCKQUOTE: '引用' };
+      Array.from(rteBlockSelect.options).forEach((opt) => {
+        if (blockLabels[opt.value]) opt.textContent = blockLabels[opt.value];
+      });
+    }
+    if (rteEditor) {
+      rteEditor.setAttribute(
+        'data-placeholder',
+        isEn ? 'Enter article body or overview...' : '記事本文や概要を入力してください'
+      );
+    }
     if (listSortFilter) {
       const optNew = listSortFilter.querySelector('option[value="newest"]');
       const optOld = listSortFilter.querySelector('option[value="oldest"]');
@@ -978,6 +992,9 @@
     if (crumbEl) crumbEl.textContent = cfg.label;
     renderCategoryOptions();
     dateFieldWrap.hidden = !cfg.useDate;
+    const categoryFieldWrap = document.getElementById('categoryFieldWrap');
+    if (categoryFieldWrap) categoryFieldWrap.hidden = activeType === 'voice';
+    if (listTagFilter) listTagFilter.hidden = activeType === 'voice';
     subtitleFieldWrap.hidden = !cfg.showSubtitle;
     if (nameEnFieldWrap) nameEnFieldWrap.hidden = activeType !== 'member';
     if (workMetaFieldsWrap) workMetaFieldsWrap.hidden = activeType !== 'work' && activeType !== 'voice';
