@@ -1049,8 +1049,52 @@
     });
   }
 
+  const confirmModal = document.getElementById('confirmDeleteModal');
+  const confirmModalTitle = document.getElementById('confirmModalTitle');
+  const confirmModalMessage = document.getElementById('confirmModalMessage');
+  const confirmModalSub = document.getElementById('confirmModalSub');
+  const confirmModalCancel = document.getElementById('confirmModalCancel');
+  const confirmModalOk = document.getElementById('confirmModalOk');
+
+  function openConfirmModal({ title, message, sub, confirmText, cancelText } = {}) {
+    if (!confirmModal) return Promise.resolve(confirm(message || ''));
+    const isEn = adminLang === 'en';
+    if (confirmModalTitle) confirmModalTitle.textContent = title || (isEn ? 'Confirm Delete' : '削除の確認');
+    if (confirmModalMessage) confirmModalMessage.textContent = message || (isEn ? 'Are you sure you want to delete this item?' : 'この項目を削除してもよろしいですか？');
+    if (confirmModalSub) {
+      confirmModalSub.textContent = sub !== undefined ? sub : (isEn ? 'This action cannot be undone.' : 'この操作は取り消せません。');
+      confirmModalSub.hidden = !confirmModalSub.textContent;
+    }
+    if (confirmModalOk) confirmModalOk.textContent = confirmText || (isEn ? 'Delete' : '削除する');
+    if (confirmModalCancel) confirmModalCancel.textContent = cancelText || (isEn ? 'Cancel' : 'キャンセル');
+    confirmModal.hidden = false;
+
+    return new Promise((resolve) => {
+      const cleanup = (result) => {
+        confirmModal.hidden = true;
+        confirmModalOk?.removeEventListener('click', onOk);
+        confirmModalCancel?.removeEventListener('click', onCancel);
+        confirmModal.removeEventListener('click', onBackdrop);
+        document.removeEventListener('keydown', onKey);
+        resolve(result);
+      };
+      const onOk = () => cleanup(true);
+      const onCancel = () => cleanup(false);
+      const onBackdrop = (e) => {
+        if (e.target === confirmModal) cleanup(false);
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') cleanup(false);
+      };
+      confirmModalOk?.addEventListener('click', onOk);
+      confirmModalCancel?.addEventListener('click', onCancel);
+      confirmModal.addEventListener('click', onBackdrop);
+      document.addEventListener('keydown', onKey);
+    });
+  }
+
   if (deleteCustomTagBtn) {
-    deleteCustomTagBtn.addEventListener('click', () => {
+    deleteCustomTagBtn.addEventListener('click', async () => {
       const isEn = adminLang === 'en';
       const val = itemCategory?.value;
       if (!val) return;
@@ -1067,7 +1111,12 @@
         : (isEn
             ? `Delete tag "${label}" from the selector?`
             : `タグ「${label}」を削除しますか？`);
-      if (!confirm(msg)) return;
+      const ok = await openConfirmModal({
+        title: isEn ? 'Delete Tag' : 'タグの削除',
+        message: msg,
+        sub: '',
+      });
+      if (!ok) return;
       setTagHidden(activeType, val, true);
       renderCategoryOptions();
       showStatus(isEn ? `Tag "${label}" removed.` : `タグ「${label}」を削除しました。`);
@@ -1286,7 +1335,15 @@
     itemsList.querySelectorAll('.js-delete').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const isEn = adminLang === 'en';
-        if (!confirm(isEn ? 'Are you sure you want to delete this item?' : 'この項目を削除しますか？')) return;
+        const targetItem = allItems.find((i) => String(i.id) === String(btn.dataset.id));
+        const itemTitle = targetItem?.title ? `「${targetItem.title}」` : '';
+        const ok = await openConfirmModal({
+          title: isEn ? 'Confirm Delete' : '削除の確認',
+          message: isEn
+            ? `Are you sure you want to delete${targetItem?.title ? ` "${targetItem.title}"` : ' this item'}?`
+            : `${itemTitle ? `${itemTitle}\n` : ''}この項目を削除してもよろしいですか？`,
+        });
+        if (!ok) return;
         try {
           const res = await fetch(`/api/items/${encodeURIComponent(btn.dataset.id)}`, {
             method: 'DELETE',
