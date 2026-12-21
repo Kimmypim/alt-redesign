@@ -245,14 +245,21 @@
         const i18n = extra.i18n || {};
         const fmtDate = (found.published_date || '').replace(/-/g, '.') || '2026.12.16';
         const jaContent = { title: found.title || '', body: found.body || '' };
+        const staticMatch = ALL.find((p) => p.id === found.id || `blog-${p.id}` === found.id);
         POST = {
           id: found.id,
           category: found.category || 'COLUMN',
           date: fmtDate,
           image: found.image_url || '',
           ja: jaContent,
-          en: { title: i18n.en?.title || jaContent.title, body: i18n.en?.body || jaContent.body },
-          th: { title: i18n.th?.title || jaContent.title, body: i18n.th?.body || jaContent.body },
+          en: {
+            title: i18n.en?.title || staticMatch?.en?.title || jaContent.title,
+            body: i18n.en?.body || staticMatch?.en?.body || jaContent.body,
+          },
+          th: {
+            title: i18n.th?.title || staticMatch?.th?.title || jaContent.title,
+            body: i18n.th?.body || staticMatch?.th?.body || jaContent.body,
+          },
         };
         renderArticle();
         ensureBlogTranslation(currentLang);

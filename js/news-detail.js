@@ -214,12 +214,13 @@
           let extra = {};
           try { extra = JSON.parse(row.extra_json || '{}'); } catch (_) {}
           const i18n = extra.i18n || {};
+          const staticMatch = ALL.find((n) => n.id === String(row.id) || `news-${n.id}` === String(row.id));
           const titleJa = row.title || '';
           const bodyJa = row.body || '';
-          const titleEn = i18n.en?.title || titleJa;
-          const bodyEn = i18n.en?.body || bodyJa;
-          const titleTh = i18n.th?.title || titleJa;
-          const bodyTh = i18n.th?.body || bodyJa;
+          const titleEn = i18n.en?.title || staticMatch?.en?.title || titleJa;
+          const bodyEn = i18n.en?.body || staticMatch?.en?.body || bodyJa;
+          const titleTh = i18n.th?.title || staticMatch?.th?.title || titleJa;
+          const bodyTh = i18n.th?.body || staticMatch?.th?.body || bodyJa;
           NEWS = {
             id: String(row.id),
             category: String(row.category || 'NEWS').toUpperCase(),
