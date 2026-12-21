@@ -162,11 +162,14 @@
             <div class="dash-block">
               <div class="dash-block-head">
                 <h2 class="dash-block-title" data-dash-i18n="views_7d">アクセス推移</h2>
-                <select id="dashRangeSelect" class="list-tag-filter" aria-label="Range">
-                  <option value="7d">7 Days</option>
-                  <option value="month">Month</option>
-                  <option value="year">Year</option>
-                </select>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <select id="dashRangeSelect" class="list-tag-filter" aria-label="Range">
+                    <option value="7d">7 Days</option>
+                    <option value="month">Month</option>
+                    <option value="year">Year</option>
+                  </select>
+                  <button type="button" id="dashResetViewsBtn" class="btn-del-tag" style="height:32px;padding:0 10px;">リセット</button>
+                </div>
               </div>
               <div class="dash-line-chart" id="dashBarChart"></div>
             </div>
@@ -438,7 +441,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=45"></script>
+  <script src="admin.js?v=46"></script>
 </body>
 
 </html>

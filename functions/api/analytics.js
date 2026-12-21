@@ -11,8 +11,14 @@ async function ensureTable(env) {
   ).run();
 }
 
+const BOT_UA_RE = /bot|crawler|spider|slurp|bingpreview|headless|lighthouse|pagespeed|curl|wget|python|postman|insomnia|facebookexternalhit|line-poker|whatsapp|telegrambot|slackbot|discordbot/i;
+
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return jsonResponse({ ok: false }, 200);
+  const ua = request.headers.get('User-Agent') || '';
+  if (!ua || BOT_UA_RE.test(ua)) {
+    return jsonResponse({ ok: true, skipped: 'bot' }, 200);
+  }
   let path = '/';
   try {
     const body = await request.json();
@@ -35,6 +41,22 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: true }, 200);
   } catch (_) {
     return jsonResponse({ ok: false }, 200);
+  }
+}
+
+export async function onRequestDelete({ request, env }) {
+  if (!(await isAuthenticated(request, env))) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: 'D1 database binding (DB) not configured.' }, 500);
+  }
+  try {
+    await ensureTable(env);
+    await env.DB.prepare('DELETE FROM site_views').run();
+    return jsonResponse({ ok: true }, 200);
+  } catch (err) {
+    return jsonResponse({ error: 'Failed to reset views', detail: String(err?.message || err) }, 500);
   }
 }
 

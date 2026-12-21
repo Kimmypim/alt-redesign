@@ -371,4 +371,4 @@
 
 
 // Lightweight anonymous page-view counter for Admin Dashboard
-(() => { try { if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: location.pathname }), keepalive: true }).catch(() => {}); } } catch (_) {} })();
+(() => { try { if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { const k = 'alt_pv:' + new Date().toISOString().slice(0, 10) + ':' + location.pathname; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: location.pathname }), keepalive: true }).catch(() => {}); } } catch (_) {} })();

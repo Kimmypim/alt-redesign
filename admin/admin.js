@@ -143,6 +143,8 @@
     }
     if (cancelEditBtn) cancelEditBtn.textContent = isEn ? 'Back to New' : '新規作成に戻る';
     const previewBtnEl = document.getElementById('previewBtn');
+    const resetViewsBtn = document.getElementById('dashResetViewsBtn');
+    if (resetViewsBtn) resetViewsBtn.textContent = isEn ? 'Reset' : 'リセット';
     if (previewBtnEl) previewBtnEl.textContent = isEn ? 'Preview' : 'プレビュー';
     if (saveBtn) saveBtn.textContent = itemId.value ? (isEn ? 'Update' : '更新') : (isEn ? 'Publish' : '公開');
     if (addCustomTagBtn) addCustomTagBtn.textContent = isEn ? '+ Add Tag' : '＋ タグ追加';
@@ -957,6 +959,30 @@
       rangeSelect.dataset.bound = '1';
       rangeSelect.addEventListener('change', () => renderDashboard());
     }
+    const resetBtn = document.getElementById('dashResetViewsBtn');
+    if (resetBtn && !resetBtn.dataset.bound) {
+      resetBtn.dataset.bound = '1';
+      resetBtn.addEventListener('click', async () => {
+        const isEn = adminLang === 'en';
+        const ok = await openConfirmModal({
+          title: isEn ? 'Reset View Counter' : 'アクセス数のリセット',
+          message: isEn ? 'Reset all website view statistics to 0?' : 'アクセス統計をすべて0にリセットしますか？',
+        });
+        if (!ok) return;
+        try {
+          const res = await fetch('/api/analytics', { method: 'DELETE' });
+          if (res.ok) {
+            cachedAnalytics = null;
+            renderDashboard();
+            showStatus(isEn ? 'View statistics reset to 0.' : 'アクセス数を0にリセットしました。');
+          } else {
+            showStatus(isEn ? 'Failed to reset views.' : 'リセットに失敗しました。', true);
+          }
+        } catch (_) {
+          showStatus(isEn ? 'Network error while resetting.' : '通信エラーが発生しました。', true);
+        }
+      });
+    }
 
     if (cachedAnalytics && cachedAnalytics.range === selectedRange) paintAnalytics(cachedAnalytics);
     fetch(`/api/analytics?range=${encodeURIComponent(selectedRange)}`)
@@ -971,6 +997,8 @@
   }
 
   function applySectionUI() {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.querySelector('.cms-main')?.scrollTo?.({ top: 0, behavior: 'instant' });
     const dashboardView = document.getElementById('dashboardView');
     const listSection = document.querySelector('.cms-list-section');
     document.querySelectorAll('.side-link[data-type]').forEach((btn) => {
