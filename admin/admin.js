@@ -393,38 +393,45 @@
     });
   }
 
-  document.getElementById('rteBgColor')?.addEventListener('input', (e) => {
-    rteEditor?.focus();
-    document.execCommand('hiliteColor', false, e.target.value);
-    syncRteToInput();
+  const rteBgPalette = document.getElementById('rteBgPalette');
+  const rteFgPalette = document.getElementById('rteFgPalette');
+  const closeColorPalettes = () => {
+    if (rteBgPalette) rteBgPalette.hidden = true;
+    if (rteFgPalette) rteFgPalette.hidden = true;
+  };
+  document.getElementById('rteBgPaletteBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const willOpen = rteBgPalette?.hidden;
+    closeColorPalettes();
+    if (rteBgPalette && willOpen) rteBgPalette.hidden = false;
   });
-
-  document.getElementById('rteForeColor')?.addEventListener('input', (e) => {
-    rteEditor?.focus();
-    document.execCommand('foreColor', false, e.target.value);
-    syncRteToInput();
+  document.getElementById('rteFgPaletteBtn')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const willOpen = rteFgPalette?.hidden;
+    closeColorPalettes();
+    if (rteFgPalette && willOpen) rteFgPalette.hidden = false;
+  });
+  document.querySelectorAll('#rteToolbar .rte-swatch').forEach((sw) => {
+    sw.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const cmd = sw.dataset.cmd;
+      const val = sw.dataset.val;
+      if (cmd && val) {
+        rteEditor?.focus();
+        document.execCommand(cmd, false, val);
+        syncRteToInput();
+      }
+      closeColorPalettes();
+    });
+  });
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('.rte-palette-wrap')) closeColorPalettes();
   });
 
   document.getElementById('rteQuoteBtn')?.addEventListener('mousedown', (e) => {
     e.preventDefault();
     rteEditor?.focus();
     document.execCommand('formatBlock', false, 'BLOCKQUOTE');
-    syncRteToInput();
-  });
-
-  document.getElementById('rteInlineCodeBtn')?.addEventListener('mousedown', (e) => {
-    e.preventDefault();
-    rteEditor?.focus();
-    const sel = window.getSelection()?.toString() || 'code';
-    document.execCommand('insertHTML', false, `<code>${sel.replace(/</g, '&lt;')}</code>`);
-    syncRteToInput();
-  });
-
-  document.getElementById('rteCodeBlockBtn')?.addEventListener('mousedown', (e) => {
-    e.preventDefault();
-    rteEditor?.focus();
-    const sel = window.getSelection()?.toString() || '// code';
-    document.execCommand('insertHTML', false, `<pre><code>${sel.replace(/</g, '&lt;')}</code></pre>`);
     syncRteToInput();
   });
 

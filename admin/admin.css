@@ -737,6 +737,50 @@ body {
   color: #111111 !important;
 }
 
+.rte-palette-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rte-palette-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 24px);
+  gap: 6px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #d9d5ca;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
+}
+
+.rte-palette-pop[hidden] {
+  display: none !important;
+}
+
+.rte-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rte-swatch:hover {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.22);
+}
+
+.rte-swatch.is-clear {
+  background: linear-gradient(135deg, #ffffff 45%, #dc2626 46%, #dc2626 54%, #ffffff 55%) !important;
+}
+
 .rte-editor table {
   width: 100%;
   border-collapse: collapse;

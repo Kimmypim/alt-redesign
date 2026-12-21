@@ -271,21 +271,41 @@
                 <button type="button" class="rte-btn" data-cmd="italic" title="斜体"><em>I</em></button>
                 <button type="button" class="rte-btn" data-cmd="underline" title="下線"><u>U</u></button>
                 <button type="button" class="rte-btn" data-cmd="strikeThrough" title="打ち消し線"><s>S</s></button>
-                <button type="button" class="rte-btn" id="rteInlineCodeBtn" title="インラインコード">&lt;/&gt;</button>
-                <label class="rte-color-btn" title="背景色（マーカー）">
-                  <span class="rte-bg-a">A</span>
-                  <input type="color" id="rteBgColor" value="#fff5bf" />
-                </label>
-                <label class="rte-color-btn" title="文字色">
-                  <span class="rte-fg-a">A</span>
-                  <input type="color" id="rteForeColor" value="#111111" />
-                </label>
+                <div class="rte-palette-wrap">
+                  <button type="button" class="rte-btn rte-palette-trigger" id="rteBgPaletteBtn" title="背景色（マーカー）">
+                    <span class="rte-bg-a">A</span>
+                  </button>
+                  <div class="rte-palette-pop" id="rteBgPalette" hidden>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#fff5bf" style="background:#fff5bf" title="イエロー"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#fde68a" style="background:#fde68a" title="ゴールド"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#fed7aa" style="background:#fed7aa" title="オレンジ"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#fecaca" style="background:#fecaca" title="レッド"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#bbf7d0" style="background:#bbf7d0" title="グリーン"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#bfdbfe" style="background:#bfdbfe" title="ブルー"></button>
+                    <button type="button" class="rte-swatch" data-cmd="hiliteColor" data-val="#e9d5ff" style="background:#e9d5ff" title="パープル"></button>
+                    <button type="button" class="rte-swatch is-clear" data-cmd="hiliteColor" data-val="transparent" title="色なし"></button>
+                  </div>
+                </div>
+                <div class="rte-palette-wrap">
+                  <button type="button" class="rte-btn rte-palette-trigger" id="rteFgPaletteBtn" title="文字色">
+                    <span class="rte-fg-a">A</span>
+                  </button>
+                  <div class="rte-palette-pop" id="rteFgPalette" hidden>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#111111" style="background:#111111" title="ブラック"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#555555" style="background:#555555" title="グレー"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#d97706" style="background:#d97706" title="アンバー"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#dc2626" style="background:#dc2626" title="レッド"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#ea580c" style="background:#ea580c" title="オレンジ"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#16a34a" style="background:#16a34a" title="グリーン"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#2563eb" style="background:#2563eb" title="ブルー"></button>
+                    <button type="button" class="rte-swatch" data-cmd="foreColor" data-val="#7c3aed" style="background:#7c3aed" title="パープル"></button>
+                  </div>
+                </div>
                 <button type="button" class="rte-btn" data-cmd="justifyLeft" title="左揃え">≡</button>
                 <button type="button" class="rte-btn" data-cmd="justifyCenter" title="中央揃え">≣</button>
                 <button type="button" class="rte-btn" data-cmd="justifyRight" title="右揃え">≢</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" id="rteQuoteBtn" title="引用">”</button>
-                <button type="button" class="rte-btn" id="rteCodeBlockBtn" title="コードブロック">{ }</button>
                 <span class="rte-sep" aria-hidden="true"></span>
                 <button type="button" class="rte-btn" data-cmd="insertOrderedList" title="番号付きリスト">1.</button>
                 <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="箇条書き">•≡</button>
@@ -391,7 +411,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=39"></script>
+  <script src="admin.js?v=40"></script>
 </body>
 
 </html>
