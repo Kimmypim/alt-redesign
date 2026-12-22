@@ -73,7 +73,7 @@
         photo: '../assets/images/members/yonamine.jpg',
         name: { ja: "カタロエック", en: "Kataroek", th: "คทาฤกษ์" },
         role: { ja: "フルスタックエンジニア", en: "Full Stack Engineer", th: "Full-Stack Engineer" },
-        bio: { ja: "マヒドン大学音楽学部でクラシックギターを学んだ後、米国Full Sail Universityでデジタルメディアを専攻。UX/UIデザインからフロントエンド開発まで幅広く手がけ、感性とロジックを融合させた制作に強みを持つ。アーティストの視点とエンジニアの技術を掛け合わせ、ブランドの世界観を「体験」として形にしている。エンジニア歴22年。創業メンバー。", en: "Studied classical guitar at Mahidol University before earning a degree in Digital Media from Full Sail University, USA. Brings over 20 years of experience in engineering, blending artistic sensitivity with technical expertise. Works across UX/UI and front-end development, designing brand experiences that unite logic and creativity. Founding member of the Bangkok office.", th: "ดูแลการพัฒนาธุรกิจ ค้นหาพาร์ทเนอร์ในไทย และออกแบบการจับคู่ธุรกิจสำหรับองค์กรญี่ปุ่น" },
+        bio: { ja: "マヒドン大学音楽学部でクラシックギターを学んだ後、米国Full Sail Universityでデジタルメディアを専攻。UX/UIデザインからフロントエンド開発まで幅広く手がけ、感性とロジックを融合させた制作に強みを持つ。アーティストの視点とエンジニアの技術を掛け合わせ、ブランドの世界観を「体験」として形にしている。エンジニア歴22年。創業メンバー。", en: "Studied classical guitar at Mahidol University before earning a degree in Digital Media from Full Sail University, USA. Brings 22 years of experience in engineering, blending artistic sensitivity with technical expertise. Works across UX/UI and front-end development, designing brand experiences that unite logic and creativity. Founding member of the Bangkok office.", th: "ดูแลการพัฒนาธุรกิจ ค้นหาพาร์ทเนอร์ในไทย และออกแบบการจับคู่ธุรกิจสำหรับองค์กรญี่ปุ่น" },
       },
       {
         id: 'mai',
