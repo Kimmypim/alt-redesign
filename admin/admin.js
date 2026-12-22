@@ -10,10 +10,7 @@
       bodyLabel: '本文・概要（日本語）',
       categories: [
         { value: 'NEWS', label: 'ニュース' },
-        { value: 'EVENT', label: 'イベント' },
         { value: 'SEMINAR', label: 'セミナー' },
-        { value: 'CO-CREATION', label: '共創' },
-        { value: 'WORKS', label: '実績' },
         { value: 'MEDIA', label: 'メディア' },
       ],
     },
@@ -43,10 +40,8 @@
         { value: 'event', label: 'イベント' },
         { value: 'startup', label: 'スタートアップ支援' },
         { value: 'tour', label: 'ビジネスツアー' },
-        { value: 'sustainability', label: 'サステナビリティ' },
         { value: 'exhibition', label: '展示会' },
         { value: 'interpretation', label: '通訳' },
-        { value: 'print', label: '印刷・編集' },
       ],
     },
     voice: {
@@ -58,7 +53,7 @@
       bodyLabel: 'コメント本文（日本語）',
       categories: [
         { value: 'web', label: 'Web・デジタル' },
-        { value: 'market', label: 'タイ市場参入' },
+        { value: 'market', label: 'タイ進出支援' },
         { value: 'exhibitions', label: '展示会・イベント' },
       ],
     },
@@ -202,6 +197,25 @@
     if (lblWorkFeaturedOrder) lblWorkFeaturedOrder.textContent = isEn ? 'Order' : '表示順';
     const nameEnLbl = document.querySelector('label[for="itemNameEn"]');
     if (nameEnLbl) nameEnLbl.textContent = isEn ? 'Name (English, Optional)' : '氏名（英語・任意）';
+    const nameEnHint = document.getElementById('nameEnHint');
+    if (nameEnHint) {
+      nameEnHint.textContent = isEn
+        ? 'Optional. If entered, this will be prioritized for English and Thai display.'
+        : '空欄のままでも保存できます（入力すると英語・タイ語表記に優先使用されます）。';
+    }
+    const lblWorkWebsite = document.getElementById('lblWorkWebsite');
+    if (lblWorkWebsite) lblWorkWebsite.textContent = isEn ? 'Website' : 'Webサイト (Website)';
+    const lblWorkLocation = document.getElementById('lblWorkLocation');
+    if (lblWorkLocation) lblWorkLocation.textContent = isEn ? 'Location' : '所在地 (Location)';
+    const lblWorkServices = document.getElementById('lblWorkServices');
+    if (lblWorkServices) lblWorkServices.textContent = isEn ? 'Business / Our Services' : '事業内容 / 提供サービス (Our Services)';
+    const dashRangeEl = document.getElementById('dashRangeSelect');
+    if (dashRangeEl) {
+      const rMap = isEn
+        ? { '7d': '7 Days', month: 'Month', year: 'Year' }
+        : { '7d': '直近7日間', month: '1ヶ月', year: '1年間' };
+      Array.from(dashRangeEl.options).forEach((o) => { if (rMap[o.value]) o.textContent = rMap[o.value]; });
+    }
     const phSpan = document.querySelector('#uploadPlaceholder span');
     if (phSpan) phSpan.textContent = isEn ? 'Choose Image' : '画像を選択';
     if (removeImgBtn) removeImgBtn.textContent = isEn ? 'Remove Image' : '画像を削除';
@@ -234,7 +248,9 @@
             ? '推奨: 縦長 4:5（例: 800×1000px）・JPG / PNG / WebP（500KB以下に自動最適化・1枚のみ）'
             : '推奨: 横長 16:10（例: 1200×750px）・JPG / PNG / WebP（500KB以下に自動最適化）');
     }
-    listHeading.textContent = isEn ? `Published ${EN_MAP.sections[activeType]}` : `公開中の${SECTION_CONFIG[activeType].label}一覧`;
+    listHeading.textContent = isEn
+      ? `Published ${activeType === 'blog' ? 'Blog Posts' : EN_MAP.sections[activeType]}`
+      : `公開中の${SECTION_CONFIG[activeType].label}一覧`;
     renderCategoryOptions(itemCategory?.value);
     renderList();
   }
@@ -943,7 +959,7 @@
                         <td style="font-weight:700;">${escapeHtml(formatPageName(p.path))}</td>
                         <td><strong>${p.views.toLocaleString()}</strong></td>
                         <td>${share}%</td>
-                        <td><span class="dash-status-pill">Active</span></td>
+                        <td><span class="dash-status-pill">${isEn ? 'Active' : '公開中'}</span></td>
                       </tr>`;
                   })
                   .join('')}
@@ -1822,6 +1838,7 @@
         loginPassword.value = '';
         loginScreen.hidden = true;
         adminApp.hidden = false;
+        applyAdminLang();
         applySectionUI();
         await loadItems();
       } else {
@@ -1848,6 +1865,7 @@
       if (data?.authenticated) {
         loginScreen.hidden = true;
         adminApp.hidden = false;
+        applyAdminLang();
         applySectionUI();
         await loadItems();
       } else {

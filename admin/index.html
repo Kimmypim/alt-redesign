@@ -162,11 +162,11 @@
             <div class="dash-block">
               <div class="dash-block-head">
                 <h2 class="dash-block-title" data-dash-i18n="views_7d">アクセス推移</h2>
-                <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-head-controls">
                   <select id="dashRangeSelect" class="list-tag-filter" aria-label="Range">
-                    <option value="7d">7 Days</option>
-                    <option value="month">Month</option>
-                    <option value="year">Year</option>
+                    <option value="7d">直近7日間</option>
+                    <option value="month">1ヶ月</option>
+                    <option value="year">1年間</option>
                   </select>
                   <button type="button" id="dashResetViewsBtn" class="btn-del-tag" style="height:32px;padding:0 10px;">リセット</button>
                 </div>
@@ -217,7 +217,7 @@
 
           <div class="field" id="nameEnFieldWrap" hidden>
             <label for="itemNameEn">氏名（英語・任意）</label>
-            <span class="field-hint">空欄のままでも保存できます（入力すると英語・タイ語表記に優先使用されます）。</span>
+            <span class="field-hint" id="nameEnHint">空欄のままでも保存できます（入力すると英語・タイ語表記に優先使用されます）。</span>
             <input type="text" id="itemNameEn" placeholder="例: Hiroyuki Nobuto" />
           </div>
 
@@ -229,16 +229,16 @@
           <div id="workMetaFieldsWrap" class="work-meta-fields" hidden>
             <div class="field-row-2">
               <div class="field" id="workWebsiteFieldWrap">
-                <label for="itemWorkWebsite">Webサイト (Website)</label>
+                <label for="itemWorkWebsite" id="lblWorkWebsite">Webサイト (Website)</label>
                 <input type="url" id="itemWorkWebsite" placeholder="https://example.com" />
               </div>
               <div class="field">
-                <label for="itemWorkLocation">所在地 (Location)</label>
+                <label for="itemWorkLocation" id="lblWorkLocation">所在地 (Location)</label>
                 <input type="text" id="itemWorkLocation" placeholder="例: 127 Gaysorn Tower, Bangkok 10330, Thailand" />
               </div>
             </div>
             <div class="field">
-              <label for="itemWorkServices">事業内容 / 提供サービス (Our Services)</label>
+              <label for="itemWorkServices" id="lblWorkServices">事業内容 / 提供サービス (Our Services)</label>
               <textarea id="itemWorkServices" rows="4" placeholder="クライアントの事業内容や提供サービスを入力してください"></textarea>
             </div>
             <div class="work-featured-row" id="workFeaturedWrap" hidden>
@@ -460,7 +460,7 @@
     </div>
   </div>
 
-  <script src="admin.js?v=47"></script>
+  <script src="admin.js?v=48"></script>
 </body>
 
 </html>
