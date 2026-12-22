@@ -179,6 +179,36 @@
     }
   };
 
+  const translatedLangs = {};
+  const ensureWorkTranslation = (lang) => {
+    if (!cmsId || !WORK || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = WORK[lang];
+    if (t && t.title && t.title !== WORK.ja.title) {
+      translatedLangs[lang] = true;
+      return;
+    }
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cmsId, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          WORK[lang] = {
+            ...WORK[lang],
+            title: res.i18n.title || WORK.ja.title,
+            body: res.i18n.body || WORK.ja.body,
+            company: res.i18n.subtitle || WORK[lang].company || WORK.ja.company,
+          };
+          if (currentLang === lang) render();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
+  };
+
   // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -189,6 +219,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       render();
+      ensureWorkTranslation(currentLang);
     });
   });
 
@@ -230,25 +261,34 @@
         if (!found) return;
         let extra = {};
         try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const i18n = extra.i18n || {};
         const slug = cmsId.replace(/^work-/, '');
         const fallback = WORKS.find((w) => w.id === slug);
-        const content = {
+        const jaContent = {
           title: found.title || (fallback?.ja?.title || ''),
           body: found.body || (fallback?.ja?.body || ''),
           company: found.subtitle || (fallback?.ja?.company || ''),
           location: extra.location || (fallback?.ja?.location || ''),
           business: extra.services || (fallback?.ja?.business || ''),
         };
+        const buildLang = (l) => ({
+          title: i18n[l]?.title || fallback?.[l]?.title || jaContent.title,
+          body: i18n[l]?.body || fallback?.[l]?.body || jaContent.body,
+          company: i18n[l]?.subtitle || fallback?.[l]?.company || jaContent.company,
+          location: fallback?.[l]?.location || jaContent.location,
+          business: fallback?.[l]?.business || jaContent.business,
+        });
         WORK = {
           id: found.id,
           tags: [found.category || 'website'],
           image: found.image_url || (fallback?.image || ''),
           website: extra.website || (fallback?.website || ''),
-          ja: content,
-          en: content,
-          th: content,
+          ja: jaContent,
+          en: buildLang('en'),
+          th: buildLang('th'),
         };
         render();
+        ensureWorkTranslation(currentLang);
       })
       .catch(() => {});
   }

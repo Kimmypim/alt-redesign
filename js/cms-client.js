@@ -59,17 +59,31 @@
     }
   }
 
+  function parseExtra(raw) {
+    try { return JSON.parse(raw || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  async function localizeField(jaText, i18n, field) {
+    const base = { ja: jaText || '', en: i18n?.en?.[field] || '', th: i18n?.th?.[field] || '' };
+    if (base.en && base.th) return base;
+    const auto = await localize(jaText);
+    return { ja: jaText || '', en: base.en || auto.en, th: base.th || auto.th };
+  }
+
   async function fetchNews() {
     const rows = await fetchType('news');
     if (!rows) return null;
     return Promise.all(
-      rows.map(async (r) => ({
-        id: r.id,
-        category: r.category || 'EVENT',
-        date: fmtDateDot(r.published_date) || '2026.12.16',
-        href: 'news-detail.html?cms=' + encodeURIComponent(r.id),
-        ...(await localize(r.title)),
-      }))
+      rows.map(async (r) => {
+        const extra = parseExtra(r.extra_json);
+        return {
+          id: r.id,
+          category: r.category || 'EVENT',
+          date: fmtDateDot(r.published_date) || '2026.12.16',
+          href: 'news-detail.html?cms=' + encodeURIComponent(r.id),
+          ...(await localizeField(r.title, extra.i18n, 'title')),
+        };
+      })
     );
   }
 
@@ -77,15 +91,18 @@
     const rows = await fetchType('blog');
     if (!rows) return null;
     return Promise.all(
-      rows.map(async (r) => ({
-        id: r.id,
-        category: r.category || 'Co-Creation',
-        tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-        date: fmtDateDot(r.published_date) || '2026.12.16',
-        image: r.image_url || '../assets/images/blog/live/0927c2ae00.jpg',
-        href: 'blog.html?cms=' + encodeURIComponent(r.id),
-        ...(await localize(r.title)),
-      }))
+      rows.map(async (r) => {
+        const extra = parseExtra(r.extra_json);
+        return {
+          id: r.id,
+          category: r.category || 'Co-Creation',
+          tagLabel: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
+          date: fmtDateDot(r.published_date) || '2026.12.16',
+          image: r.image_url || '../assets/images/blog/live/0927c2ae00.jpg',
+          href: 'blog.html?cms=' + encodeURIComponent(r.id),
+          ...(await localizeField(r.title, extra.i18n, 'title')),
+        };
+      })
     );
   }
 
@@ -94,8 +111,7 @@
     if (!rows) return null;
     return Promise.all(
       rows.map(async (r) => {
-        let extra = {};
-        try { extra = JSON.parse(r.extra_json || '{}'); } catch (_) {}
+        const extra = parseExtra(r.extra_json);
         return {
           id: r.id,
           cat: r.category || 'website',
@@ -106,8 +122,8 @@
           image: r.image_url || '../assets/images/works-stage.jpg',
           imagePosX: extra.imagePosX !== undefined ? Number(extra.imagePosX) : 50,
           imagePosY: extra.imagePosY !== undefined ? Number(extra.imagePosY) : 50,
-          title: await localize(r.title),
-          body: r.body ? await localize(r.body) : null,
+          title: await localizeField(r.title, extra.i18n, 'title'),
+          body: r.body ? await localizeField(r.body, extra.i18n, 'body') : null,
         };
       })
     );
@@ -118,8 +134,7 @@
     if (!rows) return null;
     return Promise.all(
       rows.map(async (r) => {
-        let extra = {};
-        try { extra = JSON.parse(r.extra_json || '{}'); } catch (_) {}
+        const extra = parseExtra(r.extra_json);
         return {
           id: r.id,
           cat: r.category || 'web',
@@ -130,8 +145,8 @@
           image: r.image_url || '../assets/images/voice/tmcl-face.jpg',
           imagePosX: extra.imagePosX !== undefined ? Number(extra.imagePosX) : 50,
           imagePosY: extra.imagePosY !== undefined ? Number(extra.imagePosY) : 50,
-          headline: await localize(r.title),
-          body: await localize(r.body),
+          headline: await localizeField(r.title, extra.i18n, 'title'),
+          body: await localizeField(r.body, extra.i18n, 'body'),
         };
       })
     );
