@@ -56,7 +56,7 @@ export async function onRequestDelete({ request, env }) {
     await env.DB.prepare('DELETE FROM site_views').run();
     return jsonResponse({ ok: true }, 200);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to reset views', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to reset views' }, 500);
   }
 }
 
@@ -150,6 +150,6 @@ export async function onRequestGet({ request, env }) {
       },
     });
   } catch (err) {
-    return jsonResponse({ error: 'Failed to load analytics', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to load analytics' }, 500);
   }
 }

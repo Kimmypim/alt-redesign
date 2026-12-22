@@ -39,6 +39,6 @@ export async function onRequestPost({ request, env }) {
 
     return jsonResponse({ ok: true, id, url: `/api/media/${id}` }, 201);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to store image', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to store image' }, 500);
   }
 }

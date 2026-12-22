@@ -43,7 +43,7 @@ export async function onRequestPut({ request, env, params }) {
 
     return jsonResponse({ ok: true, id }, 200);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to update item', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to update item' }, 500);
   }
 }
 
@@ -62,6 +62,6 @@ export async function onRequestDelete({ request, env, params }) {
     await env.DB.prepare('DELETE FROM cms_items WHERE id = ?').bind(id).run();
     return jsonResponse({ ok: true, id }, 200);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to delete item', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to delete item' }, 500);
   }
 }

@@ -32,6 +32,6 @@ export async function onRequestPost({ request, env }) {
     await env.DB.batch(stmts);
     return jsonResponse({ ok: true, count: ids.length }, 200);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to reorder items', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to reorder items' }, 500);
   }
 }

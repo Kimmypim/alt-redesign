@@ -37,7 +37,7 @@ export async function onRequestGet({ request, env }) {
       'Cache-Control': 'public, max-age=30',
     });
   } catch (err) {
-    return jsonResponse({ error: 'Database query failed', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Database query failed' }, 500);
   }
 }
 
@@ -92,6 +92,6 @@ export async function onRequestPost({ request, env }) {
 
     return jsonResponse({ ok: true, id }, 201);
   } catch (err) {
-    return jsonResponse({ error: 'Failed to create item', detail: String(err?.message || err) }, 500);
+    return jsonResponse({ error: 'Failed to create item' }, 500);
   }
 }
