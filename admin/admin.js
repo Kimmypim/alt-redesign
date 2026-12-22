@@ -1082,14 +1082,55 @@
     });
   }
 
-  if (addCustomTagBtn) {
-    addCustomTagBtn.addEventListener('click', () => {
+  const addTagModal = document.getElementById('addTagModal');
+  const addTagModalTitle = document.getElementById('addTagModalTitle');
+  const addTagModalSub = document.getElementById('addTagModalSub');
+  const addTagInput = document.getElementById('addTagInput');
+  const addTagCancel = document.getElementById('addTagCancel');
+  const addTagOk = document.getElementById('addTagOk');
+
+  function openAddTagModal() {
+    if (!addTagModal || !addTagInput) {
       const isEn = adminLang === 'en';
-      const tag = prompt(
-        isEn
-          ? 'Enter a new tag name (e.g. AI, Event 2027, Press)'
-          : '追加する新しいタグ名を入力してください（例: AI, Event 2027, Press）'
-      );
+      return Promise.resolve(prompt(isEn ? 'Enter a new tag name' : '追加する新しいタグ名を入力してください'));
+    }
+    const isEn = adminLang === 'en';
+    if (addTagModalTitle) addTagModalTitle.textContent = isEn ? 'Add New Tag' : '新しいタグを追加';
+    if (addTagModalSub) addTagModalSub.textContent = isEn ? 'e.g. AI, Event 2027, Press' : '例: AI, Event 2027, Press';
+    addTagInput.placeholder = isEn ? 'Enter tag name...' : 'タグ名を入力...';
+    if (addTagCancel) addTagCancel.textContent = isEn ? 'Cancel' : 'キャンセル';
+    if (addTagOk) addTagOk.textContent = isEn ? 'Add Tag' : '追加する';
+    addTagInput.value = '';
+    addTagModal.hidden = false;
+    setTimeout(() => addTagInput.focus(), 20);
+
+    return new Promise((resolve) => {
+      const cleanup = (val) => {
+        addTagModal.hidden = true;
+        addTagOk?.removeEventListener('click', onOk);
+        addTagCancel?.removeEventListener('click', onCancel);
+        addTagModal.removeEventListener('click', onBackdrop);
+        addTagInput.removeEventListener('keydown', onKey);
+        resolve(val);
+      };
+      const onOk = () => cleanup(addTagInput.value);
+      const onCancel = () => cleanup(null);
+      const onBackdrop = (e) => { if (e.target === addTagModal) cleanup(null); };
+      const onKey = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); cleanup(addTagInput.value); }
+        else if (e.key === 'Escape') cleanup(null);
+      };
+      addTagOk?.addEventListener('click', onOk);
+      addTagCancel?.addEventListener('click', onCancel);
+      addTagModal.addEventListener('click', onBackdrop);
+      addTagInput.addEventListener('keydown', onKey);
+    });
+  }
+
+  if (addCustomTagBtn) {
+    addCustomTagBtn.addEventListener('click', async () => {
+      const isEn = adminLang === 'en';
+      const tag = await openAddTagModal();
       const clean = (tag || '').trim();
       if (!clean) return;
       setTagHidden(activeType, clean, false);

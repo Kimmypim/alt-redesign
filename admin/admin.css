@@ -2285,6 +2285,30 @@ body {
   background: #b91c1c;
 }
 
+.confirm-modal-icon.is-tag {
+  background: #fffbeb;
+  color: #111111;
+  border: 1px solid #f2e2a0;
+}
+
+.add-tag-modal-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #d9d5ca;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #111111;
+  background: #fafaf8;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.add-tag-modal-input:focus {
+  border-color: #111111;
+  background: #ffffff;
+}
+
 @media (max-width: 480px) {
   .login-card {
     padding: 32px 22px 28px;

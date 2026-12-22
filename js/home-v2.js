@@ -1076,7 +1076,7 @@
 
     const syncChatLocale = (lang) => {
       const l = lang === 'en' ? 'en' : lang === 'th' ? 'th' : 'ja';
-      if (chatMessages && chatHistory.length === 0) {
+      if (chatMessages) {
         const firstBot = chatMessages.querySelector('.chat-msg.bot');
         if (firstBot) firstBot.innerHTML = welcomeMsgs[l];
       }
@@ -1217,10 +1217,15 @@
       }
     };
 
-    syncChatLocale(document.documentElement.lang || localStorage.getItem('alt_lang') || 'ja');
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const getSiteLang = () => document.documentElement.lang || localStorage.getItem('alt_lang') || 'ja';
+    syncChatLocale(getSiteLang());
+    new MutationObserver(() => syncChatLocale(getSiteLang())).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang'],
+    });
+    document.querySelectorAll('.lang-btn, [data-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setTimeout(() => syncChatLocale(btn.dataset.lang || document.documentElement.lang || 'ja'), 0);
+        setTimeout(() => syncChatLocale(btn.dataset.lang || getSiteLang()), 0);
       });
     });
 

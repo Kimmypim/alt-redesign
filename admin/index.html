@@ -441,7 +441,26 @@
     </div>
   </div>
 
-  <script src="admin.js?v=46"></script>
+  <!-- Custom Add Tag Modal -->
+  <div id="addTagModal" class="confirm-modal" hidden>
+    <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="addTagModalTitle">
+      <div class="confirm-modal-icon is-tag" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+        </svg>
+      </div>
+      <h3 id="addTagModalTitle" class="confirm-modal-title">新しいタグを追加</h3>
+      <p id="addTagModalSub" class="confirm-modal-sub" style="margin-bottom:14px;">例: AI, Event 2027, Press</p>
+      <input type="text" id="addTagInput" class="add-tag-modal-input" placeholder="タグ名を入力..." autocomplete="off" />
+      <div class="confirm-modal-actions" style="margin-top:18px;">
+        <button type="button" id="addTagCancel" class="btn-outline">キャンセル</button>
+        <button type="button" id="addTagOk" class="btn-publish">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js?v=47"></script>
 </body>
 
 </html>

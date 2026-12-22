@@ -1696,7 +1696,6 @@ body.is-news-mode .nc-grid-section {
 .nc-news-editorial-grid {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #111111;
 }
 
 .nc-news-row {
