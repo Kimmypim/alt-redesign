@@ -8,17 +8,17 @@
       role: { ja: '代表取締役 / UXリサーチャー', en: 'CEO / UX Researcher', th: 'CEO / UX Researcher' },
     },
     {
-      photo: '../assets/images/members/navarat.jpg',
+      photo: '/api/media/mig-99c60fa3c42e',
       name: { ja: 'ナワラット', en: 'Navarat Pramuksan', th: 'นวรัตน์ ประมุขสรรค์' },
       role: { ja: 'CTO / データアナリスト', en: 'CTO / Data Analyst', th: 'CTO / Data Analyst' },
     },
     {
-      photo: '../assets/images/members/sophawara.jpg',
+      photo: '/api/media/mig-28ec8f2b0421',
       name: { ja: 'ソパワラ', en: 'Sophawara', th: 'โสภาวรา' },
       role: { ja: 'プロジェクトマネージャー', en: 'Project Manager', th: 'Project Manager' },
     },
     {
-      photo: '../assets/images/members/mind.jpg',
+      photo: '/api/media/mig-aa2e18654d27',
       name: { ja: 'マインド', en: 'Mind', th: 'มายด์' },
       role: { ja: 'ブランディングプランナー', en: 'Branding Planner / Strategist', th: 'Branding Planner / Strategist' },
     },

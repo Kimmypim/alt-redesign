@@ -86,7 +86,7 @@
   // 3. Detailed Case Interviews Database (JP / EN / TH)
   const stories = {
     jetro: {
-      img: '../assets/images/voice/sansan-clean.webp',
+      img: '/api/media/mig-607143f9414d',
       meta: ['2026 Series · 3 Events', '11 Pitching Companies', 'Glowfish Sathorn', 'jetro-dx.com'],
       ja: {
         cat: 'タイ進出支援',
@@ -114,7 +114,7 @@
       },
     },
     pavilion: {
-      img: '../assets/images/voice/hamanetsu-clean.webp',
+      img: '/api/media/mig-d16a47203775',
       meta: ['Techsauce Global Summit 2025', '13 Japanese Startups', 'Tokyo · Fukuoka · JETRO', 'Sushi Pitch'],
       ja: {
         cat: '展示会・イベント',
@@ -142,7 +142,7 @@
       },
     },
     tech: {
-      img: '../assets/images/voice/vector-clean.webp',
+      img: '/api/media/mig-baa826159006',
       meta: ['Sansan Global', 'Zeroboard Thailand', 'Studist / Teachme Biz', 'B2B Localization'],
       ja: {
         cat: 'Web・デジタル',
