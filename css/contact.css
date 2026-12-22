@@ -1261,3 +1261,11 @@ button {
   html body .ct-new-hero .ct-new-breadcrumb span[aria-hidden] { color: rgba(255, 255, 255, 0.62) !important; }
   html body .ct-new-hero .ct-new-breadcrumb span:last-child { color: #FFFFFF !important; }
 }
+
+/* the old .ct-v2-band fixed height was clipping the hero text on tablets and phones */
+@media (max-width: 960px) {
+  .ct-new-hero.ct-v2-band { height: auto; }
+}
+
+/* no single word left alone on the last line of the hero text */
+.ct-new-lead { text-wrap: pretty; }

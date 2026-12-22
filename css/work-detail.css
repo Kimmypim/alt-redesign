@@ -1808,4 +1808,4 @@ html body .wd-overview img { width: 100% !important; height: auto !important; ma
 
 /* avoid a lone trailing character on the title (e.g. "ー") */
 html body .wd-title{text-wrap:balance;word-break:auto-phrase;line-break:strict}
-html[lang="ja"] body .wd-title{max-width:none}
+html body .wd-title{max-width:none}

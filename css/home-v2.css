@@ -4413,7 +4413,7 @@ body .hv2-wa-row.hv2-reveal.is-visible:hover .hv2-wa-media img {
 /* phones only: smaller hero text */
 @media (max-width: 768px) {
   #top .hv2-hero-line { font-size: clamp(2rem, 9.6vw, 3.5rem) !important; }
-  #top .hv2-hero-kicker { font-size: 10px !important; letter-spacing: 0.04em !important; }
+  #top .hv2-hero-kicker { font-size: 11px !important; letter-spacing: 0.04em !important; }
   #top .hv2-hero-tagline-box p { font-size: 11px !important; line-height: 1.6; }
 }
 
@@ -4484,8 +4484,8 @@ br.m-only { display: none; }
 @media (max-width: 768px) {
   #offices .hv2-city-card .hv2-city-text { padding: 8px 14px 10px !important; gap: 1px; }
   #offices .hv2-city-card .hv2-city-en { font-size: 17px !important; line-height: 1.2; margin: 0; }
-  #offices .hv2-city-card .hv2-city-name { font-size: 10px !important; line-height: 1.35; margin: 0; }
-  #offices .hv2-city-card .hv2-city-addr { font-size: 9px !important; line-height: 1.35; margin: 0; }
+  #offices .hv2-city-card .hv2-city-name { font-size: 12px !important; line-height: 1.35; margin: 0; }
+  #offices .hv2-city-card .hv2-city-addr { font-size: 11px !important; line-height: 1.35; margin: 0; }
 }
 
 /* phones: partner cards zig-zag left, right, left */
@@ -4547,7 +4547,8 @@ br.m-only { display: none; }
   #service .hv2-service-grid .hv2-service-body { padding: 26px 14px 30px; text-align: center; align-items: center; gap: 6px; }
   html #service .hv2-service-grid .hv2-service-kicker { font-size: 14px !important; letter-spacing: 0.08em; color: #111111; line-height: 1.4; }
   html #service .hv2-service-grid .hv2-service-title { font-size: 13px !important; line-height: 1.5; margin: 0; }
-  #service .hv2-service-grid .hv2-service-row { display: none; }
+  #service .hv2-service-grid .hv2-service-row { display: block; }
+  #service .hv2-service-grid .hv2-service-row .hv2-circle-arrow { display: none; }
   #service .srv-dots { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
   #service .srv-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid #111111; background: transparent; }
   #service .srv-dots button.is-active { background: #111111; }

@@ -1,4 +1,4 @@
-/* client voices from alt-design.tech/voice (ja, en); th is our translation */
+/* client voices from alt-design.tech/voice (ja, en); th is our translation */
 window.VOICE_DATA = {
  "sansan": {
   "image": "/api/media/mig-607143f9414d",
@@ -186,7 +186,7 @@ window.VOICE_DATA = {
    "business": "สถานีริมทางตั้งอยู่ริมทะเลสาบเขื่อนฟุกุโทมิ (ทะเลสาบชาคุนาเงะ) มีสิ่งอำนวยความสะดวกที่สนุกได้ตั้งแต่เด็กจนถึงผู้ใหญ่ ทั้งลานเครื่องเล่นขนาดใหญ่ พื้นที่แคมป์ไลฟ์แบบวันเดียว อาคารชุมชนที่มีร้านจำหน่ายสินค้าท้องถิ่น ร้านอาหาร และห้องเรียนรู้แบบลงมือทำ พร้อมจัดกิจกรรมตามฤดูกาลตลอดปี ทุกครั้งที่มาเยือนจึงพบสิ่งใหม่ ๆ"
   }
  },
- "bquality": {
+ "bequality": {
   "image": "/api/media/mig-a9b9cd28a684",
   "ja": {
    "paragraphs": [
@@ -341,7 +341,7 @@ window.VOICE_DATA = {
   }
  },
  "daiko": {
-  "image": "/api/media/mig-c164b0afbd9d",
+  "image": "../assets/images/voice/daiko.jpg",
   "ja": {
    "paragraphs": [
     "社内スタッフよりご紹介いただき、疑心暗鬼のなか依頼してみたところ、オルトデザインオフィス様への発注にはメリットしかありませんでした。事前にしっかりと要件確認を行っていただいたおかげで制作進行がしやすかったです。また、こちらが見落としていたことにも気付いてくださるなど、先回りで作業を行っていただきました。",
@@ -377,7 +377,7 @@ window.VOICE_DATA = {
   }
  },
  "emc": {
-  "image": "/api/media/mig-c4f90ea0e78e",
+  "image": "../assets/images/voice/emc.jpg",
   "ja": {
    "paragraphs": [
     "いままで制作会社に依頼していた大型サイトの挙動チェックでは「チェックしました」程度の報告しかなく、成果を感じることがありませんでした。オルトデザインオフィス様の場合、目視とプログラムチェックに加え、具体的で丁寧なレポートをいただけることから、作業の引き継ぎに安心感があります。",
@@ -421,7 +421,7 @@ window.VOICE_DATA = {
    ],
    "company": "株式会社 ニューステクノロジー",
    "location": "東京都港区",
-   "business": "News Technology Inc. specializes in digital media, advertising planning, and video marketing. The company develops and operates owned media, provides creative production services, and offers solutions that integrate digital technology with storytelling to enhance brand communication.",
+   "business": "デジタルメディア、広告企画、動画マーケティングを手がける。自社メディアの開発・運営、クリエイティブ制作に加え、デジタル技術とストーリーテリングを組み合わせ、ブランドコミュニケーションを高めるソリューションを提供している。",
    "title": "とにかくレスが早く丁寧。エンドクライアントからの評判も良く、 安心して任せられると感じています。",
    "desc": "コーディング技術が高く、短納期案件でも安心して任せられ、一緒に制作している感覚があります。"
   },

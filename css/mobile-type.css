@@ -453,3 +453,30 @@ html body .wd-header, html body .wk-hero {
   background-color: #ffffff !important;
 }
 html body.is-blog-mode .nc-hero, html body .nc-hero:not(#_):not(#_) { background: #ffffff !important; background-image: none !important; }
+
+/* narrowed desktop windows: keep the full menu instead of the hamburger (original size from 960px) */
+@media (min-width: 960px) and (max-width: 1080px) {
+  html body header.hv2-header .hv2-brand-tagline,
+  html body header.hv2-header .hv2-brand-divider,
+  html body header.hv2-header .hv2-mobile-btn { display: none; }
+  html body header.hv2-header .hv2-main-nav { display: flex; }
+  html body header.hv2-header .hv2-contact-pill { display: inline-flex; white-space: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 959px) {
+  html body header.hv2-header .hv2-brand-tagline,
+  html body header.hv2-header .hv2-brand-divider,
+  html body header.hv2-header .hv2-lang-globe,
+  html body header.hv2-header .hv2-contact-pill .hv2-arrow-chip,
+  html body header.hv2-header .hv2-mobile-btn { display: none; }
+  html body header.hv2-header .hv2-main-nav { display: flex; gap: 12px; }
+  html body header.hv2-header .hv2-main-nav > a,
+  html body header.hv2-header .hv2-main-nav .nav-dropdown-trigger { font-size: 12px; }
+  html body header.hv2-header .hv2-nav-capsule { padding-left: 16px; padding-right: 10px; gap: 10px; }
+  html body header.hv2-header .hv2-header-actions { gap: 6px; }
+  html body header.hv2-header .hv2-lang-switch { padding: 3px; }
+  html body header.hv2-header .hv2-contact-pill { display: inline-flex; white-space: nowrap; font-size: 12px; padding: 8px 12px; }
+}
+
+/* Japanese brackets at the start of a line sit flush with the text above */
+:lang(ja) { text-spacing-trim: trim-start; }
+:lang(ja) :is(h2, h3) { word-break: auto-phrase; }
