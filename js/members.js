@@ -17,7 +17,7 @@
         initials: 'NP',
         loc: 'Bangkok',
         photo: '../assets/images/members/navarat.jpg',
-        name: { ja: "ナワラット", en: "Navarat", th: "นวรัตน์" },
+        name: { ja: "ナワラット", en: "Navarat", th: "Navarat" },
         role: { ja: "CTO / データアナリスト", en: "CTO / Data Analyst", th: "CTO / Data Analyst" },
         bio: { ja: "マヒドン大学卒業後、英国で修士号を取得。セントラルグループにてデータ分析部門マネージャーを務め、ECサイトの行動分析と最適化を推進。分析・実装・マネジメントを統合し、技術で課題を解決するプロジェクトマネージャーとして日系・現地双方の案件をリード。タイCTO。", en: "Holds a master’s degree from the UK after graduating from Mahidol University. Formerly served as a data analytics manager at Central Group, specializing in consumer behavior analysis and e-commerce optimization. Integrates analytics, implementation, and management to lead data-driven projects for both Japanese and local clients. Also serves as CTO of the Thailand team.", th: "สำเร็จการศึกษาระดับปริญญาตรีจากมหาวิทยาลัยมหิดล และปริญญาโทจากสหราชอาณาจักร เคยดำรงตำแหน่ง Data Analytics Manager ที่ Central Group เชี่ยวชาญด้านการวิเคราะห์พฤติกรรมผู้บริโภคและเพิ่มประสิทธิภาพอีคอมเมิร์ซ ผสานการวิเคราะห์ การพัฒนา และการบริหารโครงการเพื่อนำทีมขับเคลื่อนโปรเจกต์ด้วยข้อมูลให้ทั้งลูกค้าญี่ปุ่นและไทย พร้อมดำรงตำแหน่ง CTO ประจำทีมประเทศไทย" },
       },
@@ -26,7 +26,7 @@
         initials: 'SP',
         loc: 'Bangkok',
         photo: '../assets/images/members/sophawara.jpg',
-        name: { ja: "ソファワラ", en: "Sophawara", th: "โสภาวรา" },
+        name: { ja: "ソファワラ", en: "Sophawara", th: "Sophawara" },
         role: { ja: "プロジェクトマネージャー", en: "Project Manager", th: "Project Manager" },
         bio: { ja: "マヒドン大学で情報通信技術を専攻し、タマサート大学大学院にて情報システム管理の修士号を取得。FWD InsuranceおよびSiam Commercial BankにてFintech分野のデジタルプロダクト開発を推進し、要件定義から開発マネジメントまでを統括。ビジネスと技術の架け橋として組織のDXをリードしている。", en: "Earned a bachelor’s degree in Information and Communication Technology from Mahidol University and a master’s degree in Information Systems Management from Thammasat University. Experienced in fintech product development at FWD Insurance and Siam Commercial Bank. Skilled in requirement engineering and project management, driving DX initiatives as a bridge between business and technology.", th: "สำเร็จการศึกษาระดับปริญญาตรีสาขาเทคโนโลยีสารสนเทศและการสื่อสารจากมหาวิทยาลัยมหิดล และปริญญาโทสาขาการจัดการระบบสารสนเทศจากมหาวิทยาลัยธรรมศาสตร์ มีประสบการณ์ด้านการพัฒนาผลิตภัณฑ์ฟินเทคที่ FWD Insurance และธนาคารไทยพาณิชย์ (SCB) เชี่ยวชาญด้าน Requirement Engineering และการบริหารโครงการ เพื่อขับเคลื่อน DX ในฐานะตัวกลางเชื่อมโยงธุรกิจและเทคโนโลยี" },
       },
@@ -35,8 +35,8 @@
         initials: 'MD',
         loc: 'Bangkok',
         photo: '../assets/images/members/mind.jpg',
-        name: { ja: "マインド", en: "Mind", th: "มายด์" },
-        role: { ja: "ブランディングプランナー", en: "Branding Planner / Strategist", th: "Branding Planner" },
+        name: { ja: "マインド", en: "Mind", th: "Mind" },
+        role: { ja: "ブランディングプランナー", en: "Branding Planner / Strategist", th: "Branding Planner / Strategist" },
         bio: { ja: "タマサート大学デザインスクールでデザインビジネスとテクノロジーマネジメントを専攻。観察力・創造力・課題解決力を掛け合わせ、アイデアを実際の成果につなげる本質的な解決策を導き出している。ビジネス課題とデザイン思考を結びつけ、ブランド価値を高める戦略設計を得意とする。", en: "Graduated from Thammasat Design School with a major in Design, Business and Technology Management. Combining observation, creativity, and problem-solving, she develops meaningful solutions that connect ideas with real impact. Her strength lies in linking business challenges with design thinking to enhance brand value.", th: "วางแผนกลยุทธ์แบรนด์ การปรับภาพลักษณ์สินค้าญี่ปุ่นให้เข้ากับตลาดไทย และดูแลทิศทางครีเอทีฟ" },
       },
       {
@@ -44,7 +44,7 @@
         initials: 'PJ',
         loc: 'Bangkok',
         photo: '../assets/images/members/panjarin.jpg',
-        name: { ja: "パンヴァリン", en: "Panvarin", th: "ปันวรินทร์" },
+        name: { ja: "パンヴァリン", en: "Panvarin", th: "Panvarin" },
         role: { ja: "マーケティングディレクター", en: "Marketing Director", th: "Marketing Director" },
         bio: { ja: "マヒドン大学卒業後、ビジネスモデリングを専攻し修士号を取得。シティバンクおよびカシコン銀行で富裕層向け資産運用を担当し、データと顧客行動に基づく戦略設計を実践。金融分野で培った分析力をもとに、ローカル市場の消費者理解とブランディングを融合させたマーケティングを得意とする。中国語・英語・タイ語に堪能。マーケティング歴15年。", en: "After graduating from Mahidol University with a master’s in Business Modeling, she managed wealth portfolios at Citibank and Kasikorn Bank. With over 15 years of marketing experience, she combines analytical expertise from the finance sector with consumer insight and branding strategies tailored to local markets. Fluent in Chinese, English, and Thai.", th: "ออกแบบ UI/UX สำหรับเว็บไซต์หลายภาษา และประสบการณ์ดิจิทัลที่ใช้งานง่ายสำหรับทุกคน" },
       },
@@ -53,8 +53,8 @@
         initials: 'NT',
         loc: 'Bangkok',
         photo: '../assets/images/members/nutthiya.jpg',
-        name: { ja: "ティティマ", en: "Thitima", th: "ฐิติมา" },
-        role: { ja: "シニア UX/UIデザイナー", en: "UX/UI Designer", th: "Senior UX/UI Designer" },
+        name: { ja: "ティティマ", en: "Thitima", th: "Thitima" },
+        role: { ja: "シニア UX/UIデザイナー", en: "UX/UI Designer", th: "UX/UI Designer" },
         bio: { ja: "シラパコーン大学でデザインを学び、卒業後は一貫してUX/UIデザイナーとして制作会社に勤務。日本の文化に深い理解があり、クライアントの意図を正確に汲み取りながら、伝わるデザインを形にしている。", en: "Graduated from Silpakorn University’s Faculty of Decorative Arts. Experienced in UX/UI design across major production houses in Thailand. Deeply familiar with Japanese culture, enabling precise understanding of client expectations and creation of design that communicates effectively across cultures.", th: "ดูแลประชาสัมพันธ์สื่อท้องถิ่น แคมเปญการตลาด B2B และการโปรโมตงานแสดงสินค้าในไทย" },
       },
       {
@@ -62,7 +62,7 @@
         initials: 'MT',
         loc: 'Bangkok',
         photo: '../assets/images/members/minto.jpg',
-        name: { ja: "ミント", en: "Mint", th: "มิ้นท์" },
+        name: { ja: "ミント", en: "Mint", th: "Mint" },
         role: { ja: "UX/UIデザイナー", en: "UX/UI Designer", th: "UX/UI Designer" },
         bio: { ja: "泰日工業大学で情報工学修士を取得後、デンマーク企業でデザインとフロントエンド開発を担当。その後、国内外の制作会社でUX/UI設計からSEO運用まで幅広く経験を積む。現在は博士課程（コミュニケーション学）にも在籍し、理論的な視点と実務経験を融合させたアプローチでプロジェクトをリードしている。", en: "Earned a master’s degree in Information Engineering from the Thai-Nichi Institute of Technology. Worked in Denmark on UX design and front-end development before joining multinational agencies in Thailand. Skilled in UX/UI, SEO, and digital marketing. Currently pursuing a Ph.D. in Communication Studies, combining academic theory with practical design execution.", th: "ประสานงานจัดอีเวนต์จับคู่ธุรกิจ JETRO ทัวร์ดูงานองค์กร และการบริหารงานหน้างาน" },
       },
@@ -71,8 +71,8 @@
         initials: 'YY',
         loc: 'Bangkok / Japan',
         photo: '../assets/images/members/yonamine.jpg',
-        name: { ja: "カタロエック", en: "Kataroek", th: "คทาฤกษ์" },
-        role: { ja: "フルスタックエンジニア", en: "Full Stack Engineer", th: "Full-Stack Engineer" },
+        name: { ja: "カタロエック", en: "Kataroek", th: "Kataroek" },
+        role: { ja: "フルスタックエンジニア", en: "Full Stack Engineer", th: "Full Stack Engineer" },
         bio: { ja: "マヒドン大学音楽学部でクラシックギターを学んだ後、米国Full Sail Universityでデジタルメディアを専攻。UX/UIデザインからフロントエンド開発まで幅広く手がけ、感性とロジックを融合させた制作に強みを持つ。アーティストの視点とエンジニアの技術を掛け合わせ、ブランドの世界観を「体験」として形にしている。エンジニア歴22年。創業メンバー。", en: "Studied classical guitar at Mahidol University before earning a degree in Digital Media from Full Sail University, USA. Brings over 20 years of experience in engineering, blending artistic sensitivity with technical expertise. Works across UX/UI and front-end development, designing brand experiences that unite logic and creativity. Founding member of the Bangkok office.", th: "ดูแลการพัฒนาธุรกิจ ค้นหาพาร์ทเนอร์ในไทย และออกแบบการจับคู่ธุรกิจสำหรับองค์กรญี่ปุ่น" },
       },
       {
@@ -80,8 +80,8 @@
         initials: 'MI',
         loc: 'Bangkok',
         photo: '../assets/images/members/mai.jpg',
-        name: { ja: "ワラ", en: "Wara", th: "วรา" },
-        role: { ja: "テクニカルリード", en: "Technical Lead / Software Architect", th: "Technical Lead" },
+        name: { ja: "ワラ", en: "Wara", th: "Wara" },
+        role: { ja: "テクニカルリード", en: "Technical Lead / Software Architect", th: "Technical Lead / Software Architect" },
         bio: { ja: "ナレースアン大学でコンピュータ工学を専攻後、約15年にわたりWebおよびクラウド領域の開発に従事。AWSサーバーレス、React、Django、WordPressなど多様な技術を駆使し、要件定義からシステム設計・実装・運用までを統括。現在はテクニカルリードとして、設計思想からコード品質まで、開発全体をリードしている。", en: "Holds a degree in Computer Engineering from Naresuan University, with 15 years of experience in full-stack and cloud development. Proficient in AWS serverless, React, Django, and WordPress. Oversees architecture design, implementation, and quality control, ensuring both scalability and maintainability across projects.", th: "ดูแลงานเขียนคอนเทนต์ แปลและปรับเนื้อหา 3 ภาษา (ไทย อังกฤษ ญี่ปุ่น) สำหรับสื่อและนิทรรศการ" },
       },
       {
@@ -89,8 +89,8 @@
         initials: 'PO',
         loc: 'Bangkok',
         photo: '../assets/images/members/pao.jpg',
-        name: { ja: "ベン", en: "Benz", th: "เบน" },
-        role: { ja: "フロントエンドエンジニア", en: "Front-end Engineer", th: "Frontend Engineer" },
+        name: { ja: "ベン", en: "Benz", th: "Benz" },
+        role: { ja: "フロントエンドエンジニア", en: "Front-end Engineer", th: "Front-end Engineer" },
         bio: { ja: "コーディング、アニメーション実装、CMS構築など、幅広い領域に対応できる柔軟なスキルを持つ。どのプロジェクトでも的確にタスクを遂行し、仕上がりの品質とスピードの両立に定評がある。", en: "Responsible for coding, animation, and CMS implementation. Known for precision and reliability across diverse web projects. Excels at balancing speed and design quality to meet complex client requirements.", th: "พัฒนาเว็บไซต์ ระบบ CMS แชตบอต AI และระบบอัตโนมัติสำหรับองค์กร" },
       },
       {
@@ -98,8 +98,8 @@
         initials: 'PG',
         loc: 'Bangkok',
         photo: '../assets/images/members/pong.jpg',
-        name: { ja: "ネン", en: "Nan", th: "แนน" },
-        role: { ja: "ITサポート / 総務・経理", en: "Administration & Finance / IT Support", th: "IT Support / ธุรการและบัญชี" },
+        name: { ja: "ネン", en: "Nan", th: "Nan" },
+        role: { ja: "ITサポート / 総務・経理", en: "Administration & Finance / IT Support", th: "Administration & Finance / IT Support" },
         bio: { ja: "カセサート大学で経済学を専攻。卒業後、PAUL Bakeryのマーケティング部門で社内調整・研修企画・品質管理を担当。その後、金融・メディア・サービス業など多様な職場で経験を積み、現在は総務としてチーム運営の基盤を支えている。創業メンバー。", en: "Graduated in Economics from Kasetsart University. Previously worked in PAUL Bakery’s marketing division, managing training and quality control before transitioning into creative operations. Experienced across finance, media, and service industries. Provides operational and administrative support to ensure smooth team workflow. Founding member of the Bangkok office.", th: "ออกแบบบูธนิทรรศการ แคตตาล็อก ป้ายสื่อสาร และกราฟิกสำหรับงานอีเวนต์นานาชาติ" },
       },
     ],
@@ -129,7 +129,7 @@
         loc: 'Tokyo',
         photo: '../assets/images/members/p3.jpg',
         name: { ja: "加藤亮", en: "Ryo Kato", th: "Ryo Kato" },
-        role: { ja: "イベント・展示会ディレクター", en: "Exhibition & Web Director", th: "Event & Exhibition Director" },
+        role: { ja: "イベント・展示会ディレクター", en: "Exhibition & Web Director", th: "Exhibition & Web Director" },
         bio: { ja: "大手広告代理店やプロモーション企業のプロジェクトを通じ、在タイ官公庁の小〜大規模イベントブース施工や日本事務局の運営、日本最大規模の音楽フェスにおけるディレクションなど、多様な現場で経験を重ねてきた。現在は弊社にてウェブ制作のディレクションも担当し、確かな実務力と誠実な対応で顧客から信頼を得ている。創業メンバー。", en: "Through projects with major advertising and promotion agencies, he has gained extensive experience directing event booth productions for Thai government agencies, managing Japan-side operations, and leading creative direction at Japan’s largest music festivals. Currently, he oversees web production at our company, earning strong trust from clients through his steady judgment and sincere communication.", th: "ให้คำปรึกษาด้านสถาปัตยกรรมระบบ AI และ DX สำหรับภาคอุตสาหกรรม" },
       },
       {
@@ -147,7 +147,7 @@
         loc: 'Bangkok',
         photo: '../assets/images/members/p5.png',
         name: { ja: "飯野篤志", en: "Atsushi Iino", th: "Atsushi Iino" },
-        role: { ja: "フロントエンドエンジニア", en: "Designer", th: "Frontend Engineer" },
+        role: { ja: "フロントエンドエンジニア", en: "Designer", th: "Designer" },
         bio: null,
       },
       {
@@ -156,7 +156,7 @@
         loc: 'Tokyo',
         photo: '../assets/images/members/p6.jpg',
         name: { ja: "波形理世", en: "Riyo Namigata", th: "Riyo Namigata" },
-        role: { ja: "空間デザイナー", en: "Designer", th: "Spatial Designer" },
+        role: { ja: "空間デザイナー", en: "Designer", th: "Designer" },
         bio: { ja: "UCバークレー、東京大学大学院で建築を学び、空間設計やビジュアルデザインに携わる。アカデミア領域にも精通し、リサーチデザインを手がけるほか、DTPや3D制作にも強みを持つ。建築的な思考を生かし、構造と美しさの両立を意識したデザインを追求している。", en: "Studied architecture at UC Berkeley and the University of Tokyo Graduate School. Engages in spatial design, visual design, DTP, 3D production, and research design. Combines strong academic grounding with design practice.", th: "ดูแลทิศทางงานสร้างสรรค์และอัตลักษณ์องค์กรสำหรับแบรนด์ญี่ปุ่นในตลาดต่างประเทศ" },
       },
       {
@@ -183,7 +183,7 @@
         loc: 'Bangkok',
         photo: '../assets/images/members/p9.jpg',
         name: { ja: "広江彩子", en: "Ayako Hiroe", th: "Ayako Hiroe" },
-        role: { ja: "SEOエンジニア", en: "SEO Planner / Writer", th: "SEO Engineer" },
+        role: { ja: "SEOエンジニア", en: "SEO Planner / Writer", th: "SEO Planner / Writer" },
         bio: null,
       },
       {
@@ -219,7 +219,7 @@
         loc: 'Bangkok',
         photo: '../assets/images/members/p13.jpg',
         name: { ja: "森小百合", en: "Sayuri Mori", th: "Sayuri Mori" },
-        role: { ja: "デザイナー / 総務", en: "Assistant Designer / Administration", th: "Designer / General Affairs" },
+        role: { ja: "デザイナー / 総務", en: "Assistant Designer / Administration", th: "Assistant Designer / Administration" },
         bio: { ja: "京都造形芸術大学でキャラクターデザインを学んだのち、ECサイト制作会社での勤務を経て現職。制作補助から総務・経理まで幅広く担当し、クリエイティブと運営の両面からチームを支えている。創業メンバー。", en: "Studied character design at Kyoto University of Art and Design, then worked at an e-commerce production company. Handles design assistance as well as general affairs and accounting to support both creative and operational sides.", th: "บริหารช่องทางโซเชียลมีเดีย Facebook, LINE OA และชุมชนแบรนด์ในตลาดไทย" },
       },
     ],
@@ -231,7 +231,7 @@
         loc: 'Japan',
         photo: '../assets/images/members/matsuda.jpg',
         name: { ja: "長田元気", en: "Dr. Genki Osada", th: "Dr. Genki Osada" },
-        role: { ja: "テクノロジー開発・AI活用領域（LINEヤフー研究所）", en: "Technology Development & AI Implementation (LINE Yahoo Research Institute)", th: "พัฒนาเทคโนโลยีและ AI (LY Research)" },
+        role: { ja: "テクノロジー開発・AI活用領域（LINEヤフー研究所）", en: "Technology Development & AI Implementation (LINE Yahoo Research Institute)", th: "Technology Development & AI Implementation (LINE Yahoo Research Institute)" },
         bio: { ja: "博士（工学）。教師なし学習（Unsupervised Machine Learning）を専門とし、密度推定・潜在空間・多様性モデルを中心にAIの理論研究を行う。Alt Design Officeでは、AI開発・技術戦略アドバイザーとして、生成AI・機械学習を活用したWeb最適化や業務自動化システムの開発を監修。現在は、生成AIによるWeb制作プロセスの最適化と自動化設計に関する共同研究を推進しており、研究成果を企業のDX実装に還元している。", en: "Holds a Ph.D. in Engineering with a specialization in Unsupervised Machine Learning. His research focuses on density estimation, latent spaces, and diversity models. Skilled in translating theoretical AI knowledge into practical applications, he serves as an AI development and technology strategy advisor for Alt Design Office. Currently conducting joint research on generative AI applications for workflow automation and web optimization.", th: "ให้คำปรึกษาด้านกฎหมายธุรกิจญี่ปุ่น สัญญาข้ามพรมแดน และทรัพย์สินทางปัญญา" },
       },
       {
@@ -239,8 +239,8 @@
         initials: 'DF',
         loc: 'Thailand',
         photo: '../assets/images/members/fujie.jpg',
-        name: { ja: "マトゥラダー", en: "Dr. Mathurada Bejrananda", th: "มธุรดา" },
-        role: { ja: "ブランディング・デザイン戦略領域（RMUTR）", en: "Branding & Design Strategy (RMUTR)", th: "กลยุทธ์แบรนด์และการออกแบบ (RMUTR)" },
+        name: { ja: "マトゥラダー", en: "Dr. Mathurada Bejrananda", th: "Dr. Mathurada Bejrananda" },
+        role: { ja: "ブランディング・デザイン戦略領域（RMUTR）", en: "Branding & Design Strategy (RMUTR)", th: "Branding & Design Strategy (RMUTR)" },
         bio: { ja: "ロンドン芸術大学で修士号、ブルネル大学で博士号（デザイン学）を取得。デザインリサーチとブランディング戦略を専門とし、コ・デザインや社会包摂の観点から、行政・大学・地域・民間企業を横断するプロジェクトを推進している。Alt Design Officeでは、ブランディングや展示デザイン事業において、戦略設計とリサーチの両面からチームを支援。また、社会共創・地域デザインをテーマにした共創型ブランディングの研究を共同で行い、行政・教育・地域を横断したデザインモデルの実装を進めている。", en: "Holds an MA from the University of the Arts London and a Ph.D. in Design from Brunel University London. Specializing in design research and branding strategy, she leads cross-sector projects spanning public institutions, academia, and private enterprises. At Alt Design Office, she advises on design strategy and research for branding and exhibition projects, and conducts joint research on co-creative branding models and inclusive community design.", th: "เชี่ยวชาญกฎหมายธุรกิจไทย การจัดตั้งบริษัท ใบอนุญาต และกฎระเบียบข้ามพรมแดน" },
       },
       {
@@ -249,7 +249,7 @@
         loc: 'Japan / Thailand',
         photo: '../assets/images/members/haji.png',
         name: { ja: "ミザヌール", en: "Dr. Md. Mizanur Rahoman", th: "Dr. Md. Mizanur Rahoman" },
-        role: { ja: "教育DX・ナレッジデザイン領域（BRUR）", en: "Educational DX & Knowledge Design (BRUR)", th: "Education DX & Knowledge Design (BRUR)" },
+        role: { ja: "教育DX・ナレッジデザイン領域（BRUR）", en: "Educational DX & Knowledge Design (BRUR)", th: "Educational DX & Knowledge Design (BRUR)" },
         bio: { ja: "日本の国立情報学研究所にて博士号（情報学）を取得。ベグム・ロケヤ大学 工学技術学部 学部長。セマンティックWeb、ナレッジグラフ、時間情報検索など知識構造化技術を専門とする。Alt Design Officeでは、教育AI「MathAssist」を中心に、AIを活用した教材自動生成や学習支援システムの研究開発を推進。特に、AIによる学習支援と教育DXに関する国際共同研究を展開し、教育現場への導入とアジア地域での人材育成支援を進めている。", en: "Holds a Ph.D. in Informatics from Japan’s National Institute of Informatics and currently serves as Dean of the Faculty of Engineering and Technology at Begum Rokeya University, Rangpur. His expertise lies in semantic web technologies, knowledge graphs, and temporal information retrieval. He leads international research in educational DX and AI-based learning tools. At Alt Design Office, he collaborates on the MathAssist project, developing AI-assisted content generation and adaptive learning systems to support education and talent development across Asia.", th: "ดูแลโครงสร้างภาษีทั้งในไทยและญี่ปุ่นสำหรับธุรกรรมข้ามพรมแดนร่วมกับผู้สอบบัญชีรับอนุญาตในไทย" },
       },
     ],
@@ -265,7 +265,7 @@
         role: {
           ja: '戦略パートナー｜Glowfish',
           en: 'Strategic Partner | Glowfish',
-          th: 'พาร์ทเนอร์เชิงกลยุทธ์ | Glowfish',
+          th: 'Strategic Partner | Glowfish',
         },
         bio: {
           ja: '経営層とのリレーション、事業開発、コミュニティ形成。',
@@ -283,7 +283,7 @@
         role: {
           ja: '戦略パートナー｜CEO, Siam Kokopelli',
           en: 'Strategic Partner | CEO, Siam Kokopelli',
-          th: 'พาร์ทเนอร์เชิงกลยุทธ์ | CEO, Siam Kokopelli',
+          th: 'Strategic Partner | CEO, Siam Kokopelli',
         },
         bio: {
           ja: '事業連携、現地市場開拓、越境リレーションシップ。',
@@ -301,7 +301,7 @@
         role: {
           ja: '戦略アドバイザー｜TCELS 元CEO',
           en: 'Strategic Advisor | Former CEO, TCELS',
-          th: 'ที่ปรึกษาเชิงกลยุทธ์ | อดีต CEO, TCELS',
+          th: 'Strategic Advisor | Former CEO, TCELS',
         },
         bio: {
           ja: 'サイエンス、イノベーション、ライフサイエンス、産業エコシステムの専門知識。',
@@ -496,7 +496,7 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.dataset.memberId = m.id;
-      card.className = `mb-card${(index + 1) % 4 === 0 ? ' has-badge' : ''}${isExpanded ? ' is-expanded' : ''}${alreadyShown ? '' : ' mb-reveal'}`;
+      card.className = `mb-card${isExpanded ? ' is-expanded' : ''}${alreadyShown ? '' : ' mb-reveal'}`;
       if (!alreadyShown) {
         card.style.setProperty('--mb-delay', `${(index % 4) * 0.09}s`);
       }

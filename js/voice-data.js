@@ -421,7 +421,7 @@ window.VOICE_DATA = {
    ],
    "company": "株式会社 ニューステクノロジー",
    "location": "東京都港区",
-   "business": "News Technology Inc. specializes in digital media, advertising planning, and video marketing. The company develops and operates owned media, provides creative production services, and offers solutions that integrate digital technology with storytelling to enhance brand communication.",
+   "business": "デジタルメディア、広告企画、動画マーケティングを手がける。自社メディアの開発・運営、クリエイティブ制作に加え、デジタル技術とストーリーテリングを組み合わせ、ブランドコミュニケーションを高めるソリューションを提供している。",
    "title": "とにかくレスが早く丁寧。エンドクライアントからの評判も良く、 安心して任せられると感じています。",
    "desc": "コーディング技術が高く、短納期案件でも安心して任せられ、一緒に制作している感覚があります。"
   },

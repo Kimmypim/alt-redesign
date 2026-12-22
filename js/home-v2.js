@@ -321,7 +321,7 @@
       pa_sub: 'ผู้นำธุรกิจ เครือข่ายข้ามพรมแดน และทีมผู้เชี่ยวชาญเฉพาะทาง',
       pa_r1: 'Strategic Partner | Glowfish',
       pa_r2: 'Strategic Partner | Siam Kokopelli',
-      pa_r3: 'Strategic Advisor | อดีต CEO, TCELS',
+      pa_r3: 'Strategic Advisor | Former CEO, TCELS',
       pa_v1: 'เครือข่ายผู้บริหาร',
       pa_v2: 'ธุรกิจข้ามพรมแดน',
       pa_v3: 'วิทยาศาสตร์และนวัตกรรม',

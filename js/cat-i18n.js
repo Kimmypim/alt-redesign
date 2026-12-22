@@ -98,10 +98,38 @@
     const label = { ja: 'プライバシーポリシー', en: 'Privacy Policy', th: 'นโยบายความเป็นส่วนตัว' }[lang] || 'プライバシーポリシー';
     document.querySelectorAll('.js-privacy-link').forEach((a) => { if (a.textContent !== label) a.textContent = label; });
   };
-  new MutationObserver(() => { translate(); translateUi(); translatePrivacy(); }).observe(document.documentElement, {
+
+  /* page <title>: translate the fixed Japanese suffix to the selected language */
+  const TITLE_MAP = [
+    ['会社概要・企業理念・アクセス', 'Company Profile, Philosophy & Access', 'ข้อมูลบริษัท ปรัชญา และการเดินทาง'],
+    ['お問い合わせ・無料相談', 'Contact & Free Consultation', 'ติดต่อเราและปรึกษาฟรี'],
+    ['主要メンバー・パートナー・顧問', 'Core Members, Partners & Advisors', 'สมาชิกหลัก พาร์ทเนอร์ และที่ปรึกษา'],
+    ['代表ご挨拶', 'Message from the CEO', 'สารจากผู้บริหาร'],
+    ['ニュース詳細', 'News Detail', 'รายละเอียดข่าว'],
+    ['お知らせ・ブログ・お客様の声', 'News, Blog & Client Voices', 'ข่าวสาร บล็อก และเสียงจากลูกค้า'],
+    ['プライバシーポリシー・情報管理方針', 'Privacy Policy & Information Management', 'นโยบายความเป็นส่วนตัวและการจัดการข้อมูล'],
+    ['作業の流れ（9つのステップ）', 'Workflow (9 Steps)', 'ขั้นตอนการทำงาน (9 ขั้นตอน)'],
+    ['サービス詳細', 'Service Detail', 'รายละเอียดบริการ'],
+    ['サービス一覧', 'Services', 'บริการทั้งหมด'],
+    ['お客様の声 詳細インタビュー', 'Client Interview', 'บทสัมภาษณ์ลูกค้า'],
+    ['お客様の声・導入事例', 'Client Voices & Case Studies', 'เสียงจากลูกค้าและกรณีศึกษา'],
+    ['制作・プロジェクト実績一覧', 'Project Portfolio', 'ผลงานและโปรเจกต์'],
+    ['東京 × バンコク 日タイ事業デザイン支援', 'Tokyo × Bangkok Japan–Thailand Business Design Support', 'Tokyo × Bangkok บริการออกแบบธุรกิจญี่ปุ่น–ไทย'],
+  ];
+  const BASE_TITLE = document.title;
+  const TITLE_ROW = TITLE_MAP.find((r) => BASE_TITLE.includes(r[0]));
+  const TITLE_VARIANTS = TITLE_ROW ? TITLE_ROW.map((s) => BASE_TITLE.replace(TITLE_ROW[0], s)) : [];
+  const translateTitle = () => {
+    if (!TITLE_ROW || !TITLE_VARIANTS.includes(document.title)) return; /* detail pages set their own title */
+    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
+    const next = TITLE_VARIANTS[{ ja: 0, en: 1, th: 2 }[lang] ?? 0];
+    if (document.title !== next) document.title = next;
+  };
+  new MutationObserver(() => { translate(); translateUi(); translatePrivacy(); translateTitle(); }).observe(document.documentElement, {
     subtree: true, childList: true, attributes: true, attributeFilter: ['lang']
   });
   translate();
   translateUi();
   translatePrivacy();
+  translateTitle();
 })();
