@@ -90,6 +90,8 @@ Formatting & Accuracy Rules (STRICT — 100% FACTUAL):
 `;
 
 const DAILY_DEVICE_LIMIT = 20;
+const GLOBAL_DAILY_CAP = 450;
+const IP_MINUTE_BURST_CAP = 25;
 const COOLDOWN_MS = 1500;
 const MAX_MESSAGE_CHARS = 350;
 
@@ -137,6 +139,9 @@ async function checkRateLimit(request, env, clientId) {
   const cleanClientId = String(clientId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const deviceKey = cleanClientId ? `dev:${cleanClientId}` : `ip:${clientIp}`;
   const deviceHash = await sha256Hex(`${dayKey}:${deviceKey}:${secret}`);
+  const globalHash = `global:${dayKey}`;
+  const minuteBucket = Math.floor(Date.now() / 60000);
+  const ipBurstHash = await sha256Hex(`burst:${minuteBucket}:${clientIp}:${secret}`);
   const nowMs = Date.now();
 
   try {
@@ -150,15 +155,29 @@ async function checkRateLimit(request, env, clientId) {
        )`
     ).run();
 
-    const devRow = await env.DB.prepare(
-      `SELECT count, last_ts FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`
-    )
-      .bind(deviceHash, dayKey)
-      .first();
+    const [devRow, globalRow, burstRow] = await Promise.all([
+      env.DB.prepare(`SELECT count, last_ts FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`)
+        .bind(deviceHash, dayKey)
+        .first(),
+      env.DB.prepare(`SELECT count FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`)
+        .bind(globalHash, dayKey)
+        .first(),
+      env.DB.prepare(`SELECT count FROM chat_rate_limits WHERE ip_hash = ? AND day_key = ?`)
+        .bind(ipBurstHash, dayKey)
+        .first(),
+    ]);
 
     const devCount = Number(devRow?.count || 0);
     const lastTs = Number(devRow?.last_ts || 0);
+    const globalCount = Number(globalRow?.count || 0);
+    const burstCount = Number(burstRow?.count || 0);
 
+    if (globalCount >= GLOBAL_DAILY_CAP) {
+      return { allowed: false, reason: 'global_quota' };
+    }
+    if (burstCount >= IP_MINUTE_BURST_CAP) {
+      return { allowed: false, reason: 'cooldown' };
+    }
     if (nowMs - lastTs < COOLDOWN_MS) {
       return { allowed: false, reason: 'cooldown' };
     }
@@ -166,7 +185,7 @@ async function checkRateLimit(request, env, clientId) {
       return { allowed: false, reason: 'daily_limit' };
     }
 
-    return { allowed: true, deviceHash, dayKey, nowMs };
+    return { allowed: true, deviceHash, globalHash, ipBurstHash, dayKey, nowMs };
   } catch (_) {
     return { allowed: true };
   }
@@ -175,14 +194,15 @@ async function checkRateLimit(request, env, clientId) {
 async function incrementRateLimit(env, rate) {
   if (!env.DB || !rate?.deviceHash) return;
   try {
-    await env.DB.prepare(
-      `INSERT INTO chat_rate_limits (ip_hash, day_key, count, last_ts)
+    const stmt = `INSERT INTO chat_rate_limits (ip_hash, day_key, count, last_ts)
        VALUES (?, ?, 1, ?)
        ON CONFLICT(ip_hash, day_key)
-       DO UPDATE SET count = count + 1, last_ts = excluded.last_ts`
-    )
-      .bind(rate.deviceHash, rate.dayKey, rate.nowMs)
-      .run();
+       DO UPDATE SET count = count + 1, last_ts = excluded.last_ts`;
+    await Promise.all([
+      env.DB.prepare(stmt).bind(rate.deviceHash, rate.dayKey, rate.nowMs).run(),
+      env.DB.prepare(stmt).bind(rate.globalHash, rate.dayKey, rate.nowMs).run(),
+      env.DB.prepare(stmt).bind(rate.ipBurstHash, rate.dayKey, rate.nowMs).run(),
+    ]);
   } catch (_) {}
 }
 

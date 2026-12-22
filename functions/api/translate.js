@@ -1,4 +1,22 @@
-import { jsonResponse } from './_auth.js';
+import { isAuthenticated, jsonResponse } from './_auth.js';
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return (
+      host === 'alt-redesign.pages.dev' ||
+      host.endsWith('.alt-redesign.pages.dev') ||
+      host === 'alt-design.tech' ||
+      host === 'www.alt-design.tech' ||
+      host === 'localhost' ||
+      host === '127.0.0.1'
+    );
+  } catch (_) {
+    return false;
+  }
+}
 
 async function translateWithGemini(apiKey, row, targetLang) {
   const langName = targetLang === 'th' ? 'natural, professional Thai' : 'natural, professional English';
@@ -46,6 +64,7 @@ ${JSON.stringify({ title: row.title || '', subtitle: row.subtitle || '', body: r
 }
 
 export async function onRequestPost({ request, env }) {
+  if (!isAllowedOrigin(request)) return jsonResponse({ error: 'Forbidden origin' }, 403);
   if (!env.DB) return jsonResponse({ error: 'DB not configured' }, 500);
   if (!env.GEMINI_API_KEY) return jsonResponse({ error: 'GEMINI_API_KEY not configured' }, 500);
 
@@ -79,6 +98,31 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ ok: true, cached: true, i18n: existing }, 200);
     }
 
+    // Rate-limit unauthenticated calls to 1 attempt per (id, lang) every 10 minutes
+    const isAdmin = await isAuthenticated(request, env);
+    const attemptKey = `${id}:${lang}`;
+    const nowMs = Date.now();
+    if (!isAdmin) {
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS translate_attempts (
+           attempt_key TEXT PRIMARY KEY,
+           last_ts INTEGER DEFAULT 0
+         )`
+      ).run();
+      const prev = await env.DB.prepare('SELECT last_ts FROM translate_attempts WHERE attempt_key = ?')
+        .bind(attemptKey)
+        .first();
+      if (prev && nowMs - Number(prev.last_ts || 0) < 10 * 60 * 1000) {
+        return jsonResponse({ error: 'Translation recently attempted; please try again later.' }, 429);
+      }
+      await env.DB.prepare(
+        `INSERT INTO translate_attempts (attempt_key, last_ts) VALUES (?, ?)
+         ON CONFLICT(attempt_key) DO UPDATE SET last_ts = excluded.last_ts`
+      )
+        .bind(attemptKey, nowMs)
+        .run();
+    }
+
     const translated = await translateWithGemini(env.GEMINI_API_KEY, row, lang);
     if (!translated) {
       return jsonResponse({ error: 'Translation unavailable' }, 503);
@@ -90,7 +134,7 @@ export async function onRequestPost({ request, env }) {
       .run();
 
     return jsonResponse({ ok: true, cached: false, i18n: translated }, 200);
-  } catch (err) {
-    return jsonResponse({ error: 'Translation failed', detail: String(err?.message || err) }, 500);
+  } catch (_) {
+    return jsonResponse({ error: 'Translation failed' }, 500);
   }
 }

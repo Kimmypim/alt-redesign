@@ -452,11 +452,24 @@
   if (rteLinkBtn) {
     rteLinkBtn.addEventListener('mousedown', (e) => {
       e.preventDefault();
-      const url = prompt('リンク先URLを入力してください（例: https://alt-design.tech）');
-      if (url) {
-        document.execCommand('createLink', false, url.trim());
-        syncRteToInput();
+      const url = prompt(
+        adminLang === 'en'
+          ? 'Enter link URL (e.g. https://alt-design.tech)'
+          : 'リンク先URLを入力してください（例: https://alt-design.tech）'
+      );
+      const clean = (url || '').trim();
+      if (!clean) return;
+      if (!/^(https?:\/\/|mailto:|\/)/i.test(clean)) {
+        showStatus(
+          adminLang === 'en'
+            ? 'Invalid URL. Only http(s), mailto, or relative paths are allowed.'
+            : '無効なURLです。http(s):// または mailto: 形式のみ使用できます。',
+          true
+        );
+        return;
       }
+      document.execCommand('createLink', false, clean);
+      syncRteToInput();
     });
   }
 
@@ -534,11 +547,22 @@
   function sanitizeImportedHtml(rawHtml) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(rawHtml, 'text/html');
-    doc.querySelectorAll('script, style, iframe, object, embed, link, meta').forEach((el) => el.remove());
+    doc
+      .querySelectorAll('script, style, iframe, object, embed, link, meta, base, form, input, button, textarea, select, svg, math')
+      .forEach((el) => el.remove());
+    const isSafeUrl = (val, allowDataImg) => {
+      const normalized = String(val || '').replace(/[\u0000-\u0020]+/g, '');
+      if (/^(https?:\/\/|mailto:|\/|#)/i.test(normalized)) return true;
+      if (allowDataImg && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(normalized)) return true;
+      return false;
+    };
     doc.body.querySelectorAll('*').forEach((el) => {
       Array.from(el.attributes).forEach((attr) => {
-        if (/^on/i.test(attr.name) || (/^(href|src)$/i.test(attr.name) && /^\s*javascript:/i.test(attr.value))) {
+        const name = attr.name.toLowerCase();
+        if (name.startsWith('on') || name === 'action' || name === 'formaction' || name === 'xlink:href' || name === 'srcdoc') {
           el.removeAttribute(attr.name);
+        } else if (name === 'href' || name === 'src') {
+          if (!isSafeUrl(attr.value, name === 'src')) el.removeAttribute(attr.name);
         }
       });
     });
