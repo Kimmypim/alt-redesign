@@ -204,11 +204,45 @@
         : '空欄のままでも保存できます（入力すると英語・タイ語表記に優先使用されます）。';
     }
     const lblWorkWebsite = document.getElementById('lblWorkWebsite');
-    if (lblWorkWebsite) lblWorkWebsite.textContent = isEn ? 'Website' : 'Webサイト (Website)';
+    if (lblWorkWebsite) lblWorkWebsite.textContent = isEn ? 'Website' : 'Webサイト';
     const lblWorkLocation = document.getElementById('lblWorkLocation');
-    if (lblWorkLocation) lblWorkLocation.textContent = isEn ? 'Location' : '所在地 (Location)';
+    if (lblWorkLocation) lblWorkLocation.textContent = isEn ? 'Location' : '所在地';
     const lblWorkServices = document.getElementById('lblWorkServices');
-    if (lblWorkServices) lblWorkServices.textContent = isEn ? 'Business / Our Services' : '事業内容 / 提供サービス (Our Services)';
+    if (lblWorkServices) lblWorkServices.textContent = isEn ? 'Business / Our Services' : '事業内容 / 提供サービス';
+    if (listSortFilter) listSortFilter.setAttribute('aria-label', isEn ? 'Sort order' : '並び替え');
+    if (listTagFilter) listTagFilter.setAttribute('aria-label', isEn ? 'Filter by tag' : 'タグで絞り込み');
+    if (deleteCustomTagBtn) deleteCustomTagBtn.title = isEn ? 'Delete selected tag' : '選択中のタグを削除';
+    const rteTitles = {
+      bold: ['太字', 'Bold'],
+      italic: ['斜体', 'Italic'],
+      underline: ['下線', 'Underline'],
+      strikeThrough: ['打ち消し線', 'Strikethrough'],
+      justifyLeft: ['左揃え', 'Align Left'],
+      justifyCenter: ['中央揃え', 'Align Center'],
+      justifyRight: ['右揃え', 'Align Right'],
+      insertOrderedList: ['番号付きリスト', 'Numbered List'],
+      insertUnorderedList: ['箇条書き', 'Bullet List'],
+      outdent: ['インデント解除', 'Decrease Indent'],
+      indent: ['インデント', 'Increase Indent'],
+      insertHorizontalRule: ['区切り線', 'Horizontal Rule'],
+      removeFormat: ['書式クリア', 'Clear Formatting'],
+    };
+    document.querySelectorAll('#rteToolbar .rte-btn[data-cmd]').forEach((b) => {
+      const pair = rteTitles[b.dataset.cmd];
+      if (pair) b.title = isEn ? pair[1] : pair[0];
+    });
+    const idTitles = {
+      rteBgPaletteBtn: ['背景色（マーカー）', 'Highlight Color'],
+      rteFgPaletteBtn: ['文字色', 'Text Color'],
+      rteQuoteBtn: ['引用', 'Quote'],
+      rteLinkBtn: ['リンク挿入', 'Insert Link'],
+      rteImgBtn: ['本文に画像を挿入', 'Insert Image'],
+      rteImportFileBtn: ['HTML / Markdown / テキストから本文を読み込む', 'Import from HTML / Markdown / TXT'],
+    };
+    Object.entries(idTitles).forEach(([id, pair]) => {
+      const el = document.getElementById(id);
+      if (el) el.title = isEn ? pair[1] : pair[0];
+    });
     const dashRangeEl = document.getElementById('dashRangeSelect');
     if (dashRangeEl) {
       const rMap = isEn
@@ -711,7 +745,7 @@
     cancelEditBtn.hidden = true;
     const cfg = SECTION_CONFIG[activeType];
     const isEn = adminLang === 'en';
-    if (formHeading) formHeading.textContent = isEn ? `Add New ${cfg.labelEn || cfg.label}` : `新しい${cfg.label}を追加`;
+    if (formHeading) formHeading.textContent = isEn ? `Add New ${EN_MAP.sections[activeType] || cfg.label}` : `新しい${cfg.label}を追加`;
     saveBtn.textContent = isEn ? 'Publish' : '公開';
   }
 
@@ -1289,7 +1323,7 @@
     listCountBadge.textContent = adminLang === 'en' ? `${list.length} items` : `${list.length} 件`;
     if (!list.length) {
       const isEn = adminLang === 'en';
-      const secLabel = isEn ? (SECTION_CONFIG[activeType].labelEn || SECTION_CONFIG[activeType].label) : SECTION_CONFIG[activeType].label;
+      const secLabel = isEn ? (EN_MAP.sections[activeType] || SECTION_CONFIG[activeType].label) : SECTION_CONFIG[activeType].label;
       if (q || tagVal) {
         const filterText = q ? q : getCategoryLabel(activeType, tagVal);
         itemsList.innerHTML = isEn
@@ -1441,7 +1475,7 @@
         currentImageSizeKb = Number(found.image_size_kb) || 0;
         setPreviewImage(found.image_url || '');
         const isEn = adminLang === 'en';
-        if (formHeading) formHeading.textContent = isEn ? `Edit ${SECTION_CONFIG[activeType].labelEn || SECTION_CONFIG[activeType].label}` : `${SECTION_CONFIG[activeType].label}を編集`;
+        if (formHeading) formHeading.textContent = isEn ? `Edit ${EN_MAP.sections[activeType] || SECTION_CONFIG[activeType].label}` : `${SECTION_CONFIG[activeType].label}を編集`;
         saveBtn.textContent = isEn ? 'Update' : '更新';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });

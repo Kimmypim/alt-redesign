@@ -2169,7 +2169,9 @@ body {
 
   .list-search-input {
     width: 100%;
-    flex: 1;
+    min-width: 100%;
+    flex: 1 1 100%;
+    order: 3;
   }
 
   .item-row {
