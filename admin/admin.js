@@ -139,7 +139,7 @@
     if (cancelEditBtn) cancelEditBtn.textContent = isEn ? 'Back to New' : '新規作成に戻る';
     const previewBtnEl = document.getElementById('previewBtn');
     const resetViewsBtn = document.getElementById('dashResetViewsBtn');
-    if (resetViewsBtn) resetViewsBtn.textContent = isEn ? 'Reset' : 'リセット';
+    if (resetViewsBtn) resetViewsBtn.textContent = isEn ? 'Reset View Counter' : 'アクセス数をリセット';
     if (previewBtnEl) previewBtnEl.textContent = isEn ? 'Preview' : 'プレビュー';
     if (saveBtn) saveBtn.textContent = itemId.value ? (isEn ? 'Update' : '更新') : (isEn ? 'Publish' : '公開');
     if (addCustomTagBtn) addCustomTagBtn.textContent = isEn ? '+ Add Tag' : '＋ タグ追加';
@@ -670,7 +670,6 @@
   const lblTitle = document.getElementById('lblTitle');
   const lblSubtitle = document.getElementById('lblSubtitle');
   const lblBody = document.getElementById('lblBody');
-  const formHeading = document.getElementById('formHeading');
   const listHeading = document.getElementById('listHeading');
   const listCountBadge = document.getElementById('listCountBadge');
   const itemsList = document.getElementById('itemsList');
@@ -767,9 +766,7 @@
     applyImagePos(50, 50);
     setPreviewImage('');
     cancelEditBtn.hidden = true;
-    const cfg = SECTION_CONFIG[activeType];
     const isEn = adminLang === 'en';
-    if (formHeading) formHeading.textContent = isEn ? `Add New ${EN_MAP.sections[activeType] || cfg.label}` : `新しい${cfg.label}を追加`;
     saveBtn.textContent = isEn ? 'Publish' : '公開';
   }
 
@@ -820,8 +817,6 @@
     const isEn = adminLang === 'en';
     const totalEl = document.getElementById('dashTotalContent');
     if (totalEl) totalEl.textContent = String(allItems.length);
-    const membersEl = document.getElementById('dashTotalMembers');
-    if (membersEl) membersEl.textContent = String(allItems.filter((i) => i.type === 'member').length);
 
     // SVG Donut Chart + Clickable Legend for Content Breakdown
     const grid = document.getElementById('dashContentGrid');
@@ -962,8 +957,52 @@
             ${gridLines}
             <path d="${areaPath}" fill="url(#altAreaGrad)"/>
             <path d="${linePath}" fill="none" stroke="#e5b800" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+            <line id="dashHoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + innerH}" stroke="#111111" stroke-opacity="0.22" stroke-dasharray="3 3" visibility="hidden"/>
+            <circle id="dashHoverDot" cx="0" cy="0" r="4.5" fill="#111111" stroke="#ffd60a" stroke-width="2.5" visibility="hidden"/>
             ${xLabels}
-          </svg>`;
+          </svg>
+          <div class="dash-chart-tooltip" id="dashChartTooltip" hidden></div>`;
+
+        const svgEl = chartEl.querySelector('svg');
+        const hoverLine = chartEl.querySelector('#dashHoverLine');
+        const hoverDot = chartEl.querySelector('#dashHoverDot');
+        const tooltipEl = chartEl.querySelector('#dashChartTooltip');
+        if (svgEl && hoverLine && hoverDot && tooltipEl) {
+          const hideHover = () => {
+            hoverLine.setAttribute('visibility', 'hidden');
+            hoverDot.setAttribute('visibility', 'hidden');
+            tooltipEl.hidden = true;
+          };
+          svgEl.addEventListener('pointermove', (e) => {
+            const rect = svgEl.getBoundingClientRect();
+            if (!rect.width) return;
+            const relX = ((e.clientX - rect.left) / rect.width) * W;
+            let nearest = coords[0];
+            let minDist = Infinity;
+            for (const c of coords) {
+              const dist = Math.abs(c.x - relX);
+              if (dist < minDist) {
+                minDist = dist;
+                nearest = c;
+              }
+            }
+            hoverLine.setAttribute('x1', nearest.x.toFixed(1));
+            hoverLine.setAttribute('x2', nearest.x.toFixed(1));
+            hoverLine.setAttribute('visibility', 'visible');
+            hoverDot.setAttribute('cx', nearest.x.toFixed(1));
+            hoverDot.setAttribute('cy', nearest.y.toFixed(1));
+            hoverDot.setAttribute('visibility', 'visible');
+
+            const unit = isEn ? 'views' : 'アクセス';
+            tooltipEl.innerHTML = `<span>${escapeHtml(fmtChartLabel(nearest.label))}</span>${nearest.v.toLocaleString()} ${unit}`;
+            const leftPct = Math.max(10, Math.min(90, (nearest.x / W) * 100));
+            const topPx = Math.max(26, (nearest.y / H) * rect.height);
+            tooltipEl.style.left = `${leftPct}%`;
+            tooltipEl.style.top = `${topPx}px`;
+            tooltipEl.hidden = false;
+          });
+          svgEl.addEventListener('pointerleave', hideHover);
+        }
       }
 
       // Full-Width Dark-Header Data Table (Human-Friendly Page Names)
@@ -1300,14 +1339,6 @@
       const el = document.querySelector(`[data-count="${t}"]`);
       if (el) el.textContent = String(count);
     });
-    const kpiTotal = document.getElementById('kpiTotal');
-    const kpiEditorial = document.getElementById('kpiEditorial');
-    const kpiWorks = document.getElementById('kpiWorks');
-    const kpiPeople = document.getElementById('kpiPeople');
-    if (kpiTotal) kpiTotal.textContent = String(allItems.length);
-    if (kpiEditorial) kpiEditorial.textContent = String(allItems.filter((i) => i.type === 'news' || i.type === 'blog').length);
-    if (kpiWorks) kpiWorks.textContent = String(allItems.filter((i) => i.type === 'work').length);
-    if (kpiPeople) kpiPeople.textContent = String(allItems.filter((i) => i.type === 'member' || i.type === 'voice').length);
   }
 
   function escapeHtml(str) {
@@ -1499,7 +1530,6 @@
         currentImageSizeKb = Number(found.image_size_kb) || 0;
         setPreviewImage(found.image_url || '');
         const isEn = adminLang === 'en';
-        if (formHeading) formHeading.textContent = isEn ? `Edit ${EN_MAP.sections[activeType] || SECTION_CONFIG[activeType].label}` : `${SECTION_CONFIG[activeType].label}を編集`;
         saveBtn.textContent = isEn ? 'Update' : '更新';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1705,10 +1735,6 @@
   cancelEditBtn.addEventListener('click', resetForm);
 
   const previewBtn = document.getElementById('previewBtn');
-  const previewBtnBottom = document.getElementById('previewBtnBottom');
-  if (previewBtnBottom && previewBtn) {
-    previewBtnBottom.addEventListener('click', () => previewBtn.click());
-  }
   const livePreviewModal = document.getElementById('livePreviewModal');
   const livePreviewBody = document.getElementById('livePreviewBody');
   const closePreviewBtn = document.getElementById('closePreviewBtn');

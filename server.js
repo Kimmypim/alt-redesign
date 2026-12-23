@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
         : urlPath.replace(/^\/+/, '');
   const filePath = path.resolve(ROOT, relPath);
 
-  if (!filePath.startsWith(ROOT)) {
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;

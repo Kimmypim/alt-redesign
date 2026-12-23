@@ -39,7 +39,8 @@ function getSecret(env) {
 export async function createSessionCookie(env, request) {
   const secret = getSecret(env);
   const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
-  const payload = `admin.${exp}`;
+  const jti = crypto.randomUUID().replace(/-/g, '');
+  const payload = `admin.${exp}.${jti}`;
   const sig = await hmacSign(secret, payload);
   const token = `${payload}.${sig}`;
   const isHttps = new URL(request.url).protocol === 'https:';
@@ -53,29 +54,76 @@ export function clearSessionCookie(request) {
   return `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secureFlag}`;
 }
 
-export async function isAuthenticated(request, env) {
-  const secret = getSecret(env);
-  if (!secret) return false;
-
+function extractToken(request) {
   const cookieHeader = request.headers.get('Cookie') || '';
   const match = cookieHeader
     .split(';')
     .map((c) => c.trim())
     .find((c) => c.startsWith(`${COOKIE_NAME}=`));
-  if (!match) return false;
+  return match ? match.slice(COOKIE_NAME.length + 1) : '';
+}
 
-  const token = match.slice(COOKIE_NAME.length + 1);
+export async function revokeSession(request, env) {
+  if (!env?.DB) return;
+  const token = extractToken(request);
+  if (!token) return;
   const parts = token.split('.');
-  if (parts.length !== 3) return false;
+  const jti = parts.length === 4 ? parts[2] : '';
+  const exp = Number(parts[1] || 0);
+  if (!jti) return;
+  try {
+    await env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS revoked_sessions (
+         jti TEXT PRIMARY KEY,
+         exp INTEGER NOT NULL
+       )`
+    ).run();
+    await env.DB.prepare(
+      'INSERT OR REPLACE INTO revoked_sessions (jti, exp) VALUES (?, ?)'
+    )
+      .bind(jti, Number.isFinite(exp) ? exp : Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS)
+      .run();
+    // Opportunistically clean up expired revocations
+    await env.DB.prepare('DELETE FROM revoked_sessions WHERE exp < ?')
+      .bind(Math.floor(Date.now() / 1000))
+      .run();
+  } catch (_) {}
+}
 
-  const [role, expStr, sig] = parts;
+export async function isAuthenticated(request, env) {
+  const secret = getSecret(env);
+  if (!secret) return false;
+
+  const token = extractToken(request);
+  if (!token) return false;
+
+  const parts = token.split('.');
+  if (parts.length !== 4 && parts.length !== 3) return false;
+
+  const role = parts[0];
+  const expStr = parts[1];
+  const jti = parts.length === 4 ? parts[2] : '';
+  const sig = parts.length === 4 ? parts[3] : parts[2];
+  const payload = parts.length === 4 ? `${role}.${expStr}.${jti}` : `${role}.${expStr}`;
+
   const exp = Number(expStr);
   if (role !== 'admin' || !Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) {
     return false;
   }
 
-  const expected = await hmacSign(secret, `${role}.${expStr}`);
-  return timingSafeEqual(sig, expected);
+  const expected = await hmacSign(secret, payload);
+  if (!timingSafeEqual(sig, expected)) return false;
+
+  if (env?.DB && jti) {
+    try {
+      const revoked = await env.DB.prepare('SELECT 1 FROM revoked_sessions WHERE jti = ?')
+        .bind(jti)
+        .first();
+      if (revoked) return false;
+    } catch (_) {}
+  }
+
+  return true;
 }
 
 export function jsonResponse(data, status = 200, extraHeaders = {}) {

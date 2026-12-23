@@ -1,4 +1,5 @@
 import { createSessionCookie, jsonResponse, timingSafeEqual } from '../_auth.js';
+import { isAllowedOrigin } from '../_security.js';
 
 const MAX_FAILS = 5;
 const LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
@@ -9,6 +10,9 @@ async function sha256Hex(str) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!env.ADMIN_PASSWORD) {
     return jsonResponse(
       { error: 'ADMIN_PASSWORD is not configured in Cloudflare Environment Variables.' },

@@ -1,9 +1,13 @@
 import { isAuthenticated, jsonResponse } from './_auth.js';
+import { isAllowedOrigin, validateImageMagicBytes } from './_security.js';
 
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const MAX_BYTES = 1.5 * 1024 * 1024; // 1.5 MB max after client-side compression
 
 export async function onRequestPost({ request, env }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!(await isAuthenticated(request, env))) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }
@@ -22,6 +26,9 @@ export async function onRequestPost({ request, env }) {
   const dataBase64 = String(body?.dataBase64 || '');
   if (!ALLOWED_MIME.has(mimeType) || !dataBase64) {
     return jsonResponse({ error: 'Unsupported image type or empty image.' }, 400);
+  }
+  if (!validateImageMagicBytes(mimeType, dataBase64)) {
+    return jsonResponse({ error: 'Invalid image file signature.' }, 400);
   }
 
   const approxBytes = Math.floor((dataBase64.length * 3) / 4);

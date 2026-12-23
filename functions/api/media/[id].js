@@ -22,6 +22,7 @@ export async function onRequestGet({ env, params }) {
       status: 200,
       headers: {
         'Content-Type': row.mime_type,
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });

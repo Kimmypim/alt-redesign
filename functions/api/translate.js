@@ -1,28 +1,12 @@
 import { isAuthenticated, jsonResponse } from './_auth.js';
-
-function isAllowedOrigin(request) {
-  const origin = request.headers.get('Origin');
-  if (!origin) return true;
-  try {
-    const host = new URL(origin).hostname.toLowerCase();
-    return (
-      host === 'alt-redesign.pages.dev' ||
-      host.endsWith('.alt-redesign.pages.dev') ||
-      host === 'alt-design.tech' ||
-      host === 'www.alt-design.tech' ||
-      host === 'localhost' ||
-      host === '127.0.0.1'
-    );
-  } catch (_) {
-    return false;
-  }
-}
+import { isAllowedOrigin, sanitizeHtml } from './_security.js';
 
 async function translateWithGemini(apiKey, row, targetLang) {
   const langName = targetLang === 'th' ? 'natural, professional Thai' : 'natural, professional English';
   const prompt = `Translate the following Japanese CMS article into ${langName}.
 RULES:
 - Preserve ALL HTML tags, attributes, links, and image src URLs exactly as they are (e.g., <p>, <h2>, <h3>, <ul>, <li>, <strong>, <a>, <img>).
+- Keep proper nouns, person names, brand/company names, product names, and standard business/tech terms in their original English or standard transliterated form rather than translating them literally.
 - Return ONLY a valid JSON object with exact keys: {"title":"...","subtitle":"...","body":"..."}.
 - Do NOT wrap in markdown code fences.
 
@@ -55,7 +39,7 @@ ${JSON.stringify({ title: row.title || '', subtitle: row.subtitle || '', body: r
         return {
           title: String(parsed.title || row.title || ''),
           subtitle: String(parsed.subtitle || row.subtitle || ''),
-          body: String(parsed.body || row.body || ''),
+          body: sanitizeHtml(String(parsed.body || row.body || '')),
         };
       }
     } catch (_) {}

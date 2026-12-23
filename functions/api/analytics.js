@@ -1,4 +1,12 @@
 import { isAuthenticated, jsonResponse } from './_auth.js';
+import { isAllowedOrigin } from './_security.js';
+
+const ANALYTICS_IP_MINUTE_CAP = 30;
+
+async function sha256Hex(str) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 async function ensureTable(env) {
   await env.DB.prepare(
@@ -15,6 +23,9 @@ const BOT_UA_RE = /bot|crawler|spider|slurp|bingpreview|headless|lighthouse|page
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return jsonResponse({ ok: false }, 200);
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   const ua = request.headers.get('User-Agent') || '';
   if (!ua || BOT_UA_RE.test(ua)) {
     return jsonResponse({ ok: true, skipped: 'bot' }, 200);
@@ -22,13 +33,40 @@ export async function onRequestPost({ request, env }) {
   let path = '/';
   try {
     const body = await request.json();
-    path = String(body?.path || '/').slice(0, 120);
+    const rawPath = String(body?.path || '/').split('?')[0].replace(/[\u0000-\u001f]/g, '').slice(0, 120);
+    path = rawPath.startsWith('/') ? rawPath : '/';
   } catch (_) {}
   if (path.startsWith('/admin') || path.startsWith('/api')) {
     return jsonResponse({ ok: true, skipped: true }, 200);
   }
   const dayKey = new Date().toISOString().slice(0, 10);
   try {
+    // Per-IP per-minute rate limit to prevent view flooding
+    const clientIp =
+      request.headers.get('CF-Connecting-IP') ||
+      request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+      'unknown';
+    const minuteBucket = Math.floor(Date.now() / 60000);
+    const rateKey = await sha256Hex(`pv:${minuteBucket}:${clientIp}:${env.SESSION_SECRET || 'alt'}`);
+    await env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS analytics_rate_limits (
+         rate_key TEXT PRIMARY KEY,
+         count INTEGER DEFAULT 0
+       )`
+    ).run();
+    const rateRow = await env.DB.prepare('SELECT count FROM analytics_rate_limits WHERE rate_key = ?')
+      .bind(rateKey)
+      .first();
+    if (Number(rateRow?.count || 0) >= ANALYTICS_IP_MINUTE_CAP) {
+      return jsonResponse({ ok: true, skipped: 'rate_limited' }, 200);
+    }
+    await env.DB.prepare(
+      `INSERT INTO analytics_rate_limits (rate_key, count) VALUES (?, 1)
+       ON CONFLICT(rate_key) DO UPDATE SET count = count + 1`
+    )
+      .bind(rateKey)
+      .run();
+
     await ensureTable(env);
     await env.DB.prepare(
       `INSERT INTO site_views (day_key, path, views)
@@ -45,6 +83,9 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!(await isAuthenticated(request, env))) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }

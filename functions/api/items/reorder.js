@@ -1,6 +1,10 @@
 import { isAuthenticated, jsonResponse } from '../_auth.js';
+import { isAllowedOrigin } from '../_security.js';
 
 export async function onRequestPost({ request, env }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!(await isAuthenticated(request, env))) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }

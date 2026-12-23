@@ -1,6 +1,10 @@
 import { isAuthenticated, jsonResponse } from '../_auth.js';
+import { isAllowedOrigin, sanitizeHtml } from '../_security.js';
 
 export async function onRequestPut({ request, env, params }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!(await isAuthenticated(request, env))) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }
@@ -23,7 +27,7 @@ export async function onRequestPut({ request, env, params }) {
 
   const category = String(data?.category || '').trim();
   const subtitle = String(data?.subtitle || '').trim();
-  const body = String(data?.body || '').trim();
+  const body = sanitizeHtml(String(data?.body || '').trim());
   const publishedDate = String(data?.published_date || '').trim();
   const imageUrl = String(data?.image_url || '').trim();
   const imageSizeKb = Number.isFinite(Number(data?.image_size_kb)) ? Math.max(0, Math.round(Number(data.image_size_kb))) : 0;
@@ -48,6 +52,9 @@ export async function onRequestPut({ request, env, params }) {
 }
 
 export async function onRequestDelete({ request, env, params }) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Forbidden origin' }, 403);
+  }
   if (!(await isAuthenticated(request, env))) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }

@@ -1,3 +1,5 @@
+import { isAllowedOrigin } from './_security.js';
+
 const CORPORATE_PROFILE_CONTEXT = `
 You are "ALT Concierge", the official AI assistant for ALT Design Office Co., Ltd.
 Answer visitors' questions naturally, accurately, and politely in the SAME language the user writes in (Thai, Japanese, or English).
@@ -95,24 +97,6 @@ const IP_MINUTE_BURST_CAP = 25;
 const COOLDOWN_MS = 1500;
 const MAX_MESSAGE_CHARS = 350;
 
-function isAllowedOrigin(request) {
-  const origin = request.headers.get('Origin');
-  if (!origin) return true;
-  try {
-    const host = new URL(origin).hostname.toLowerCase();
-    return (
-      host === 'alt-redesign.pages.dev' ||
-      host.endsWith('.alt-redesign.pages.dev') ||
-      host === 'alt-design.tech' ||
-      host === 'www.alt-design.tech' ||
-      host === 'localhost' ||
-      host === '127.0.0.1'
-    );
-  } catch (_) {
-    return false;
-  }
-}
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -136,8 +120,7 @@ async function checkRateLimit(request, env, clientId) {
     'unknown';
   const dayKey = new Date().toISOString().slice(0, 10);
   const secret = env.SESSION_SECRET || 'alt';
-  const cleanClientId = String(clientId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  const deviceKey = cleanClientId ? `dev:${cleanClientId}` : `ip:${clientIp}`;
+  const deviceKey = `ip:${clientIp}`;
   const deviceHash = await sha256Hex(`${dayKey}:${deviceKey}:${secret}`);
   const globalHash = `global:${dayKey}`;
   const minuteBucket = Math.floor(Date.now() / 60000);
