@@ -1093,6 +1093,19 @@
     const chatSendBtn = chatForm.querySelector('.alt-chat-send');
     let isSending = false;
 
+    const charCounter = document.createElement('span');
+    charCounter.className = 'alt-chat-counter';
+    charCounter.setAttribute('aria-live', 'polite');
+    charCounter.textContent = `0/${CHAT_MAX_CHARS}`;
+    if (chatSendBtn && chatForm) chatForm.insertBefore(charCounter, chatSendBtn);
+
+    const updateCharCounter = () => {
+      const len = String(chatInput?.value || '').length;
+      charCounter.textContent = `${len}/${CHAT_MAX_CHARS}`;
+      charCounter.classList.toggle('is-over', len > CHAT_MAX_CHARS);
+    };
+    chatInput?.addEventListener('input', updateCharCounter);
+
     const setSendingState = (sending) => {
       isSending = sending;
       if (chatSendBtn) chatSendBtn.disabled = sending;
@@ -1147,6 +1160,11 @@
           th: 'กรุณารอสักครู่ (ประมาณ 2 วินาที) แล้วส่งคำถามใหม่อีกครั้งครับ',
           en: 'Please wait a moment (about 2 seconds) before sending another question.',
           ja: '少し時間をおいて（約2秒後）もう一度送信してください。',
+        },
+        minute_limit: {
+          th: 'ขณะนี้มีผู้ใช้งานจำนวนมาก กรุณารอประมาณ 1 นาทีแล้วลองส่งคำถามใหม่อีกครั้งครับ',
+          en: 'We are experiencing high traffic right now. Please wait about 1 minute and try again.',
+          ja: '現在アクセスが集中しております。1分ほどお待ちいただいてから再度送信してください。',
         },
         too_long: {
           th: 'ขออภัยครับ ข้อความยาวเกินไป (จำกัดไม่เกิน 500 ตัวอักษร) กรุณาย่อคำถามให้สั้นลงแล้วส่งใหม่อีกครั้งครับ',
@@ -1224,11 +1242,11 @@
           if (data.suggestContact) html += contactBtnHtml(lang);
           appendMessage(html, 'bot');
           chatHistory.push({ role: 'user', text: trimmed });
-          chatHistory.push({ role: 'model', text: data.reply });
+          chatHistory.push({ role: 'model', text: data.reply, sig: data.sig || '' });
           return;
         }
 
-        const errType = data?.errorType || (res.status === 429 ? 'global_quota' : 'busy');
+        const errType = data?.errorType || (res.status === 429 ? 'minute_limit' : 'busy');
         appendMessage(getQuotaMessage(errType, lang), 'bot');
       } catch (_) {
         typingEl.remove();
@@ -1257,6 +1275,7 @@
       const val = chatInput.value;
       if (!String(val || '').trim()) return;
       chatInput.value = '';
+      updateCharCounter();
       sendUserQuery(val);
     });
 

@@ -3638,6 +3638,19 @@ body.hero-ready .hv2-hero-tagline-box {
   pointer-events: none;
 }
 
+.alt-chat-counter {
+  font-size: 0.68rem;
+  color: rgba(17, 17, 17, 0.45);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.alt-chat-counter.is-over {
+  color: #dc2626;
+  font-weight: 700;
+}
+
 @media (max-width: 480px) {
   .alt-chat-widget {
     right: 14px;

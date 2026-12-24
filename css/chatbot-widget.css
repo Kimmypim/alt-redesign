@@ -349,6 +349,19 @@
   pointer-events: none;
 }
 
+.alt-chat-counter {
+  font-size: 0.68rem;
+  color: rgba(17, 17, 17, 0.45);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.alt-chat-counter.is-over {
+  color: #dc2626;
+  font-weight: 700;
+}
+
 /* Keep Back-to-Top button neatly stacked above the AI Chat FAB */
 .alt-back-to-top.has-chat {
   right: 31px !important;
