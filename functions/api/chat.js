@@ -91,7 +91,7 @@ Formatting & Accuracy Rules (STRICT — 100% FACTUAL):
 - If the user asks about pricing, hiring ALT, starting a project, consulting, or contacting the team, include the exact token [CONTACT_CTA] at the very end of your response so the UI renders a Contact button.
 `;
 
-const DAILY_DEVICE_LIMIT = 20;
+const DAILY_DEVICE_LIMIT = 0; // 0 = disabled (global 450/day cap still active)
 const GLOBAL_DAILY_CAP = 450;
 const IP_MINUTE_BURST_CAP = 25;
 const COOLDOWN_MS = 1500;
@@ -164,7 +164,7 @@ async function checkRateLimit(request, env, clientId) {
     if (nowMs - lastTs < COOLDOWN_MS) {
       return { allowed: false, reason: 'cooldown' };
     }
-    if (devCount >= DAILY_DEVICE_LIMIT) {
+    if (DAILY_DEVICE_LIMIT > 0 && devCount >= DAILY_DEVICE_LIMIT) {
       return { allowed: false, reason: 'daily_limit' };
     }
 

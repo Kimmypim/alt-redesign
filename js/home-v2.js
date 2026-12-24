@@ -1088,7 +1088,7 @@
     };
 
     const chatHistory = [];
-    const CHAT_DAILY_LIMIT = 20;
+    const CHAT_DAILY_LIMIT = 0; // 0 = per-device limit disabled (server global 450/day cap active)
 
     const getChatClientId = () => {
       try {
@@ -1175,7 +1175,7 @@
 
       const lang = detectChatLang(trimmed);
 
-      if (getClientAiCount() >= CHAT_DAILY_LIMIT) {
+      if (CHAT_DAILY_LIMIT > 0 && getClientAiCount() >= CHAT_DAILY_LIMIT) {
         typingEl.remove();
         appendMessage(getQuotaMessage('daily_limit', lang), 'bot');
         renderFollowUpChips(lang);
