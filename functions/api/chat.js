@@ -193,6 +193,18 @@ async function incrementRateLimit(env, rate) {
   } catch (_) {}
 }
 
+function stripHtmlText(html, maxLen = 180) {
+  const plain = String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain.length > maxLen ? plain.slice(0, maxLen) + '…' : plain;
+}
+
 async function fetchLiveCmsSummary(env, lang = 'th') {
   if (!env.DB) return '';
   try {
@@ -205,34 +217,51 @@ async function fetchLiveCmsSummary(env, lang = 'th') {
          LIMIT 60`
       ).all(),
       env.DB.prepare(
-        `SELECT type, category, title, subtitle, published_date
+        `SELECT type, category, title, subtitle, body, published_date, extra_json
          FROM cms_items
          WHERE type != 'member'
-         ORDER BY updated_at DESC
-         LIMIT 15`
+         ORDER BY sort_order ASC, updated_at DESC
+         LIMIT 60`
       ).all(),
     ]);
 
     const parts = [];
     if (membersRes?.results?.length) {
-      // Only include newly-added/custom members if lang !== 'ja' to avoid confusing lite models with raw Japanese roles
-      const mLines = membersRes.results
-        .filter((m) => lang === 'ja' || !String(m.id || '').startsWith('member-'))
-        .map((m) => {
-          let extra = {};
-          try { extra = JSON.parse(m.extra_json || '{}'); } catch (_) {}
-          const displayName = lang === 'ja' ? m.title : (extra.nameEn || m.title);
-          return `- [${m.category || 'member'}] ${displayName}${lang === 'ja' && m.subtitle ? ' — ' + m.subtitle : ''}`;
-        });
+      const mLines = membersRes.results.map((m) => {
+        let extra = {};
+        try { extra = JSON.parse(m.extra_json || '{}'); } catch (_) {}
+        const displayName = lang === 'ja' ? m.title : (extra.nameEn || m.title);
+        const role =
+          lang === 'th' ? (extra.roleTh || extra.roleEn || m.subtitle) :
+          lang === 'en' ? (extra.roleEn || m.subtitle) :
+          m.subtitle;
+        return `- [${m.category || 'member'}] ${displayName}${role ? ' — ' + role : ''}`;
+      });
       if (mLines.length) {
-        parts.push(`\n=== ADDITIONAL CMS MEMBERS ===\n${mLines.join('\n')}`);
+        parts.push(`\n=== LIVE MEMBERS DIRECTORY ===\n${mLines.join('\n')}`);
       }
     }
-    if (recentRes?.results?.length && lang === 'ja') {
-      const rLines = recentRes.results.map(
-        (r) => `- [${r.type}${r.category ? '/' + r.category : ''}] ${r.title}${r.subtitle ? ' (' + r.subtitle + ')' : ''}${r.published_date ? ' [' + r.published_date + ']' : ''}`
-      );
-      parts.push(`\n=== LIVE WEBSITE NEWS / BLOG / WORKS / VOICE ===\n${rLines.join('\n')}`);
+    if (recentRes?.results?.length) {
+      const rLines = recentRes.results.map((r) => {
+        let extra = {};
+        try { extra = JSON.parse(r.extra_json || '{}'); } catch (_) {}
+        const title =
+          lang === 'th' ? (extra.titleTh || extra.titleEn || r.title) :
+          lang === 'en' ? (extra.titleEn || r.title) :
+          r.title;
+        const subtitle =
+          lang === 'th' ? (extra.subtitleTh || extra.subtitleEn || r.subtitle) :
+          lang === 'en' ? (extra.subtitleEn || r.subtitle) :
+          r.subtitle;
+        const excerpt = stripHtmlText(
+          lang === 'th' ? (extra.bodyTh || extra.bodyEn || r.body) :
+          lang === 'en' ? (extra.bodyEn || r.body) :
+          r.body,
+          180
+        );
+        return `- [${r.type}${r.category ? '/' + r.category : ''}] ${title}${subtitle ? ' (' + subtitle + ')' : ''}${r.published_date ? ' [' + r.published_date + ']' : ''}${excerpt ? ' — ' + excerpt : ''}`;
+      });
+      parts.push(`\n=== LIVE WEBSITE WORKS / NEWS / BLOG / VOICE (Translate explanations naturally into the user's language) ===\n${rLines.join('\n')}`);
     }
     return parts.join('\n');
   } catch (_) {
