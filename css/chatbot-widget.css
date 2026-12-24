@@ -341,6 +341,14 @@
   transform: scale(1.05);
 }
 
+.alt-chat-send:disabled,
+.alt-chat-widget .chat-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
 /* Keep Back-to-Top button neatly stacked above the AI Chat FAB */
 .alt-back-to-top.has-chat {
   right: 31px !important;

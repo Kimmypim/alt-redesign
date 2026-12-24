@@ -385,7 +385,7 @@
   if (!document.querySelector('link[href*="chatbot-widget.css"]')) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = `${basePrefix}css/chatbot-widget.css?v=257`;
+    link.href = `${basePrefix}css/chatbot-widget.css?v=258`;
     document.head.appendChild(link);
   }
 
@@ -522,6 +522,17 @@
 
   const chatHistory = [];
   const CHAT_DAILY_LIMIT = 0; // 0 = per-device limit disabled (server global 450/day cap active)
+  const CHAT_MAX_CHARS = 500;
+  const chatSendBtn = chatForm.querySelector('.alt-chat-send');
+  let isSending = false;
+
+  const setSendingState = (sending) => {
+    isSending = sending;
+    if (chatSendBtn) chatSendBtn.disabled = sending;
+    chatChips.querySelectorAll('.chat-chip').forEach((btn) => {
+      btn.disabled = sending;
+    });
+  };
 
   const renderFollowUpChips = (lang) => {
     const list = defaultChips[lang] || defaultChips.th;
@@ -587,6 +598,11 @@
         en: 'Please wait a moment (about 2 seconds) before sending another question.',
         ja: '少し時間をおいて（約2秒後）もう一度送信してください。',
       },
+      too_long: {
+        th: 'ขออภัยครับ ข้อความยาวเกินไป (จำกัดไม่เกิน 500 ตัวอักษร) กรุณาย่อคำถามให้สั้นลงแล้วส่งใหม่อีกครั้งครับ',
+        en: 'Sorry, your message is too long (maximum 500 characters). Please shorten your question and try again.',
+        ja: '申し訳ございません。メッセージが長すぎます（最大500文字まで）。内容を短くして再度送信してください。',
+      },
       busy: {
         th: 'ขออภัยครับ ขณะนี้ระบบ AI กำลังมีผู้ใช้งานหนาแน่น กรุณาลองส่งคำถามใหม่อีกครั้งในอีกสักครู่ หรือติดต่อทีมงานโดยตรงครับ' + contactBtnHtml('th'),
         en: 'The AI assistant is temporarily busy. Please try again in a moment or contact our team directly:' + contactBtnHtml('en'),
@@ -611,30 +627,36 @@
 
   const sendUserQuery = async (displayText) => {
     const trimmed = String(displayText || '').trim();
-    if (!trimmed) return;
+    if (!trimmed || isSending) return;
+
+    const lang = detectChatLang(trimmed);
     appendMessage(trimmed, 'user');
 
+    if (trimmed.length > CHAT_MAX_CHARS) {
+      appendMessage(getQuotaMessage('too_long', lang), 'bot');
+      renderFollowUpChips(lang);
+      return;
+    }
+
+    if (CHAT_DAILY_LIMIT > 0 && getClientAiCount() >= CHAT_DAILY_LIMIT) {
+      appendMessage(getQuotaMessage('daily_limit', lang), 'bot');
+      renderFollowUpChips(lang);
+      return;
+    }
+
+    setSendingState(true);
     const typingEl = document.createElement('div');
     typingEl.className = 'chat-msg bot';
     typingEl.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
     chatMessages.appendChild(typingEl);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
-    const lang = detectChatLang(trimmed);
-
-    if (CHAT_DAILY_LIMIT > 0 && getClientAiCount() >= CHAT_DAILY_LIMIT) {
-      typingEl.remove();
-      appendMessage(getQuotaMessage('daily_limit', lang), 'bot');
-      renderFollowUpChips(lang);
-      return;
-    }
-
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: trimmed.slice(0, 350),
+          message: trimmed,
           history: chatHistory.slice(-8),
           lang,
           clientId: getChatClientId(),
@@ -650,23 +672,25 @@
         appendMessage(html, 'bot');
         chatHistory.push({ role: 'user', text: trimmed });
         chatHistory.push({ role: 'model', text: data.reply });
-        renderFollowUpChips(lang);
         return;
       }
 
       const errType = data?.errorType || (res.status === 429 ? 'global_quota' : 'busy');
       appendMessage(getQuotaMessage(errType, lang), 'bot');
-      renderFollowUpChips(lang);
     } catch (_) {
       typingEl.remove();
       appendMessage(getQuotaMessage('busy', lang), 'bot');
+    } finally {
+      setSendingState(false);
       renderFollowUpChips(lang);
     }
   };
 
   chatForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (isSending) return;
     const val = chatInput.value;
+    if (!String(val || '').trim()) return;
     chatInput.value = '';
     sendUserQuery(val);
   });

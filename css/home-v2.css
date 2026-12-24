@@ -3630,6 +3630,14 @@ body.hero-ready .hv2-hero-tagline-box {
   transform: scale(1.05);
 }
 
+.alt-chat-send:disabled,
+.chat-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
 @media (max-width: 480px) {
   .alt-chat-widget {
     right: 14px;
