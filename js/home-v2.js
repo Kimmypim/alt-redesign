@@ -532,6 +532,38 @@
   };
   Object.keys(V3).forEach((l) => Object.assign(I18N[l], V3[l]));
 
+  /* ---------- Line breaks on phones ----------
+     Words that belong together are wrapped in .kp, which stays on one line
+     (see .kp in home-v3.css). Japanese is split into phrases automatically. */
+  const KEEP = {
+    ja: ['ALT DESIGN OFFICE Co., Ltd.', 'Alt Design Office, Inc.', '「タイ製造業DX・AI」', '（Glowfish Sathorn）の', '2026シリーズ', 'PR TIMESに掲載', '「SYNC Design', '& Innovation', 'in SITE 2026」', '2拠点を', '20年以上に', '2004年以降の', '2004年以降', '日タイ協力の', '現在地', 'AI・テクノロジー、', '人が一歩を', '「人が動く仕組み」を', '制作会社さんです。', '一貫して', '仕組みづくりを', '販路づくりまで', '連携づくりを', 'つくること。', '改善提案を', '日本法人', 'JTBFに寄稿｜', 'していただけました。'],
+    en: ['“Thai Manufacturing DX & AI”', '2026 series', 'Vol. 3', '(Glowfish Sathorn)', 'JETRO Bangkok’s', 'on-site', 'we support', 'we integrate', 'ALT DESIGN OFFICE Co., Ltd.', 'Alt Design Office, Inc.', 'project execution', '450+ Group', '20+ Years', 'Tokyo-Connected', 'Dual HQ', 'we map', 'with DX and AI', 'in Thailand', 'in NNA', 'PR TIMES', 'JTBF Relay Essay Series', 'SYNC Design & Innovation', 'in SITE 2026', 'with NIA', 'First Step', 'Spatial Design', 'Co-hosted with NIA', 'and Real'],
+    th: ['และดำเนินงานหน้างาน', 'ดำเนินงานหน้างาน', 'และหน่วยงานภาครัฐ', 'และประสบการณ์ในประเทศไทย', 'เราผสาน', 'ตั้งแต่วิจัยตลาด', 'พร้อมข้อเสนอแนะ', 'กว่า 20 ปี', 'นัดเจรจา', 'วิจัยและร่วมมือ', 'ภาครัฐ–เอกชน–สถาบัน', 'สู่การปฏิบัติ:', 'และมีประสบการณ์หลายภาษา', 'และพื้นที่', 'ให้ JETRO กรุงเทพฯ', '“DX และ AI', 'ในภาคการผลิตไทย”', '2026 ครั้งที่ 3', '(Glowfish Sathorn)', 'ALT DESIGN OFFICE Co., Ltd.', 'Alt Design Office, Inc.', 'หน่วยงานภาครัฐ', 'จนถึงการดำเนินโครงการจริง', 'ในพื้นที่', 'ประสบการณ์ในประเทศไทย', 'ทั้งที่ปรึกษาธุรกิจ', 'การพัฒนาธุรกิจ', 'การจัดงานแสดงสินค้า', 'โครงการที่ส่งมอบ', 'สะสมในเครือ', 'ปีประสบการณ์', 'ในไทยของผู้ก่อตั้ง', 'โครงสร้าง 2 สาขา', 'นำโดยกรุงเทพฯ', 'เชื่อมต่อโตเกียว', 'กลยุทธ์เข้าตลาด', 'มีประสบการณ์หลายภาษา', 'ที่มีคุณค่า', 'ตลอดโครงการ', 'ที่เชื่อมดิจิทัล', 'กับโลกจริง', 'ออกแบบช่วงเวลา', 'ที่คนก้าวก้าวแรก', 'นำ Studio', 'เข้าสู่ประเทศไทย', 'ได้รับการเผยแพร่', 'ใน NNA', 'และ PR TIMES', 'ร่วมเขียนบทความ', 'ในคอลัมน์', 'Relay Essay', 'ของ JTBF', 'SYNC Design & Innovation', 'in SITE 2026', 'จัดร่วมกับ NIA'],
+  };
+  const keepPhrases = (lang) => {
+    const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const list = (KEEP[lang] || []).slice().sort((a, b) => b.length - a.length).map(esc).join('|');
+    if (!list) return;
+    const ja = lang === 'ja' ? '|[「（【]*[^ぁ-ん、。・｜「（【\\s\\u200b]{1,14}[ぁ-ん]{0,10}[、。・｜」）】]*' : '';
+    const re = new RegExp(`[（(「“\\[]*(?:${list})[,.:」）]*${ja}`, 'g');
+    document.querySelectorAll('.h3-news-title, .h3-post-title, .h3-work-title, .h3-work-kind, .h3-res-desc, .h3-svc-title, .h3-svc-desc > span:first-child, .h3-quote-text, .hv2-body-text, .hv2-proof-label').forEach((el) => {
+      if (el.children.length) return;
+      const text = el.textContent;
+      const out = document.createDocumentFragment();
+      let at = 0;
+      for (const m of text.matchAll(re)) {
+        if (m.index > at) out.append(text.slice(at, m.index));
+        const span = document.createElement('span');
+        span.className = 'kp';
+        span.textContent = m[0];
+        out.append(span);
+        at = m.index + m[0].length;
+      }
+      if (at < text.length) out.append(text.slice(at));
+      el.replaceChildren(out);
+    });
+  };
+
   const applyLanguage = (lang) => {
     const dict = I18N[lang] || I18N.ja;
     currentLang = lang;
@@ -551,6 +583,7 @@
       btn.classList.toggle('is-active', btn.dataset.lang === lang);
     });
 
+    keepPhrases(lang);
     barRevealTargets.forEach((el) => ensureBarWrapper(el));
   };
 

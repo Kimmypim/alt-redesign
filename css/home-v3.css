@@ -275,7 +275,9 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
    ========================================================= */
 @media (max-width: 600px) {
   /* no single words left alone on the last line */
-  .h3-news-title, .h3-post-title, .h3-work-title, .h3-svc-title, .h3-quote p { text-wrap: pretty; }
+  .kp { display: inline-block; max-width: 100%; }
+  html body :is(.h3-news-title, .h3-post-title, .h3-work-title, .h3-work-kind, .h3-res-desc, .h3-svc-title, .h3-svc-desc, .h3-quote-text) { text-wrap: balance; }
+  html body .hv2-body-text { text-wrap: pretty; }
   html body .hv2-proof .hv2-proof-label { text-wrap: balance; }
   html[lang="ja"] body .hv2-proof .hv2-proof-label, html[lang="ja"] .h3-news-title, html[lang="ja"] .h3-post-title { word-break: auto-phrase; overflow-wrap: anywhere; }
 
@@ -306,30 +308,26 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   .h3-contact-dot { width: 36px; height: 36px; }
 }
 
-/* MOBILE HERO: same composition as desktop — whole illustration, headline over its left side */
+/* MOBILE HERO: same composition as desktop. Everything is in vw so text and picture keep
+   their places at every phone width; no ribbon or person sits on top of the text. */
 @media (max-width: 600px) {
-  html body #top.hv2-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0 !important; padding-top: 92px !important; }
+  html body #top.hv2-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0 !important; padding-top: 90px !important; }
   html body #top .hv2-hero-content { display: contents; }
-  /* tagline: two lines in the grey box, just above the headline */
-  html body #top .hv2-hero-tagline-box { grid-area: 2 / 1; justify-self: start; align-self: start; width: max-content !important; max-width: max(62vw, 216px) !important; margin: calc(max(56px, 14.4vw) - 51px) 0 0 !important; padding: 6px 10px 6px 24px !important; border-radius: 0 8px 8px 0 !important; z-index: 1; }
-  html body #top .hv2-hero-tagline-box p { width: auto !important; font-size: clamp(10px, 2.6vw, 13px) !important; line-height: 15px !important; letter-spacing: 0 !important; white-space: normal !important; text-wrap: balance !important; }
+  html body #top .hv2-hero-tagline-box { grid-area: 1 / 1; justify-self: start; align-self: start; width: max-content !important; max-width: none !important; margin: 0 !important; padding: 1.5vw 2.8vw 1.5vw 5.6vw !important; border-radius: 0 2.2vw 2.2vw 0 !important; z-index: 1; }
+  html body #top .hv2-hero-tagline-box p { width: auto !important; font-size: max(10px, 2.95vw) !important; line-height: 4.1vw !important; letter-spacing: 0 !important; white-space: nowrap !important; }
   .hv2-hero-tagline-box .tl-line { display: block; }
-  html body #top .h3-people > image:first-child { display: none; } /* its place is taken by the tagline */
-  html body #top .h3-hero-art { grid-area: 2 / 1; width: 100%; height: 57vw; margin: 4px 0 0; -webkit-mask-image: none; mask-image: none; }
-  .h3-hero-art svg { inset: 0; right: auto; top: 0; width: 100vw; height: 52.3vw; overflow: visible; }
-  /* black ribbon fades in softly below the tagline box */
+  html body #top .hv2-hero-display { grid-area: 1 / 1; position: relative; z-index: 1; margin: 0; padding: 14.4vw 0 0 5.6vw; }
+  html body #top .hv2-hero-line { font-size: 8.6vw !important; line-height: 0.98 !important; }
+  html body #top .hv2-hero-kicker { grid-area: 1 / 1; align-self: start; position: relative; z-index: 1; margin: 41.4vw 0 0; padding-left: 5.6vw; font-size: max(10px, 3.08vw) !important; line-height: 1.3 !important; letter-spacing: 0 !important; white-space: nowrap; }
+  html body #top .h3-hero-art { grid-area: 1 / 1; width: 100%; height: 68vw; margin: 0; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
+  .h3-hero-art svg { inset: 0 auto auto -18vw; width: 125vw; height: 65.4vw; overflow: visible; }
   #hgk stop:first-child { stop-opacity: 0; }
   #hgk stop:nth-child(2) { stop-opacity: 0.45; }
-  /* figures a little larger than scale so they still read as people */
-  .h3-people > image { transform-box: fill-box; transform-origin: 30% 72%; transform: scale(1.28); }
-  .h3-people > image:nth-child(2), .h3-people > image:nth-child(5) { transform: translateX(8px) scale(1.28); }
-  /* leave the kicker's line free: front row a little lower, the man with the box moves into the loop */
-  .h3-people > image:nth-child(n+7) { transform: translateY(34px) scale(1.28); }
-  .h3-people > image:nth-child(6) { transform: translate(125px, -88px) scale(1.28); }
-  html body #top .hv2-hero-display { grid-area: 2 / 1; position: relative; z-index: 1; margin: 0; padding: max(56px, 14.4vw) 0 0 24px; }
-  html body #top .hv2-hero-line { font-size: 7.8vw !important; line-height: 0.98 !important; }
-  /* kicker right under the headline, the yellow ribbon runs behind it */
-  html body #top .hv2-hero-kicker { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; margin: calc(max(56px, 14.4vw) + 22.9vw + 7px) 0 0; padding-left: 24px; font-size: clamp(10px, 2.8vw, 14px) !important; line-height: 1.3 !important; letter-spacing: 0 !important; white-space: nowrap; }
+  .h3-people > image { transform-box: fill-box; transform-origin: 30% 72%; transform: scale(1.08); }
+  /* these three stand where the tagline and headline are */
+  html body #top .h3-people > image:nth-child(1), .h3-people > image:nth-child(2), .h3-people > image:nth-child(5) { display: none; }
+  .h3-people > image:nth-child(6) { transform: translateY(10px) scale(1.08); }
+  .h3-people > image:last-child { transform: translateX(120px) scale(1.08); }
   .h3-pickup { padding-bottom: 28px; }
 }
 
@@ -354,8 +352,6 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   html body .hv2-dark-pill.hv2-dark-pill > span, html body #about .hv2-btn-group .hv2-dark-pill > span { font-size: 15px !important; }
 }
 @media (max-width: 359px) {
-  .h3-people > image:nth-child(n+7) { transform: translateY(50px) scale(1.2); }
-  html body #top .hv2-hero-kicker { margin-top: calc(56px + 22.9vw + 4px); }
   html body .h3-quote-link { font-size: 13px !important; gap: 6px; }
 }
 /* JA tagline box is taller, so the kicker sits lower: keep the man in blue below it */
