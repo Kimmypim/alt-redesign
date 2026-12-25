@@ -18,6 +18,9 @@ html body .hv2-hero#top { background: #fff; color: var(--hv2-ink); overflow: hid
 .h3-hero-art svg { position: absolute; display: block; }
 .h3-hero-art svg { overflow: visible; }
 html body .hv2-hero .hv2-hero-line { color: var(--hv2-ink); font-family: var(--h3-en); font-weight: 700; letter-spacing: 0.045em; text-shadow: none; }
+/* the man sitting on top of the headline; em units, so he follows its size */
+html body .hv2-hero .hv2-hero-line { position: relative; overflow: visible; }
+.h3-sit { position: absolute; left: 0.62em; top: -0.3em; width: 0.268em; height: 0.713em; }
 html body .hv2-hero .hv2-hero-line.is-yellow { color: var(--hv2-yellow); }
 html body .hv2-hero .hv2-hero-kicker { color: var(--hv2-ink); text-shadow: none; }
 html body .hv2-hero .hv2-hero-tagline-box { background: #e6e6e6; box-shadow: none; }
@@ -307,9 +310,9 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
 @media (max-width: 600px) {
   html body #top.hv2-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0 !important; padding-top: 92px !important; }
   html body #top .hv2-hero-content { display: contents; }
-  /* tagline sits directly on top of the headline, inside the picture, as on desktop */
-  html body #top .hv2-hero-tagline-box { grid-area: 2 / 1; justify-self: start; align-self: start; width: max-content !important; max-width: max(58vw, 208px) !important; margin: calc(max(56px, 14.4vw) - 56px) 0 0 !important; padding: 7px 10px 7px 24px !important; border-radius: 0 8px 8px 0 !important; z-index: 1; }
-  html body #top .hv2-hero-tagline-box p { width: auto !important; font-size: clamp(10px, 2.8vw, 13px) !important; line-height: 16px !important; letter-spacing: 0 !important; white-space: normal !important; text-wrap: balance !important; }
+  /* tagline: two lines in the grey box, just above the headline */
+  html body #top .hv2-hero-tagline-box { grid-area: 2 / 1; justify-self: start; align-self: start; width: max-content !important; max-width: max(62vw, 216px) !important; margin: calc(max(56px, 14.4vw) - 51px) 0 0 !important; padding: 6px 10px 6px 24px !important; border-radius: 0 8px 8px 0 !important; z-index: 1; }
+  html body #top .hv2-hero-tagline-box p { width: auto !important; font-size: clamp(10px, 2.6vw, 13px) !important; line-height: 15px !important; letter-spacing: 0 !important; white-space: normal !important; text-wrap: balance !important; }
   .hv2-hero-tagline-box .tl-line { display: block; }
   html body #top .h3-people > image:first-child { display: none; } /* its place is taken by the tagline */
   html body #top .h3-hero-art { grid-area: 2 / 1; width: 100%; height: 57vw; margin: 4px 0 0; -webkit-mask-image: none; mask-image: none; }
@@ -319,7 +322,7 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   #hgk stop:nth-child(2) { stop-opacity: 0.45; }
   /* figures a little larger than scale so they still read as people */
   .h3-people > image { transform-box: fill-box; transform-origin: 30% 72%; transform: scale(1.28); }
-  .h3-people > image:nth-child(2), .h3-people > image:nth-child(5) { transform: translateX(20px) scale(1.28); }
+  .h3-people > image:nth-child(2), .h3-people > image:nth-child(5) { transform: translateX(8px) scale(1.28); }
   /* leave the kicker's line free: front row a little lower, the man with the box moves into the loop */
   .h3-people > image:nth-child(n+7) { transform: translateY(34px) scale(1.28); }
   .h3-people > image:nth-child(6) { transform: translate(125px, -88px) scale(1.28); }
@@ -354,4 +357,8 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   .h3-people > image:nth-child(n+7) { transform: translateY(50px) scale(1.2); }
   html body #top .hv2-hero-kicker { margin-top: calc(56px + 22.9vw + 4px); }
   html body .h3-quote-link { font-size: 13px !important; gap: 6px; }
+}
+/* JA tagline box is taller, so the kicker sits lower: keep the man in blue below it */
+@media (min-width: 861px) {
+  html[lang="ja"] .h3-people > image:last-child { transform: translateY(14px); }
 }
