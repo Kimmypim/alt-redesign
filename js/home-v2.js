@@ -415,7 +415,7 @@
         window.setTimeout(() => {
           document.body.classList.add('hero-done');
           introLoader.classList.add('is-done');
-        }, 1950);
+        }, 2400);
       });
     }
   } else {

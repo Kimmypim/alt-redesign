@@ -41,6 +41,8 @@ html body .h3-contact-title, .h3-res-title, html .hv2-proof .hv2-proof-num { fon
 .hv2-header.is-light-top:not(.is-scrolled) .hv2-mobile-btn span { background: #111111; }
 
 /* ---- HERO ---- */
+.hv2-intro-loader .hv2-intro-logo img,
+.hv2-intro-loader.is-expanding .hv2-intro-logo img { filter: brightness(0); }
 html body .hv2-hero#top { background: #fff; color: var(--hv2-ink); overflow: hidden; }
 .h3-hero-art svg { position: absolute; display: block; }
 .h3-hero-art svg { overflow: visible; }
@@ -147,6 +149,7 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
 .h3-quote-by { margin-top: 18px; font-size: 15px; font-weight: 700; }
 .h3-quote-link { display: inline-flex; gap: 12px; margin-top: 30px; padding-bottom: 5px; border-bottom: 1px solid var(--hv2-ink); font-size: 15px; font-weight: 700; color: var(--hv2-ink); }
 .h3-vnav { position: absolute; top: 55%; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--hv2-ink); color: #fff; font-size: 16px; cursor: pointer; transform: translateY(-50%); transition: background 0.2s ease, color 0.2s ease; }
+.h3-vnav.is-static { display: grid; place-items: center; cursor: default; pointer-events: none; user-select: none; }
 .h3-vnav:hover { background: var(--hv2-yellow); color: var(--hv2-ink); }
 .h3-vnav.is-prev { left: 9.2%; } .h3-vnav.is-next { right: 9.2%; }
 .h3-voice-foot { position: absolute; left: 0; right: 0; bottom: 26px; pointer-events: none; }
