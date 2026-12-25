@@ -29,15 +29,15 @@
       nav_members: 'コアメンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      hero_kicker: '東京 × バンコク　日タイ事業デザイン',
-      hero_tagline: '日本とタイをつなぐ、越境ビジネスパートナー。',
+      hero_kicker: '<span class="tl-d">東京・バンコク 事業デザイン事務所</span><span class="tl-m">東京 × バンコク 日タイ事業デザイン</span>',
+      hero_tagline: '<span class="tl-d"><span class="is-big">日本</span><span class="hv2-hero-x">✕</span><span class="is-big">タイ</span> つなぐ、越境ビジネスパートナー。</span><span class="tl-m">日本とタイをつなぐ、越境ビジネスパートナー。</span>',
       about_title: 'ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー',
       about_p1: 'ALT DESIGN OFFICE Co., Ltd.（バンコク本社）および日本法人Alt Design Office, Inc.（東京）の2拠点を軸に、企業や公的機関の新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行を一貫して支援しています。',
       about_p2: 'グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。',
       about_btn_1: '私たちについて',
       about_btn_2: '会社概要・拠点を見る',
       proof_1: 'グループ累計プロジェクト実績',
-      proof_2: '代表のタイ経験（年）',
+      proof_2: '2004年以降のタイ実務・研究経験（年）',
       proof_3: 'バンコク主導・東京連携の2拠点体制',
       service_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
       srv_1_t: 'ビジネスコンサルティング',
@@ -75,7 +75,7 @@
       p4_o: '市場施策実行・継続フォロー体制',
       works_sub: '実績',
       works_all: '実績一覧',
-      why_title: '日タイをつなぎ、<br class="m-hide" />現場の実行力で<br />事業の未来を<br class="m-hide" />創り出します',
+      why_title: '日タイをつなぎ、<br />現場の実行力で事業の未来を創り出します',
       why_desc: 'ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・代表の20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。',
       why_btn_1: '私たちの強み',
       why_btn_2: '拠点・会社概要',
@@ -91,7 +91,7 @@
       pa_v3: 'サイエンス＆イノベーション',
       works_sub_alt: '— 厳選プロジェクト',
       works_all_alt: '実績一覧',
-      wa_1_t: 'Sansan Global — 2026年海外事業戦略ランディングページ',
+      wa_1_t: 'Sansan Global 2026年 海外事業戦略<br />ランディングページ',
       wa_1_d: 'Sansan Globalの2026年海外事業戦略イベント向けランディングページを制作。',
       wa_2_t: 'Hamanetsu 採用サイト',
       wa_2_d: '企業情報だけでなく、働く人や職場のカルチャーまで伝える採用サイトを構築。',
@@ -311,7 +311,7 @@
       p4_o: 'ปฏิบัติการตลาดและระบบติดตามต่อเนื่อง',
       works_sub: 'ผลงาน',
       works_all: 'ดูผลงานทั้งหมด',
-      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจ<br />ด้วยพลังลงมือทำจริง<br class="m-hide" />ในพื้นที่',
+      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจด้วยพลังลงมือทำจริงในพื้นที่',
       why_desc: 'ALT DESIGN OFFICE ผสานโครงสร้าง 2 สาขา กรุงเทพฯ–โตเกียว ผลงานกว่า 450+ โครงการ และประสบการณ์ในไทยของผู้ก่อตั้งกว่า 20 ปี เพื่อร่วมเดินเคียงข้างตั้งแต่กลยุทธ์จนถึงผลลัพธ์จริง',
       why_btn_1: 'จุดแข็งของเรา',
       why_btn_2: 'ข้อมูลบริษัทและสาขา',
@@ -392,7 +392,7 @@
       finishIntroImmediately();
     } else {
       const heroPreload = new Image();
-      heroPreload.src = 'assets/images/home-v2/59c89.jpg';
+      heroPreload.src = 'assets/images/home-v2/f4c9e.png';
       const readyPromise = heroPreload.decode
         ? heroPreload.decode().catch(() => { })
         : new Promise((resolve) => {
@@ -497,6 +497,41 @@
     }
   };
 
+  /* ---------- HOME V3 COPY (merged into I18N) ---------- */
+  const V3 = {
+    ja: {
+      pickup_t: 'JETROバンコク「タイ製造業DX・AI」2026シリーズ Vol.3（Glowfish Sathorn）の企画・マッチング・現地運営を担当',
+      svc_s1: '市場調査から参入戦略まで、タイでの事業の道筋を描きます。', svc_s2: '現地パートナーの探索から商談、販路づくりまで伴走します。',
+      svc_s3: 'ブランド戦略からWeb制作、多言語対応まで一貫して担います。', svc_s4: 'DXとAI活用で、業務の自動化と仕組みづくりを進めます。',
+      svc_s5: '展示会・セミナーの企画から設営、当日の運営まで担当します。', svc_s6: '大学・公的機関との共同研究と連携づくりを支援します。',
+      service_all: 'サービス詳細を見る',
+      w3_1t: 'ASEW 2025 ジャパンパビリオン', w3_1d: '企画・空間デザイン・現地運営', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'イベントサイト', w3_3t: 'ハマネツ 採用サイト', w3_3d: '企画・Webデザイン・開発',
+      v1_q: '多言語対応の制作実績が豊富な制作会社さんです。頻繁に有益な改善提案をしていただけました。', v2_q: 'コストを抑えつつ、ECからSEO・広告まで幅広くサポートいただき、とても助かっています。', v3_q: '柔軟で丁寧に対応してもらえる点に満足しています。',
+      voice_read: 'インタビューを読む', res_media: 'タイのビジネス情報を読む', res_doc: 'サービス・事例資料（PDF）', res_careers: '募集職種を見る',
+    },
+    en: {
+      pickup_t: 'Planning, matching and on-site operation for JETRO Bangkok’s “Thai Manufacturing DX & AI” 2026 series, Vol. 3 (Glowfish Sathorn)',
+      svc_s1: 'From market research to entry strategy, we map your path in Thailand.', svc_s2: 'From finding local partners to meetings and sales channels.',
+      svc_s3: 'Brand strategy, web production and multilingual content.', svc_s4: 'Automating operations and building systems with DX and AI.',
+      svc_s5: 'Exhibitions and seminars, from planning to on-site operation.', svc_s6: 'Joint research and partnerships with universities and public bodies.',
+      service_all: 'View services',
+      w3_1t: 'ASEW 2025 Japan Pavilion', w3_1d: 'Planning, spatial design, on-site operation', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'Event website', w3_3t: 'Hamanetsu recruitment site', w3_3d: 'Planning, web design, development',
+      v1_q: 'Strong local expertise in Thailand and rich multilingual experience, with valuable suggestions throughout.', v2_q: 'Their ability to deliver effective solutions while maintaining cost efficiency has been invaluable to our business.', v3_q: 'We are highly satisfied with their flexible and meticulous support.',
+      voice_read: 'Read the interview', res_media: 'Read about business in Thailand', res_doc: 'Services and case studies (PDF)', res_careers: 'See open positions',
+    },
+    th: {
+      pickup_t: 'วางแผน จับคู่ธุรกิจ และดำเนินงานหน้างานให้ JETRO กรุงเทพฯ ซีรีส์ “DX และ AI ในภาคการผลิตไทย” 2026 ครั้งที่ 3 (Glowfish Sathorn)',
+      svc_s1: 'วางเส้นทางธุรกิจในไทย ตั้งแต่วิจัยตลาดจนถึงกลยุทธ์เข้าตลาด', svc_s2: 'หาพาร์ทเนอร์ในไทย นัดเจรจา และสร้างช่องทางขาย',
+      svc_s3: 'กลยุทธ์แบรนด์ งานเว็บไซต์ และคอนเทนต์หลายภาษา', svc_s4: 'ใช้ DX และ AI ช่วยให้งานเป็นอัตโนมัติและเป็นระบบ',
+      svc_s5: 'จัดนิทรรศการและสัมมนา ตั้งแต่วางแผนจนถึงวันงาน', svc_s6: 'สนับสนุนงานวิจัยร่วมกับมหาวิทยาลัยและหน่วยงานรัฐ',
+      service_all: 'ดูรายละเอียดบริการ',
+      w3_1t: 'ASEW 2025 Japan Pavilion', w3_1d: 'วางแผน ออกแบบพื้นที่ และดำเนินงานหน้างาน', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'เว็บไซต์อีเวนต์', w3_3t: 'เว็บไซต์รับสมัครงาน Hamanetsu', w3_3d: 'วางแผน ออกแบบเว็บ และพัฒนา',
+      v1_q: 'เชี่ยวชาญตลาดไทยและมีประสบการณ์หลายภาษา พร้อมข้อเสนอแนะที่มีคุณค่าตลอดโครงการ', v2_q: 'ดูแลครบทั้ง EC, SEO และโฆษณามาหลายปี ได้ผลดีและคุ้มค่าต่อธุรกิจของเรา', v3_q: 'เราพอใจกับการดูแลที่ยืดหยุ่นและละเอียด',
+      voice_read: 'อ่านบทสัมภาษณ์', res_media: 'อ่านข้อมูลธุรกิจในไทย', res_doc: 'เอกสารบริการและผลงาน (PDF)', res_careers: 'ดูตำแหน่งที่เปิดรับ',
+    },
+  };
+  Object.keys(V3).forEach((l) => Object.assign(I18N[l], V3[l]));
+
   const applyLanguage = (lang) => {
     const dict = I18N[lang] || I18N.ja;
     currentLang = lang;
@@ -558,7 +593,8 @@
   const header = document.getElementById('hv2Header');
   const onScroll = () => {
     if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 40);
+    /* light hero: the nav is always the dark capsule */
+    header.classList.toggle('is-scrolled', window.scrollY > 40 || document.body.classList.contains('is-light-hero'));
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -1676,4 +1712,51 @@
   window.addEventListener('resize', place);
   window.addEventListener('load', () => { width = 0; place(); });
   place();
+})();
+
+/* ---------- HOME V3: service list highlight + voice slider ---------- */
+(() => {
+  const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
+  const pick = (row) => rows.forEach((r) => r.classList.toggle('is-active', r === row));
+  rows.forEach((r) => {
+    r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(r); });
+    r.addEventListener('focus', () => pick(r));
+  });
+
+  const stage = document.querySelector('.h3-voice-stage');
+  if (!stage) return;
+  const slides = Array.from(stage.querySelectorAll('.h3-slide'));
+  let at = 0;
+  const go = (step) => {
+    at = (at + step + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const on = i === at;
+      s.classList.toggle('is-active', on);
+      s.toggleAttribute('inert', !on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    });
+  };
+  stage.querySelector('.is-prev').addEventListener('click', () => go(-1));
+  stage.querySelector('.is-next').addEventListener('click', () => go(1));
+  let x0 = null;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
+/* ---------- NEWS design picker (review only; remove with .h3-newspick) ---------- */
+(() => {
+  const sec = document.getElementById('news');
+  const btns = Array.from(document.querySelectorAll('.h3-newspick button'));
+  if (!sec || !btns.length) return;
+  const set = (n) => {
+    if (!btns.some((b) => b.dataset.pick === n)) return;
+    sec.dataset.news = n;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === n)));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.pick)));
+  set(new URLSearchParams(location.search).get('news') || '1');
 })();
