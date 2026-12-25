@@ -52,13 +52,34 @@ html body .hv2-hero .hv2-hero-kicker { color: var(--hv2-ink); text-shadow: none;
 html body .hv2-hero .hv2-hero-tagline-box { background: #e6e6e6; box-shadow: none; }
 .h3-o { position: relative; display: inline-block; }
 .h3-o::after { content: ''; position: absolute; left: 66%; top: 12%; width: 0.055em; height: 0.3em; background: #fff; transform: rotate(40deg); }
-.h3-draw { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.h3-draw { stroke-dasharray: 1 2; stroke-dashoffset: 0; opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.hero-ready):not(.hero-done) .h3-draw { stroke-dashoffset: 1; }
+  body:not(.hero-ready):not(.hero-done) .h3-draw { stroke-dashoffset: 1.05; opacity: 0; }
+  body:not(.hero-ready):not(.hero-done) .h3-ellipse,
   body:not(.hero-ready):not(.hero-done) .h3-people { opacity: 0; }
-  .h3-draw { transition: stroke-dashoffset 1.1s var(--hv2-ease); }
-  .h3-draw.is-3 { transition-duration: 1.6s; }
-  .h3-people { transition: opacity 0.6s ease 0.5s; }
+  .h3-draw { transition: stroke-dashoffset 1.1s var(--hv2-ease) 0s, opacity 0.12s ease 0s; }
+  .h3-draw.is-2 { transition: stroke-dashoffset 1.0s var(--hv2-ease) 0.55s, opacity 0.12s ease 0.55s; }
+  .h3-draw.is-3 { transition: stroke-dashoffset 1.45s var(--hv2-ease) 0.75s, opacity 0.12s ease 0.75s; }
+  .h3-ellipse { transition: opacity 0.6s ease 0.95s; }
+  .h3-people { transition: opacity 0.75s ease 1.15s; }
+  /* Left hero text slides in smoothly from the left in sync with .h3-people */
+  body:not(.hero-ready):not(.hero-done) .hv2-hero .hv2-hero-content {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0);
+  }
+  .hv2-hero .hv2-hero-content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.75s ease 1.15s, transform 0.9s var(--hv2-ease) 1.15s;
+    will-change: opacity, transform;
+  }
+  body:not(.hero-done) .hv2-hero .hv2-hero-line,
+  body:not(.hero-done) .hv2-hero .hv2-hero-kicker,
+  body:not(.hero-done) .hv2-hero .hv2-hero-tagline-box {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 @media (min-width: 861px) {
   html body .hv2-hero#top { height: auto; min-height: 0; max-height: none; aspect-ratio: 1300 / 680; padding: 0 !important; display: block; border-radius: 0; margin: 0; }
