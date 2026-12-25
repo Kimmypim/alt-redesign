@@ -1762,6 +1762,7 @@
   let at = 0;
   const go = (step) => {
     at = (at + step + slides.length) % slides.length;
+    stage.dataset.theme = slides[at].dataset.theme || 'yellow';
     slides.forEach((s, i) => {
       const on = i === at;
       s.classList.toggle('is-active', on);

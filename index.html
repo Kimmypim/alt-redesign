@@ -14,7 +14,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="css/home-v2.css?v=364" />
   <link rel="stylesheet" href="css/mobile-type.css?v=364" />
-  <link rel="stylesheet" href="css/home-v3.css?v=364" />
+  <link rel="stylesheet" href="css/home-v3.css?v=397" />
 </head>
 
 <body class="is-loading is-light-hero">
@@ -504,35 +504,35 @@
 
     <!-- ========== VOICE ========== -->
     <section class="h3-voice" id="voice" aria-roledescription="carousel" aria-label="Voice">
-      <div class="h3-voice-stage">
+      <div class="h3-voice-stage" data-theme="yellow">
         <svg class="h3-voice-bg" viewBox="0 28 1300 587" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="vg1" gradientUnits="userSpaceOnUse" x1="500" y1="200" x2="730" y2="440"><stop stop-color="#f5d52b"/><stop offset="1" stop-color="#f5d52b" stop-opacity="0"/></linearGradient>
-            <linearGradient id="vg3" gradientUnits="userSpaceOnUse" x1="1060" y1="160" x2="1310" y2="420"><stop stop-color="#f5d52b"/><stop offset="1" stop-color="#f5d52b" stop-opacity="0"/></linearGradient>
+            <linearGradient id="vg1" gradientUnits="userSpaceOnUse" x1="500" y1="200" x2="730" y2="440"><stop class="h3-vg-stop"/><stop class="h3-vg-stop" offset="1" stop-opacity="0"/></linearGradient>
+            <linearGradient id="vg3" gradientUnits="userSpaceOnUse" x1="1060" y1="160" x2="1310" y2="420"><stop class="h3-vg-stop"/><stop class="h3-vg-stop" offset="1" stop-opacity="0"/></linearGradient>
           </defs>
           <path d="M538 241 L800 503" stroke="url(#vg1)" stroke-width="200" stroke-linecap="round"/>
           <path d="M1119 214 L1400 495" stroke="url(#vg3)" stroke-width="200" stroke-linecap="round"/>
         </svg>
         <div class="hv2-container h3-voice-head"><h2 class="hv2-row-title-en hv2-sec-title">VOICE</h2></div>
         <div class="h3-slides" aria-live="polite">
-          <article class="h3-slide is-active">
-            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#f5d52b"/><image href="assets/images/home-v3/voice-sansan.webp" x="747" y="160" width="336" height="366" clip-path="url(#v-pop)"/></svg>
+          <article class="h3-slide is-active" data-theme="yellow">
+            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#f5d52b"/><image href="assets/images/home-v3/voice-sansan-hd.png" x="747" y="160" width="336" height="366" preserveAspectRatio="xMidYMid slice" clip-path="url(#v-pop)"/></svg>
             <div class="h3-quote">
               <p class="h3-quote-text" data-i18n="v1_q">多言語対応の制作実績が豊富な制作会社さんです。頻繁に有益な改善提案をしていただけました。</p>
               <p class="h3-quote-by" data-i18n="v1_c">Sansan Global Pte. Ltd</p>
               <a class="h3-quote-link" href="pages/voice-detail.html?id=sansan"><span data-i18n="voice_read">インタビューを読む</span><span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="h3-slide" aria-hidden="true" inert>
-            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#f5d52b"/><image href="assets/images/voice/hamanetsu-clean.webp" x="118" y="108" width="1010" height="422" clip-path="url(#v-pill)"/></svg>
+          <article class="h3-slide" data-theme="orange" aria-hidden="true" inert>
+            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#fda553"/><image href="assets/images/home-v3/voice-hamanetsu.webp?v=367" x="762" y="133" width="364" height="426" clip-path="url(#v-pop)"/></svg>
             <div class="h3-quote">
               <p class="h3-quote-text" data-i18n="v2_q">コストを抑えつつ、ECからSEO・広告まで幅広くサポートいただき、とても助かっています。</p>
               <p class="h3-quote-by" data-i18n="v2_c">株式会社 ハマネツ</p>
               <a class="h3-quote-link" href="pages/voice-detail.html?id=hamanetsu"><span data-i18n="voice_read">インタビューを読む</span><span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="h3-slide" aria-hidden="true" inert>
-            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#f5d52b"/><image href="assets/images/voice/vector-clean.webp" x="330" y="120" width="940" height="393" clip-path="url(#v-pill)"/></svg>
+          <article class="h3-slide" data-theme="coral" aria-hidden="true" inert>
+            <svg class="h3-face" viewBox="0 28 1300 587" fill="none" aria-hidden="true"><use href="#v-pill-shape" fill="#ffaf97"/><image href="assets/images/home-v3/voice-vector.webp" x="741" y="150" width="414" height="367" clip-path="url(#v-pop)"/></svg>
             <div class="h3-quote">
               <p class="h3-quote-text" data-i18n="v3_q">柔軟で丁寧に対応してもらえる点に満足しています。</p>
               <p class="h3-quote-by" data-i18n="v3_c">株式会社ベクトル</p>
@@ -842,7 +842,7 @@
     </button>
   </div>
 
-  <script src="js/home-v2.js?v=364"></script>
+  <script src="js/home-v2.js?v=397"></script>
   <script src="js/cat-i18n.js?v=364" defer></script>
 </body>
 

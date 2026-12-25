@@ -110,8 +110,8 @@ html .h3-pickup-title { position: relative; font-family: var(--h3-en); font-size
 .h3-work:hover .h3-ring { background: var(--hv2-ink); color: #fff; }
 
 /* ---- VOICE ---- */
-.h3-voice { background: var(--h3-cream); overflow: hidden; }
-.h3-voice-stage { position: relative; max-width: 1440px; margin: 0 auto; aspect-ratio: 1300 / 587; }
+.h3-voice { background: var(--h3-cream); overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.h3-voice-stage { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1300 / 587; }
 .h3-voice-bg, .h3-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .h3-voice-head { position: relative; padding-top: 4.3%; }
 .h3-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s; }
@@ -358,3 +358,12 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
 @media (min-width: 861px) {
   html[lang="ja"] .h3-people > image:last-child { transform: translateY(14px); }
 }
+
+/* VOICE: one accent colour per slide (from main 52d0cab) */
+.h3-voice-stage { --voice-accent: #f5d52b; }
+.h3-voice-stage[data-theme="orange"] { --voice-accent: #fda553; }
+.h3-voice-stage[data-theme="coral"] { --voice-accent: #ffaf97; }
+.h3-vg-stop { stop-color: var(--voice-accent); transition: stop-color 0.45s ease; }
+.h3-voice-head .hv2-sec-title::before { background: var(--voice-accent); transition: background 0.45s ease; }
+.h3-quote::before { border-color: var(--voice-accent); transition: border-color 0.45s ease; }
+.h3-vnav:hover { background: var(--voice-accent); }
