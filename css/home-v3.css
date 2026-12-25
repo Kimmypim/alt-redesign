@@ -2,7 +2,22 @@
    HOME V3 — light hero with ribbon illustration, service list,
    work grid, voice slider, contact panel. Loaded after home-v2.css.
    ========================================================= */
-:root { --h3-en: 'Outfit', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; --h3-line: #e4e4e1; --h3-cream: #f6f5ee; }
+:root {
+  --h3-en: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
+  --hv2-font-en: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
+  --hv2-font-sans: 'Noto Sans JP', 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --h3-line: #e4e4e1;
+  --h3-cream: #f6f5ee;
+}
+html[lang="th"] body {
+  font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[lang="en"] body {
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[lang="ja"] body {
+  font-family: 'Noto Sans JP', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 section[hidden] { display: none !important; }
 .h3-sprite { position: absolute; }
 body { background: #fff; }
