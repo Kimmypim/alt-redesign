@@ -23,8 +23,14 @@ section[hidden] { display: none !important; }
 body { background: #fff; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--hv2-ink); outline-offset: 3px; }
 
-/* ---- titles ---- */
-html body .hv2-sec-title.hv2-row-title-en { font-family: var(--h3-en) !important; font-weight: 700; letter-spacing: 0.01em; }
+/* ---- titles (unified to BLOG heading size) ---- */
+html body .hv2-sec-title.hv2-row-title-en,
+html body .h3-pickup-title.hv2-sec-title {
+  font-family: var(--h3-en) !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.75rem, 2.8vw, 40px) !important;
+}
 html body .h3-contact-title, .h3-res-title, html .hv2-proof .hv2-proof-num { font-family: var(--h3-en) !important; }
 /* Light-top navbar: matches all other light-hero subpages */
 .hv2-header.is-light-top:not(.is-scrolled) .hv2-brand-logo img { filter: brightness(0); }
