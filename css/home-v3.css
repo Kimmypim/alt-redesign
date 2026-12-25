@@ -237,11 +237,11 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   html #about .hv2-about-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   html #about .hv2-about-title { font-size: 28px; padding-left: 40px; }
   html #about .hv2-about-vlabel { font-size: 15px; }
-  .h3-people > use:nth-child(-n+2) { display: none; }
+  .h3-people > image:first-child { display: none; }
 }
 
 /* =========================================================
-   NEWS cards — four designs, chosen by data-news on #news
+   NEWS cards (design 1), shown when data-news is not 0
    ========================================================= */
 .h3-news-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 30px; }
 .h3-ncard { position: relative; display: flex; flex-direction: column; min-width: 0; color: var(--hv2-ink); }
@@ -252,31 +252,6 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
 .h3-ncard-arrow { display: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: background 0.25s ease, color 0.25s ease; }
 .h3-ncard:hover .h3-news-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-/* 2 — cream panels, same surface as CONTACT and VOICE */
-[data-news="2"] .h3-news-cards { gap: 24px; }
-[data-news="2"] .h3-ncard { padding: 14px 14px 76px; border-radius: 20px; background: #f8f5ed; }
-[data-news="2"] .h3-ncard-body { padding: 18px 10px 0; }
-[data-news="2"] .h3-ncard-arrow { display: grid; position: absolute; right: 20px; bottom: 20px; background: var(--hv2-yellow); }
-[data-news="2"] .h3-ncard:hover .h3-ncard-arrow { background: var(--hv2-ink); color: #fff; }
-
-/* 3 — title over the photo */
-[data-news="3"] .h3-news-cards { gap: 20px; }
-[data-news="3"] .h3-ncard { color: #fff; }
-[data-news="3"] .h3-ncard-media { aspect-ratio: 4 / 5; border-radius: 16px; }
-[data-news="3"] .h3-ncard-media::after { content: ''; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.86) 78%); }
-[data-news="3"] .h3-ncard-body { position: absolute; left: 24px; right: 24px; bottom: 26px; z-index: 1; padding: 0; }
-[data-news="3"] .h3-meta { color: #fff; }
-[data-news="3"] .h3-meta > span { padding: 5px 12px; border: 0; border-radius: 99px; background: var(--hv2-yellow); color: var(--hv2-ink); }
-[data-news="3"] .h3-news-title { font-size: 17px; }
-
-/* 4 — capsule photos, the shape used in WHO WE ARE and VOICE */
-[data-news="4"] .h3-ncard-media { aspect-ratio: 2 / 1; border-radius: 999px; }
-[data-news="4"] .h3-ncard-body { padding: 20px 14px 0; }
-[data-news="4"] .h3-meta { align-items: center; color: var(--hv2-ink); }
-[data-news="4"] .h3-meta time { font-family: var(--h3-en); font-size: 24px; font-weight: 700; line-height: 1; }
-[data-news="4"] .h3-ncard-arrow { display: grid; position: absolute; right: 0; top: 0; width: 48px; height: 48px; background: var(--hv2-yellow); }
-[data-news="4"] .h3-ncard:hover .h3-ncard-arrow { background: var(--hv2-ink); color: #fff; }
-
 /* review-only picker */
 .h3-newspick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; font-family: 'Noto Sans Thai', sans-serif; font-size: 14px; }
 .h3-newspick > span { margin-right: 6px; font-weight: 700; }
@@ -285,8 +260,98 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
 
 @media (max-width: 860px) {
   .h3-news-cards, [data-news] .h3-news-cards { grid-template-columns: 1fr; gap: 30px; margin-top: 22px; }
-  [data-news="2"] .h3-news-cards, [data-news="3"] .h3-news-cards { gap: 16px; }
   .h3-ncard-body { padding-top: 12px; }
-  [data-news="3"] .h3-ncard-media { aspect-ratio: 1 / 1; }
-  [data-news="3"] .h3-news-title { font-size: 16px; }
+}
+
+/* 0 — original NEWS rows (default) */
+[data-news="0"] .h3-news-cards { display: none; }
+[data-news]:not([data-news="0"]) .h3-news-list { display: none; }
+
+/* =========================================================
+   MOBILE ONLY (up to 600px) — tablet and desktop are not affected
+   ========================================================= */
+@media (max-width: 600px) {
+  /* no single words left alone on the last line */
+  .h3-news-title, .h3-post-title, .h3-work-title, .h3-svc-title, .h3-quote p { text-wrap: pretty; }
+  html body .hv2-proof .hv2-proof-label { text-wrap: balance; }
+  html[lang="ja"] body .hv2-proof .hv2-proof-label, html[lang="ja"] .h3-news-title, html[lang="ja"] .h3-post-title { word-break: auto-phrase; overflow-wrap: anywhere; }
+
+  /* WHO WE ARE: heading keeps its designed lines */
+  html body #about.hv2-about { padding-top: 52px; }
+  html[lang="th"] body #about .hv2-about-title { font-size: min(6vw, 28px) !important; }
+  html[lang="en"] body #about .hv2-about-title { font-size: min(5.4vw, 26px) !important; }
+  .h3-diagram { margin: 16px auto -20px; }
+
+  /* logos: three equal columns inside the side padding */
+  html body .hv2-partners-strip { padding: 32px 0; }
+  html body .hv2-partners-strip .hv2-partners-track { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px; }
+  html body .hv2-partners-strip .hv2-partner-chip { width: 100% !important; min-width: 0; max-width: none; }
+
+  .h3-svc-visual { width: 80%; }
+
+  /* VOICE: less empty space between the photo and the quote */
+  .h3-slide { padding-top: 88vw; }
+
+  /* CONTACT */
+  .h3-contact { padding-bottom: 48px; }
+  /* illustration behind the text, handshake on the right, as on desktop */
+  .h3-contact-top { padding: 0; min-height: max(140px, 42vw); }
+  .h3-contact-art { position: absolute; inset: 3.2vw 0 auto auto; width: 150%; margin: 0; }
+  .h3-contact-cta { z-index: 1; width: max-content; padding: 9.6vw 0 0 20px; text-align: left; }
+  .h3-contact-title { font-size: clamp(25px, 7.9vw, 47px); }
+  .h3-contact-line { gap: 9px; margin-top: 5px; font-size: clamp(11px, 3.2vw, 17px); }
+  .h3-contact-dot { width: 36px; height: 36px; }
+}
+
+/* MOBILE HERO: same composition as desktop — whole illustration, headline over its left side */
+@media (max-width: 600px) {
+  html body #top.hv2-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0 !important; padding-top: 92px !important; }
+  html body #top .hv2-hero-content { display: contents; }
+  /* tagline sits directly on top of the headline, inside the picture, as on desktop */
+  html body #top .hv2-hero-tagline-box { grid-area: 2 / 1; justify-self: start; align-self: start; width: max-content !important; max-width: max(58vw, 208px) !important; margin: calc(max(56px, 14.4vw) - 56px) 0 0 !important; padding: 7px 10px 7px 24px !important; border-radius: 0 8px 8px 0 !important; z-index: 1; }
+  html body #top .hv2-hero-tagline-box p { width: auto !important; font-size: clamp(10px, 2.8vw, 13px) !important; line-height: 16px !important; letter-spacing: 0 !important; white-space: normal !important; text-wrap: balance !important; }
+  .hv2-hero-tagline-box .tl-line { display: block; }
+  html body #top .h3-people > image:first-child { display: none; } /* its place is taken by the tagline */
+  html body #top .h3-hero-art { grid-area: 2 / 1; width: 100%; height: 57vw; margin: 4px 0 0; -webkit-mask-image: none; mask-image: none; }
+  .h3-hero-art svg { inset: 0; right: auto; top: 0; width: 100vw; height: 52.3vw; overflow: visible; }
+  /* black ribbon fades in softly below the tagline box */
+  #hgk stop:first-child { stop-opacity: 0; }
+  #hgk stop:nth-child(2) { stop-opacity: 0.45; }
+  /* figures a little larger than scale so they still read as people */
+  .h3-people > image { transform-box: fill-box; transform-origin: 30% 72%; transform: scale(1.28); }
+  .h3-people > image:nth-child(2), .h3-people > image:nth-child(5) { transform: translateX(20px) scale(1.28); }
+  /* leave the kicker's line free: front row a little lower, the man with the box moves into the loop */
+  .h3-people > image:nth-child(n+7) { transform: translateY(34px) scale(1.28); }
+  .h3-people > image:nth-child(6) { transform: translate(125px, -88px) scale(1.28); }
+  html body #top .hv2-hero-display { grid-area: 2 / 1; position: relative; z-index: 1; margin: 0; padding: max(56px, 14.4vw) 0 0 24px; }
+  html body #top .hv2-hero-line { font-size: 7.8vw !important; line-height: 0.98 !important; }
+  /* kicker right under the headline, the yellow ribbon runs behind it */
+  html body #top .hv2-hero-kicker { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; margin: calc(max(56px, 14.4vw) + 22.9vw + 7px) 0 0; padding-left: 24px; font-size: clamp(10px, 2.8vw, 14px) !important; line-height: 1.3 !important; letter-spacing: 0 !important; white-space: nowrap; }
+  .h3-pickup { padding-bottom: 28px; }
+}
+
+/* desktop hero: let the shadows of the front figures finish instead of being cut flat */
+@media (min-width: 861px) {
+  html body .hv2-hero#top { overflow: visible; clip-path: inset(0 0 -4vw 0); }
+}
+
+/* Phones: section buttons.
+   Label and arrow read as one unit; 48px tall for the thumb. Same sides as desktop:
+   About Us on the left, the "view all" buttons on the right. */
+@media (max-width: 768px) {
+  html body .hv2-dark-pill {
+    width: fit-content !important; height: 48px !important; padding: 0 24px !important;
+    font-size: 15px !important; line-height: 1; justify-content: center !important; gap: 12px;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  html body .hv2-dark-pill:active { transform: scale(0.97); background: var(--hv2-yellow); color: var(--hv2-ink); }
+  html body .hv2-sec-cta { display: flex; justify-content: flex-end !important; margin-top: 24px; }
+  html body #about .hv2-btn-group { display: flex; justify-content: flex-start !important; margin-top: 24px; }
+  html body #about .hv2-btn-group .hv2-dark-pill { margin: 0 !important; gap: 12px; font-size: 15px !important; }
+  html body .hv2-dark-pill.hv2-dark-pill > span, html body #about .hv2-btn-group .hv2-dark-pill > span { font-size: 15px !important; }
+}
+@media (max-width: 359px) {
+  .h3-people > image:nth-child(n+7) { transform: translateY(50px) scale(1.2); }
+  html body #top .hv2-hero-kicker { margin-top: calc(56px + 22.9vw + 4px); }
+  html body .h3-quote-link { font-size: 13px !important; gap: 6px; }
 }

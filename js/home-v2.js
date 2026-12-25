@@ -30,13 +30,13 @@
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       hero_kicker: '<span class="tl-d">東京・バンコク 事業デザイン事務所</span><span class="tl-m">東京 × バンコク 日タイ事業デザイン</span>',
-      hero_tagline: '<span class="tl-d"><span class="is-big">日本</span><span class="hv2-hero-x">✕</span><span class="is-big">タイ</span> つなぐ、越境ビジネスパートナー。</span><span class="tl-m">日本とタイをつなぐ、越境ビジネスパートナー。</span>',
+      hero_tagline: '<span class="tl-d"><span class="is-big">日本</span><span class="hv2-hero-x">✕</span><span class="is-big">タイ</span> つなぐ、越境ビジネスパートナー。</span><span class="tl-m"><span class="tl-line">日本とタイをつなぐ、</span><span class="tl-line">越境ビジネスパートナー。</span></span>',
       about_title: 'ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー',
       about_p1: 'ALT DESIGN OFFICE Co., Ltd.（バンコク本社）および日本法人Alt Design Office, Inc.（東京）の2拠点を軸に、企業や公的機関の新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行を一貫して支援しています。',
       about_p2: 'グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。',
       about_btn_1: '私たちについて',
       about_btn_2: '会社概要・拠点を見る',
-      proof_1: 'グループ累計プロジェクト実績',
+      proof_1: 'グループ累計\u200bプロジェクト実績',
       proof_2: '2004年以降のタイ実務・研究経験（年）',
       proof_3: 'バンコク主導・東京連携の2拠点体制',
       service_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
@@ -148,7 +148,7 @@
       nav_policy: 'Policy',
       nav_contact: 'Contact',
       hero_kicker: 'TOKYO × BANGKOK — CROSS-BORDER BUSINESS DESIGN',
-      hero_tagline: 'Your cross-border business partner connecting Japan and Thailand.',
+      hero_tagline: 'Your cross-border business partner <span class="tl-line">connecting Japan and Thailand.</span>',
       about_title: 'Connecting business strategy<br />directly with on-the-ground<br />execution.',
       about_p1: 'Operating from Bangkok (ALT DESIGN OFFICE Co., Ltd.) and Tokyo (Alt Design Office, Inc.), we support enterprises and public institutions from market entry and partner building to local project execution.',
       about_p2: 'Backed by 450+ Group project experience and 20+ Years of founder’s Thailand experience, we integrate consulting, business development, design, AI/DX, and exhibition delivery.',
@@ -266,7 +266,7 @@
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       hero_kicker: 'โตเกียว × กรุงเทพฯ — ออกแบบธุรกิจไทย–ญี่ปุ่น',
-      hero_tagline: 'พาร์ทเนอร์ธุรกิจข้ามพรมแดน เชื่อมโยงญี่ปุ่นและไทยอย่างครบวงจร',
+      hero_tagline: 'พาร์ทเนอร์ธุรกิจข้ามพรมแดน <span class="tl-line">เชื่อมโยงญี่ปุ่นและไทยอย่างครบวงจร</span>',
       about_title: 'พาร์ทเนอร์ที่เชื่อมกลยุทธ์ธุรกิจ<br />เข้ากับการลงมือทำจริง<br />ในพื้นที่อย่างครบวงจร',
       about_p1: 'ด้วยฐานปฏิบัติการทั้งในกรุงเทพฯ (ALT DESIGN OFFICE Co., Ltd.) และโตเกียว (Alt Design Office, Inc.) เราสนับสนุนองค์กรธุรกิจและหน่วยงานภาครัฐตั้งแต่การเจาะตลาดใหม่ สร้างพันธมิตร จนถึงการดำเนินโครงการจริงในพื้นที่',
       about_p2: 'จากผลงานสะสมกว่า 450 โครงการ และประสบการณ์ในประเทศไทยของผู้ก่อตั้งกว่า 20 ปี เราผสานทั้งที่ปรึกษาธุรกิจ การพัฒนาธุรกิจ ดีไซน์ AI/DX และการจัดงานแสดงสินค้าไว้ในที่เดียว',
@@ -1758,5 +1758,5 @@
     btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === n)));
   };
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.pick)));
-  set(new URLSearchParams(location.search).get('news') || '1');
+  set(new URLSearchParams(location.search).get('news') || '0');
 })();
