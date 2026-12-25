@@ -326,3 +326,18 @@ html:not([lang="ja"]) .h3-quote-text { font-size: clamp(20px, 2.1vw, 30px); }
   [data-news="3"] .h3-ncard-media { aspect-ratio: 1 / 1; }
   [data-news="3"] .h3-news-title { font-size: 16px; }
 }
+
+/* Disable animations on Home WORK and NEWS sections */
+#works .hv2-reveal,
+#news .hv2-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+#works .h3-work-media img,
+#works .h3-work:hover img,
+#news .h3-ncard-media img,
+#news .h3-ncard:hover img {
+  transform: none !important;
+  transition: none !important;
+}
