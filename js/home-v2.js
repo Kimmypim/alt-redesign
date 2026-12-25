@@ -1697,8 +1697,6 @@
           const ex = parseExtra(w.extra_json);
           kindEl.textContent = ex.scope || ex.kind || w.category || '';
         }
-        const imgEl = card.querySelector('img');
-        if (imgEl && w.image_url) imgEl.src = normImg(w.image_url, imgEl.src);
       });
     }
   };
