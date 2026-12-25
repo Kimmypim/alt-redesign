@@ -27,16 +27,17 @@
       nav_about: '私たちについて',
       nav_message: '代表ご挨拶',
       nav_members: 'コアメンバー',
+      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      hero_kicker: '東京 × バンコク　日タイ事業デザイン',
-      hero_tagline: '日本とタイをつなぐ、越境ビジネスパートナー。',
+      hero_kicker: '<span class="tl-d">東京・バンコク 事業デザイン事務所</span><span class="tl-m">東京 × バンコク 日タイ事業デザイン</span>',
+      hero_tagline: '<span class="tl-d"><span class="is-big">日本</span><span class="hv2-hero-x">✕</span><span class="is-big">タイ</span> つなぐ、越境ビジネスパートナー。</span><span class="tl-m">日本とタイをつなぐ、越境ビジネスパートナー。</span>',
       about_title: 'ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー',
       about_p1: 'ALT DESIGN OFFICE Co., Ltd.（バンコク本社）および日本法人Alt Design Office, Inc.（東京）の2拠点を軸に、企業や公的機関の新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行を一貫して支援しています。',
       about_p2: 'グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。',
       about_btn_1: '私たちについて',
       about_btn_2: '会社概要・拠点を見る',
       proof_1: 'グループ累計プロジェクト実績',
-      proof_2: '代表のタイ経験（年）',
+      proof_2: '2004年以降のタイ実務・研究経験（年）',
       proof_3: 'バンコク主導・東京連携の2拠点体制',
       service_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
       srv_1_t: 'ビジネスコンサルティング',
@@ -74,7 +75,7 @@
       p4_o: '市場施策実行・継続フォロー体制',
       works_sub: '実績',
       works_all: '実績一覧',
-      why_title: '日タイをつなぎ、<br class="m-hide" />現場の実行力で<br />事業の未来を<br class="m-hide" />創り出します',
+      why_title: '日タイをつなぎ、<br />現場の実行力で事業の未来を創り出します',
       why_desc: 'ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・代表の20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。',
       why_btn_1: '私たちの強み',
       why_btn_2: '拠点・会社概要',
@@ -90,7 +91,7 @@
       pa_v3: 'サイエンス＆イノベーション',
       works_sub_alt: '— 厳選プロジェクト',
       works_all_alt: '実績一覧',
-      wa_1_t: 'Sansan Global — 2026年海外事業戦略ランディングページ',
+      wa_1_t: 'Sansan Global 2026年 海外事業戦略<br />ランディングページ',
       wa_1_d: 'Sansan Globalの2026年海外事業戦略イベント向けランディングページを制作。',
       wa_2_t: 'Hamanetsu 採用サイト',
       wa_2_d: '企業情報だけでなく、働く人や職場のカルチャーまで伝える採用サイトを構築。',
@@ -144,6 +145,7 @@
       nav_about: 'About Us',
       nav_message: 'Message',
       nav_members: 'Core Members',
+      nav_policy: 'Policy',
       nav_contact: 'Contact',
       hero_kicker: 'TOKYO × BANGKOK — CROSS-BORDER BUSINESS DESIGN',
       hero_tagline: 'Your cross-border business partner connecting Japan and Thailand.',
@@ -261,6 +263,7 @@
       nav_about: 'เกี่ยวกับ ALT',
       nav_message: 'สารจากผู้บริหาร',
       nav_members: 'ทีมงานหลัก',
+      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       hero_kicker: 'โตเกียว × กรุงเทพฯ — ออกแบบธุรกิจไทย–ญี่ปุ่น',
       hero_tagline: 'พาร์ทเนอร์ธุรกิจข้ามพรมแดน เชื่อมโยงญี่ปุ่นและไทยอย่างครบวงจร',
@@ -308,7 +311,7 @@
       p4_o: 'ปฏิบัติการตลาดและระบบติดตามต่อเนื่อง',
       works_sub: 'ผลงาน',
       works_all: 'ดูผลงานทั้งหมด',
-      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจ<br />ด้วยพลังลงมือทำจริง<br class="m-hide" />ในพื้นที่',
+      why_title: 'เชื่อมไทยและญี่ปุ่น<br />สร้างอนาคตธุรกิจด้วยพลังลงมือทำจริงในพื้นที่',
       why_desc: 'ALT DESIGN OFFICE ผสานโครงสร้าง 2 สาขา กรุงเทพฯ–โตเกียว ผลงานกว่า 450+ โครงการ และประสบการณ์ในไทยของผู้ก่อตั้งกว่า 20 ปี เพื่อร่วมเดินเคียงข้างตั้งแต่กลยุทธ์จนถึงผลลัพธ์จริง',
       why_btn_1: 'จุดแข็งของเรา',
       why_btn_2: 'ข้อมูลบริษัทและสาขา',
@@ -389,7 +392,7 @@
       finishIntroImmediately();
     } else {
       const heroPreload = new Image();
-      heroPreload.src = 'assets/images/home-v2/59c89.jpg';
+      heroPreload.src = 'assets/images/home-v2/f4c9e.png';
       const readyPromise = heroPreload.decode
         ? heroPreload.decode().catch(() => { })
         : new Promise((resolve) => {
@@ -494,6 +497,41 @@
     }
   };
 
+  /* ---------- HOME V3 COPY (merged into I18N) ---------- */
+  const V3 = {
+    ja: {
+      pickup_t: 'JETROバンコク「タイ製造業DX・AI」2026シリーズ Vol.3（Glowfish Sathorn）の企画・マッチング・現地運営を担当',
+      svc_s1: '市場調査から参入戦略まで、タイでの事業の道筋を描きます。', svc_s2: '現地パートナーの探索から商談、販路づくりまで伴走します。',
+      svc_s3: 'ブランド戦略からWeb制作、多言語対応まで一貫して担います。', svc_s4: 'DXとAI活用で、業務の自動化と仕組みづくりを進めます。',
+      svc_s5: '展示会・セミナーの企画から設営、当日の運営まで担当します。', svc_s6: '大学・公的機関との共同研究と連携づくりを支援します。',
+      service_all: 'サービス詳細を見る',
+      w3_1t: 'ASEW 2025 ジャパンパビリオン', w3_1d: '企画・空間デザイン・現地運営', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'イベントサイト', w3_3t: 'ハマネツ 採用サイト', w3_3d: '企画・Webデザイン・開発',
+      v1_q: '多言語対応の制作実績が豊富な制作会社さんです。頻繁に有益な改善提案をしていただけました。', v2_q: 'コストを抑えつつ、ECからSEO・広告まで幅広くサポートいただき、とても助かっています。', v3_q: '柔軟で丁寧に対応してもらえる点に満足しています。',
+      voice_read: 'インタビューを読む', res_media: 'タイのビジネス情報を読む', res_doc: 'サービス・事例資料（PDF）', res_careers: '募集職種を見る',
+    },
+    en: {
+      pickup_t: 'Planning, matching and on-site operation for JETRO Bangkok’s “Thai Manufacturing DX & AI” 2026 series, Vol. 3 (Glowfish Sathorn)',
+      svc_s1: 'From market research to entry strategy, we map your path in Thailand.', svc_s2: 'From finding local partners to meetings and sales channels.',
+      svc_s3: 'Brand strategy, web production and multilingual content.', svc_s4: 'Automating operations and building systems with DX and AI.',
+      svc_s5: 'Exhibitions and seminars, from planning to on-site operation.', svc_s6: 'Joint research and partnerships with universities and public bodies.',
+      service_all: 'View services',
+      w3_1t: 'ASEW 2025 Japan Pavilion', w3_1d: 'Planning, spatial design, on-site operation', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'Event website', w3_3t: 'Hamanetsu recruitment site', w3_3d: 'Planning, web design, development',
+      v1_q: 'Strong local expertise in Thailand and rich multilingual experience, with valuable suggestions throughout.', v2_q: 'Their ability to deliver effective solutions while maintaining cost efficiency has been invaluable to our business.', v3_q: 'We are highly satisfied with their flexible and meticulous support.',
+      voice_read: 'Read the interview', res_media: 'Read about business in Thailand', res_doc: 'Services and case studies (PDF)', res_careers: 'See open positions',
+    },
+    th: {
+      pickup_t: 'วางแผน จับคู่ธุรกิจ และดำเนินงานหน้างานให้ JETRO กรุงเทพฯ ซีรีส์ “DX และ AI ในภาคการผลิตไทย” 2026 ครั้งที่ 3 (Glowfish Sathorn)',
+      svc_s1: 'วางเส้นทางธุรกิจในไทย ตั้งแต่วิจัยตลาดจนถึงกลยุทธ์เข้าตลาด', svc_s2: 'หาพาร์ทเนอร์ในไทย นัดเจรจา และสร้างช่องทางขาย',
+      svc_s3: 'กลยุทธ์แบรนด์ งานเว็บไซต์ และคอนเทนต์หลายภาษา', svc_s4: 'ใช้ DX และ AI ช่วยให้งานเป็นอัตโนมัติและเป็นระบบ',
+      svc_s5: 'จัดนิทรรศการและสัมมนา ตั้งแต่วางแผนจนถึงวันงาน', svc_s6: 'สนับสนุนงานวิจัยร่วมกับมหาวิทยาลัยและหน่วยงานรัฐ',
+      service_all: 'ดูรายละเอียดบริการ',
+      w3_1t: 'ASEW 2025 Japan Pavilion', w3_1d: 'วางแผน ออกแบบพื้นที่ และดำเนินงานหน้างาน', w3_2t: '2026 START DASH CONFERENCE', w3_2d: 'เว็บไซต์อีเวนต์', w3_3t: 'เว็บไซต์รับสมัครงาน Hamanetsu', w3_3d: 'วางแผน ออกแบบเว็บ และพัฒนา',
+      v1_q: 'เชี่ยวชาญตลาดไทยและมีประสบการณ์หลายภาษา พร้อมข้อเสนอแนะที่มีคุณค่าตลอดโครงการ', v2_q: 'ดูแลครบทั้ง EC, SEO และโฆษณามาหลายปี ได้ผลดีและคุ้มค่าต่อธุรกิจของเรา', v3_q: 'เราพอใจกับการดูแลที่ยืดหยุ่นและละเอียด',
+      voice_read: 'อ่านบทสัมภาษณ์', res_media: 'อ่านข้อมูลธุรกิจในไทย', res_doc: 'เอกสารบริการและผลงาน (PDF)', res_careers: 'ดูตำแหน่งที่เปิดรับ',
+    },
+  };
+  Object.keys(V3).forEach((l) => Object.assign(I18N[l], V3[l]));
+
   const applyLanguage = (lang) => {
     const dict = I18N[lang] || I18N.ja;
     currentLang = lang;
@@ -555,6 +593,7 @@
   const header = document.getElementById('hv2Header');
   const onScroll = () => {
     if (!header) return;
+    /* light hero: the nav is always the dark capsule */
     header.classList.toggle('is-scrolled', window.scrollY > 40);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -1242,7 +1281,7 @@
           if (data.suggestContact) html += contactBtnHtml(lang);
           appendMessage(html, 'bot');
           chatHistory.push({ role: 'user', text: trimmed });
-          chatHistory.push({ role: 'model', text: data.reply, sig: data.sig || '' });
+          chatHistory.push({ role: 'model', text: String(data.reply || '').slice(0, CHAT_MAX_CHARS), sig: data.sig || '' });
           return;
         }
 
@@ -1512,115 +1551,147 @@
   place();
 })();
 
-
-/* category badges follow the selected language (<html lang>) */
+/* ---------- HOME V3: service list highlight + voice slider ---------- */
 (() => {
-  // en, ja, th, then other spellings used in the pages
-  const WORDS = [
-    ['Website', 'ウェブサイト', 'เว็บไซต์'],
-    ['Event', 'イベント', 'อีเวนต์'],
-    ['Exhibition', '展示会', 'นิทรรศการ', 'Exhibitions'],
-    ['Interpretation', '通訳', 'ล่าม'],
-    ['Startup Support', 'スタートアップ支援', 'สนับสนุนสตาร์ทอัพ'],
-    ['Sustainability', 'サステナビリティ', 'ความยั่งยืน'],
-    ['Business Tour', 'ビジネスツアー', 'ทัวร์ธุรกิจ'],
-    ['All', 'すべて', 'ทั้งหมด'],
-    ['Works', '実績', 'ผลงาน'],
-    ['News', 'ニュース', 'ข่าวสาร'],
-    ['Voice', 'お客様の声', 'ความคิดเห็นจากลูกค้า'],
-    ['Media', 'メディア', 'สื่อ'],
-    ['Seminar', 'セミナー', 'สัมมนา'],
-    ['Company Catalog', '企業カタログ', 'แคตตาล็อกองค์กร'],
-    ['Column', 'コラム', 'คอลัมน์'],
-    ['Conference Presentations', '学会発表', 'นำเสนอทางวิชาการ', 'Conference'],
-    ['Co-Creation', '共創', 'การร่วมสร้างสรรค์', '共創プラットフォーム'],
-    ['DX & AI', 'DX・AI', 'DX และ AI'],
-    ['Market Entry', 'タイ進出支援', 'บุกตลาดไทย'],
-    ['Web & Digital', 'Web・デジタル', 'เว็บและดิจิทัล'],
-    ['Accessibility', 'アクセシビリティ', 'การเข้าถึง'],
-    ['Flow Design', '動線設計', 'ออกแบบเส้นทาง'],
-    ['Hospitality', 'ホスピタリティ', 'การบริการ'],
-    ['Exhibitions & Events', '展示会・イベント', 'นิทรรศการและอีเวนต์']
-  ];
-  const INDEX = new Map();
-  WORDS.forEach((w) => w.forEach((v) => INDEX.set(v.toLowerCase(), w)));
-
-  const SELECTOR = '.hv2-wa-pill, .hv2-news-cat, .hv2-blog-cat, .wk-tag, .wk-pill, .nc-news-cat, ' +
-    '.nc-wk-tag, .nc-blog-tag, .sd-work-cat, .art-cat-pill, .wd-cat-badge, .wd-rel-tag, .vd-yellow-pill';
-
-  const translate = () => {
-    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
-    const col = { en: 0, ja: 1, th: 2 }[lang] ?? 1;
-    document.querySelectorAll(SELECTOR).forEach((el) => {
-      if (el.children.length || el.hasAttribute('data-i18n')) return;
-      const now = el.textContent.trim();
-      // keep the page's own casing when switching back to English
-      const source = el.dataset.catOut === now ? el.dataset.catSrc : now;
-      const out = source.split(' · ').map((part) => {
-        const w = INDEX.get(part.trim().toLowerCase());
-        if (!w) return part;
-        if (col) return w[col];
-        return part.trim().toLowerCase() === w[0].toLowerCase() ? part : w[0];
-      }).join(' · ');
-      el.dataset.catSrc = source;
-      el.dataset.catOut = out;
-      if (out !== now) el.textContent = out;
-    });
-  };
-
-
-  // contact pop-up (labels, placeholders, thank-you text) and "all works" buttons
-  const TXT = [
-    ['お名前', 'Name', 'ชื่อ-นามสกุล'],
-    ['貴社名', 'Company', 'ชื่อบริษัท'],
-    ['メールアドレス', 'Email', 'อีเมล'],
-    ['メッセージ', 'Message', 'ข้อความ'],
-    ['お問い合わせを受け付けました', 'Your inquiry has been received', 'ได้รับข้อความของคุณเรียบร้อยแล้ว'],
-    ['ご連絡ありがとうございます。内容を確認のうえ、東京またはバンコク拠点の担当者より折り返しご連絡いたします。',
-      'Thank you for contacting us. After reviewing your message, our Tokyo or Bangkok team will get back to you.',
-      'ขอบคุณที่ติดต่อเรา ทีมงานสำนักงานโตเกียวหรือกรุงเทพฯ จะติดต่อกลับหลังตรวจสอบข้อความของคุณ'],
-    ['閉じる', 'Close', 'ปิด'],
-    ['実績一覧へ', 'All works', 'ดูผลงานทั้งหมด'],
-  ];
-  const PH = [
-    ['山田 太郎 / Taro Yamada', 'Taro Yamada', 'เช่น สมชาย ใจดี'],
-    ['株式会社〇〇', 'Company name', 'ชื่อบริษัทหรือองค์กร'],
-    ['ご検討中のプロジェクトやスケジュールをお聞かせください', 'Tell us about your project and timeline', 'โปรดแจ้งโครงการและกำหนดเวลาที่คุณพิจารณาอยู่'],
-  ];
-  const mapOf = (list) => { const m = new Map(); list.forEach((w) => w.forEach((v) => m.set(v, w))); return m; };
-  const TXT_MAP = mapOf(TXT);
-  const PH_MAP = mapOf(PH);
-  const translateUi = () => {
-    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
-    const col = { ja: 0, en: 1, th: 2 }[lang] ?? 0;
-    document.querySelectorAll('#contactModal, .sd-related-all-btn, .wd-related-all-btn').forEach((root) => {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let n;
-      while ((n = walker.nextNode())) {
-        const t = n.nodeValue.trim();
-        const w = t && TXT_MAP.get(t);
-        if (w && w[col] !== t) n.nodeValue = n.nodeValue.replace(t, w[col]);
+  const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
+  const pick = (row) => rows.forEach((r) => r.classList.toggle('is-active', r === row));
+  rows.forEach((r) => {
+    r.addEventListener('click', (e) => {
+      if (!r.classList.contains('is-active') && !e.target.closest('.h3-svc-arrow')) {
+        e.preventDefault();
+        pick(r);
       }
-      root.querySelectorAll('[placeholder]').forEach((el) => {
-        const w = PH_MAP.get(el.getAttribute('placeholder'));
-        if (w && w[col] !== el.getAttribute('placeholder')) el.setAttribute('placeholder', w[col]);
-      });
+    });
+  });
+
+  const stage = document.querySelector('.h3-voice-stage');
+  if (!stage) return;
+  const slides = Array.from(stage.querySelectorAll('.h3-slide'));
+  if (slides.length <= 1) return;
+  let at = 0;
+  const go = (step) => {
+    at = (at + step + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const on = i === at;
+      s.classList.toggle('is-active', on);
+      s.toggleAttribute('inert', !on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
   };
-
-  const translatePrivacy = () => {
-    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
-    const label = { ja: 'プライバシーポリシー', en: 'Privacy Policy', th: 'นโยบายความเป็นส่วนตัว' }[lang] || 'プライバシーポリシー';
-    document.querySelectorAll('.js-privacy-link').forEach((a) => { if (a.textContent !== label) a.textContent = label; });
-  };
-  new MutationObserver(() => { translate(); translateUi(); translatePrivacy(); }).observe(document.documentElement, {
-    subtree: true, childList: true, attributes: true, attributeFilter: ['lang']
-  });
-  translate();
-  translateUi();
-  translatePrivacy();
+  stage.querySelector('.is-prev').addEventListener('click', () => go(-1));
+  stage.querySelector('.is-next').addEventListener('click', () => go(1));
+  let x0 = null;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
 })();
 
+/* ---------- NEWS design picker (review only; remove with .h3-newspick) ---------- */
+(() => {
+  const sec = document.getElementById('news');
+  const btns = Array.from(document.querySelectorAll('.h3-newspick button'));
+  if (!sec || !btns.length) return;
+  const set = (n) => {
+    if (!btns.some((b) => b.dataset.pick === n)) return;
+    sec.dataset.news = n;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === n)));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.pick)));
+  set(new URLSearchParams(location.search).get('news') || '1');
+})();
 
-// Lightweight anonymous page-view counter for Admin Dashboard
-(() => { try { if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { const k = 'alt_pv:' + new Date().toISOString().slice(0, 10) + ':' + location.pathname; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: location.pathname }), keepalive: true }).catch(() => {}); } } catch (_) {} })();
+/* ---------- Live Cloudflare D1 CMS Hydration for Home Page ---------- */
+(() => {
+  const fetchItems = async (type) => {
+    try {
+      const res = await fetch(`/api/items?type=${encodeURIComponent(type)}`);
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      return Array.isArray(data?.items) && data.items.length ? data.items : null;
+    } catch (_) {
+      return null;
+    }
+  };
+  const parseExtra = (raw) => { try { return JSON.parse(raw || '{}') || {}; } catch (_) { return {}; } };
+  const pickLang = (item, field, lang) => {
+    const ex = parseExtra(item.extra_json);
+    if (lang === 'en') return ex[`${field}En`] || ex?.i18n?.en?.[field] || item[field] || '';
+    if (lang === 'th') return ex[`${field}Th`] || ex?.i18n?.th?.[field] || item[field] || '';
+    return item[field] || '';
+  };
+  const fmtDate = (d) => String(d || '').slice(0, 10).replace(/-/g, '.');
+  const normImg = (u, fallback) => {
+    if (!u) return fallback;
+    return String(u).replace(/^\.\.\//, '');
+  };
+
+  let cached = null;
+  const renderFromCms = () => {
+    if (!cached) return;
+    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
+
+    // 1. News & Pick Up Topic
+    if (cached.news?.length) {
+      const topNews = cached.news[0];
+      const pickupLink = document.querySelector('.h3-pickup .h3-news-row');
+      if (pickupLink && topNews) {
+        const slug = String(topNews.id || '').replace(/^news-/, '');
+        pickupLink.href = `pages/news-detail.html?id=${encodeURIComponent(slug)}`;
+        const tEl = pickupLink.querySelector('time');
+        if (tEl && topNews.published_date) { tEl.textContent = fmtDate(topNews.published_date); tEl.setAttribute('datetime', topNews.published_date); }
+        const catEl = pickupLink.querySelector('.h3-meta > span');
+        if (catEl && topNews.category) catEl.textContent = topNews.category;
+        const titleEl = pickupLink.querySelector('.h3-news-title');
+        if (titleEl) titleEl.textContent = pickLang(topNews, 'title', lang);
+        const imgEl = pickupLink.querySelector('img');
+        if (imgEl && topNews.image_url) imgEl.src = normImg(topNews.image_url, imgEl.src);
+      }
+
+      const newsCards = document.querySelectorAll('#news .h3-ncard');
+      cached.news.slice(0, newsCards.length).forEach((n, i) => {
+        const card = newsCards[i];
+        const slug = String(n.id || '').replace(/^news-/, '');
+        card.href = `pages/news-detail.html?id=${encodeURIComponent(slug)}`;
+        const tEl = card.querySelector('time');
+        if (tEl && n.published_date) { tEl.textContent = fmtDate(n.published_date); tEl.setAttribute('datetime', n.published_date); }
+        const catEl = card.querySelector('.h3-meta > span');
+        if (catEl && n.category) catEl.textContent = n.category;
+        const titleEl = card.querySelector('.h3-news-title');
+        if (titleEl) titleEl.textContent = pickLang(n, 'title', lang);
+        const imgEl = card.querySelector('img');
+        if (imgEl && n.image_url) imgEl.src = normImg(n.image_url, imgEl.src);
+      });
+    }
+
+    // 2. Blog
+    if (cached.blog?.length) {
+      const blogCards = document.querySelectorAll('#blog .h3-post');
+      cached.blog.slice(0, blogCards.length).forEach((b, i) => {
+        const card = blogCards[i];
+        const slug = String(b.id || '').replace(/^blog-/, '');
+        card.href = `pages/blog.html?id=${encodeURIComponent(slug)}`;
+        const tEl = card.querySelector('time');
+        if (tEl && b.published_date) { tEl.textContent = fmtDate(b.published_date); tEl.setAttribute('datetime', b.published_date); }
+        const catEl = card.querySelector('.h3-meta > span');
+        if (catEl && b.category) catEl.textContent = b.category;
+        const titleEl = card.querySelector('.h3-post-title');
+        if (titleEl) titleEl.textContent = pickLang(b, 'title', lang);
+        const imgEl = card.querySelector('img');
+        if (imgEl && b.image_url) imgEl.src = normImg(b.image_url, imgEl.src);
+      });
+    }
+  };
+
+  Promise.all([fetchItems('news'), fetchItems('blog')]).then(([news, blog]) => {
+    if (!news && !blog) return;
+    cached = { news, blog };
+    renderFromCms();
+    new MutationObserver(renderFromCms).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang'],
+    });
+  });
+})();

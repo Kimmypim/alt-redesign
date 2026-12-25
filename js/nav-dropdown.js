@@ -689,7 +689,7 @@
         if (data.suggestContact) html += contactBtnHtml(lang);
         appendMessage(html, 'bot');
         chatHistory.push({ role: 'user', text: trimmed });
-        chatHistory.push({ role: 'model', text: data.reply, sig: data.sig || '' });
+        chatHistory.push({ role: 'model', text: String(data.reply || '').slice(0, CHAT_MAX_CHARS), sig: data.sig || '' });
         return;
       }
 
