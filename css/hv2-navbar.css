@@ -736,6 +736,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px;
+  position: relative;
 }
 
 /* Row 1: Logo + Page Top */
@@ -743,12 +744,15 @@ body {
   display: none !important;
 }
 .alt-ft-top {
+  position: absolute;
+  top: 0;
+  left: 32px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .alt-ft-logo {
@@ -757,7 +761,7 @@ body {
 }
 
 .alt-ft-logo img {
-  height: 34px;
+  height: 68px;
   width: auto;
   display: block;
 }
@@ -806,10 +810,10 @@ body {
 /* Row 2: 4 Columns (Indented right on desktop to match reference) */
 .alt-ft-links-row {
   display: grid;
-  grid-template-columns: 0.85fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
   gap: 28px 32px;
-  padding: 40px 0 44px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 0 56px;
+  border-bottom: none;
 }
 
 .alt-ft-spacer {
@@ -940,6 +944,11 @@ body {
 }
 
 @media (max-width: 960px) {
+  .alt-ft-top {
+    position: static;
+    padding-bottom: 28px;
+  }
+
   .alt-ft-links-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 24px;
@@ -966,7 +975,7 @@ body {
   }
 
   .alt-ft-logo img {
-    height: 28px;
+    height: 44px;
   }
 
   .alt-ft-links-row {

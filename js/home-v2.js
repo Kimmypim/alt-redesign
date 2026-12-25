@@ -1571,6 +1571,7 @@
   let at = 0;
   const go = (step) => {
     at = (at + step + slides.length) % slides.length;
+    stage.dataset.theme = slides[at].dataset.theme || 'yellow';
     slides.forEach((s, i) => {
       const on = i === at;
       s.classList.toggle('is-active', on);
@@ -1636,33 +1637,29 @@
     // 1. News & Pick Up Topic
     if (cached.news?.length) {
       const topNews = cached.news[0];
-      const pickupLink = document.querySelector('.h3-pickup .h3-news-row');
+      const pickupLink = document.querySelector('.h3-pickup .h3-nrow');
       if (pickupLink && topNews) {
         const slug = String(topNews.id || '').replace(/^news-/, '');
         pickupLink.href = `pages/news-detail.html?id=${encodeURIComponent(slug)}`;
-        const tEl = pickupLink.querySelector('time');
+        const tEl = pickupLink.querySelector('.h3-nrow-date');
         if (tEl && topNews.published_date) { tEl.textContent = fmtDate(topNews.published_date); tEl.setAttribute('datetime', topNews.published_date); }
-        const catEl = pickupLink.querySelector('.h3-meta > span');
+        const catEl = pickupLink.querySelector('.h3-nrow-cat');
         if (catEl && topNews.category) catEl.textContent = topNews.category;
-        const titleEl = pickupLink.querySelector('.h3-news-title');
+        const titleEl = pickupLink.querySelector('.h3-nrow-title');
         if (titleEl) titleEl.textContent = pickLang(topNews, 'title', lang);
-        const imgEl = pickupLink.querySelector('img');
-        if (imgEl && topNews.image_url) imgEl.src = normImg(topNews.image_url, imgEl.src);
       }
 
-      const newsCards = document.querySelectorAll('#news .h3-ncard');
-      cached.news.slice(0, newsCards.length).forEach((n, i) => {
-        const card = newsCards[i];
+      const newsRows = document.querySelectorAll('#news .h3-nrow');
+      cached.news.slice(0, newsRows.length).forEach((n, i) => {
+        const row = newsRows[i];
         const slug = String(n.id || '').replace(/^news-/, '');
-        card.href = `pages/news-detail.html?id=${encodeURIComponent(slug)}`;
-        const tEl = card.querySelector('time');
+        row.href = `pages/news-detail.html?id=${encodeURIComponent(slug)}`;
+        const tEl = row.querySelector('.h3-nrow-date');
         if (tEl && n.published_date) { tEl.textContent = fmtDate(n.published_date); tEl.setAttribute('datetime', n.published_date); }
-        const catEl = card.querySelector('.h3-meta > span');
+        const catEl = row.querySelector('.h3-nrow-cat');
         if (catEl && n.category) catEl.textContent = n.category;
-        const titleEl = card.querySelector('.h3-news-title');
+        const titleEl = row.querySelector('.h3-nrow-title');
         if (titleEl) titleEl.textContent = pickLang(n, 'title', lang);
-        const imgEl = card.querySelector('img');
-        if (imgEl && n.image_url) imgEl.src = normImg(n.image_url, imgEl.src);
       });
     }
 
@@ -1683,11 +1680,32 @@
         if (imgEl && b.image_url) imgEl.src = normImg(b.image_url, imgEl.src);
       });
     }
+
+    // 3. Works
+    if (cached.work?.length) {
+      const workCards = document.querySelectorAll('#works .h3-work');
+      cached.work.slice(0, workCards.length).forEach((w, i) => {
+        const card = workCards[i];
+        const slug = String(w.id || '').replace(/^work-/, '');
+        card.href = `pages/work-detail.html?id=${encodeURIComponent(slug)}`;
+        const clientEl = card.querySelector('.h3-work-client');
+        if (clientEl) clientEl.textContent = pickLang(w, 'subtitle', lang) || w.subtitle || '';
+        const titleEl = card.querySelector('.h3-work-title');
+        if (titleEl) titleEl.textContent = pickLang(w, 'title', lang);
+        const kindEl = card.querySelector('.h3-work-kind');
+        if (kindEl) {
+          const ex = parseExtra(w.extra_json);
+          kindEl.textContent = ex.scope || ex.kind || w.category || '';
+        }
+        const imgEl = card.querySelector('img');
+        if (imgEl && w.image_url) imgEl.src = normImg(w.image_url, imgEl.src);
+      });
+    }
   };
 
-  Promise.all([fetchItems('news'), fetchItems('blog')]).then(([news, blog]) => {
-    if (!news && !blog) return;
-    cached = { news, blog };
+  Promise.all([fetchItems('news'), fetchItems('blog'), fetchItems('work')]).then(([news, blog, work]) => {
+    if (!news && !blog && !work) return;
+    cached = { news, blog, work };
     renderFromCms();
     new MutationObserver(renderFromCms).observe(document.documentElement, {
       attributes: true,
