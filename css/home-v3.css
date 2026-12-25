@@ -155,8 +155,8 @@ html .h3-pickup-title { position: relative; font-family: var(--h3-en); font-size
 .h3-work:hover .h3-ring { background: var(--hv2-ink); color: #fff; }
 
 /* ---- VOICE ---- */
-.h3-voice { background: var(--h3-cream); overflow: hidden; }
-.h3-voice-stage { position: relative; max-width: 1440px; margin: 0 auto; aspect-ratio: 1300 / 587; }
+.h3-voice { background: var(--h3-cream); overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.h3-voice-stage { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1300 / 587; }
 .h3-voice-bg, .h3-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .h3-voice-head { position: relative; padding-top: 4.3%; }
 .h3-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s; }
