@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/works.css?v=250" />
+  <link rel="stylesheet" href="../css/works.css?v=338" />
   <link rel="stylesheet" href="../css/nav-dropdown.css?v=250" />
   <link rel="stylesheet" href="../css/hv2-navbar.css?v=250" />
   <link rel="stylesheet" href="../css/contact-footer.css?v=336" />
@@ -96,6 +96,12 @@
   <main>
     <!-- ========== DARK WARM-GOLD HERO BANNER ========== -->
     <section class="wk-hero">
+      <div class="wk-hero-art" aria-hidden="true">
+        <img src="../assets/images/home-v3/hero-ellipse.svg" alt="" class="wk-ha-ellipse" />
+        <img src="../assets/images/home-v3/contact-vec-1.svg" alt="" class="wk-ha-vec1" />
+        <img src="../assets/images/home-v3/contact-vec-2.svg" alt="" class="wk-ha-vec2" />
+        <img src="../assets/images/home-v3/contact-fig-1.png" alt="" class="wk-ha-fig1" />
+      </div>
       <div class="container wk-hero-inner">
         <nav class="wk-breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">HOME</a>
@@ -110,14 +116,30 @@
     <!-- ========== WHITE CENTERED CATEGORY FILTER BAR ========== -->
     <section class="wk-filter-bar" aria-label="Filter works by category">
       <div class="container">
-        <div class="wk-filters" id="wkFilters" role="tablist">
-          <button type="button" class="wk-pill is-active" data-cat="all">All</button>
-          <button type="button" class="wk-pill" data-cat="website">Website</button>
-          <button type="button" class="wk-pill" data-cat="event">Event</button>
-          <button type="button" class="wk-pill" data-cat="startup">Startup Support</button>
-          <button type="button" class="wk-pill" data-cat="tour">Business Tour</button>
-          <button type="button" class="wk-pill" data-cat="exhibition">Exhibition</button>
-          <button type="button" class="wk-pill" data-cat="interpretation">Interpretation</button>
+        <div class="wk-section-head">
+          <span class="wk-section-bar" aria-hidden="true"></span>
+          <h2 class="wk-section-title">ALL WORKS</h2>
+        </div>
+
+        <div class="wk-filter-row">
+          <div class="wk-filters" id="wkFilters" role="tablist">
+            <button type="button" class="wk-pill is-active" data-cat="all" data-i18n="cat_all">すべて</button>
+            <button type="button" class="wk-pill" data-cat="website" data-i18n="cat_website">ウェブサイト</button>
+            <button type="button" class="wk-pill" data-cat="event" data-i18n="cat_event">イベント</button>
+            <button type="button" class="wk-pill" data-cat="startup" data-i18n="cat_startup">スタートアップ支援</button>
+            <button type="button" class="wk-pill" data-cat="tour" data-i18n="cat_tour">ビジネス視察</button>
+            <button type="button" class="wk-pill" data-cat="sustainability" data-i18n="cat_sustainability">サステナビリティ</button>
+            <button type="button" class="wk-pill" data-cat="exhibition" data-i18n="cat_exhibition">展示会</button>
+            <button type="button" class="wk-pill" data-cat="interpretation" data-i18n="cat_interpretation">通訳</button>
+          </div>
+
+          <label class="wk-search" for="wkSearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="wkSearch" placeholder="実績・クライアント名で探す" aria-label="実績を検索" />
+          </label>
         </div>
       </div>
     </section>
@@ -260,8 +282,8 @@
   </div>
 
 
-  <script src="../js/cms-client.js?v=250"></script>
-  <script src="../js/works.js?v=250"></script>
+  <script src="../js/cms-client.js?v=337"></script>
+  <script src="../js/works.js?v=337"></script>
   <script src="../js/nav-dropdown.js?v=260" defer></script>
 </body>
 
