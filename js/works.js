@@ -19,19 +19,36 @@
     );
   }
 
-  // 2. Category Pill Filter + Pagination (All + 7 Categories)
+  // 2. Category Pill Filter + Search + Pagination (All + 7 Categories)
   const pills = document.querySelectorAll('#wkFilters .wk-pill');
+  const searchInput = document.getElementById('wkSearch');
   const cards = Array.from(document.querySelectorAll('#wkGrid .wk-card'));
   const countEl = document.getElementById('wkCount');
   const paginationEl = document.getElementById('wkPagination');
   const PAGE_SIZE = 9;
   let activeCat = 'all';
+  let searchQuery = '';
   let currentPage = 1;
 
+  const CAT_LABELS = {
+    ja: { catalog: '企業カタログ', all: 'すべて', website: 'ウェブサイト', event: 'イベント', startup: 'スタートアップ支援', tour: 'ビジネス視察', sustainability: 'サステナビリティ', exhibition: '展示会', interpretation: '通訳' },
+    en: { catalog: 'Company Catalog', all: 'All', website: 'Website', event: 'Event', startup: 'Startup Support', tour: 'Business Tour', sustainability: 'Sustainability', exhibition: 'Exhibition', interpretation: 'Interpretation' },
+    th: { catalog: 'แคตตาล็อกองค์กร', all: 'ทั้งหมด', website: 'เว็บไซต์', event: 'อีเวนต์', startup: 'สตาร์ทอัพ', tour: 'ทัวร์ธุรกิจ', sustainability: 'ความยั่งยืน', exhibition: 'นิทรรศการ', interpretation: 'ล่าม' },
+  };
+  const SEARCH_PH = {
+    ja: '実績・クライアント名で探す',
+    en: 'Search works or clients',
+    th: 'ค้นหาผลงานหรือชื่อลูกค้า',
+  };
+
   const renderGridPage = () => {
+    const q = searchQuery.trim().toLowerCase();
     const matched = cards.filter((card) => {
-      const cats = (card.dataset.cats || '').split(' ');
-      return activeCat === 'all' || cats.includes(activeCat);
+      const cats = (card.dataset.cats || '').toLowerCase().split(/\s+/);
+      const catOk = activeCat === 'all' || cats.includes(activeCat);
+      if (!catOk) return false;
+      if (!q) return true;
+      return (card.dataset.search || card.textContent || '').toLowerCase().includes(q);
     });
     const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = 1;
@@ -85,6 +102,14 @@
       renderGridPage();
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value || '';
+      currentPage = 1;
+      renderGridPage();
+    });
+  }
 
   renderGridPage();
 
@@ -485,6 +510,29 @@
     });
     const cEl = document.querySelector('.wk-cta h2');
     if (cEl && dict.cta_h_html) cEl.innerHTML = dict.cta_h_html;
+
+    const catMap = CAT_LABELS[lang] || CAT_LABELS.ja;
+    pills.forEach((p) => {
+      const k = p.dataset.cat;
+      if (catMap[k]) p.textContent = catMap[k];
+    });
+    if (searchInput) searchInput.placeholder = SEARCH_PH[lang] || SEARCH_PH.ja;
+    cards.forEach((card) => {
+      const w = card._cmsData;
+      if (!w) {
+        // cards written in the page (no CMS): titles use data-i18n, only the category is set here
+        const label = card.querySelector('.wk-cat-label');
+        if (label) label.textContent = catMap[(card.dataset.cats || '').split(' ')[0] || 'catalog'];
+        return;
+      }
+      const titleText = w.title[lang] || w.title.ja || '';
+      const h2 = card.querySelector('h2');
+      if (h2) h2.textContent = titleText;
+      const catEl = card.querySelector('.wk-cat-label');
+      const primaryCat = String(w.cat || 'website').toLowerCase().split(/\s+/)[0];
+      if (catEl) catEl.textContent = catMap[primaryCat] || primaryCat.toUpperCase();
+      card.dataset.search = `${w.client || ''} ${titleText} ${catEl ? catEl.textContent : ''}`.toLowerCase();
+    });
   };
 
   document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
@@ -492,4 +540,40 @@
     const saved = localStorage.getItem('alt_lang');
     if (saved && i18n[saved] && saved !== 'ja') applyLang(saved);
   } catch (_) { }
+
+  if (window.AltCMS && typeof window.AltCMS.fetchWorks === 'function') {
+    window.AltCMS.fetchWorks().then((remoteWorks) => {
+      const grid = document.getElementById('wkGrid');
+      if (!grid || !remoteWorks || !remoteWorks.length) return;
+      grid.innerHTML = '';
+      cards.length = 0;
+      const catMap = CAT_LABELS[currentLang] || CAT_LABELS.ja;
+      const frag = document.createDocumentFragment();
+      remoteWorks.forEach((w) => {
+        const a = document.createElement('a');
+        a.href = 'work-detail.html?cms=' + encodeURIComponent(w.id);
+        a.className = 'wk-card is-anim-in';
+        a.dataset.cats = w.cat || 'website';
+        a._cmsData = w;
+        const titleText = w.title[currentLang] || w.title.ja || '';
+        const primaryCat = String(w.cat || 'website').toLowerCase().split(/\s+/)[0];
+        const catLabel = catMap[primaryCat] || primaryCat.toUpperCase();
+        a.dataset.search = `${w.client || ''} ${titleText} ${catLabel}`.toLowerCase();
+        a.innerHTML = `
+          <div class="wk-thumb"><img src="${w.image}" alt="${titleText.replace(/"/g, '&quot;')}" loading="lazy" style="object-position: ${w.imagePosX ?? 50}% ${w.imagePosY ?? 50}%" /></div>
+          <div class="wk-body">
+            <div class="wk-body-text">
+              <span class="wk-client">${w.client || ''}</span>
+              <h2>${titleText}</h2>
+              <span class="wk-cat-label">${catLabel}</span>
+            </div>
+            <span class="wk-card-arrow" aria-hidden="true">→</span>
+          </div>`;
+        cards.push(a);
+        frag.appendChild(a);
+      });
+      grid.appendChild(frag);
+      renderGridPage();
+    });
+  }
 })();

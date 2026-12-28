@@ -167,7 +167,7 @@
             </div>
             <div class="wd-rel-body">
               <div class="wd-rel-meta">
-                ${card.tags.map((tg) => `<span class="wd-rel-tag">${tg}</span>`).join('')}
+                <span class="wd-rel-tags">${card.tags.map((tg) => `<span class="wd-rel-tag">${tg}</span>`).join('')}</span>
                 <span class="wd-rel-client">${card.client}</span>
               </div>
               <h3 class="wd-rel-title">${card.title}</h3>

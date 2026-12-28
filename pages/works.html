@@ -10,13 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/works.css?v=364" />
-  <link rel="stylesheet" href="../css/nav-dropdown.css?v=364" />
-  <link rel="stylesheet" href="../css/hv2-navbar.css?v=364" />
-  <link rel="stylesheet" href="../css/contact-footer.css?v=364" />
-  <link rel="stylesheet" href="../css/mobile-type.css?v=364" />
+  <link rel="stylesheet" href="../css/works.css?v=508" />
+  <link rel="stylesheet" href="../css/nav-dropdown.css?v=397" />
+  <link rel="stylesheet" href="../css/hv2-navbar.css?v=397" />
+  <link rel="stylesheet" href="../css/contact-footer.css?v=397" />
+  <link rel="stylesheet" href="../css/mobile-type.css?v=441" />
+  <link rel="stylesheet" href="../css/home-cards.css?v=512" />
 </head>
 
 <body>
@@ -34,7 +35,6 @@
       <nav class="hv2-main-nav" aria-label="Primary Navigation">
         <a href="works.html" class="is-current" data-i18n="nav_works">制作実績</a>
         <a href="service.html" data-i18n="nav_service">サービス</a>
-        <a href="process.html" data-i18n="nav_process">作業の流れ</a>
         <a href="voice.html" data-i18n="nav_voice">お客様の声</a>
         <a href="news.html?tab=news" data-i18n="nav_news">ニュース</a>
         <a href="news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
@@ -47,7 +47,6 @@
             <a href="about.html" class="nav-dropdown-item" role="menuitem" data-i18n="nav_about">私たちについて</a>
             <a href="message.html" class="nav-dropdown-item" role="menuitem" data-i18n="nav_message">代表ご挨拶</a>
             <a href="members.html" class="nav-dropdown-item" role="menuitem" data-i18n="nav_members">コアメンバー</a>
-            <a href="policy.html" class="nav-dropdown-item" role="menuitem" data-i18n="nav_policy">ポリシー</a>
           </div>
         </div>
       </nav>
@@ -83,14 +82,12 @@
     <div class="hv2-mobile-drawer-inner">
       <a href="works.html" data-i18n="nav_works">制作実績</a>
       <a href="service.html" data-i18n="nav_service">サービス</a>
-      <a href="process.html" data-i18n="nav_process">作業の流れ</a>
       <a href="voice.html" data-i18n="nav_voice">お客様の声</a>
       <a href="news.html?tab=news" data-i18n="nav_news">ニュース</a>
       <a href="news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
       <a href="about.html" data-i18n="nav_about">私たちについて</a>
       <a href="message.html" class="is-sub" data-i18n="nav_message">代表ご挨拶</a>
       <a href="members.html" class="is-sub" data-i18n="nav_members">コアメンバー</a>
-      <a href="policy.html" class="is-sub" data-i18n="nav_policy">ポリシー</a>
       <a href="contact.html" class="hv2-drawer-cta" data-i18n="nav_contact">お問い合わせ →</a>
     </div>
   </div>
@@ -98,6 +95,7 @@
   <main>
     <!-- ========== DARK WARM-GOLD HERO BANNER ========== -->
     <section class="wk-hero">
+      <div class="wk-hero-art" aria-hidden="true"><img src="../assets/images/home-v3/works-hero-art.png" alt="" /></div>
       <div class="container wk-hero-inner">
         <nav class="wk-breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">HOME</a>
@@ -112,14 +110,30 @@
     <!-- ========== WHITE CENTERED CATEGORY FILTER BAR ========== -->
     <section class="wk-filter-bar" aria-label="Filter works by category">
       <div class="container">
-        <div class="wk-filters" id="wkFilters" role="tablist">
-          <button type="button" class="wk-pill is-active" data-cat="all">All</button>
-          <button type="button" class="wk-pill" data-cat="website">Website</button>
-          <button type="button" class="wk-pill" data-cat="event">Event</button>
-          <button type="button" class="wk-pill" data-cat="startup">Startup Support</button>
-          <button type="button" class="wk-pill" data-cat="tour">Business Tour</button>
-          <button type="button" class="wk-pill" data-cat="exhibition">Exhibition</button>
-          <button type="button" class="wk-pill" data-cat="interpretation">Interpretation</button>
+        <div class="wk-section-head">
+          <span class="wk-section-bar" aria-hidden="true"></span>
+          <h2 class="wk-section-title">ALL WORKS</h2>
+        </div>
+
+        <div class="wk-filter-row">
+          <div class="wk-filters" id="wkFilters" role="tablist">
+            <button type="button" class="wk-pill is-active" data-cat="all" data-i18n="cat_all">すべて</button>
+            <button type="button" class="wk-pill" data-cat="website" data-i18n="cat_website">ウェブサイト</button>
+            <button type="button" class="wk-pill" data-cat="event" data-i18n="cat_event">イベント</button>
+            <button type="button" class="wk-pill" data-cat="startup" data-i18n="cat_startup">スタートアップ支援</button>
+            <button type="button" class="wk-pill" data-cat="tour" data-i18n="cat_tour">ビジネス視察</button>
+            <button type="button" class="wk-pill" data-cat="sustainability" data-i18n="cat_sustainability">サステナビリティ</button>
+            <button type="button" class="wk-pill" data-cat="exhibition" data-i18n="cat_exhibition">展示会</button>
+            <button type="button" class="wk-pill" data-cat="interpretation" data-i18n="cat_interpretation">通訳</button>
+          </div>
+
+          <label class="wk-search" for="wkSearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="wkSearch" placeholder="実績・クライアント名で探す" aria-label="実績を検索" />
+          </label>
         </div>
       </div>
     </section>
@@ -128,539 +142,346 @@
     <section class="wk-archive">
       <div class="container">
         <div class="wk-grid" id="wkGrid">
-          <!-- 01. work-1945 -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="work-1945">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/work-1945.jpg?v=134" alt="Sansan Global 2026年 海外ビジネス戦略LP" loading="lazy" decoding="async" />
-            </div>
+          <a class="wk-card" href="work-detail.html?id=work-1945" data-cats="website" data-search="Sansan Global (Thailand) Co., Ltd. Sansan Global 2026年 海外ビジネス戦略LP Sansan Global (Thailand) Co., Ltd. Sansan Global 2026 Overseas Business Strategy LP Sansan Global (Thailand) Co., Ltd. Sansan Global 2026 Overseas Business Strategy LP Sansan Global (Thailand) Co., Ltd. Sansan Global 2026年 海外ビジネス戦略LP">
+            <div class="wk-thumb"><img src="../assets/images/works/live/work-1945.jpg?v=134" alt="Sansan Global 2026年 海外ビジネス戦略LP" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w0_c">Sansan Global (Thailand) Co., Ltd.</span>
+                <h2 data-i18n="w0_t">Sansan Global 2026年 海外ビジネス戦略LP</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w0_t">Sansan Global 2026年 海外ビジネス戦略LP</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 02. hamanetsu -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="hamanetsu">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/hamanetsu.jpg?v=134" alt="制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=hamanetsu" data-cats="website" data-search="株式会社ハマネツ 制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト HAMANETSU Co., Ltd A recruitment site that conveys not only the company profile, but also the people and the workplace culture HAMANETSU Co., Ltd เว็บไซต์รับสมัครงานที่ถ่ายทอดทั้งข้อมูลองค์กร ผู้คน และวัฒนธรรมการทำงาน 株式会社ハマネツ 制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト">
+            <div class="wk-thumb"><img src="../assets/images/works/live/hamanetsu.jpg?v=134" alt="制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w1_c">株式会社ハマネツ</span>
+                <h2 data-i18n="w1_t">制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w1_t">制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 03. jetro-bangkok-event-space-design -->
-          <article class="wk-card js-open-work" data-cats="event" data-work="jetro-bangkok-event-space-design">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/jetro-bangkok-event-space-design.jpg?v=134" alt="サステナブルに調和するシンプルかつ機能的なイベント空間を実現" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=jetro-bangkok-event-space-design" data-cats="event" data-search="日本貿易振興機構 バンコク事務所 サステナブルに調和するシンプルかつ機能的なイベント空間を実現 Japan External Trade Organization (JETRO) Bangkok Office Achieving a simple and functional space with a backdrop at events that harmonizes with the environment. Japan External Trade Organization (JETRO) Bangkok Office สร้างพื้นที่อีเวนต์และฉากหลังที่เรียบง่ายแต่ใช้งานได้จริง กลมกลืนกับสภาพแวดล้อม 日本貿易振興機構 バンコク事務所 サステナブルに調和するシンプルかつ機能的なイベント空間を実現">
+            <div class="wk-thumb"><img src="../assets/images/works/live/jetro-bangkok-event-space-design.jpg?v=134" alt="サステナブルに調和するシンプルかつ機能的なイベント空間を実現" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Event</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w2_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w2_t">サステナブルに調和するシンプルかつ機能的なイベント空間を実現</h2>
+                <span class="wk-cat-label">イベント</span>
               </div>
-              <h2 data-i18n="w2_t">サステナブルに調和するシンプルかつ機能的なイベント空間を実現</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 04. work-1829 -->
-          <article class="wk-card js-open-work" data-cats="event" data-work="work-1829">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/work-1829.jpg?v=134" alt="「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=work-1829" data-cats="event" data-search="日本貿易振興機構 バンコク事務所 「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営） Japan External Trade Organization (JETRO) Bangkok Office Manufacturing DX &amp; AI Seminar &amp; Business Matching 2025 (Planning, Curation, Flow, Design &amp; Operations) Japan External Trade Organization (JETRO) Bangkok Office สัมมนา DX และ AI ภาคการผลิต และงานจับคู่ธุรกิจ 2025 (วางแผน คัดสรรเนื้อหา กำหนดลำดับงาน ออกแบบ และดำเนินงาน) 日本貿易振興機構 バンコク事務所 「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）">
+            <div class="wk-thumb"><img src="../assets/images/works/live/work-1829.jpg?v=134" alt="「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Event</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w3_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w3_t">「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）</h2>
+                <span class="wk-cat-label">イベント</span>
               </div>
-              <h2 data-i18n="w3_t">「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 05. work-1806 -->
-          <article class="wk-card js-open-work" data-cats="tour" data-work="work-1806">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/work-1806.jpg?v=134" alt="タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=work-1806" data-cats="tour" data-search="日本貿易振興機構 バンコク事務所 タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営） Japan External Trade Organization (JETRO) Bangkok Office Led a Japan business tour and matchmaking program for Thai conglomerates (planning, design, and operations). Japan External Trade Organization (JETRO) Bangkok Office วางแผน ออกแบบ และดำเนินโครงการทัวร์ธุรกิจญี่ปุ่นและการจับคู่ธุรกิจสำหรับกลุ่มธุรกิจขนาดใหญ่ของไทย 日本貿易振興機構 バンコク事務所 タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）">
+            <div class="wk-thumb"><img src="../assets/images/works/live/work-1806.jpg?v=134" alt="タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Business Tour</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w4_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w4_t">タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）</h2>
+                <span class="wk-cat-label">ビジネス視察</span>
               </div>
-              <h2 data-i18n="w4_t">タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 06. work-1800 -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="work-1800">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/work-1800.jpg?v=134" alt="製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=work-1800" data-cats="website" data-search="日本貿易振興機構 バンコク事務所 製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作 Japan External Trade Organization (JETRO) Bangkok Office Built a lead-generation website for a manufacturing DX &amp; AI seminar and business matching event. Japan External Trade Organization (JETRO) Bangkok Office สร้างเว็บไซต์เพื่อดึงผู้สนใจสำหรับสัมมนา DX และ AI ภาคการผลิต และงานจับคู่ธุรกิจ 日本貿易振興機構 バンコク事務所 製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作">
+            <div class="wk-thumb"><img src="../assets/images/works/live/work-1800.jpg?v=134" alt="製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w5_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w5_t">製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w5_t">製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 07. globalangle -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="globalangle">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/globalangle.jpg?v=134" alt="2025年最新トレンドで魅せる、成果につながるウェブデザイン" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=globalangle" data-cats="website" data-search="GLOBAL ANGLE Pte. Ltd. 2025年最新トレンドで魅せる、成果につながるウェブデザイン GLOBAL ANGLE Pte. Ltd. Cutting-edge 2025 trend-driven web design that delivers measurable results GLOBAL ANGLE Pte. Ltd. งานออกแบบเว็บที่ขับเคลื่อนด้วยเทรนด์ล้ำสมัยปี 2025 และสร้างผลลัพธ์ที่วัดผลได้ GLOBAL ANGLE Pte. Ltd. 2025年最新トレンドで魅せる、成果につながるウェブデザイン">
+            <div class="wk-thumb"><img src="../assets/images/works/live/globalangle.jpg?v=134" alt="2025年最新トレンドで魅せる、成果につながるウェブデザイン" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w6_c">GLOBAL ANGLE Pte. Ltd.</span>
+                <h2 data-i18n="w6_t">2025年最新トレンドで魅せる、成果につながるウェブデザイン</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w6_t">2025年最新トレンドで魅せる、成果につながるウェブデザイン</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 08. sumitomo -->
-          <article class="wk-card js-open-work" data-cats="exhibition" data-work="sumitomo">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/sumitomo.jpg?v=134" alt="バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=sumitomo" data-cats="exhibition" data-search="三井住友銀行 バンコック支店 バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ Sumitomo Mitsui Banking Corporation, Bangkok Backdrop Design for the Joint Seminar of SMBC Bangkok Branch × SBCS, Inspired by Bangkok’s Future Sumitomo Mitsui Banking Corporation, Bangkok ออกแบบฉากหลังสำหรับสัมมนาร่วมของ SMBC สาขากรุงเทพฯ × SBCS โดยได้แรงบันดาลใจจากอนาคตของกรุงเทพฯ 三井住友銀行 バンコック支店 バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ">
+            <div class="wk-thumb"><img src="../assets/images/works/live/sumitomo.jpg?v=134" alt="バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Exhibition</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w7_c">三井住友銀行 バンコック支店</span>
+                <h2 data-i18n="w7_t">バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ</h2>
+                <span class="wk-cat-label">展示会</span>
               </div>
-              <h2 data-i18n="w7_t">バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 09. jetro-bangkok -->
-          <article class="wk-card js-open-work" data-cats="startup exhibition" data-work="jetro-bangkok">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/jetro-bangkok.jpg?v=134" alt="ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=jetro-bangkok" data-cats="startup exhibition" data-search="日本貿易振興機構 バンコク事務所 ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営 Japan External Trade Organization (JETRO) Bangkok Office ASEW 2025 : JETRO Japan Pavilion at Southeast Asia’s Largest Energy Exhibition Japan External Trade Organization (JETRO) Bangkok Office ASEW 2025 : ศาลาญี่ปุ่นของ JETRO ในงานแสดงสินค้าด้านพลังงานที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้ 日本貿易振興機構 バンコク事務所 ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営">
+            <div class="wk-thumb"><img src="../assets/images/works/live/jetro-bangkok.jpg?v=134" alt="ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Startup Support</span><span class="wk-tag">Exhibition</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w8_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w8_t">ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営</h2>
+                <span class="wk-cat-label">スタートアップ支援</span>
               </div>
-              <h2 data-i18n="w8_t">ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 10. business-pitching-event -->
-          <article class="wk-card js-open-work" data-cats="event startup" data-work="business-pitching-event">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/business-pitching-event.jpg?v=134" alt="国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=business-pitching-event" data-cats="event startup" data-search="日本貿易振興機構 バンコク事務所 国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営 Japan External Trade Organization (JETRO) Bangkok Office Business Pitching Event “Sushi Pitch” by JETRO Bangkok Japan External Trade Organization (JETRO) Bangkok Office งานธุรกิจพิชชิ่ง “Sushi Pitch” โดย JETRO กรุงเทพฯ 日本貿易振興機構 バンコク事務所 国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営">
+            <div class="wk-thumb"><img src="../assets/images/works/live/business-pitching-event.jpg?v=134" alt="国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Event</span><span class="wk-tag">Startup Support</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w9_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w9_t">国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営</h2>
+                <span class="wk-cat-label">イベント</span>
               </div>
-              <h2 data-i18n="w9_t">国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 11. tokyo-fukuoka-city-jetro -->
-          <article class="wk-card js-open-work" data-cats="startup exhibition" data-work="tokyo-fukuoka-city-jetro">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/tokyo-fukuoka-city-jetro.jpg?v=134" alt="東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=tokyo-fukuoka-city-jetro" data-cats="startup exhibition" data-search="東京都・福岡市・JETRO 東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営 Tokyo, Fukuoka-City, JETRO Planning, Design, Construction, PR, and Management of ”Techsauce”, one of Southeast Asia’s largest IT exhibitions Tokyo, Fukuoka-City, JETRO วางแผน ออกแบบ ก่อสร้าง ประชาสัมพันธ์ และบริหาร “Techsauce” หนึ่งในงานแสดงสินค้าไอทีที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้ 東京都・福岡市・JETRO 東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営">
+            <div class="wk-thumb"><img src="../assets/images/works/live/tokyo-fukuoka-city-jetro.jpg?v=134" alt="東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Startup Support</span><span class="wk-tag">Exhibition</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w10_c">東京都・福岡市・JETRO</span>
+                <h2 data-i18n="w10_t">東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営</h2>
+                <span class="wk-cat-label">スタートアップ支援</span>
               </div>
-              <h2 data-i18n="w10_t">東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 12. work-1358 -->
-          <article class="wk-card js-open-work" data-cats="event" data-work="work-1358">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/work-1358.jpg?v=134" alt="来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=work-1358" data-cats="event" data-search="カルテックス（タイランド） 来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート Caltex Thailand Produced a public event as an immersive experience that attracted visitors, supporting everything from spatial design to event operations. Caltex Thailand จัดอีเวนต์สาธารณะให้เป็นประสบการณ์ที่ดึงดูดผู้เข้าชม พร้อมสนับสนุนทุกด้านตั้งแต่การออกแบบพื้นที่ไปจนถึงการดำเนินงานอีเวนต์ カルテックス（タイランド） 来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート">
+            <div class="wk-thumb"><img src="../assets/images/works/live/work-1358.jpg?v=134" alt="来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Event</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w11_c">カルテックス（タイランド）</span>
+                <h2 data-i18n="w11_t">来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート</h2>
+                <span class="wk-cat-label">イベント</span>
               </div>
-              <h2 data-i18n="w11_t">来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 13. jetro-bangkok-startup-business-tour-in-japan -->
-          <article class="wk-card js-open-work" data-cats="startup tour" data-work="jetro-bangkok-startup-business-tour-in-japan">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/jetro-bangkok-startup-business-tour-in-japan.jpg?v=134" alt="タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=jetro-bangkok-startup-business-tour-in-japan" data-cats="startup tour" data-search="日本貿易振興機構 バンコク事務所 タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率） Japan External Trade Organization (JETRO) Bangkok Office Thai Startups’ Japan Decarbonization Business Matching &amp; Corporate Visit Tour Japan External Trade Organization (JETRO) Bangkok Office ทัวร์ธุรกิจจับคู่และเยี่ยมชมบริษัทด้านการลดคาร์บอนในญี่ปุ่นสำหรับสตาร์ทอัพไทย 日本貿易振興機構 バンコク事務所 タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）">
+            <div class="wk-thumb"><img src="../assets/images/works/live/jetro-bangkok-startup-business-tour-in-japan.jpg?v=134" alt="タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Startup Support</span><span class="wk-tag">Business Tour</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w12_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w12_t">タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）</h2>
+                <span class="wk-cat-label">スタートアップ支援</span>
               </div>
-              <h2 data-i18n="w12_t">タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 14. dx -->
-          <article class="wk-card js-open-work" data-cats="startup exhibition" data-work="dx">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/dx.jpg?v=134" alt="複数事業を視覚的に整理、ブランド統一感ある展示バナー" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=dx" data-cats="startup exhibition" data-search="日本貿易振興機構 バンコク事務所 複数事業を視覚的に整理、ブランド統一感ある展示バナー Japan External Trade Organization (JETRO) Bangkok Office Visually organized activities related to sustainability and digital transformation (DX) projects, creating exhibition banners with a unified brand identity. Japan External Trade Organization (JETRO) Bangkok Office จัดระเบียบกิจกรรมที่เกี่ยวกับโครงการความยั่งยืนและการเปลี่ยนผ่านสู่ดิจิทัล (DX) ด้วยภาพ และสร้างแบนเนอร์นิทรรศการที่มีเอกลักษณ์แบรนด์เป็นหนึ่งเดียว 日本貿易振興機構 バンコク事務所 複数事業を視覚的に整理、ブランド統一感ある展示バナー">
+            <div class="wk-thumb"><img src="../assets/images/works/live/dx.jpg?v=134" alt="複数事業を視覚的に整理、ブランド統一感ある展示バナー" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Startup Support</span><span class="wk-tag">Exhibition</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w13_c">日本貿易振興機構 バンコク事務所</span>
+                <h2 data-i18n="w13_t">複数事業を視覚的に整理、ブランド統一感ある展示バナー</h2>
+                <span class="wk-cat-label">スタートアップ支援</span>
               </div>
-              <h2 data-i18n="w13_t">複数事業を視覚的に整理、ブランド統一感ある展示バナー</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 15. pola-inc -->
-          <article class="wk-card js-open-work" data-cats="" data-work="pola-inc">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/pola-inc.jpg?v=134" alt="リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=pola-inc" data-cats="" data-search="株式会社 ポーラ リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作 Pola Inc. Designed a clear layout showcasing ESG efforts like refillable containers and D&amp;I. Pola Inc. ออกแบบเลย์เอาต์ที่ชัดเจนเพื่อแสดงความมุ่งมั่นด้าน ESG เช่น ภาชนะรีฟิลและความหลากหลายและการมีส่วนร่วม (D&amp;I) 株式会社 ポーラ リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作">
+            <div class="wk-thumb"><img src="../assets/images/works/live/pola-inc.jpg?v=134" alt="リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Company Catalog</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w14_c">株式会社 ポーラ</span>
+                <h2 data-i18n="w14_t">リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作</h2>
+                <span class="wk-cat-label">企業カタログ</span>
               </div>
-              <h2 data-i18n="w14_t">リフィル容器やD&amp;Iなど、ESGの具体例をわかりやすく表現した誌面を制作</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 16. pola-sustainability-report-design -->
-          <article class="wk-card js-open-work" data-cats="" data-work="pola-sustainability-report-design">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/pola-sustainability-report-design.jpg?v=134" alt="ESGの取り組みを分かりやすく伝える誌面構成" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=pola-sustainability-report-design" data-cats="" data-search="株式会社 ポーラ ESGの取り組みを分かりやすく伝える誌面構成 Pola Inc. Created a publication layout that clearly communicates ESG initiatives, including refillable containers and diversity &amp; inclusion (D&amp;I) measures Pola Inc. จัดทำเลย์เอาต์สิ่งพิมพ์ที่สื่อสารโครงการ ESG ได้อย่างชัดเจน รวมถึงภาชนะรีฟิลและมาตรการด้านความหลากหลายและการมีส่วนร่วม (D&amp;I) 株式会社 ポーラ ESGの取り組みを分かりやすく伝える誌面構成">
+            <div class="wk-thumb"><img src="../assets/images/works/live/pola-sustainability-report-design.jpg?v=134" alt="ESGの取り組みを分かりやすく伝える誌面構成" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Company Catalog</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w15_c">株式会社 ポーラ</span>
+                <h2 data-i18n="w15_t">ESGの取り組みを分かりやすく伝える誌面構成</h2>
+                <span class="wk-cat-label">企業カタログ</span>
               </div>
-              <h2 data-i18n="w15_t">ESGの取り組みを分かりやすく伝える誌面構成</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 17. kohannosato -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="kohannosato">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/kohannosato.jpg?v=134" alt="“伝わる”をかたちにした、ToC向けデザイン" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=kohannosato" data-cats="website" data-search="道の駅 湖畔の里福富 “伝わる”をかたちにした、ToC向けデザイン Roadside Station Kohan-no-Sato Fukutomi Design that brings “communication” to life for consumers Roadside Station Kohan-no-Sato Fukutomi งานออกแบบที่ทำให้ “การสื่อสาร” มีชีวิตสำหรับผู้บริโภค 道の駅 湖畔の里福富 “伝わる”をかたちにした、ToC向けデザイン">
+            <div class="wk-thumb"><img src="../assets/images/works/live/kohannosato.jpg?v=134" alt="“伝わる”をかたちにした、ToC向けデザイン" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w16_c">道の駅 湖畔の里福富</span>
+                <h2 data-i18n="w16_t">“伝わる”をかたちにした、ToC向けデザイン</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w16_t">“伝わる”をかたちにした、ToC向けデザイン</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 18. greencarbon -->
-          <article class="wk-card js-open-work" data-cats="website startup" data-work="greencarbon">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/greencarbon.jpg?v=134" alt="クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=greencarbon" data-cats="website startup" data-search="GreenCarbon 株式会社 クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム GreenCarbon Co., Ltd. End-to-end platform for credit creation, registration, application, and sales with seamless UI/UX design. GreenCarbon Co., Ltd. แพลตฟอร์มครบวงจรสำหรับการสร้างเครดิต ลงทะเบียน ยื่นขอ และจำหน่าย พร้อมงานออกแบบ UI/UX ที่ลื่นไหล GreenCarbon 株式会社 クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム">
+            <div class="wk-thumb"><img src="../assets/images/works/live/greencarbon.jpg?v=134" alt="クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span><span class="wk-tag">Startup Support</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w17_c">GreenCarbon 株式会社</span>
+                <h2 data-i18n="w17_t">クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w17_t">クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 19. lida-group-holdings -->
-          <article class="wk-card js-open-work" data-cats="" data-work="lida-group-holdings">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/lida-group-holdings.jpg?v=134" alt="読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=lida-group-holdings" data-cats="" data-search="飯田グループホールディングス 読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現 Iida Group Holdings Achieved a layout design that balances readability and trustworthiness from a UI/UX perspective. Iida Group Holdings สร้างเลย์เอาต์ที่สมดุลระหว่างความอ่านง่ายและความน่าเชื่อถือในมุมมอง UI/UX 飯田グループホールディングス 読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現">
+            <div class="wk-thumb"><img src="../assets/images/works/live/lida-group-holdings.jpg?v=134" alt="読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Company Catalog</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w18_c">飯田グループホールディングス</span>
+                <h2 data-i18n="w18_t">読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現</h2>
+                <span class="wk-cat-label">企業カタログ</span>
               </div>
-              <h2 data-i18n="w18_t">読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 20. robit -->
-          <article class="wk-card js-open-work" data-cats="website startup" data-work="robit">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/robit.jpg?v=134" alt="技術と成長を伝える、戦略的デザインの実践" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=robit" data-cats="website startup" data-search="株式会社ロビット 技術と成長を伝える、戦略的デザインの実践 Robit Inc. Strategic Design for Brand Value and Growth Robit Inc. การออกแบบเชิงกลยุทธ์เพื่อคุณค่าแบรนด์และการเติบโต 株式会社ロビット 技術と成長を伝える、戦略的デザインの実践">
+            <div class="wk-thumb"><img src="../assets/images/works/live/robit.jpg?v=134" alt="技術と成長を伝える、戦略的デザインの実践" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span><span class="wk-tag">Startup Support</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w19_c">株式会社ロビット</span>
+                <h2 data-i18n="w19_t">技術と成長を伝える、戦略的デザインの実践</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w19_t">技術と成長を伝える、戦略的デザインの実践</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 21. infomart-corporation -->
-          <article class="wk-card js-open-work" data-cats="" data-work="infomart-corporation">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/infomart-corporation.jpg?v=134" alt="ペーパーレスや多様性などのESG施策を整理し、伝わりやすく" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=infomart-corporation" data-cats="" data-search="株式会社 インフォマート ペーパーレスや多様性などのESG施策を整理し、伝わりやすく Infomart Corporation Organized ESG initiatives such as paperless operations and diversity, achieving a clear and effective publication layout. Infomart Corporation จัดระเบียบโครงการ ESG เช่น การทำงานแบบไร้กระดาษและความหลากหลาย ให้ได้เลย์เอาต์สิ่งพิมพ์ที่ชัดเจนและมีประสิทธิภาพ 株式会社 インフォマート ペーパーレスや多様性などのESG施策を整理し、伝わりやすく">
+            <div class="wk-thumb"><img src="../assets/images/works/live/infomart-corporation.jpg?v=134" alt="ペーパーレスや多様性などのESG施策を整理し、伝わりやすく" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Company Catalog</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w20_c">株式会社 インフォマート</span>
+                <h2 data-i18n="w20_t">ペーパーレスや多様性などのESG施策を整理し、伝わりやすく</h2>
+                <span class="wk-cat-label">企業カタログ</span>
               </div>
-              <h2 data-i18n="w20_t">ペーパーレスや多様性などのESG施策を整理し、伝わりやすく</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 22. scoutasia -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="scoutasia">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/scoutasia.jpg?v=134" alt="視認性と可読性を追求し、コンバージョン率を最大化するサイト設計" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=scoutasia" data-cats="website" data-search="株式会社 日本経済新聞社 視認性と可読性を追求し、コンバージョン率を最大化するサイト設計 Nikkei Inc. Nikkei Scout Asia Group A website design that prioritizes visibility and readability to maximize conversion rates. Nikkei Inc. Nikkei Scout Asia Group งานออกแบบเว็บไซต์ที่ให้ความสำคัญกับการมองเห็นและความอ่านง่าย เพื่อเพิ่มอัตราคอนเวอร์ชันสูงสุด 株式会社 日本経済新聞社 視認性と可読性を追求し、コンバージョン率を最大化するサイト設計">
+            <div class="wk-thumb"><img src="../assets/images/works/live/scoutasia.jpg?v=134" alt="視認性と可読性を追求し、コンバージョン率を最大化するサイト設計" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w21_c">株式会社 日本経済新聞社</span>
+                <h2 data-i18n="w21_t">視認性と可読性を追求し、コンバージョン率を最大化するサイト設計</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w21_t">視認性と可読性を追求し、コンバージョン率を最大化するサイト設計</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 23. orix -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="orix">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/orix.jpg?v=134" alt="顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=orix" data-cats="website" data-search="株式会社 オリックス 顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計 ORIX Corporation Conducted customer 3C analysis and market research. Designed the website aiming for a significant increase in conversions. ORIX Corporation วิเคราะห์ 3C ของลูกค้าและทำวิจัยตลาด ออกแบบเว็บไซต์โดยตั้งเป้าเพิ่มคอนเวอร์ชันอย่างมีนัยสำคัญ 株式会社 オリックス 顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計">
+            <div class="wk-thumb"><img src="../assets/images/works/live/orix.jpg?v=134" alt="顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w22_c">株式会社 オリックス</span>
+                <h2 data-i18n="w22_t">顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w22_t">顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 24. daiko -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="daiko">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/daiko.jpg?v=134" alt="シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=daiko" data-cats="website" data-search="株式会社 大広 シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現 Daiko Advertising Inc. Creating a website with a simple and easy-to-understand structure and writing, serving as a powerful tool for sales activities. Daiko Advertising Inc. สร้างเว็บไซต์ที่มีโครงสร้างและการเขียนเรียบง่ายเข้าใจง่าย เป็นเครื่องมือทรงพลังสำหรับงานขาย 株式会社 大広 シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現">
+            <div class="wk-thumb"><img src="../assets/images/works/live/daiko.jpg?v=134" alt="シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w23_c">株式会社 大広</span>
+                <h2 data-i18n="w23_t">シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w23_t">シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 25. itomikan -->
-          <article class="wk-card js-open-work" data-cats="website startup" data-work="itomikan">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/itomikan.jpg?v=134" alt="SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=itomikan" data-cats="website startup" data-search="株式会社 伊藤ミカン園 SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ Ito Mikan Orchard With SEO measures and SNS integration, inquiries increased tenfold, and sales grew approximately threefold. Ito Mikan Orchard ด้วยมาตรการ SEO และการเชื่อมต่อโซเชียล ทำให้การสอบถามเพิ่มขึ้นสิบเท่า และยอดขายเติบโตประมาณสามเท่า 株式会社 伊藤ミカン園 SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ">
+            <div class="wk-thumb"><img src="../assets/images/works/live/itomikan.jpg?v=134" alt="SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span><span class="wk-tag">Startup Support</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w24_c">株式会社 伊藤ミカン園</span>
+                <h2 data-i18n="w24_t">SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w24_t">SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 26. baby-lease -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="baby-lease">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/baby-lease.jpg?v=134" alt="子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=baby-lease" data-cats="website" data-search="株式会社 ベビーリース (ナイスベビー) 子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！ Baby Lease Co., Ltd. (Nice Baby) Collected feedback from experienced mothers and conducted needs analysis. Designed with a user-centric structure to achieve a high conversion rate (CVR)! Baby Lease Co., Ltd. (Nice Baby) รวบรวมความเห็นจากคุณแม่ที่มีประสบการณ์และวิเคราะห์ความต้องการ ออกแบบด้วยโครงสร้างที่ยึดผู้ใช้เป็นหลักเพื่อให้ได้อัตราคอนเวอร์ชัน (CVR) สูง! 株式会社 ベビーリース (ナイスベビー) 子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！">
+            <div class="wk-thumb"><img src="../assets/images/works/live/baby-lease.jpg?v=134" alt="子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w25_c">株式会社 ベビーリース (ナイスベビー)</span>
+                <h2 data-i18n="w25_t">子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w25_t">子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 27. zurich-life -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="zurich-life">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/zurich-life.jpg?v=134" alt="アクセシビリティを意識した直感的なナビゲーション" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=zurich-life" data-cats="website" data-search="チューリッヒ生命保険株式会社 アクセシビリティを意識した直感的なナビゲーション Zurich Life Insurance Co., Ltd. Navigation designed intuitively with a strong emphasis on accessibility. Zurich Life Insurance Co., Ltd. การนำทางออกแบบให้เข้าใจง่าย โดยให้ความสำคัญกับการเข้าถึงอย่างมาก チューリッヒ生命保険株式会社 アクセシビリティを意識した直感的なナビゲーション">
+            <div class="wk-thumb"><img src="../assets/images/works/live/zurich-life.jpg?v=134" alt="アクセシビリティを意識した直感的なナビゲーション" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w26_c">チューリッヒ生命保険株式会社</span>
+                <h2 data-i18n="w26_t">アクセシビリティを意識した直感的なナビゲーション</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w26_t">アクセシビリティを意識した直感的なナビゲーション</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
-
-          <!-- 28. belix-dental -->
-          <article class="wk-card js-open-work" data-cats="website" data-work="belix-dental">
-            <div class="wk-thumb">
-              <img src="../assets/images/works/live/belix-dental.jpg?v=134" alt="クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現" loading="lazy" decoding="async" />
-            </div>
+          </a>
+          <a class="wk-card" href="work-detail.html?id=belix-dental" data-cats="website" data-search="Belix Dental Clinic クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現 Belix Dental Clinic We achieve a design that perfectly matches the clinic&#x27;s branding by maintaining a clean and minimalist concept Belix Dental Clinic เราสร้างงานออกแบบที่ตรงกับแบรนดิ้งของคลินิกอย่างสมบูรณ์ ด้วยคอนเซปต์ที่สะอาดและมินิมอล Belix Dental Clinic クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現">
+            <div class="wk-thumb"><img src="../assets/images/works/live/belix-dental.jpg?v=134" alt="クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現" loading="lazy" decoding="async" /></div>
             <div class="wk-body">
-              <div class="wk-card-meta">
-                <span class="wk-tag">Website</span>
+              <div class="wk-body-text">
                 <span class="wk-client" data-i18n="w27_c">Belix Dental Clinic</span>
+                <h2 data-i18n="w27_t">クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現</h2>
+                <span class="wk-cat-label">ウェブサイト</span>
               </div>
-              <h2 data-i18n="w27_t">クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現</h2>
-              <div class="wk-card-foot">
-                <span class="wk-card-arrow" aria-hidden="true">→</span>
-              </div>
+              <span class="wk-card-arrow" aria-hidden="true">→</span>
             </div>
-          </article>
+          </a>
         </div>
 
-        <!-- Circular Pagination Bar -->
         <nav class="wk-pagination" id="wkPagination" aria-label="Works Pagination"></nav>
       </div>
     </section>
 
     <!-- ========== CTA ========== -->
     <!-- ========== CONTACT BANNER ========== -->
-    <section class="hv2-contact-banner" id="contact">
-      <div class="hv2-contact-bg" aria-hidden="true">
-        <img src="../assets/images/home-v2/59c89.jpg" alt="" loading="lazy" decoding="async" />
-      </div>
-      <div class="hv2-contact-overlay" aria-hidden="true"></div>
-      <div class="hv2-contact-inner">
-        <h2 class="hv2-contact-title">CONTACT</h2>
-        <a href="contact.html" class="hv2-contact-link">
-          <span class="hv2-contact-circle" aria-hidden="true">→</span>
-          <span data-i18n="contact_cta">お問い合わせ・無料相談はこちら</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ========== PRE-FOOTER 3-CARD STRIP ========== -->
-    <section class="hv2-prefooter" aria-label="Resources and Recruitment">
-      <div class="hv2-container hv2-prefooter-grid">
-        <a href="news.html?tab=blog" class="hv2-pf-card">
-          <div class="hv2-pf-thumb is-yellow">
-            <span>ALT<br />MEDIA</span>
-          </div>
-          <div class="hv2-pf-info">
-            <p class="hv2-pf-kicker">THAILAND BUSINESS MEDIA</p>
-            <p class="hv2-pf-desc" data-i18n="pf_media">タイ進出・現地ビジネスの最新情報を発信</p>
-            <p class="hv2-pf-link">→ Read Media</p>
-          </div>
-        </a>
-
-        <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="hv2-pf-card">
-          <div class="hv2-pf-thumb is-dark">
-            <span>↓</span>
-          </div>
-          <div class="hv2-pf-info">
-            <p class="hv2-pf-kicker">DOCUMENT</p>
-            <p class="hv2-pf-desc" data-i18n="pf_doc">サービス概要・支援事例資料ダウンロード</p>
-            <p class="hv2-pf-link">→ Download PDF</p>
-          </div>
-        </a>
-
-        <a href="contact.html?topic=recruit" class="hv2-pf-card">
-          <div class="hv2-pf-thumb is-dark">
-            <span>＋</span>
-          </div>
-          <div class="hv2-pf-info">
-            <p class="hv2-pf-kicker">RECRUIT</p>
-            <p class="hv2-pf-desc" data-i18n="pf_recruit">東京・バンコクで共に挑戦する仲間を募集中</p>
-            <p class="hv2-pf-link">→ View Careers</p>
-          </div>
-        </a>
+    <section class="h3-contact" id="contact">
+      <div class="h3-contact-panel">
+        <div class="h3-contact-top">
+          <svg class="h3-contact-art" viewBox="27 501 836 214" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cgk" gradientUnits="userSpaceOnUse" x1="590" y1="545" x2="660" y2="590"><stop stop-color="#111" stop-opacity=".22"/><stop offset="1" stop-color="#111"/></linearGradient>
+              <linearGradient id="cgy" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="720" y2="0"><stop stop-color="#f9d71c" stop-opacity=".1"/><stop offset=".45" stop-color="#f9d71c" stop-opacity=".55"/><stop offset=".9" stop-color="#f9d71c"/></linearGradient>
+            </defs>
+            <ellipse cx="701" cy="596" rx="122" ry="56" fill="#fbeeb2"/>
+            <g stroke-width="17" stroke-linecap="round">
+              <path d="M590 546 C608 578 640 591 678 591" stroke="url(#cgk)"/>
+              <path d="M706 590 H752 C838 592 842 698 752 700 C628 704 540 648 300 648 C200 648 110 660 40 676 L-10 689" stroke="url(#cgy)"/>
+            </g>
+            <image href="../assets/images/home-v3/man-olive.webp?v=330" x="185.0" y="548.9" width="32.3" height="78.7"/><image href="../assets/images/home-v3/man-plan.webp?v=330" x="109.2" y="608.2" width="66.0" height="82.0"/><image href="../assets/images/home-v3/man-shake.webp?v=330" x="682.0" y="537.0" width="55.6" height="83.2"/>
+          </svg>
+          <a href="contact.html" class="h3-contact-cta">
+            <h2 class="h3-contact-title">CONTACT</h2>
+            <span class="h3-contact-line"><span data-i18n="contact_cta">お問い合わせ・無料相談はこちら</span><span class="h3-contact-dot" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <div class="h3-res-row">
+          <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="h3-res"><span><span class="h3-res-title">DOWNLOAD</span><span class="h3-res-desc" data-i18n="pf_doc">サービス・事例資料（PDF）</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
+          <a href="contact.html?topic=recruit" class="h3-res"><span><span class="h3-res-title">CAREERS</span><span class="h3-res-desc" data-i18n="pf_recruit">募集職種を見る</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
@@ -670,7 +491,7 @@
     <div class="alt-ft-container">
       <div class="alt-ft-top">
         <a href="../index.html" class="alt-ft-logo" aria-label="ALT Design Office">
-          <img src="../assets/images/home-v2/f4c9e.png" alt="ALT Design Office" />
+          <img src="../assets/svg/alt-logo-white.svg" alt="ALT Design Office" />
         </a>
         <button type="button" class="alt-ft-pagetop" aria-label="Back to Page Top">
           <span class="alt-ft-pagetop-circle" aria-hidden="true">
@@ -721,7 +542,7 @@
         </div>
         <div class="alt-ft-socials" aria-label="Social Links">
           <a href="https://wa.me/66825409005" target="_blank" rel="noopener noreferrer" class="alt-ft-social" aria-label="WhatsApp">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           </a>
           <a href="https://www.facebook.com/p/Alt-Design-Office-100069247900142/" target="_blank" rel="noopener noreferrer" class="alt-ft-social" aria-label="Facebook">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3z"/></svg>
@@ -736,7 +557,8 @@
       <div class="alt-ft-bottom">
         <p class="alt-ft-copy">© 2026 ALT DESIGN OFFICE Co., Ltd. / Japan Affiliate: Alt Design Office, Inc. (Tokyo). All Rights Reserved.</p>
         <div class="alt-ft-legal">
-          <a href="about.html" class="js-privacy-link">Privacy Policy</a>
+          <a href="about.html">Cookie Policy</a>
+          <a href="about.html">Privacy Policy</a>
         </div>
       </div>
     </div>
@@ -766,9 +588,10 @@
   </div>
 
 
-  <script src="../js/works.js?v=364"></script>
-  <script src="../js/nav-dropdown.js?v=364" defer></script>
-  <script src="../js/cat-i18n.js?v=364" defer></script>
+  <script src="../js/works.js?v=448"></script>
+  <script src="../js/nav-dropdown.js?v=397" defer></script>
+  <script src="../js/cat-i18n.js?v=397" defer></script>
+
 </body>
 
 </html>

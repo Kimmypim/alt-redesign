@@ -125,6 +125,52 @@
     });
   };
 
+  // newer / all / older links under the article (list is newest first)
+  const PAGER = {
+    ja: { newer: '新しい記事', older: '前の記事', all: 'ニュース一覧へ' },
+    en: { newer: 'Newer', older: 'Older', all: 'All news' },
+    th: { newer: 'ข่าวที่ใหม่กว่า', older: 'ข่าวก่อนหน้า', all: 'ดูข่าวทั้งหมด' },
+  };
+  const renderPager = () => {
+    const host = document.querySelector('.art-body-section .art-container');
+    if (!host || !NEWS) return;
+    let nav = document.getElementById('ndPager');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.id = 'ndPager';
+      nav.className = 'nd-pager';
+      host.appendChild(nav);
+    }
+    const s = PAGER[currentLang] || PAGER.ja;
+    nav.setAttribute('aria-label', s.all);
+    nav.textContent = '';
+    const i = ALL.indexOf(NEWS);
+    const side = (item, cls, label) => {
+      const el = document.createElement(item ? 'a' : 'span');
+      el.className = `nd-pager-item ${cls}`;
+      if (item) {
+        el.href = `news-detail.html?id=${encodeURIComponent(item.id)}`;
+        const l = document.createElement('span');
+        l.className = 'nd-pager-label';
+        l.textContent = label;
+        const d = document.createElement('time');
+        d.dateTime = item.date.replace(/\./g, '-');
+        d.textContent = item.date;
+        l.append(' ', d);
+        const t = document.createElement('span');
+        t.className = 'nd-pager-title';
+        t.textContent = (item[currentLang] || item.ja).title;
+        el.append(l, t);
+      }
+      return el;
+    };
+    const all = document.createElement('a');
+    all.className = 'nd-pager-all';
+    all.href = 'news.html?tab=news';
+    all.textContent = s.all;
+    nav.append(side(ALL[i - 1], 'is-newer', s.newer), all, side(ALL[i + 1], 'is-older', s.older));
+  };
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.lang;
@@ -134,6 +180,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderNews();
+      renderPager();
     });
   });
 
@@ -165,4 +212,5 @@
   });
 
   renderNews();
+  renderPager();
 })();

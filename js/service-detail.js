@@ -912,7 +912,7 @@
             </div>
             <div class="sd-work-body">
               <div class="sd-work-meta">
-                ${tagsHtml}
+                <span class="sd-work-tags">${tagsHtml}</span>
                 <span class="sd-work-client">${d.company || ''}</span>
               </div>
               <h3 class="sd-work-title">${wTitle}</h3>

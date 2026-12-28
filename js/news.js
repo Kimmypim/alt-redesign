@@ -12,10 +12,17 @@
     COLUMN: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
     CONFERENCE: { ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
   };
+  // summary on the cards = first real paragraph of the article itself
+  const leadText = (html) => {
+    const doc = new DOMParser().parseFromString(String(html || '').replace(/<br\s*\/?>/gi, ' '), 'text/html');
+    const texts = [...doc.querySelectorAll('p')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    return texts.find((s) => s.length > 40) || texts[0] || '';
+  };
   const BLOG_ITEMS = (window.ALT_BLOG || []).map((p) => ({
     id: p.id, category: p.category, tagLabel: BLOG_CATS[p.category], date: p.date, image: p.image,
     href: `blog.html?id=${encodeURIComponent(p.id)}`,
     ja: p.ja.title, en: p.en.title, th: p.th.title,
+    lead: { ja: leadText(p.ja.body), en: leadText(p.en.body), th: leadText(p.th.body) },
   }));
 
   const VOICE_ITEMS = [
@@ -192,7 +199,8 @@
       tab_news: 'お知らせ News',
       tab_blog: 'コラム・ブログ Blog',
       tab_voice: 'お客様の声 Voice',
-      read_more: '詳しく見る',
+      all_years: 'すべての年',
+      year_label: '年で絞り込む',
       read_article: '記事を読む',
       empty: '該当する記事が見つかりませんでした。フィルターを切り替えてご覧ください。',
       contact_cta: 'お問い合わせ・無料相談はこちら',
@@ -221,7 +229,8 @@
       tab_news: 'News',
       tab_blog: 'Blog & Insights',
       tab_voice: 'Client Voice',
-      read_more: 'Read more',
+      all_years: 'All years',
+      year_label: 'Filter by year',
       read_article: 'Read Article',
       empty: 'No matching articles found. Try switching the filter above.',
       contact_cta: 'Contact Us for a Free Consultation',
@@ -250,7 +259,8 @@
       tab_news: 'ข่าวสาร News',
       tab_blog: 'บทความ Blog',
       tab_voice: 'ความคิดเห็นจากลูกค้า Voice',
-      read_more: 'ดูรายละเอียด',
+      all_years: 'ทุกปี',
+      year_label: 'กรองตามปี',
       read_article: 'อ่านบทความ',
       empty: 'ไม่พบบทความในหมวดหมู่นี้ กรุณาลองเลือกตัวกรองอื่น',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
@@ -274,6 +284,7 @@
 
   let activeType = ['news', 'blog', 'voice'].includes(initialTab) ? initialTab : 'news';
   let activeCat = 'all';
+  let activeYear = 'all'; // news only
   let currentPage = 1;
 
   const filterRowEl = document.getElementById('ncFilterRow');
@@ -299,6 +310,17 @@
     const targetEl = (activeType === 'news' || activeType === 'blog') ? heroFiltersEl : filterRowEl;
     if (!targetEl) return;
     const filters = TAB_FILTERS[activeType] || TAB_FILTERS.news;
+    // same buttons as before: only switch the active one, so the colour fades like on WORKS
+    const key = `${activeType}-${currentLang}`;
+    if (targetEl.dataset.key === key) {
+      targetEl.querySelectorAll('.nc-filter-pill').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.cat === activeCat);
+      });
+      const yearEl = targetEl.querySelector('.nc-year-select');
+      if (yearEl) yearEl.value = activeYear;
+      return;
+    }
+    targetEl.dataset.key = key;
     targetEl.innerHTML = '';
     filters.forEach((f) => {
       const btn = document.createElement('button');
@@ -313,6 +335,24 @@
       });
       targetEl.appendChild(btn);
     });
+    if (activeType === 'news') {
+      const ui = UI[currentLang] || UI.ja;
+      const years = [...new Set(NEWS_ITEMS.map((n) => n.date.slice(0, 4)))].sort().reverse();
+      const wrap = document.createElement('label');
+      wrap.className = 'nc-year';
+      const select = document.createElement('select');
+      select.className = 'nc-year-select';
+      select.setAttribute('aria-label', ui.year_label);
+      select.append(new Option(ui.all_years, 'all'), ...years.map((y) => new Option(y, y)));
+      select.value = activeYear;
+      select.addEventListener('change', () => {
+        activeYear = select.value;
+        currentPage = 1;
+        renderUI();
+      });
+      wrap.appendChild(select);
+      targetEl.appendChild(wrap);
+    }
   };
 
   const renderUI = () => {
@@ -384,7 +424,8 @@
     const sourceList =
       activeType === 'blog' ? BLOG_ITEMS : activeType === 'voice' ? VOICE_ITEMS : NEWS_ITEMS;
     const filtered = sourceList.filter(
-      (item) => activeCat === 'all' || item.category === activeCat
+      (item) => (activeCat === 'all' || item.category === activeCat)
+        && (!isNewsMode || activeYear === 'all' || item.date.startsWith(activeYear))
     );
 
     if (countEl) {
@@ -392,7 +433,7 @@
       countEl.textContent = `${String(filtered.length).padStart(2, '0')} ${unit}`;
     }
 
-    const perPage = 9;
+    const perPage = isBlogMode || isNewsMode ? 10 : 9; // blog: 1 large card + 9
     const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
     if (currentPage > totalPages) currentPage = 1;
     const start = (currentPage - 1) * perPage;
@@ -417,10 +458,18 @@
       pageItems.forEach((item, idx) => {
         const title = item[currentLang] || item.ja;
         const { day, ym } = splitDate(item.date);
+        // year heading whenever the year changes
+        const year = item.date.slice(0, 4);
+        if (idx === 0 || pageItems[idx - 1].date.slice(0, 4) !== year) {
+          const head = document.createElement('h2');
+          head.className = 'nc-news-year';
+          head.textContent = year;
+          gridEl.appendChild(head);
+        }
         const row = document.createElement('a');
         row.href = item.href;
         row.className = 'nc-news-row';
-        row.style.animationDelay = `${idx * 65}ms`;
+        row.style.animationDelay = `${idx * 80}ms`;
         row.innerHTML = `
           <div class="nc-news-date">
             <span class="nc-news-day">${day}</span>
@@ -430,7 +479,6 @@
             <span class="nc-news-cat">${(((TAB_FILTERS.news.find((f) => f.id === item.category)) || {})[currentLang]) || item.category}</span>
           </div>
           <h3 class="nc-news-title">${title}</h3>
-          <span class="nc-news-more">${ui.read_more} <span class="nc-news-more-arrow" aria-hidden="true">→</span></span>
         `;
         gridEl.appendChild(row);
       });
@@ -473,18 +521,23 @@
           : (tagObj ? (tagObj[currentLang] || tagObj.ja) : item.category);
         const card = document.createElement('a');
         card.href = item.href;
-        card.className = 'nc-blog-card';
-        card.style.animationDelay = `${idx * 70}ms`;
+        const isLead = idx === 0 && currentPage === 1 && activeCat === 'all';
+        card.className = `nc-blog-card${isLead ? ' is-lead' : ''}`;
+        card.style.animationDelay = `${idx * 80}ms`;
         card.innerHTML = `
           <div class="nc-blog-thumb">
             <img src="${imgSrc}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
           </div>
           <div class="nc-blog-body">
-            <time class="nc-blog-date" datetime="${item.date.replace(/\./g, '-')}">${item.date}</time>
+            <div class="nc-blog-meta">
+              <time class="nc-blog-date" datetime="${item.date.replace(/\./g, '-')}">${item.date}</time>
+              <span class="nc-blog-tag">${tagLabel}</span>
+            </div>
             <h3 class="nc-blog-title">${title}</h3>
-            <span class="nc-blog-tag">${tagLabel}</span>
+            <p class="nc-blog-lead"></p>
           </div>
         `;
+        card.querySelector('.nc-blog-lead').textContent = item.lead ? (item.lead[currentLang] || item.lead.ja) : '';
         gridEl.appendChild(card);
       });
     }
@@ -532,6 +585,7 @@
   const switchTab = (nextType) => {
     activeType = ['news', 'blog', 'voice'].includes(nextType) ? nextType : 'news';
     activeCat = 'all';
+    activeYear = 'all';
     currentPage = 1;
     try {
       const u = new URL(window.location.href);

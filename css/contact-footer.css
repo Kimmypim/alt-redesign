@@ -201,3 +201,38 @@
     min-height: 200px !important;
   }
 }
+
+/* CONTACT panel on sub pages: same as the homepage (.h3-contact in home-v3.css) */
+.h3-contact { padding: 24px clamp(16px, 3vw, 44px) 60px; background: #fff; }
+.h3-contact a { color: #111; text-decoration: none; }
+.h3-contact-panel { max-width: 1340px; margin: 0 auto; padding-bottom: 18px; background: #f8f5ed; border-radius: 28px; overflow: hidden; }
+.h3-contact-top { position: relative; aspect-ratio: 836 / 214; }
+.h3-contact-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.h3-contact-cta { position: absolute; left: 36.5%; top: 27%; text-align: center; }
+html .h3-contact-title { margin: 0; color: #111; font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; font-size: clamp(40px, 4.5vw, 64px); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; }
+.h3-contact-line { display: inline-flex; align-items: center; gap: 16px; margin-top: 4px; font-size: clamp(15px, 1.4vw, 20px); font-weight: 700; }
+.h3-contact-dot { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #f5d52b; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.h3-contact-cta:hover .h3-contact-dot { transform: translateX(6px); }
+.h3-res-row { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 2.8%; padding-top: 18px; border-top: 1px solid #cfc9b8; }
+.h3-res { display: flex; align-items: center; justify-content: center; gap: 44px; padding: 18px 24px; text-align: center; }
+.h3-res + .h3-res { border-left: 1px solid #cfc9b8; }
+.h3-res-title { display: block; font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; font-size: clamp(26px, 3.1vw, 42px); font-weight: 700; line-height: 1.2; letter-spacing: 0.05em; }
+.h3-res-desc { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; text-wrap: balance; }
+.h3-res svg { flex: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.h3-res:hover svg { transform: translate(3px, -3px); }
+@media (max-width: 1100px) { .h3-res { gap: 22px; padding-inline: 22px; } }
+@media (max-width: 860px) {
+  .h3-contact { padding-bottom: 48px; }
+  .h3-contact-panel { border-radius: 18px; padding-bottom: 10px; }
+  .h3-contact-top { aspect-ratio: auto; min-height: max(140px, 42vw); }
+  .h3-contact-art { inset: 3.2vw 0 auto auto; width: 150%; height: auto; }
+  .h3-contact-cta { position: relative; z-index: 1; left: auto; top: auto; display: block; width: max-content; padding: 9.6vw 0 28px 20px; text-align: left; }
+  html .h3-contact-title { font-size: clamp(25px, 7.9vw, 47px); }
+  .h3-contact-line { gap: 9px; margin-top: 5px; font-size: clamp(11px, 3.2vw, 17px); }
+  .h3-contact-dot { width: 36px; height: 36px; }
+  .h3-res-row { grid-template-columns: 1fr; padding-top: 0; margin: 0 20px; }
+  .h3-res { justify-content: space-between; gap: 16px; padding: 18px 4px; text-align: left; }
+  .h3-res + .h3-res { border-left: 0; border-top: 1px solid #cfc9b8; }
+  .h3-res-title { font-size: 22px; }
+  .h3-res-desc { font-size: 14px; }
+}
