@@ -86,8 +86,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   position: relative;
   background: #FFFFFF;
   color: #111111;
-  padding: 120px 0 0;
-  min-height: clamp(330px, 31vw, 445px);
+  padding: 112px 0 0;
+  min-height: clamp(270px, 24vw, 345px);
   overflow: hidden;
 }
 
@@ -106,10 +106,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   pointer-events: none;
 }
 
-.wk-ha-ellipse { left: 66.2%; top: 25%; width: 29.5%; height: auto; }
-.wk-ha-vec1 { left: 0; top: 45%; width: 93%; height: auto; }
-.wk-ha-vec2 { left: 67.8%; top: 26.5%; width: 10.2%; height: auto; transform: scaleX(-1); }
-.wk-ha-fig1 { left: 77.5%; top: 22.5%; width: 7%; height: auto; }
+.wk-ha-ellipse { left: 69%; top: 26%; width: 24.5%; height: auto; }
+.wk-ha-vec1 { left: 4%; top: 43%; width: 86%; height: auto; }
+.wk-ha-vec2 { left: 70.3%; top: 27.5%; width: 8.5%; height: auto; transform: scaleX(-1); }
+.wk-ha-fig1 { left: 78.4%; top: 23.5%; width: 5.8%; height: auto; }
 
 .wk-hero-inner {
   position: relative;
@@ -139,10 +139,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .wk-title {
   font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif;
-  font-size: clamp(2rem, 3.5vw, 50px);
+  font-size: 70px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.05;
   color: #111111;
   margin-bottom: 0;
 }
@@ -788,4 +788,7 @@ html body .wk-card .wk-card-meta { flex-direction: row; flex-wrap: wrap; align-i
 html body .wk-card .wk-card-meta .wk-client { flex: 0 0 100%; min-width: 0; }
 
 /* page title: 85px on PC, scales down on small screens */
-html body .wk-hero .wk-title { font-size: clamp(2rem, 3.5vw, 50px) !important; line-height: 1.1; }
+html body .wk-hero .wk-title { font-size: 70px !important; line-height: 1.05; }
+@media (max-width: 680px) {
+  html body .wk-hero .wk-title { font-size: 34px !important; }
+}
