@@ -107,9 +107,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .wk-ha-ellipse { left: 69%; top: 26%; width: 24.5%; height: auto; }
-.wk-ha-vec1 { left: 4%; top: 43%; width: 86%; height: auto; }
-.wk-ha-vec2 { left: 70.3%; top: 27.5%; width: 8.5%; height: auto; transform: scaleX(-1); }
-.wk-ha-fig1 { left: 78.4%; top: 23.5%; width: 5.8%; height: auto; }
+.wk-ha-vec1 { left: 5.8%; top: 43%; width: 85.5%; height: auto; }
+.wk-ha-vec2 { left: 68.6%; top: 27.5%; width: 8.5%; height: auto; transform: scaleX(-1); }
+.wk-ha-fig1 { left: 77.6%; top: 23.5%; width: 5.8%; height: auto; }
 
 .wk-hero-inner {
   position: relative;
