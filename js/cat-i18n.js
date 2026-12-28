@@ -94,8 +94,7 @@
   };
 
   const translatePrivacy = () => {
-    const lang = (document.documentElement.lang || 'ja').slice(0, 2);
-    const label = { ja: 'プライバシーポリシー', en: 'Privacy Policy', th: 'นโยบายความเป็นส่วนตัว' }[lang] || 'プライバシーポリシー';
+    const label = 'Privacy Policy';
     document.querySelectorAll('.js-privacy-link').forEach((a) => { if (a.textContent !== label) a.textContent = label; });
   };
 

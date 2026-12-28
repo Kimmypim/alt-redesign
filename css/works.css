@@ -93,9 +93,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .wk-hero-art {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
   max-width: 1440px;
-  margin: 0 auto;
+  aspect-ratio: 1320 / 380;
   pointer-events: none;
   z-index: 1;
 }
@@ -106,10 +109,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   pointer-events: none;
 }
 
-.wk-ha-ellipse { left: 66.2%; top: 21%; width: 30%; height: auto; }
-.wk-ha-vec1 { left: 0; top: 43%; width: 94%; height: auto; }
-.wk-ha-vec2 { left: 67.8%; top: 23%; width: 10.4%; height: auto; transform: scaleX(-1); }
-.wk-ha-fig1 { left: 77.7%; top: 19.5%; width: 7.1%; height: auto; }
+.wk-ha-ellipse { left: 66.2%; top: 16%; width: 30%; height: auto; }
+.wk-ha-vec1 { left: 0; top: 38%; width: 94%; height: auto; }
+.wk-ha-vec2 { left: 67.8%; top: 18%; width: 10.4%; height: auto; transform: scaleX(-1); }
+.wk-ha-fig1 { left: 77.7%; top: 14.5%; width: 7.1%; height: auto; }
 
 .wk-hero-inner {
   position: relative;
