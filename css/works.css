@@ -230,13 +230,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .wk-filter-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px 16px;
+  gap: 14px 20px;
 }
 
 .wk-filters {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -266,6 +268,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .wk-search {
+  flex: 0 0 auto;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -418,12 +422,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 @media (max-width: 680px) {
+  .wk-filter-row {
+    flex-wrap: wrap;
+  }
   .wk-grid {
     grid-template-columns: 1fr;
     row-gap: 36px;
   }
   .wk-search {
     width: 100%;
+    margin-left: 0;
   }
   .wk-search input {
     width: 100%;
