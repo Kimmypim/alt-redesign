@@ -465,3 +465,24 @@ html body.is-blog-mode .nc-hero, html body .nc-hero:not(#_):not(#_) { background
 /* Japanese brackets at the start of a line sit flush with the text above */
 :lang(ja) { text-spacing-trim: trim-start; }
 :lang(ja) :is(h2, h3) { word-break: auto-phrase; }
+
+/* Footer, desktop: large logo in the same row as the link columns,
+   one rule above the copyright line (shared by every page) */
+@media (min-width: 961px) {
+  html .alt-footer { padding: 40px 0 26px; background: #111; -webkit-font-smoothing: antialiased; font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; }
+  html .alt-ft-container { position: relative; }
+  html .alt-ft-top { position: absolute; left: 32px; top: -8px; padding: 0; border: 0; }
+  html .alt-ft-logo img { width: 164px; height: auto; }
+  html .alt-ft-pagetop { display: none; }
+  html .alt-ft-links-row { grid-template-columns: 1.6fr 1.06fr 0.97fr 0.97fr max-content; gap: 0; padding: 4px 0 34px; border-bottom: 0; }
+  html .alt-ft-col h4 { font-size: 14px; }
+  html .alt-ft-col { gap: 9px; }
+  html .alt-ft-col h4 { font-weight: 600; }
+  html .alt-ft-col a { font-size: 13px; font-weight: 400; }
+  html .alt-ft-address, html .alt-ft-copy, html .alt-ft-legal a { font-weight: 400; }
+  html .alt-ft-legal a { color: rgba(255, 255, 255, 0.8); }
+  html .alt-ft-meta-row { padding: 8px 0 18px; }
+  html .alt-ft-info { gap: 4px; }
+  html .alt-ft-tagline { font-size: 14px; font-weight: 400; }
+  html .alt-ft-bottom { padding-top: 16px; }
+}

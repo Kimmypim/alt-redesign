@@ -1747,10 +1747,27 @@
   place();
 })();
 
+/* ---------- HOME V3: Strategy x Execution diagram plays when in view ---------- */
+(() => {
+  const dia = document.querySelector('.h3-diagram');
+  if (!dia) return;
+  new IntersectionObserver((seen, obs) => {
+    if (!seen.some((e) => e.isIntersecting)) return;
+    dia.classList.add('is-play');
+    obs.disconnect();
+  }, { threshold: 0.4 }).observe(dia);
+})();
+
 /* ---------- HOME V3: service list highlight + voice slider ---------- */
 (() => {
   const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
-  const pick = (row) => rows.forEach((r) => r.classList.toggle('is-active', r === row));
+  const visual = document.querySelector('.h3-svc-visual');
+  const photos = visual ? Array.from(visual.querySelectorAll('img')) : [];
+  const pick = (row) => {
+    const at = rows.indexOf(row);
+    rows.forEach((r) => r.classList.toggle('is-active', r === row));
+    photos.forEach((p, i) => p.classList.toggle('is-on', i === at));
+  };
   rows.forEach((r) => {
     r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(r); });
     r.addEventListener('focus', () => pick(r));
@@ -1781,16 +1798,28 @@
   }, { passive: true });
 })();
 
-/* ---------- NEWS design picker (review only; remove with .h3-newspick) ---------- */
+/* ---------- WORK lead card: before / after divider ---------- */
 (() => {
-  const sec = document.getElementById('news');
-  const btns = Array.from(document.querySelectorAll('.h3-newspick button'));
-  if (!sec || !btns.length) return;
-  const set = (n) => {
-    if (!btns.some((b) => b.dataset.pick === n)) return;
-    sec.dataset.news = n;
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === n)));
+  const box = document.querySelector('.h3-cmp');
+  if (!box) return;
+  const range = box.querySelector('.h3-cmp-range');
+  let dragging = false;
+  const set = (v) => {
+    const n = Math.min(100, Math.max(0, v));
+    range.value = n;
+    box.style.setProperty('--pos', n + '%');
   };
-  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.pick)));
-  set(new URLSearchParams(location.search).get('news') || '0');
+  const move = (e) => {
+    const r = box.getBoundingClientRect();
+    set(((e.clientX - r.left) / r.width) * 100);
+  };
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    dragging = true;
+    box.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') move(e);
+  });
+  box.addEventListener('pointermove', (e) => { if (dragging) move(e); });
+  ['pointerup', 'pointercancel'].forEach((n) => box.addEventListener(n, () => { dragging = false; }));
+  range.addEventListener('input', () => set(+range.value));
 })();
