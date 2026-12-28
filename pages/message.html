@@ -12,30 +12,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <!-- MESSAGE design picker (review only). Original: message.css / New: message-new.css.
-       After choosing: keep one stylesheet, delete this script and the .msg-pick block before </body>. -->
-  <link rel="stylesheet" href="../css/message.css?v=405" id="msgCss1" />
-  <link rel="stylesheet" href="../css/message-new.css?v=405" id="msgCss2" media="not all" />
-  <script>
-    window.setMsgDesign = (n) => {
-      document.getElementById('msgCss1').media = n === '2' ? 'not all' : 'all';
-      document.getElementById('msgCss2').media = n === '2' ? 'all' : 'not all';
-    };
-    window.setMsgDesign(new URLSearchParams(location.search).get('design'));
-  </script>
+  <link rel="stylesheet" href="../css/message-new.css?v=514" />
   <link rel="stylesheet" href="../css/nav-dropdown.css?v=397" />
   <link rel="stylesheet" href="../css/hv2-navbar.css?v=397" />
   <link rel="stylesheet" href="../css/contact-footer.css?v=397" />
   <link rel="stylesheet" href="../css/mobile-type.css?v=441" />
   <link rel="stylesheet" href="../css/hero-ribbon.css?v=508" />
-  <link rel="stylesheet" id="msgCssPage" href="../css/page-style.css?v=478" />
-  <script>
-    (() => {
-      const set = window.setMsgDesign;
-      window.setMsgDesign = (d) => { set(d); document.getElementById('msgCssPage').media = d === '2' ? 'not all' : 'all'; };
-      window.setMsgDesign(new URLSearchParams(location.search).get('design'));
-    })();
-  </script>
 </head>
 
 <body>
@@ -368,32 +350,6 @@
   <script src="../js/message.js?v=397"></script>
   <script src="../js/nav-dropdown.js?v=397" defer></script>
   <script src="../js/cat-i18n.js?v=397" defer></script>
-
-  <!-- MESSAGE design picker (review only) -->
-  <div class="msg-pick" role="group" aria-label="เลือกแบบ MESSAGE">
-    <span>เลือกแบบ</span>
-    <button type="button" data-design="1">แบบเดิม</button>
-    <button type="button" data-design="2">แบบใหม่</button>
-  </div>
-  <style>
-    .msg-pick { position: fixed; z-index: 900; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border: 1px solid #111; border-radius: 99px; background: #fff; color: #111; font: 600 14px/1 'Noto Sans Thai', sans-serif; }
-    .msg-pick span { margin-right: 6px; }
-    .msg-pick button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
-    .msg-pick button[aria-pressed="true"] { background: #111; color: #fff; }
-    .msg-pick button:focus-visible { outline: 3px solid #f5d52b; outline-offset: 2px; }
-  </style>
-  <script>
-    (() => {
-      const btns = [...document.querySelectorAll('.msg-pick button')];
-      const mark = (n) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.design === n)));
-      mark(new URLSearchParams(location.search).get('design') === '2' ? '2' : '1');
-      btns.forEach((b) => b.addEventListener('click', () => {
-        window.setMsgDesign(b.dataset.design);
-        mark(b.dataset.design);
-        try { history.replaceState(null, '', '?design=' + b.dataset.design + location.hash); } catch (e) { /* opened as a file */ }
-      }));
-    })();
-  </script>
 </body>
 
 </html>
