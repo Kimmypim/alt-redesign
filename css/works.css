@@ -87,7 +87,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: #FFFFFF;
   color: #111111;
   padding: 112px 0 0;
-  min-height: clamp(270px, 24vw, 345px);
+  min-height: clamp(310px, 28.5vw, 410px);
   overflow: hidden;
 }
 
@@ -106,10 +106,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   pointer-events: none;
 }
 
-.wk-ha-ellipse { left: 69%; top: 26%; width: 24.5%; height: auto; }
-.wk-ha-vec1 { left: 5.8%; top: 43%; width: 85.5%; height: auto; }
-.wk-ha-vec2 { left: 68.6%; top: 27.5%; width: 8.5%; height: auto; transform: scaleX(-1); }
-.wk-ha-fig1 { left: 77.6%; top: 23.5%; width: 5.8%; height: auto; }
+.wk-ha-ellipse { left: 66.2%; top: 21%; width: 30%; height: auto; }
+.wk-ha-vec1 { left: 0; top: 43%; width: 94%; height: auto; }
+.wk-ha-vec2 { left: 67.8%; top: 23%; width: 10.4%; height: auto; transform: scaleX(-1); }
+.wk-ha-fig1 { left: 77.7%; top: 19.5%; width: 7.1%; height: auto; }
 
 .wk-hero-inner {
   position: relative;
