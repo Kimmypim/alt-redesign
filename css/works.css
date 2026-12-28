@@ -788,4 +788,4 @@ html body .wk-card .wk-card-meta { flex-direction: row; flex-wrap: wrap; align-i
 html body .wk-card .wk-card-meta .wk-client { flex: 0 0 100%; min-width: 0; }
 
 /* page title: 85px on PC, scales down on small screens */
-html body .wk-hero .wk-title { font-size: clamp(2.6rem, 7.5vw, 85px) !important; line-height: 1; }
+html body .wk-hero .wk-title { font-size: clamp(2rem, 3.5vw, 50px) !important; line-height: 1.1; }
