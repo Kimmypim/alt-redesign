@@ -36,9 +36,9 @@
       about_p2: 'グループ累計450件以上のプロジェクト実績と、代表・信藤の2004年以降20年以上にわたるタイでの実務・研究経験を基盤に、ビジネスコンサルティングから事業開発、デザイン、AI・テクノロジー、展示会運営まで統合的に実行します。',
       about_btn_1: '私たちについて',
       about_btn_2: '会社概要・拠点を見る',
-      proof_1: 'グループ累計\u200bプロジェクト実績',
-      proof_2: '2004年以降のタイ実務・研究経験（年）',
-      proof_3: 'バンコク主導・東京連携の2拠点体制',
+      proof_1: 'グループ累計案件数',
+      proof_2: 'タイ実務・研究経験（年）',
+      proof_3: 'バンコク・東京の2拠点体制',
       service_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
       srv_1_t: 'ビジネスコンサルティング',
       srv_1_d: '市場調査、フィージビリティスタディ、市場参入戦略の策定、および専門家との連携調整を支援します。',
@@ -155,9 +155,9 @@
       about_p2: 'Backed by 450+ Group project experience and 20+ Years of founder’s Thailand experience, we integrate consulting, business development, design, AI/DX, and exhibition delivery.',
       about_btn_1: 'About Us',
       about_btn_2: 'Company & Offices',
-      proof_1: 'Group project experience',
-      proof_2: 'Years of founder’s Thailand experience',
-      proof_3: 'Bangkok-Led, Tokyo-Connected Dual HQ',
+      proof_1: 'Group projects',
+      proof_2: 'Founder’s years in Thailand',
+      proof_3: 'Bangkok–Tokyo Dual HQ',
       service_lead: 'Six integrated disciplines.<br />End-to-end support from market insight to local execution in Thailand and Japan.',
       srv_1_t: 'Business Consulting',
       srv_1_d: 'Market research, feasibility studies, entry strategy and specialist coordination.',
@@ -274,9 +274,9 @@
       about_p2: 'จากผลงานสะสมกว่า 450 โครงการ และประสบการณ์ในประเทศไทยของผู้ก่อตั้งกว่า 20 ปี เราผสานทั้งที่ปรึกษาธุรกิจ การพัฒนาธุรกิจ ดีไซน์ AI/DX และการจัดงานแสดงสินค้าไว้ในที่เดียว',
       about_btn_1: 'เกี่ยวกับเรา',
       about_btn_2: 'ข้อมูลบริษัทและสาขา',
-      proof_1: 'โครงการที่ส่งมอบสะสมในเครือ',
-      proof_2: 'ปีประสบการณ์ในไทยของผู้ก่อตั้ง',
-      proof_3: 'โครงสร้าง 2 สาขา นำโดยกรุงเทพฯ เชื่อมต่อโตเกียว',
+      proof_1: 'โครงการสะสมในเครือ',
+      proof_2: 'ปีในไทยของผู้ก่อตั้ง',
+      proof_3: '2 สาขา กรุงเทพฯ–โตเกียว',
       service_lead: 'บูรณาการ 6 สาขาความเชี่ยวชาญ<br />สนับสนุนครบวงจรตั้งแต่เข้าใจตลาดจนถึงลงมือทำจริงในไทยและญี่ปุ่น',
       srv_1_t: 'ที่ปรึกษาธุรกิจ',
       srv_1_d: 'วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์เข้าสู่ตลาด และประสานงานผู้เชี่ยวชาญเฉพาะทาง',
@@ -549,7 +549,7 @@
     if (!list) return;
     const ja = lang === 'ja' ? '|[「（【]*[^ぁ-ん、。・｜「（【\\s\\u200b]{1,14}[ぁ-ん]{0,10}[、。・｜」）】]*' : '';
     const re = new RegExp(`[（(「“\\[]*(?:${list})[,.:」）]*${ja}`, 'g');
-    document.querySelectorAll('.h3-news-title, .h3-post-title, .h3-work-title, .h3-work-kind, .h3-res-desc, .h3-svc-title, .h3-svc-desc > span:first-child, .h3-quote-text, .hv2-body-text, .hv2-proof-label').forEach((el) => {
+    document.querySelectorAll('.h3-news-title, .h3-post-title, .h3-work-title, .h3-work-kind, .h3-res-desc, .h3-svc-title, .h3-svc-desc > [data-i18n], .h3-quote-text, .hv2-body-text, .hv2-proof-label').forEach((el) => {
       if (el.children.length) return;
       const text = el.textContent;
       const out = document.createDocumentFragment();
@@ -1599,15 +1599,37 @@
   const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
   const visual = document.querySelector('.h3-svc-visual');
   const photos = visual ? Array.from(visual.querySelectorAll('img')) : [];
-  const pick = (row) => {
-    const at = rows.indexOf(row);
-    rows.forEach((r) => r.classList.toggle('is-active', r === row));
-    photos.forEach((p, i) => p.classList.toggle('is-on', i === at));
+  const phone = window.matchMedia('(max-width: 768px)');
+  // Accordion: opens and closes on click only, one item at a time. The picture follows the open item.
+  const open = (row) => {
+    rows.forEach((r) => {
+      const on = r === row;
+      r.classList.toggle('is-active', on);
+      r.querySelector('.h3-svc-head').setAttribute('aria-expanded', String(on));
+    });
+    if (row) photos.forEach((p, i) => p.classList.toggle('is-on', i === rows.indexOf(row)));
   };
   rows.forEach((r) => {
-    r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(r); });
-    r.addEventListener('focus', () => pick(r));
+    r.querySelector('.h3-svc-head').addEventListener('click', () => {
+      const isOpen = r.classList.contains('is-active');
+      // on phones one item always stays open, so the page keeps its height
+      if (isOpen && phone.matches) return;
+      open(isOpen ? null : r);
+    });
   });
+  // Phones: every description gets the height of the tallest one, so switching items never moves the page
+  const list = document.querySelector('.h3-svc-list');
+  const texts = Array.from(document.querySelectorAll('.h3-svc-desc'));
+  const fit = () => {
+    if (!list) return;
+    list.style.removeProperty('--svc-desc-h');
+    if (phone.matches) list.style.setProperty('--svc-desc-h', `${Math.max(...texts.map((t) => t.offsetHeight))}px`);
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  new MutationObserver(() => requestAnimationFrame(fit)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   const stage = document.querySelector('.h3-voice-stage');
   if (!stage) return;
@@ -1660,35 +1682,48 @@
   range.addEventListener('input', () => set(+range.value));
 })();
 
-// Phones: hide the floating buttons (chat, back to top) while they would cover a button of the VOICE section
+// Hide the floating buttons (chat, back to top) while they would cover a button: SERVICE at every width.
+// On phones they look after every button and arrow of the page, and each one steps aside on its own.
 (() => {
-  const targets = document.querySelectorAll('.h3-voice .h3-vnav.is-next, .h3-voice-foot .hv2-dark-pill');
-  if (!targets.length) return;
+  const buttons = Array.from(document.querySelectorAll('main .hv2-dark-pill, .h3-vnav.is-next, .h3-svc-icon, .h3-work-cap .h3-ring, .h3-res-arrow'));
+  const service = Array.from(document.querySelectorAll('.h3-service .hv2-dark-pill'));
+  if (!buttons.length) return;
   const phone = window.matchMedia('(max-width: 860px)');
   let queued = false;
   const check = () => {
     queued = false;
-    const floats = [document.getElementById('altChatFab'), document.querySelector('.alt-back-to-top')]
-      .filter(Boolean).map((el) => el.getBoundingClientRect());
-    const gap = 8;
-    const hit = phone.matches && Array.from(targets).some((el) => {
-      const a = el.getBoundingClientRect();
-      return floats.some((f) => a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap);
+    const hint = document.getElementById('altChatHint');
+    const floats = [document.getElementById('altChatFab'), document.querySelector('.alt-back-to-top'), hint && hint.classList.contains('is-shown') ? hint : null].filter(Boolean);
+    const small = phone.matches;
+    const gap = small ? 4 : 8;
+    const boxes = (small ? buttons : service).map((el) => el.getBoundingClientRect());
+    const panel = document.getElementById('altChatPanel');
+    const open = small && panel && panel.classList.contains('open');
+    const hits = floats.map((el) => {
+      const f = el.getBoundingClientRect();
+      return !open && boxes.some((a) => a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap);
     });
-    document.body.classList.toggle('is-voice-btn', hit);
+    floats.forEach((el, i) => el.classList.toggle('is-away', small && (hits[i] || (el === hint && hits[0]))));
+    document.body.classList.toggle('is-voice-btn', !small && hits.includes(true));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
+  const list = document.querySelector('.h3-svc-list');
+  if (list && 'ResizeObserver' in window) new ResizeObserver(queue).observe(list);
   check();
 })();
 
-// Speech bubble beside the chat button: appears once after the first screen, for 8 seconds
+// Speech bubble beside the chat button: appears once after the first screen, then hides by itself
+// (8 seconds; on phones 4 seconds and only once per visit), leaving just the chat icon
 (() => {
   const hint = document.getElementById('altChatHint');
   const fab = document.getElementById('altChatFab');
   if (!hint || !fab) return;
+  const phone = window.matchMedia('(max-width: 768px)');
+  const KEY = 'alt_chat_hint_seen';
   let done = false;
+  try { done = phone.matches && sessionStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
   const show = (on) => {
     hint.classList.toggle('is-shown', on);
     hint.tabIndex = on ? 0 : -1;
@@ -1698,10 +1733,123 @@
     done = true;
     window.removeEventListener('scroll', onScroll);
     show(true);
-    window.setTimeout(() => show(false), 8000);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* storage blocked */ }
+    // on phones, time spent hidden behind the "step aside" rule does not count
+    let left = phone.matches ? 4000 : 8000;
+    const timer = window.setInterval(() => {
+      if (!hint.classList.contains('is-away')) left -= 250;
+      if (left <= 0) { window.clearInterval(timer); show(false); }
+    }, 250);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   hint.addEventListener('click', () => { fab.click(); fab.focus(); });
   fab.addEventListener('click', () => { done = true; show(false); });
   onScroll();
+})();
+
+// Client logos on phones: 3 columns x 2 rows that drift slowly to the left and can be swiped
+(() => {
+  const strip = document.querySelector('.hv2-partners-strip');
+  const track = strip && strip.querySelector('.hv2-partners-track');
+  if (!track) return;
+  const phone = window.matchMedia('(max-width: 768px)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SPEED = 18; // px per second
+  let clones = [];
+  let x = 0;
+  let loop = 0;
+  let last = 0;
+  let frame = 0;
+  let visible = false;
+  let drag = null;
+  let glide = 0;
+  let holdUntil = 0;
+
+  const measure = () => { loop = track.scrollWidth / 2; };
+  const place = () => {
+    if (!loop) return;
+    x = ((x % loop) + loop) % loop;
+    track.style.setProperty('transform', `translate3d(${-x}px, 0, 0)`, 'important');
+  };
+  const tick = (now) => {
+    const dt = Math.min(now - last, 64) / 1000;
+    last = now;
+    if (!drag) {
+      if (Math.abs(glide) > 8) { x += glide * dt; glide *= Math.pow(0.03, dt); }
+      else if (!still.matches && now > holdUntil) x += SPEED * dt;
+      place();
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  const run = () => {
+    cancelAnimationFrame(frame);
+    if (clones.length && visible && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  };
+  const setup = () => {
+    if (phone.matches && !clones.length) {
+      track.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; img.draggable = false; img.classList.add('hv2-logo-img'); });
+      clones = [...track.children].map((chip) => {
+        const copy = chip.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelector('img').alt = '';
+        return copy;
+      });
+      track.append(...clones);
+      strip.classList.add('is-marquee');
+      measure();
+      place();
+    } else if (!phone.matches && clones.length) {
+      clones.forEach((copy) => copy.remove());
+      clones = [];
+      strip.classList.remove('is-marquee');
+      track.style.removeProperty('transform');
+    }
+    run();
+  };
+
+  strip.addEventListener('pointerdown', (e) => {
+    if (!clones.length) return;
+    drag = { id: e.pointerId, at: e.clientX, time: e.timeStamp };
+    glide = 0;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const moved = drag.at - e.clientX;
+    const ms = Math.max(e.timeStamp - drag.time, 1);
+    x += moved;
+    glide = Math.max(-900, Math.min(900, 0.6 * (moved / ms) * 1000 + 0.4 * glide));
+    drag.at = e.clientX;
+    drag.time = e.timeStamp;
+    place();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.timeStamp - drag.time > 90 || still.matches) glide = 0;
+    drag = null;
+    holdUntil = performance.now() + 1500;
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(strip);
+  document.addEventListener('visibilitychange', run);
+  window.addEventListener('resize', () => { if (clones.length) { measure(); place(); } });
+  phone.addEventListener('change', setup);
+  setup();
+})();
+
+// End of the page (CONTACT panel and footer): the floating buttons (chat, back to top) go away and stay away
+(() => {
+  const end = document.querySelector('.h3-contact') || document.querySelector('.alt-footer');
+  if (!end) return;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    document.body.classList.toggle('is-at-footer', end.getBoundingClientRect().top < window.innerHeight);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  check();
 })();

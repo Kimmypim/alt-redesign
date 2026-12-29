@@ -261,3 +261,22 @@
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
 })();
+
+// End of the page (CONTACT panel and footer): the floating buttons (chat, back to top) go away and stay away
+(() => {
+  const end = document.querySelector('.h3-contact') || document.querySelector('.alt-footer');
+  if (!end) return;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const top = end.getBoundingClientRect().top;
+    // on a short page the button would only flash by, so it is left out
+    const short = top + window.scrollY - window.innerHeight < 720;
+    document.body.classList.toggle('is-at-footer', short || top < window.innerHeight);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  check();
+})();
