@@ -416,7 +416,7 @@ html body .nc-filter-pill:not(#_):not(#_) {
 
 /* filter buttons on Voice and News & Contents: text colour #4A4A4A only, backgrounds unchanged */
 html body .nc-filter-pill:not(.is-active):not(#_):not(#_):not(#_),
-html body .vp-pill:not(.is-active):not(#_):not(#_):not(#_) { color: #4a4a4a !important; }
+html body .vp-pill:not(.is-active):not(#_):not(#_):not(#_) { color: #111111 !important; }
 
 /* form controls follow the page font */
 html body input, html body textarea, html body select, html body button { font-family: inherit; }

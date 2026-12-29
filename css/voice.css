@@ -6,8 +6,8 @@
   --yellow: #f5d52b;
   --yellow-hover: #e5c319;
   --ink: #111111;
-  --ink-secondary: #4a4a4a;
-  --ink-muted: #767676;
+  --ink-secondary: #111111;
+  --ink-muted: #111111;
   --bg-page: #FFFFFF;
   --bg-white: #ffffff;
   --bg-dark: #141413;
@@ -1240,12 +1240,12 @@ button {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #969590;
+  color: #111111;
   margin-bottom: 16px;
 }
 
 .vp-breadcrumb a {
-  color: #8c8b86;
+  color: #111111;
   transition: color 0.2s ease;
 }
 
@@ -1270,7 +1270,7 @@ button {
 
 .vp-lead {
   font-size: 0.92rem !important;
-  color: #55544f !important;
+  color: #111111 !important;
   max-width: 640px !important;
   line-height: 1.75 !important;
   margin-bottom: 24px !important;
@@ -1327,7 +1327,7 @@ button {
   box-shadow: none !important;
   font-size: 0.76rem !important;
   font-weight: 700 !important;
-  color: #4b4a47 !important;
+  color: #111111 !important;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1426,7 +1426,7 @@ button {
 .vp-client {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #767572;
+  color: #111111;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1483,7 +1483,7 @@ button {
   border-radius: 50%;
   border: 1px solid #e2e1dc;
   background: #ffffff;
-  color: #4b4a47;
+  color: #111111;
   font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
@@ -1548,10 +1548,6 @@ button {
   animation: vpFadeRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
-.vp-card.is-anim-in {
-  animation: vpFadeRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .vp-hero .vp-breadcrumb,
   .vp-hero .vp-title,
@@ -1606,7 +1602,7 @@ button {
   border-radius: 999px !important;
   border: 1px solid #dedcd6 !important;
   background: #ffffff !important;
-  color: #55544f !important;
+  color: #111111 !important;
   font-size: 0.74rem !important;
   font-weight: 600 !important;
 }
@@ -1723,7 +1719,7 @@ button {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #6b6a64 !important;
+  color: #111111 !important;
   background: transparent !important;
   padding: 0 !important;
   border-radius: 0 !important;
@@ -1741,7 +1737,7 @@ button {
 .vp-card-desc {
   font-size: 0.78rem;
   line-height: 1.75;
-  color: #55544f;
+  color: #111111;
   margin: 0;
   flex: 1;
 }
@@ -1749,7 +1745,7 @@ button {
 .vp-card-credit {
   font-size: 0.68rem;
   line-height: 1.5;
-  color: #8c8b86;
+  color: #111111;
   margin: 6px 0 0;
   padding-top: 10px;
   border-top: 1px solid #f0efe9;

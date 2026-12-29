@@ -17,7 +17,7 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps) .nc-pagination:has(> .nc-page-btn:
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 28px; margin-top: 64px; padding: 28px 0; border-top: 1px solid #111111; border-bottom: 1px solid #dedcd2; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-item { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: #111111; text-decoration: none; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-item.is-older { text-align: right; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-label { color: #6b6a64; font-size: 13px; font-weight: 600; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-label { color: #111111; font-size: 13px; font-weight: 600; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-label time { margin-left: 6px; font-weight: 500; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-title { display: -webkit-box; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-all { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; color: #111111; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, border-color 0.2s ease; }

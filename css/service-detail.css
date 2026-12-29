@@ -9,8 +9,8 @@
   --bg-tile: #FFFFFF;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -110,7 +110,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -121,7 +121,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -1082,7 +1082,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1303,7 +1303,7 @@ body {
 .sd-breadcrumb {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: #969590;
+  color: #111111;
   margin-bottom: 26px;
 }
 
@@ -1320,7 +1320,7 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #8c8b86;
+  color: #111111;
   margin-bottom: 10px;
 }
 
@@ -1344,7 +1344,7 @@ body {
 .sd-desc {
   font-size: 0.84rem;
   line-height: 1.85;
-  color: #4b4a47;
+  color: #111111;
 }
 
 .sd-hero-media {
@@ -1420,7 +1420,7 @@ body {
 
 .sd-sec-sub {
   font-size: 0.78rem;
-  color: #8c8b86;
+  color: #111111;
 }
 
 /* Strengths 3-Col Clean Cards */

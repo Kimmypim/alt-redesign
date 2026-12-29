@@ -356,7 +356,7 @@
       w27_t: 'クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現',
       w27_c: 'Belix Dental Clinic',
       cta_h_html: '類似プロジェクトのご相談や<br />実績資料のご請求はこちらから。',
-      contact_cta: 'お問い合わせ・無料相談はこちら', pf_media: 'タイ進出・現地ビジネスの最新情報を発信', pf_doc: 'サービス概要・支援事例資料ダウンロード', pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中', to_voice: 'お客様の声を見る →',
+      contact_cta: 'お問い合わせ・無料相談はこちら', pf_media: 'タイ進出・現地ビジネスの最新情報を発信', pf_doc: 'サービス・事例資料（PDF）', pf_recruit: '募集職種を見る', to_voice: 'お客様の声を見る →',
       wm_cta: 'この実績について相談する', wm_close: '閉じる',
     },
     en: {
@@ -423,7 +423,7 @@
       w27_t: 'We achieve a design that perfectly matches the clinic\'s branding by maintaining a clean and minimalist concept',
       w27_c: 'Belix Dental Clinic',
       cta_h_html: 'Planning a similar project?<br />Request our full portfolio or consult with us.',
-      contact_cta: 'Contact Us for a Free Consultation', pf_media: 'Latest insights on Thailand market entry & local business', pf_doc: 'Download our service overview & case study deck', pf_recruit: 'Join our Tokyo & Bangkok cross-border team', to_voice: 'View Client Voices →',
+      contact_cta: 'Contact Us for a Free Consultation', pf_media: 'Latest insights on Thailand market entry & local business', pf_doc: 'Services and case studies (PDF)', pf_recruit: 'See open positions', to_voice: 'View Client Voices →',
       wm_cta: 'Discuss a Similar Project', wm_close: 'Close',
     },
     th: {
@@ -489,7 +489,7 @@
       w27_t: 'เราสร้างงานออกแบบที่ตรงกับแบรนดิ้งของคลินิกอย่างสมบูรณ์ ด้วยคอนเซปต์ที่สะอาดและมินิมอล',
       w27_c: 'Belix Dental Clinic',
       cta_h_html: 'สนใจปรึกษาโปรเจกต์ลักษณะนี้<br />หรือขอรับเอกสารผลงานเพิ่มเติม',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด', pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา', pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา', to_voice: 'ดูเสียงตอบรับจากลูกค้า →',
+      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี', pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด', pf_doc: 'เอกสารบริการและผลงาน (PDF)', pf_recruit: 'ดูตำแหน่งที่เปิดรับ', to_voice: 'ดูเสียงตอบรับจากลูกค้า →',
       wm_cta: 'ปรึกษาโปรเจกต์ลักษณะนี้', wm_close: 'ปิด',
     },
   };

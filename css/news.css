@@ -8,8 +8,8 @@
   --bg-card: #ffffff;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -108,7 +108,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -119,7 +119,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -490,7 +490,6 @@ button {
   border-top: 1px solid var(--ink);
   color: inherit;
   text-decoration: none;
-  animation: ncCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes ncCardIn {
@@ -633,7 +632,6 @@ button {
   color: inherit;
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  animation: ncCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .nc-blog-card:hover,
@@ -1048,7 +1046,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1285,12 +1283,12 @@ button {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #969590 !important;
+  color: #111111 !important;
   margin-bottom: 16px;
 }
 
 .nc-breadcrumb a {
-  color: #8c8b86 !important;
+  color: #111111 !important;
   transition: color 0.2s ease;
 }
 
@@ -1315,7 +1313,7 @@ button {
 
 .nc-subtitle {
   font-size: 0.92rem !important;
-  color: #55544f !important;
+  color: #111111 !important;
   max-width: 620px;
   line-height: 1.75;
   margin-bottom: 24px !important;
@@ -1372,7 +1370,7 @@ button {
   border: 1px solid #e2e1dc !important;
   font-size: 0.76rem !important;
   font-weight: 700 !important;
-  color: #4b4a47 !important;
+  color: #111111 !important;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
@@ -1469,7 +1467,7 @@ button {
 .nc-wk-sub {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #767572;
+  color: #111111;
 }
 
 .nc-wk-title {
@@ -1521,7 +1519,7 @@ button {
   border-radius: 50% !important;
   border: 1px solid #e2e1dc !important;
   background: #ffffff !important;
-  color: #4b4a47 !important;
+  color: #111111 !important;
   font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
@@ -1586,10 +1584,6 @@ button {
   animation: ncFadeRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
-.nc-wk-card {
-  animation: ncFadeRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nc-hero .nc-breadcrumb,
   .nc-hero .nc-title,
@@ -1621,17 +1615,17 @@ body.is-news-mode .nc-hero {
 }
 
 body.is-news-mode .nc-breadcrumb {
-  color: #969590 !important;
+  color: #111111 !important;
   margin-bottom: 14px;
 }
 
 body.is-news-mode .nc-breadcrumb a {
-  color: #8c8b86 !important;
+  color: #111111 !important;
 }
 
 body.is-news-mode .nc-breadcrumb a:hover,
 body.is-news-mode .nc-breadcrumb .is-current {
-  color: #6b6a65 !important;
+  color: #111111 !important;
 }
 
 body.is-news-mode .nc-title {
@@ -1645,7 +1639,7 @@ body.is-news-mode .nc-title {
 body.is-news-mode .nc-subtitle {
   font-size: 0.94rem !important;
   font-weight: 700 !important;
-  color: #2b2a28 !important;
+  color: #111111 !important;
   margin-bottom: 58px !important;
 }
 
@@ -1667,7 +1661,7 @@ body.is-news-mode .nc-hero-filters .nc-filter-pill {
   border-radius: 999px !important;
   background: rgba(255, 255, 255, 0.78) !important;
   border: 1px solid #dfded9 !important;
-  color: #706f6a !important;
+  color: #111111 !important;
   font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
@@ -1706,7 +1700,6 @@ body.is-news-mode .nc-grid-section {
   border-bottom: 1px solid #e6e5e0;
   color: inherit;
   text-decoration: none;
-  animation: ncFadeRise 0.88s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .nc-news-date {
@@ -1729,7 +1722,7 @@ body.is-news-mode .nc-grid-section {
   margin-top: 6px;
   font-size: 0.68rem;
   font-weight: 500;
-  color: #969590;
+  color: #111111;
   letter-spacing: 0.02em;
 }
 
@@ -1750,7 +1743,7 @@ body.is-news-mode .nc-grid-section {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #55544f;
+  color: #111111;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -1872,7 +1865,7 @@ body.is-blog-mode .nc-hero-filters .nc-filter-pill {
   border-radius: 999px;
   border: 1px solid #dedcd6;
   background: #ffffff;
-  color: #55544f;
+  color: #111111;
   font-size: 0.74rem;
   font-weight: 600;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -1903,7 +1896,6 @@ body.is-blog-mode .nc-grid-section {
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  animation: ncCardRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
@@ -1943,7 +1935,7 @@ body.is-blog-mode .nc-grid-section {
   font-family: var(--font-en);
   font-size: 0.72rem;
   font-weight: 500;
-  color: #8c8b86;
+  color: #111111;
   letter-spacing: 0.04em;
   margin-bottom: 8px;
 }
@@ -1965,7 +1957,7 @@ body.is-blog-mode .nc-grid-section {
   border-radius: 999px;
   border: 1px solid #d6d4cc;
   background: #ffffff;
-  color: #4a4945;
+  color: #111111;
   font-size: 0.68rem;
   font-weight: 600;
   line-height: 1.3;

@@ -201,25 +201,11 @@
       el.classList.add('bar-reveal');
     };
 
-    let headingObserver = null;
-    if (!reducedMotion && 'IntersectionObserver' in window) {
-      headingObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-bar-revealed');
-              headingObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
-      );
-    }
-
     const applyHeadingReveal = (el, opts = {}) => {
       if (!el) return;
       wrapHeadingChars(el);
-      if (reducedMotion || !headingObserver) {
+      // only the page title (h1) animates; titles further down are shown at once
+      if (reducedMotion || el.tagName !== 'H1') {
         el.classList.add('is-bar-revealed');
         return;
       }
@@ -231,14 +217,9 @@
         });
         return;
       }
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight * 0.94) {
-        requestAnimationFrame(() => {
-          el.classList.add('is-bar-revealed');
-        });
-      } else {
-        headingObserver.observe(el);
-      }
+      requestAnimationFrame(() => {
+        el.classList.add('is-bar-revealed');
+      });
     };
 
     window.altApplyHeadingReveal = applyHeadingReveal;
@@ -258,4 +239,25 @@
       });
     });
   }
+})();
+
+// Phones: hide the "back to top" button while it would cover the "all works / articles" button
+(() => {
+  const link = document.querySelector('.related-all-row a');
+  if (!link) return;
+  const phone = window.matchMedia('(max-width: 860px)');
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const top = document.querySelector('.alt-back-to-top');
+    if (!top) return;
+    const a = link.getBoundingClientRect();
+    const f = top.getBoundingClientRect();
+    const gap = 8;
+    document.body.classList.toggle('is-over-btn', phone.matches
+      && a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
 })();

@@ -10,8 +10,8 @@
   --bg-input: #f2f3f5;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -111,7 +111,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -122,7 +122,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -376,11 +376,11 @@ button {
 
 .ct-field input::placeholder,
 .ct-field textarea::placeholder {
-  color: #8b9098;
+  color: #111111;
 }
 
 .ct-field select:invalid {
-  color: #8b9098;
+  color: #111111;
 }
 
 .ct-field select option {
@@ -504,7 +504,7 @@ button {
 
 .ct-info-text {
   font-size: 0.84rem;
-  color: #3a3936;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -796,7 +796,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1027,7 +1027,7 @@ button {
   gap: 16px;
   font-size: 0.9rem;
   line-height: 1.85;
-  color: #3a3936;
+  color: #111111;
 }
 
 .ct-v2-inline-link {
@@ -1289,7 +1289,7 @@ button {
   gap: 10px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #3a3936;
+  color: #111111;
   cursor: pointer;
 }
 
@@ -1348,7 +1348,7 @@ button {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #8a8882;
+  color: #111111;
 }
 
 .ct-new-card-company {
@@ -1363,7 +1363,7 @@ button {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.65;
-  color: #55544f;
+  color: #111111;
 }
 
 .ct-new-card-text a {

@@ -60,8 +60,8 @@
       doc_link: '→ 資料をダウンロード',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
     },
     en: {
       tyo_addr: 'Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan',
@@ -121,8 +121,8 @@
       doc_link: '→ Request Document PDF',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
     },
     th: {
       tyo_addr: 'Navi Shibuya V ชั้น 3 เลขที่ 5-5 มารุยามะโจ เขตชิบุยะ โตเกียว 150-0044 ประเทศญี่ปุ่น',
@@ -182,8 +182,8 @@
       doc_link: '→ ขอรับเอกสาร PDF',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
     },
   };
 

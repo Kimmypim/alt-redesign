@@ -10,7 +10,7 @@ html body .sv-art { position: absolute; right: max(0px, calc(50% - 660px)); top:
 html body .sv-hero .av2-container { position: relative; display: grid; grid-template-columns: auto minmax(0, 640px); justify-content: space-between; align-items: center; column-gap: 48px; }
 html body .sv-breadcrumb, html body .sv-title { grid-column: 1 / -1; }
 html body .sv-breadcrumb { margin-bottom: 16px; font-size: 14px; }
-html body .sv-breadcrumb, html body .sv-breadcrumb a { color: #6b6a64; }
+html body .sv-breadcrumb, html body .sv-breadcrumb a { color: #111111; }
 html body .sv-breadcrumb span:last-child { color: var(--ink); }
 html body .sv-title { margin: 0 0 clamp(150px, 13vw, 176px); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 70px; line-height: 1.05; text-transform: uppercase; }
 html body .sv-subtitle { margin: 0; padding-left: 14px; border-left: 4px solid var(--yellow); color: var(--ink); font-size: clamp(28px, 2.8vw, 40px) !important; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15; }
@@ -64,7 +64,5 @@ html body .sv-desc { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
 
 /* ---------- entrance: fade-up once (.sv-fx is set by the script in service.html) ---------- */
 html body .sv-card { animation: none; }
-html.sv-fx .sv-breadcrumb, html.sv-fx .sv-title, html.sv-fx .sv-subtitle, html.sv-fx .sv-lead, html.sv-fx body .sv-card { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-html.sv-fx .is-in .sv-breadcrumb, html.sv-fx .is-in .sv-title, html.sv-fx .is-in .sv-subtitle, html.sv-fx .is-in .sv-lead, html.sv-fx body .is-in .sv-card { opacity: 1; transform: none; }
-html.sv-fx body .sv-card:nth-child(3n + 2) { transition-delay: 0.08s; }
-html.sv-fx body .sv-card:nth-child(3n) { transition-delay: 0.16s; }
+html.sv-fx .sv-breadcrumb, html.sv-fx .sv-title, html.sv-fx .sv-subtitle, html.sv-fx .sv-lead { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+html.sv-fx .is-in .sv-breadcrumb, html.sv-fx .is-in .sv-title, html.sv-fx .is-in .sv-subtitle, html.sv-fx .is-in .sv-lead { opacity: 1; transform: none; }

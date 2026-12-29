@@ -9,8 +9,8 @@
   --bg-tile: #FFFFFF;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -111,7 +111,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -122,7 +122,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -575,7 +575,7 @@ button {
 .mb-inline-bio {
   font-size: 0.83rem;
   line-height: 1.75;
-  color: #3a3936;
+  color: #111111;
 }
 
 .mb-inline-tags {
@@ -643,7 +643,7 @@ button {
   justify-content: center;
   gap: 6px;
   background: linear-gradient(145deg, #ebe9e2 0%, #dedcd3 100%);
-  color: #4f4e48;
+  color: #111111;
   transition: background 0.3s ease;
 }
 
@@ -753,7 +753,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: #4f4e48;
+  color: #111111;
 }
 
 .pm-portrait img {
@@ -812,7 +812,7 @@ button {
 .pm-bio {
   font-size: 0.9rem;
   line-height: 1.85;
-  color: #3a3936;
+  color: #111111;
   margin-top: 4px;
 }
 
@@ -899,7 +899,7 @@ button {
   font-family: var(--font-en);
   font-size: 0.78rem;
   font-weight: 800;
-  color: #55544f;
+  color: #111111;
   transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   opacity: 0.72;
 }
@@ -1182,7 +1182,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1414,7 +1414,7 @@ body[data-members-ver="v2"] .mb-hero {
 body[data-members-ver="v2"] .mb-breadcrumb {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: #8c8b86;
+  color: #111111;
   margin-bottom: 12px;
 }
 
@@ -1429,7 +1429,7 @@ body[data-members-ver="v2"] .mb-title {
 body[data-members-ver="v2"] .mb-subtitle {
   font-size: 0.94rem;
   font-weight: 700;
-  color: #1f1e1c;
+  color: #111111;
   margin-bottom: 10px;
 }
 
@@ -1437,7 +1437,7 @@ body[data-members-ver="v2"] .mb-lead {
   max-width: 680px;
   font-size: 0.82rem;
   line-height: 1.75;
-  color: #6b6a65;
+  color: #111111;
   margin-bottom: 0;
 }
 
@@ -1492,14 +1492,14 @@ body[data-members-ver="v2"] .mb-photo-box img {
 
 body[data-members-ver="v2"] .mb-monogram {
   background: #e8e7e2;
-  color: #969590;
+  color: #111111;
 }
 
 body[data-members-ver="v2"] .mb-mono-letters {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #969590;
+  color: #111111;
 }
 
 body[data-members-ver="v2"] .mb-mono-loc {
@@ -1514,7 +1514,7 @@ body[data-members-ver="v2"] .mb-prof-badge {
   font-size: 0.58rem;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.92);
-  color: #2b2a28;
+  color: #111111;
   border-radius: 999px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -1527,7 +1527,7 @@ body[data-members-ver="v2"] .mb-card-meta {
 body[data-members-ver="v2"] .mb-card-role {
   font-size: 0.64rem;
   font-weight: 500;
-  color: #8c8b86;
+  color: #111111;
   line-height: 1.4;
 }
 
@@ -1629,7 +1629,7 @@ body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-close {
   width: 26px;
   height: 26px;
   background: #f4f4f1;
-  color: #4a4945;
+  color: #111111;
   font-size: 0.92rem;
 }
 
@@ -1640,7 +1640,7 @@ body[data-members-ver="v2"] .mb-card.is-expanded:hover .mb-inline-close {
 
 body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-role {
   font-size: 0.68rem;
-  color: #7c7b76;
+  color: #111111;
 }
 
 body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-name {
@@ -1658,7 +1658,7 @@ body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-catch {
 body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-bio {
   font-size: 0.755rem;
   line-height: 1.56;
-  color: #4a4945;
+  color: #111111;
 }
 
 body[data-members-ver="v2"] .mb-card.is-expanded .mb-inline-tags {

@@ -27,7 +27,7 @@
 
 /* Match link typography on inner pages & light header */
 .main-nav .nav-dropdown-trigger {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -38,7 +38,7 @@
 
 /* Inner pages don't use .header-on-light; their .site-header is always light */
 body:not(.home-hero-transparent) .site-header .main-nav .nav-dropdown-trigger {
-  color: #4a4a4a;
+  color: #111111;
 }
 
 /* Specifically keep transparent dark hero header on index.html white when at top */
@@ -50,7 +50,7 @@ body.is-loading .site-header:not(.header-on-light) .main-nav .nav-dropdown-trigg
 
 .site-header.header-on-light .main-nav .nav-dropdown-trigger,
 .site-header.scrolled .main-nav .nav-dropdown-trigger {
-  color: #3a3a38;
+  color: #111111;
 }
 
 .main-nav .nav-dropdown-trigger:hover,
@@ -180,7 +180,7 @@ body.hero-ready .site-header:not(.header-on-light):not(.scrolled) .main-nav .nav
 }
 
 .site-header .lang-btn {
-  color: #4a4a4a !important;
+  color: #111111 !important;
   outline: none;
 }
 

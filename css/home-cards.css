@@ -9,8 +9,8 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-img::af
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-card, .sv-card, .vp-card, .wd-rel-card, .sd-work-card) img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-client, .sv-kicker, .vp-card-org, .wd-rel-client, .sd-work-client) { margin: 0 !important; padding: 0 !important; border: 0 !important; color: #111111 !important; font-size: 14px !important; font-weight: 700 !important; line-height: 1.5; letter-spacing: 0; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-card h2, .sv-card .sv-card-title, .wd-rel-title, .sd-work-title) { margin: 3px 0 5px !important; font-size: 18px !important; font-weight: 700 !important; line-height: 1.45; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-cat-label, .wd-rel-tags, .sd-work-tags) { color: #55544f !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.7; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-card .sv-desc, .vp-card .vp-card-desc) { margin: 4px 0 0 !important; color: #55544f !important; font-size: 14px !important; line-height: 1.75; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-cat-label, .wd-rel-tags, .sd-work-tags) { color: #111111 !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.7; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-card .sv-desc, .vp-card .vp-card-desc) { margin: 4px 0 0 !important; color: #111111 !important; font-size: 14px !important; line-height: 1.75; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-card-arrow, .sv-arrow, .wd-rel-arrow, .sd-work-arrow) { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #111111 !important; border-radius: 50%; background: transparent !important; color: #111111 !important; font-size: 16px; font-weight: 400; transform: none; transition: background 0.25s ease, color 0.25s ease; }
 
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-thumb { margin-bottom: 0; }
@@ -39,10 +39,10 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blo
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card .nc-blog-thumb::after { content: none; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-body, .rel-card .rel-card-body) { padding: 18px 0 0 !important; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-meta, .rel-card .rel-card-meta) { justify-content: flex-start; gap: 12px; margin: 0 0 8px; padding: 0; border: 0; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-date, .rel-card .rel-card-date) { color: #6b6a64 !important; font-size: 13px !important; font-weight: 400; letter-spacing: 0; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-date, .rel-card .rel-card-date) { color: #111111 !important; font-size: 13px !important; font-weight: 400; letter-spacing: 0; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-tag, .rel-card .art-cat-pill) { min-height: 0; padding: 0 0 0 12px !important; border: 0 !important; border-left: 1px solid #aaaaaa !important; border-radius: 0 !important; background: none !important; color: #111111 !important; font-size: 13px !important; font-weight: 700; line-height: 1; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card:not(.is-lead) .nc-blog-title, .rel-card .rel-card-title) { margin-bottom: 6px; font-size: 18px !important; font-weight: 700 !important; line-height: 1.5; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card .nc-blog-lead { color: #55544f; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card .nc-blog-lead { color: #111111; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card.is-lead { column-gap: 44px; align-items: center; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card.is-lead .nc-blog-body { padding: 0 !important; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card.is-lead .nc-blog-title { font-size: 25px !important; font-weight: 700 !important; }
@@ -50,7 +50,7 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card.is-lead .nc
 /* ---------- MEMBERS: name first, role in grey under it ---------- */
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-card:not(.is-expanded) .mb-card-meta { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-card:not(.is-expanded) .mb-card-name { order: 1; font-size: 16px !important; font-weight: 700; line-height: 1.45; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-card:not(.is-expanded) .mb-card-role { order: 2; color: #55544f !important; font-weight: 400; line-height: 1.6; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-card:not(.is-expanded) .mb-card-role { order: 2; color: #111111 !important; font-weight: 400; line-height: 1.6; }
 
 /* ---------- spacing ---------- */
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-grid, .sv-grid, .vp-grid) { gap: 48px 28px !important; }
@@ -77,4 +77,44 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-cards-grid-3:has(.nc-
 @media (max-width: 640px) {
   html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-card .wd-rel-body, .sd-work-card .sd-work-body) { grid-template-columns: minmax(0, 1fr); padding: 0 !important; }
   html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-foot, .sd-work-foot) { display: none; }
+}
+
+/* VOICE: smaller picture with white space around it, like the cards on alt-design.tech */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:not(.is-hidden) { padding: 24px !important; border-radius: 10px !important; background: #ffffff !important; box-shadow: 0 2px 14px rgba(17, 17, 17, 0.1) !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-grid { gap: 28px !important; }
+@media (max-width: 640px) { html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:not(.is-hidden) { padding: 20px !important; } }
+
+/* "all works / articles" button: below the cards, on the right */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .related-all-row { display: flex; justify-content: flex-end; margin-top: 36px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .related-all-row > a { margin: 0 !important; }
+
+/* card arrows: in the bottom right corner of the card; cards of a row share one height, so the arrows line up */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-related-grid, .sd-works-grid, .wk-grid, .sv-grid) { align-items: stretch !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-card, .sv-card, .wd-rel-card, .sd-work-card) { position: relative; height: auto !important; align-self: stretch !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-foot, .sd-work-foot, .wk-card-arrow, .sv-arrow) { position: absolute; right: 0; bottom: 0; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-card .sv-desc { grid-column: 1; }
+@media (max-width: 640px) { html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .related-all-row { margin-top: 28px; } }
+/* phones: the "back to top" button steps aside while it would cover that button (js/nav-dropdown.js) */
+html body.is-over-btn .alt-back-to-top { opacity: 0 !important; pointer-events: none !important; }
+
+/* kind of work (Event, Exhibition ...): on the bottom line of the card, level with the arrow */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-body-text { padding-bottom: 38px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-cat-label { position: absolute; left: 0; bottom: 8px; margin: 0; }
+@media (min-width: 641px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-card .wd-rel-body, .sd-work-card .sd-work-body) { flex: 1; align-content: stretch; grid-template-rows: auto 1fr auto; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-title, .sd-work-title) { align-self: start; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-tags, .sd-work-tags) { align-self: end; padding: 4px 0 8px; }
+}
+
+/* BLOG: category in an outlined pill beside the date, same as BLOG on the homepage */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-meta, .rel-card .rel-card-meta) { flex-wrap: wrap; gap: 8px 18px; margin: 0 0 12px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-date, .rel-card .rel-card-date) { font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 14px !important; font-weight: 500; letter-spacing: 0.02em; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-tag, .rel-card .art-cat-pill, .art-meta-row .art-cat-pill) {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 122px; height: 28px; min-height: 0; padding: 0 14px !important;
+  border: 1px solid #111111 !important; border-radius: 999px !important; background: #ffffff !important; color: #111111 !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1;
+}
+@media (max-width: 860px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-meta, .rel-card .rel-card-meta) { gap: 8px 12px; margin-bottom: 10px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card .nc-blog-tag, .rel-card .art-cat-pill, .art-meta-row .art-cat-pill) { min-width: 84px; height: 24px; }
 }

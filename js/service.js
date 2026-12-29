@@ -125,8 +125,8 @@
       hero_lead: '6つの専門領域を統合したアプローチ。<br />タイと日本における市場理解から現地実行まで一貫してご支援します。',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
     },
     en: {
       nav_tagline: 'Tokyo × Bangkok Business Design Partner',
@@ -146,8 +146,8 @@
       hero_lead: 'An integrated approach across 6 specialized domains.<br />Supporting your journey from market insight to local execution in Thailand and Japan.',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
     },
     th: {
       nav_tagline: 'พันธมิตรธุรกิจไทย–ญี่ปุ่น กรุงเทพฯ × โตเกียว',
@@ -167,8 +167,8 @@
       hero_lead: 'แนวทางบูรณาการครบ 6 ด้านความเชี่ยวชาญ<br />สนับสนุนตั้งแต่การเข้าใจตลาดจนถึงการลงมือปฏิบัติจริงทั้งในไทยและญี่ปุ่น',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
     },
   };
 

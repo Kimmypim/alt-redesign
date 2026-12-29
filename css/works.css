@@ -6,8 +6,8 @@
   --yellow: #f5d52b;
   --yellow-hover: #e5c319;
   --ink: #111111;
-  --ink-secondary: #4a4a4a;
-  --ink-muted: #767676;
+  --ink-secondary: #111111;
+  --ink-muted: #111111;
   --bg-page: #FFFFFF;
   --bg-white: #ffffff;
   --bg-dark: #141413;
@@ -121,12 +121,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #969590;
+  color: #111111;
   margin-bottom: 16px;
 }
 
 .wk-breadcrumb a {
-  color: #8c8b86;
+  color: #111111;
   transition: color 0.2s ease;
 }
 
@@ -160,7 +160,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .wk-subtitle {
   font-size: 0.92rem;
-  color: #55544f;
+  color: #111111;
   max-width: 620px;
   line-height: 1.75;
   margin-bottom: 24px;
@@ -282,7 +282,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .wk-search svg {
   flex-shrink: 0;
-  color: #555555;
+  color: #111111;
 }
 
 .wk-search input {
@@ -297,7 +297,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .wk-search input::placeholder {
-  color: #757575;
+  color: #111111;
 }
 
 /* ---------- 3-COLUMN CLEAN EDITORIAL CARD GRID (Figma Version B) ---------- */
@@ -393,7 +393,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
-  color: #3d3c39;
+  color: #111111;
 }
 
 .wk-card-arrow {
@@ -757,10 +757,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .wk-filter-bar .wk-filters {
   animation: wkFadeRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-}
-
-.wk-card.is-anim-in {
-  animation: wkFadeRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

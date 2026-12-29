@@ -99,8 +99,8 @@
       tyo_name: '東京オフィス（日本関連法人）',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -180,8 +180,8 @@
       tyo_name: 'Tokyo Office (Japan Affiliate)',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -261,8 +261,8 @@
       tyo_name: 'สำนักงานโตเกียว (บริษัทในเครือญี่ปุ่น)',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -330,8 +330,6 @@
         .join('');
     }
 
-    const infoTable = document.getElementById('av2InfoTable');
-    const av2OffImg = document.getElementById('av2OffImg');
     const OFFICES_V2 = {
       bangkok: {
         img: '../assets/images/home-v2/15ac5-clean.jpg',
@@ -503,48 +501,24 @@
         },
       },
     };
-    const activeOffV2 = window.__av2Office || 'bangkok';
-    const offObj = OFFICES_V2[activeOffV2] || OFFICES_V2.bangkok;
-    if (av2OffImg) {
-      av2OffImg.src = offObj.img;
-      av2OffImg.alt = offObj.cap;
-    }
-
-    // Update interactive Google Map for active office (Bangkok / Tokyo)
-    if (offObj.map) {
-      const mCopy = offObj.map[currentLang] || offObj.map.ja;
-      const mapFrame = document.getElementById('av2MapFrame');
-      if (mapFrame && mapFrame.dataset.office !== activeOffV2) {
-        mapFrame.src = offObj.map.embed;
-        mapFrame.dataset.office = activeOffV2;
-      }
-      const setTxt = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
-      setTxt('av2MapOfficeTitle', mCopy.officeTitle);
-      setTxt('av2MapPostal', mCopy.postal);
-      setTxt('av2MapAddress', mCopy.address);
-    }
+    // Both offices are filled in; the buttons choose which one is shown
+    document.querySelectorAll('[data-office-block]').forEach((block) => {
+      const off = OFFICES_V2[block.dataset.officeBlock];
+      if (!off) return;
+      const copy = off.map[currentLang] || off.map.ja;
+      const frame = block.querySelector('.av2-comp-map-iframe');
+      if (frame && !frame.getAttribute('src')) frame.src = off.map.embed;
+      block.querySelector('.av2-comp-map-title').textContent = copy.officeTitle;
+      block.querySelector('.av2-comp-map-postal').textContent = copy.postal;
+      block.querySelector('.av2-comp-map-address').textContent = copy.address;
+      block.querySelector('.av2-comp-dl').innerHTML = (off.rows[currentLang] || off.rows.ja)
+        .map(([k, v]) => `<div class="av2-comp-row"><dt>${k}</dt><dd>${v}</dd></div>`)
+        .join('');
+    });
     const compTitleEl = document.querySelector('[data-i18n="comp_title"]');
     if (compTitleEl) {
       compTitleEl.textContent = currentLang === 'en' ? 'Company Information' : currentLang === 'th' ? 'ข้อมูลบริษัท' : '会社概要';
     }
-    if (infoTable) {
-      const list = offObj.rows[currentLang] || offObj.rows.ja;
-      infoTable.innerHTML = list
-        .map(([k, v]) => `<div class="av2-comp-row"><dt>${k}</dt><dd>${v}</dd></div>`)
-        .join('');
-    }
-    const tabsWrapV2 = document.getElementById('av2OfficeTabs');
-    const compSecV2 = document.getElementById('company');
-    if (tabsWrapV2) tabsWrapV2.dataset.activeOffice = activeOffV2;
-    if (compSecV2) {
-      compSecV2.classList.toggle('is-tokyo', activeOffV2 === 'tokyo');
-    }
-    document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.office === activeOffV2);
-    });
 
     const membersGrid = document.getElementById('av2MembersGrid');
     if (membersGrid) {
@@ -563,35 +537,33 @@
     }
   };
 
-  // Auto-select office from URL query (?office=bangkok | ?office=tokyo)
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlOffice = urlParams.get('office');
-  if (urlOffice === 'tokyo' || urlOffice === 'bangkok') {
-    window.__av2Office = urlOffice;
-  }
+  // Links from other pages: ?office=bangkok | ?office=tokyo open that office
+  const urlOffice = new URLSearchParams(window.location.search).get('office');
 
-  // Company Office switcher (Bangkok TH / Tokyo JP — flips layout sides)
-  document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.office === 'tokyo' ? 'tokyo' : 'bangkok';
-      if ((window.__av2Office || 'bangkok') === next) return;
-      window.__av2Office = next;
-      const compSecV2 = document.getElementById('company');
-      render();
-      if (compSecV2) {
-        compSecV2.classList.remove('is-switching');
-        void compSecV2.offsetWidth;
-        compSecV2.classList.add('is-switching');
-      }
+  // Office buttons (Bangkok / Tokyo)
+  const officeTabs = document.getElementById('av2OfficeTabs');
+  const setOffice = (office) => {
+    if (officeTabs) officeTabs.dataset.activeOffice = office;
+    document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((btn) => {
+      const on = btn.dataset.office === office;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
     });
+    document.querySelectorAll('[data-office-block]').forEach((block) => {
+      block.hidden = block.dataset.officeBlock !== office;
+    });
+  };
+  document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setOffice(btn.dataset.office));
   });
+  setOffice(urlOffice === 'tokyo' ? 'tokyo' : 'bangkok');
 
   // Instant jump to #company & seamless circular arrival reveal from index.html
   const snapToCompany = () => {
     const target = document.getElementById('company');
     if (!target) return;
     const header = document.querySelector('.site-header');
-    const offset = header ? header.offsetHeight : 60;
+    const offset = (header ? header.offsetHeight : 60) + 28;
     const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
     window.scrollTo({ top: y, left: 0, behavior: 'instant' });
   };
@@ -655,76 +627,6 @@
       pill.classList.add('is-active');
     });
   });
-
-  // Philosophy / Company tab switch (shows ONLY active panel with smooth animation)
-  const tabSection = document.getElementById('our-philosophy');
-  const philPanel = document.getElementById('av2PhilPolicyPanel');
-  const compSection = document.getElementById('company');
-  const mapWrapEl = document.getElementById('access');
-
-  const triggerPanelAnim = (el, cls) => {
-    if (!el) return;
-    el.classList.remove(cls);
-    void el.offsetWidth;
-    el.classList.add(cls);
-  };
-
-  let mapObserver = null;
-  if (mapWrapEl) {
-    mapWrapEl.classList.add('av2-reveal-el');
-    if ('IntersectionObserver' in window) {
-      mapObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              mapObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-      );
-      mapObserver.observe(mapWrapEl);
-    } else {
-      mapWrapEl.classList.add('is-visible');
-    }
-  }
-
-  const setCompanyTab = (tabName) => {
-    const active = tabName === 'company' ? 'company' : 'philosophy';
-    document.body.dataset.companyTab = active;
-    document.querySelectorAll('#av2SectionTabs .av2-sec-tag').forEach((btn) => {
-      const isMatch = btn.dataset.tab === active;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-selected', String(isMatch));
-    });
-    if (philPanel) philPanel.hidden = active !== 'philosophy';
-    if (compSection) compSection.hidden = active !== 'company';
-    if (tabSection) tabSection.classList.toggle('is-tabs-only', active === 'company');
-
-    if (active === 'philosophy') {
-      triggerPanelAnim(philPanel, 'is-animating');
-      if (typeof window.altApplyHeadingReveal === 'function') {
-        window.altApplyHeadingReveal(document.getElementById('av2PhilPolicyHeading'), { forceReplay: true });
-      }
-    } else {
-      triggerPanelAnim(compSection, 'is-panel-animating');
-      if (typeof window.altApplyHeadingReveal === 'function') {
-        window.altApplyHeadingReveal(document.querySelector('.av2-comp-title'), { forceReplay: true });
-      }
-      if (mapWrapEl && mapObserver && !mapWrapEl.classList.contains('is-visible')) {
-        mapObserver.observe(mapWrapEl);
-      }
-    }
-  };
-
-  document.querySelectorAll('#av2SectionTabs .av2-sec-tag').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setCompanyTab(btn.dataset.tab);
-    });
-  });
-
-  setCompanyTab(shouldJumpCompany ? 'company' : 'philosophy');
 
   // Access office filter
   document.querySelectorAll('.av2-access-tabs .av2-pill').forEach((btn) => {

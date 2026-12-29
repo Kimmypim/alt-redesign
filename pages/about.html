@@ -11,8 +11,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/about.css?v=397" />
-  <link rel="stylesheet" href="../css/nav-dropdown.css?v=397" />
+  <link rel="stylesheet" href="../css/about.css?v=515" />
+  <link rel="stylesheet" href="../css/nav-dropdown.css?v=515" />
   <script>
     try {
       var o = sessionStorage.getItem('alt_circle_reveal');
@@ -24,12 +24,14 @@
       }
     } catch (_) { }
   </script>
-  <link rel="stylesheet" href="../css/hv2-navbar.css?v=397" />
-  <link rel="stylesheet" href="../css/contact-footer.css?v=397" />
-  <link rel="stylesheet" href="../css/mobile-type.css?v=441" />
-  <link rel="stylesheet" href="../css/page-style.css?v=478" />
-  <link rel="stylesheet" href="../css/hero-ribbon.css?v=508" />
-  <link rel="stylesheet" href="../css/about-philosophy.css?v=504" />
+  <link rel="stylesheet" href="../css/hv2-navbar.css?v=515" />
+  <link rel="stylesheet" href="../css/contact-footer.css?v=515" />
+  <link rel="stylesheet" href="../css/mobile-type.css?v=515" />
+  <link rel="stylesheet" href="../css/page-style.css?v=515" />
+  <link rel="stylesheet" href="../css/hero-ribbon.css?v=515" />
+  <link rel="stylesheet" href="../css/about-philosophy.css?v=523" />
+  <link rel="stylesheet" href="../css/contact-panel.css?v=550" />
+  <link rel="stylesheet" href="../css/phone-size.css?v=546" />
 </head>
 
 <body data-company-ver="v2">
@@ -45,8 +47,8 @@
       </div>
 
       <nav class="hv2-main-nav" aria-label="Primary Navigation">
-        <a href="works.html" data-i18n="nav_works">制作実績</a>
         <a href="service.html" data-i18n="nav_service">サービス</a>
+        <a href="works.html" data-i18n="nav_works">制作実績</a>
         <a href="voice.html" data-i18n="nav_voice">お客様の声</a>
         <a href="news.html?tab=news" data-i18n="nav_news">ニュース</a>
         <a href="news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
@@ -97,8 +99,8 @@
   <!-- Mobile Drawer -->
   <div class="hv2-mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="hv2-mobile-drawer-inner">
-      <a href="works.html" data-i18n="nav_works">制作実績</a>
       <a href="service.html" data-i18n="nav_service">サービス</a>
+      <a href="works.html" data-i18n="nav_works">制作実績</a>
       <a href="voice.html" data-i18n="nav_voice">お客様の声</a>
       <a href="news.html?tab=news" data-i18n="nav_news">ニュース</a>
       <a href="news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
@@ -125,18 +127,15 @@
       </div>
     </section>
 
-    <!-- ========== 01B. COMPANY SECTION TABS + PHILOSOPHY & POLICY PANEL ========== -->
+    <!-- ========== 01B. PHILOSOPHY & POLICY ========== -->
     <section class="av2-phil-policy" id="our-philosophy" aria-labelledby="av2PhilPolicyHeading">
       <div class="av2-container">
-        <div class="av2-section-tags" id="av2SectionTabs" role="tablist" aria-label="Company Sections">
-          <button type="button" class="av2-sec-tag is-active" role="tab" aria-selected="true" data-tab="philosophy" data-i18n="tag_philosophy">Our Philosophy</button>
-          <button type="button" class="av2-sec-tag" role="tab" aria-selected="false" data-tab="company" data-i18n="tag_company">Company Information</button>
-        </div>
+        <h2 class="av2-comp-title av2-phil-title" data-i18n="tag_philosophy">Our Philosophy</h2>
 
-        <div class="av2-pp-panel" id="av2PhilPolicyPanel" role="tabpanel">
-          <h2 class="av2-pp-motto" id="av2PhilPolicyHeading">
+        <div class="av2-pp-panel" id="av2PhilPolicyPanel">
+          <p class="av2-pp-motto" id="av2PhilPolicyHeading">
             世界中の誰もが平等に情報にアクセスできる社会の構築
-          </h2>
+          </p>
 
           <div class="av2-pp-list" id="av2PhilPolicyList">
             <!-- Rendered by about.js -->
@@ -151,40 +150,53 @@
         <div class="av2-comp-head-row">
           <div class="av2-comp-head">
             <h2 class="av2-comp-title" data-i18n="comp_title">会社概要</h2>
-            <span class="av2-comp-sub">COMPANY</span>
           </div>
           <div class="av2-comp-tabs" id="av2OfficeTabs" role="tablist" aria-label="Select Office">
-            <button type="button" class="av2-comp-tab is-active" data-office="bangkok" data-i18n="tab_bangkok">BANGKOK (TH)</button>
-            <button type="button" class="av2-comp-tab" data-office="tokyo" data-i18n="tab_tokyo">TOKYO (JP)</button>
+            <button type="button" class="av2-comp-tab is-active" role="tab" aria-selected="true" aria-controls="office-bangkok" data-office="bangkok" data-i18n="tab_bangkok">バンコク（タイ）</button>
+            <button type="button" class="av2-comp-tab" role="tab" aria-selected="false" aria-controls="office-tokyo" data-office="tokyo" data-i18n="tab_tokyo">東京（日本）</button>
           </div>
         </div>
       </div>
 
-      <div class="av2-comp-grid">
-        <div class="av2-comp-media">
-          <img src="../assets/images/home-v2/15ac5-clean.jpg" id="av2OffImg" alt="ALT Design Office — Bangkok &amp; Tokyo" />
+      <div class="av2-office" id="office-bangkok" data-office-block="bangkok" role="tabpanel">
+        <div class="av2-comp-grid">
+          <div class="av2-comp-media">
+            <img src="../assets/images/home-v2/15ac5-clean.jpg" alt="Bangkok Head Office — Din Daeng, Thailand" loading="lazy" />
+          </div>
+          <div class="av2-comp-body">
+            <dl class="av2-comp-dl"><!-- Rendered by about.js --></dl>
+          </div>
         </div>
-
-        <div class="av2-comp-body">
-          <dl class="av2-comp-dl" id="av2InfoTable">
-            <!-- Rendered by about-v2.js -->
-          </dl>
+        <div class="av2-container av2-comp-map-wrap">
+          <div class="av2-comp-map-box">
+            <iframe class="av2-comp-map-iframe" title="Bangkok Head Office — Din Daeng, Thailand" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="av2-comp-map-meta">
+            <h3 class="av2-comp-map-title"></h3>
+            <p class="av2-comp-map-postal"></p>
+            <p class="av2-comp-map-address"></p>
+          </div>
         </div>
       </div>
 
-      <!-- Real Google Map (Switches with Bangkok / Tokyo tab) -->
-      <div class="av2-container av2-comp-map-wrap" id="access">
-        <div class="av2-comp-map-box">
-          <iframe id="av2MapFrame" class="av2-comp-map-iframe" title="ALT Design Office Map"
-            src="https://maps.google.com/maps?q=ALT+DESIGN+OFFICE+8+Soi+Pen+Lea+Peaun+Din+Daeng+Bangkok+10400+Thailand&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="av2-office" id="office-tokyo" data-office-block="tokyo" role="tabpanel" hidden>
+        <div class="av2-comp-grid">
+          <div class="av2-comp-media">
+            <img src="../assets/images/home-v2/7ab65.jpg" alt="Tokyo Office — Japan Affiliate" loading="lazy" />
+          </div>
+          <div class="av2-comp-body">
+            <dl class="av2-comp-dl"><!-- Rendered by about.js --></dl>
+          </div>
         </div>
-
-        <div class="av2-comp-map-meta">
-          <h3 class="av2-comp-map-title" id="av2MapOfficeTitle">バンコク本社</h3>
-          <p class="av2-comp-map-postal" id="av2MapPostal">Bangkok 10400, Thailand</p>
-          <p class="av2-comp-map-address" id="av2MapAddress">8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400,
-            Thailand</p>
+        <div class="av2-container av2-comp-map-wrap">
+          <div class="av2-comp-map-box">
+            <iframe class="av2-comp-map-iframe" title="Tokyo Office — Japan Affiliate" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="av2-comp-map-meta">
+            <h3 class="av2-comp-map-title"></h3>
+            <p class="av2-comp-map-postal"></p>
+            <p class="av2-comp-map-address"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -193,17 +205,17 @@
     <section class="h3-contact" id="contact">
       <div class="h3-contact-panel">
         <div class="h3-contact-top">
-          <svg class="h3-contact-art" viewBox="27 501 836 214" fill="none" aria-hidden="true">
+          <svg class="h3-contact-art" viewBox="0 0 1320 338" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="cgk" gradientUnits="userSpaceOnUse" x1="590" y1="545" x2="660" y2="590"><stop stop-color="#111" stop-opacity=".22"/><stop offset="1" stop-color="#111"/></linearGradient>
-              <linearGradient id="cgy" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="720" y2="0"><stop stop-color="#f9d71c" stop-opacity=".1"/><stop offset=".45" stop-color="#f9d71c" stop-opacity=".55"/><stop offset=".9" stop-color="#f9d71c"/></linearGradient>
+              <linearGradient id="cgk" gradientUnits="userSpaceOnUse" x1="906" y1="0" x2="1042" y2="0"><stop stop-color="#c7c7c7"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="cgy" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1100" y2="0"><stop stop-color="#f5d52b" stop-opacity="0"/><stop offset=".273" stop-color="#f5d52b" stop-opacity=".155"/><stop offset=".436" stop-color="#f5d52b" stop-opacity=".287"/><stop offset=".6" stop-color="#f5d52b" stop-opacity=".45"/><stop offset=".818" stop-color="#f5d52b" stop-opacity=".72"/><stop offset="1" stop-color="#f5d52b"/></linearGradient>
             </defs>
-            <ellipse cx="701" cy="596" rx="122" ry="56" fill="#fbeeb2"/>
-            <g stroke-width="17" stroke-linecap="round">
-              <path d="M590 546 C608 578 640 591 678 591" stroke="url(#cgk)"/>
-              <path d="M706 590 H752 C838 592 842 698 752 700 C628 704 540 648 300 648 C200 648 110 660 40 676 L-10 689" stroke="url(#cgy)"/>
+            <ellipse cx="1072" cy="153.5" rx="198" ry="92" fill="#f7efc7"/>
+            <g stroke-width="30" stroke-linecap="round">
+              <path d="M896.5 73 C912 117 966 144.5 1033 144.5" stroke="url(#cgk)"/>
+              <path d="M-24 299 C-10.0 295.5 26.0 285.4 60 278 C94.0 270.6 140.0 260.4 180 254.5 C220.0 248.6 260.0 245.2 300 242.5 C340.0 239.8 380.0 238.1 420 238 C460.0 237.9 500.0 239.7 540 242 C580.0 244.3 620.0 247.6 660 252 C700.0 256.4 740.0 262.2 780 268.5 C820.0 274.8 860.0 282.4 900 289.5 C940.0 296.6 981.7 305.5 1020 311 C1058.3 316.5 1093.3 320.2 1130 322.5 C1214 325 1258.5 292 1258.5 233 C1258.5 184 1216 145 1133 145 H1082" stroke="url(#cgy)"/>
             </g>
-            <image href="../assets/images/home-v3/man-olive.webp?v=330" x="185.0" y="548.9" width="32.3" height="78.7"/><image href="../assets/images/home-v3/man-plan.webp?v=330" x="109.2" y="608.2" width="66.0" height="82.0"/><image href="../assets/images/home-v3/man-shake.webp?v=330" x="682.0" y="537.0" width="55.6" height="83.2"/>
+            <image href="../assets/images/home-v3/man-olive.webp?v=330" x="252.6" y="77.2" width="52.6" height="128.3"/><image href="../assets/images/home-v3/man-plan.webp?v=330" x="133" y="171.5" width="109" height="135.5"/><image href="../assets/images/home-v3/man-shake.webp?v=330" x="1026" y="56.5" width="94.6" height="141.5"/>
           </svg>
           <a href="contact.html" class="h3-contact-cta">
             <h2 class="h3-contact-title">CONTACT</h2>
@@ -211,8 +223,8 @@
           </a>
         </div>
         <div class="h3-res-row">
-          <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="h3-res"><span><span class="h3-res-title">DOWNLOAD</span><span class="h3-res-desc" data-i18n="pf_doc">サービス・事例資料（PDF）</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
-          <a href="contact.html?topic=recruit" class="h3-res"><span><span class="h3-res-title">CAREERS</span><span class="h3-res-desc" data-i18n="pf_recruit">募集職種を見る</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg></a>
+          <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="h3-res"><span><span class="h3-res-title">DOWNLOAD</span><span class="h3-res-desc" data-i18n="pf_doc">サービス・事例資料（PDF）</span></span><svg class="h3-res-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M14 1v25M8.2 20.2 14 26l5.8-5.8"/></svg></a>
+          <a href="contact.html?topic=recruit" class="h3-res"><span><span class="h3-res-title">CAREERS</span><span class="h3-res-desc" data-i18n="pf_recruit">募集職種を見る</span></span><svg class="h3-res-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M1 14h25M20.2 8.2 26 14l-5.8 5.8"/></svg></a>
         </div>
       </div>
     </section>
@@ -334,8 +346,8 @@
     </div>
   </div>
 
-  <script src="../js/about.js?v=397"></script>
-  <script src="../js/nav-dropdown.js?v=397" defer></script>
+  <script src="../js/about.js?v=550"></script>
+  <script src="../js/nav-dropdown.js?v=550" defer></script>
   <script src="../js/cat-i18n.js?v=397" defer></script>
 </body>
 

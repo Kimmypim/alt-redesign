@@ -1,0 +1,81 @@
+/* Phone font sizes (screens up to 600px). Desktop is not affected.
+   Loaded last on every page; remove the <link> to undo. */
+@media (max-width: 600px) {
+
+  /* homepage: hero */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(#top .hv2-hero-line) { font-size: min(11.73vw, 54px) !important; line-height: 0.92 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(#top .hv2-hero-tagline-box p) { font-size: min(3.73vw, 17px) !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(#top .hv2-hero-tagline-box .tl-m .tl-line:first-child) { font-size: min(4.27vw, 20px) !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(#top .hv2-hero-kicker, #top .hv2-hero-kicker > span:not(.kk)) { font-size: min(3.73vw, 17px) !important; line-height: 1.3 !important; }
+
+  /* homepage: section titles and text */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-pickup-title) { font-size: 16px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-pickup-row time) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-pickup-cat, .h3-nrow-cat) { font-size: 11px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-pickup-row .h3-news-title, .h3-nrow-title) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(#about .hv2-about-vlabel) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-about-title) { font-size: 22px !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-body-text) { font-size: 14px !important; line-height: 1.75 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-dark-pill > span) { font-size: 13px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-proof-num, .hv2-proof-num .hv2-proof-x) { font-size: 25px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-proof-label) { font-size: 11px !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-sec-title:not(.h3-pickup-title)) { font-size: 22px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-svc-title) { font-size: 18px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-svc-num) { font-size: 16px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-svc-en, .h3-work-kind, .h3-nrow-date, .h3-post-meta > *, .h3-post time) { font-size: 12px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-work-title) { font-size: 16px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-quote-text) { font-size: 18px !important; line-height: 1.6 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-quote-by, .h3-quote-link > span) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-post-title) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-post.is-lead .h3-post-title) { font-size: 16px !important; }
+
+  /* contact block above the footer */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-contact-title) { font-size: 28px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-res-title) { font-size: 18px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.h3-res-desc) { font-size: 13px !important; }
+
+  /* other pages: titles */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-title, .wk-title, .wk-title .is-yellow, .vp-title, .nc-title, .av2-ch-title, .av2-ch-yellow, .mb-title, .msg-title, .ct-new-title) { font-size: 28px !important; line-height: 1.15 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-subtitle, .vp-subtitle, .nc-subtitle, .av2-ch-subtitle, .mb-subtitle, .msg-subtitle, .ct-new-subtitle) { font-size: 18px !important; line-height: 1.3 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-title, .sd-title, .art-title) { font-size: 22px !important; line-height: 1.5 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-section-title, .av2-comp-title, .sd-sec-title, .sd-sec-title > span:not(.sd-sec-sub), .wd-related-title, .art-related-title, .msg-sec-title, .msg-statement, .msg-lead-heading) { font-size: 20px !important; line-height: 1.45 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sd-faq-title, .sd-faq-title > span, .msg-aside li:not([class])) { font-size: 20px !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-news-year, .av2-pp-motto, .sd-mid-cta-title, .sd-case-title, .mb-sec-label) { font-size: 18px !important; line-height: 1.45 !important; }
+
+  /* other pages: card names and small headings */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-card-title, .wk-card h2, .wd-rel-title, .sd-work-title, .rel-card-title, .nc-blog-title, .sd-what-title, .sd-support-title, .sd-lead, .ct-new-card-company, .ct-new-doc-title, .av2-pp-title, .av2-comp-map-title, .sd-faq-q-text, .vp-card-body h3, .mb-card-name) { font-size: 16px !important; line-height: 1.55 !important; }
+
+  /* other pages: text */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sv-lead, .av2-ch-lead, .mb-lead, .ct-new-lead, .sv-desc, .vp-card-desc, .nc-news-title, .nc-blog-lead, .av2-pp-desc, .av2-comp-row dd, .av2-comp-row dd p, .av2-comp-row dd a, .av2-comp-sub-line, .av2-comp-map-postal, .av2-comp-map-address, .msg-reveal:is(p), .msg-aside-exp, .msg-affil-text, .sd-desc, .sd-what-desc, .sd-support-desc, .sd-case-text, .sd-case-subhead, .sd-mid-cta-desc, .sd-faq-jp, .sd-faq-answer, .art-body p, .art-content p) { font-size: 14px !important; line-height: 1.8 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.msg-values-list li) { font-size: 20px !important; line-height: 1.4 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.msg-aside-strong, .msg-aside-facts, .msg-aside-facts li, .ct-new-submit span) { font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.art-body strong:only-child, .art-content strong:only-child) { font-size: 18px !important; line-height: 1.5 !important; }
+
+  /* other pages: small text */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-client, .sv-kicker, .vp-card-org, .wd-rel-client, .sd-work-client) { font-size: 13px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-cat-label, .wd-rel-tags, .sd-work-tags, .mb-card-role, .mb-sec-sub, .nc-news-cat, .nc-blog-date, .nc-blog-tag, .rel-card-date, .art-cat-pill, .art-date, .wd-cat-badge, .vd-yellow-pill, .av2-comp-loc-label, .av2-comp-sub, .sd-sec-sub, .wd-related-sub, .art-related-sub, .msg-sec-sub, .ct-new-card-eyebrow, .ct-new-doc-eyebrow, .sd-eyebrow) { font-size: 12px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.av2-ch-breadcrumb *, .sv-breadcrumb *, .wk-breadcrumb *, .vp-breadcrumb *, .nc-breadcrumb *, .mb-breadcrumb *, .msg-breadcrumb *, .ct-new-breadcrumb *, .sd-breadcrumb *, .wd-breadcrumb *, .art-breadcrumb *) { font-size: 12px !important; }
+
+  /* hero: room for the larger title */
+  html body:not(#ps):not(#ps) #top .hv2-hero-display { padding-top: calc(min(17.5vw, 82px) + var(--free) * 0.44) !important; }
+  html body:not(#ps):not(#ps) #top .hv2-hero-kicker { margin-top: calc(min(52.5vw, 246px) + var(--free) * 0.58) !important; }
+  html body:not(#ps):not(#ps) #top .h3-hero-art { height: 87vw; margin-top: calc(var(--free) * 0.58); overflow: visible; }
+  html body:not(#ps):not(#ps) #top .h3-hero-art svg { inset: 17vw auto auto -3.5vw; }
+  #top .hv2-hero-kicker .kk { display: inline-block; white-space: nowrap; }
+
+  /* hero + PICK UP TOPIC fill exactly one screen; --free is the height left over (screen - header space - artwork - card), shared out between the parts */
+  .h3-first { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; --free: 0px; }
+  @supports (height: 100svh) { .h3-first { --free: max(0px, 100svh - 87vw - 316px); } }
+  html body:not(#ps):not(#ps) .h3-first #top.hv2-hero { flex: 1 0 auto; min-height: calc(90px + 87vw + 8px) !important; }
+  html body:not(#ps):not(#ps) #top .hv2-hero-tagline-box { margin-top: calc(var(--free) * 0.22) !important; }
+  html body:not(#ps):not(#ps) .h3-first .h3-pickup { padding: 0 0 16px; }
+  html body:not(#ps):not(#ps) .h3-first .h3-pickup-card { padding-top: 20px; padding-bottom: 18px; }
+  /* keep the topic text clear of the floating chat button */
+  html body:not(#ps):not(#ps) .h3-first .h3-pickup-row .h3-news-title { padding-right: 46px; }
+  /* the pair on the right stays inside the screen */
+  #top .h3-people image[href*="man-talk"] { translate: -48px 0; }
+
+  /* EN / TH: the line under the title is long, so it takes two lines beside the ribbon */
+  html:is([lang="en"], [lang="th"]) body:not(#ps):not(#ps) #top .hv2-hero-kicker { box-sizing: border-box; width: 66vw; white-space: normal !important; text-wrap: balance; }
+  html[lang="en"] body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) #top .hv2-hero-kicker { font-size: min(3.2vw, 15px) !important; }
+}

@@ -19,7 +19,6 @@
       sub_message: '代表ご挨拶 Message',
       sub_members: '主要メンバー Members',
       statementHtml: '人が動きたくなる<br class="msg-br-wide" />きっかけを、<br />デザインする。',
-      leadHeading: 'あいだに新しい接点をつくる会社です。',
       paragraphs: [
         "オルトデザインオフィスは2018年、バンコクで生まれました。",
         "私たちは、デザインやテクノロジーを通じて、日本企業とタイ市場のあいだに新しい接点をつくる会社です。",
@@ -36,7 +35,7 @@
         "それが、私たちの考える誠実なクリエイティブです。",
         "これからも、デザイン、テクノロジー、研究、そしてタイでの実務経験を活かしながら、日本企業とタイ市場のあいだに、意味のある出会いと前進のきっかけを生み出してまいります。",
       ],
-      sigRole: 'オルトデザインオフィス代表取締役',
+      sigRole: 'オルトデザインオフィス 代表取締役',
       sigJp: '信藤 博之, Ph.D.',
       sigEn: '',
       val_1: '伝える',
@@ -51,19 +50,19 @@
       affiliations: [
         { role: '会員', text: '泰日協会（TJA）' },
         { role: '広報委員', text: '日タイ・ビジネスフォーラム（JTBF）' },
-        { role: '研究員', text: '大阪公立大学・チュラロンコン大学 UReC（バンコク拠点）' },
+        { role: '客員研究員', text: '大阪公立大学 都市科学・防災研究センター（タイ支部：チュラロンコン大学内）' },
         { role: '研究員', text: 'タイビジネス経済研究開発研究所 (IBERD)' },
-        { role: '会員', text: '情報処理学会（IPSJ）' },
-        { role: '委員', text: 'CG-ARTS' },
-        { role: 'エコシステムパートナー', text: 'JSIP Pte. Ltd. (JSIP)' },
+        { role: '<span>研究会<wbr><span style="white-space:nowrap">メンバー</span></span>', text: '情報処理学会 メディア知能情報領域 アクセシビリティ研究会' },
+        { role: '協会委員', text: '公益社団法人 画像情報教育振興協会（CG-ARTS）' },
+        { role: 'エコシステムパートナー', text: 'JSIP (Singapore)' },
       ],
       research_sub: '— 研究・実践実績',
       researchLabel: '研究・実践実績（researchmap）',
       researchUrl: 'https://researchmap.jp/46964073',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -86,7 +85,6 @@
       sub_message: 'CEO Message',
       sub_members: 'Members',
       statementHtml: 'Designing the spark<br />that moves people.',
-      leadHeading: 'We build new bridges in the spaces between.',
       paragraphs: [
         "Alt Design Office was founded in Bangkok in 2018.",
         "Through design and technology, we create new connections between Japanese companies and the Thai market.",
@@ -103,7 +101,7 @@
         "This is what we call sincere creativity.",
         "We will continue to use design, technology, research, and our practical experience in Thailand to create meaningful encounters and opportunities for Japanese companies and the Thai market to move forward.",
       ],
-      sigRole: 'Founder & CEO, ALT Design Office',
+      sigRole: 'Representative Director, Alt Design Office',
       sigJp: 'Hiroyuki Nobuto, Ph.D.',
       sigEn: '',
       val_1: 'Communicate',
@@ -121,16 +119,16 @@
         { role: 'Research Fellow', text: 'Urban Resilience Research Center, Osaka Metropolitan University – Bangkok base at Chulalongkorn University (UReC)' },
         { role: 'Research Fellow', text: 'Institute of Business and Economic Research and Development (IBERD)' },
         { role: 'Research Member', text: 'Information Processing Society of Japan (IPSJ)' },
-        { role: 'Committee Member', text: 'Computer Graphic Arts Society (CG-ARTS)' },
-        { role: 'Ecosystem Partner', text: 'JSIP Pte. Ltd. (JSIP)' },
+        { role: 'Committee Member', text: 'The Visual Information Society of Japan (CG-ARTS)' },
+        { role: 'Ecosystem Partner', text: 'JSIP (Singapore)' },
       ],
       research_sub: '— Research & Publications',
       researchLabel: 'Research & Academic Profile (researchmap)',
-      researchUrl: 'https://researchmap.jp/46964073',
+      researchUrl: 'https://researchmap.jp/46964073?lang=en',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -153,7 +151,6 @@
       sub_message: 'สารจากผู้บริหาร Message',
       sub_members: 'ทีมงาน Members',
       statementHtml: 'ออกแบบ “จุดเริ่มต้น”<br />ที่ทำให้ผู้คนอยากก้าวไปข้างหน้า',
-      leadHeading: 'บริษัทที่สร้างจุดเชื่อมต่อใหม่ในพื้นที่ระหว่างกัน',
       paragraphs: [
         "Alt Design Office ก่อตั้งขึ้นที่กรุงเทพฯ ในปี 2018",
         "เราเป็นบริษัทที่สร้างจุดเชื่อมต่อใหม่ระหว่างบริษัทญี่ปุ่นกับตลาดไทย ผ่านการออกแบบและเทคโนโลยี",
@@ -170,7 +167,7 @@
         "นั่นคือความคิดสร้างสรรค์ที่จริงใจในแบบของเรา",
         "ต่อจากนี้ เราจะใช้การออกแบบ เทคโนโลยี งานวิจัย และประสบการณ์ภาคปฏิบัติในประเทศไทย สร้างการพบกันที่มีความหมายและจุดเริ่มต้นของการก้าวไปข้างหน้า ระหว่างบริษัทญี่ปุ่นกับตลาดไทยต่อไป",
       ],
-      sigRole: 'ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร ALT Design Office',
+      sigRole: 'กรรมการผู้แทน Alt Design Office',
       sigJp: 'ฮิโรยูกิ โนบุโตะ, Ph.D.',
       sigEn: '',
       val_1: 'สื่อสาร',
@@ -189,15 +186,15 @@
         { role: 'นักวิจัย', text: 'สถาบันวิจัยและพัฒนาเศรษฐกิจธุรกิจไทย (IBERD)' },
         { role: 'สมาชิกวิจัย', text: 'สมาคมการประมวลผลข้อมูลแห่งประเทศญี่ปุ่น (IPSJ)' },
         { role: 'กรรมการ', text: 'สมาคม CG-ARTS' },
-        { role: 'พันธมิตรระบบนิเวศ', text: 'JSIP Pte. Ltd. (JSIP)' },
+        { role: 'พันธมิตรระบบนิเวศ', text: 'JSIP (Singapore)' },
       ],
       research_sub: '— งานวิจัยและผลงานวิชาการ',
       researchLabel: 'ประวัติงานวิจัยและผลงานวิชาการ (researchmap)',
       researchUrl: 'https://researchmap.jp/46964073',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -229,7 +226,6 @@
     });
 
     document.getElementById('msgStatement').innerHTML = t.statementHtml;
-    document.getElementById('msgLeadHeading').textContent = t.leadHeading;
 
     const pWrap = document.getElementById('msgParagraphs');
     pWrap.innerHTML = '';
@@ -264,10 +260,8 @@
     initMessageReveal();
   };
 
-  let msgObserver = null;
   const initMessageReveal = () => {
     const groups = [
-      { sel: '.msg-lead-heading', step: 0 },
       { sel: '#msgParagraphs p', step: 0.07 },
       { sel: '.msg-values-aside .msg-aside-block', step: 0.09 },
       { sel: '#msgAffilList .msg-affil-row', step: 0.05 },
@@ -283,26 +277,7 @@
       });
     });
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    if (msgObserver) msgObserver.disconnect();
-    msgObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            msgObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    targets.forEach((el) => msgObserver.observe(el));
+    targets.forEach((el) => el.classList.add('is-visible'));
   };
 
   // Language switcher

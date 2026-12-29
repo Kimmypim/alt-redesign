@@ -130,8 +130,9 @@
       n5_t: '代表・信藤がタイビジネス経済研究開発研究所の客員研究員に着任',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
+      chat_hint: 'チャットボットに質問できます',
     },
     en: {
       nav_tagline: 'Tokyo × Bangkok Business Design Partner',
@@ -147,7 +148,7 @@
       nav_members: 'Core Members',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      hero_kicker: 'TOKYO × BANGKOK — CROSS-BORDER BUSINESS DESIGN',
+      hero_kicker: 'TOKYO × BANGKOK — <span class="kk">CROSS-BORDER BUSINESS DESIGN</span>',
       hero_tagline: 'Your cross-border business partner <span class="tl-line">connecting Japan and Thailand.</span>',
       about_title: 'Connecting business strategy<br />directly with on-the-ground<br />execution.',
       about_p1: 'Operating from Bangkok (ALT DESIGN OFFICE Co., Ltd.) and Tokyo (Alt Design Office, Inc.), we support enterprises and public institutions from market entry and partner building to local project execution.',
@@ -248,8 +249,9 @@
       n5_t: 'Our Representative Appointed Research Fellow at IBERD Thailand',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
+      chat_hint: 'Ask our chatbot',
     },
     th: {
       nav_tagline: 'โตเกียว × กรุงเทพฯ พาร์ทเนอร์ออกแบบธุรกิจไทย–ญี่ปุ่น',
@@ -366,8 +368,9 @@
       n5_t: 'ตัวแทนของเราได้รับแต่งตั้งเป็นนักวิจัยรับเชิญของ IBERD Thailand',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      chat_hint: 'ถามแชทบอทได้เลย',
     },
   };
 
@@ -626,8 +629,8 @@
   const header = document.getElementById('hv2Header');
   const onScroll = () => {
     if (!header) return;
-    /* light hero: the nav is always the dark capsule */
-    header.classList.toggle('is-scrolled', window.scrollY > 40 || document.body.classList.contains('is-light-hero'));
+    /* clear bar at the top, dark capsule after scrolling (same as the other pages) */
+    header.classList.toggle('is-scrolled', window.scrollY > 36);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -670,167 +673,11 @@
     });
   }
 
-  /* ---------- Scroll Reveal + Section Choreography (Exact V1 Timings) ---------- */
-  const assignStagger = (selector, stepMs) => {
-    document.querySelectorAll(selector).forEach((el, idx) => {
-      el.style.setProperty('--stagger-delay', `${idx * stepMs}ms`);
-    });
-  };
-  assignStagger('.hv2-pa-card', 240);
-  assignStagger('.hv2-voice-card', 200);
-  assignStagger('.hv2-blog-item', 190);
-
-  const revealEls = Array.from(document.querySelectorAll('.hv2-reveal'));
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
-    );
-    revealEls.forEach((el) => obs.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  // Dedicated Market Entry 4-Phase Chevron Observer (Matches V1 is-market-inview)
-  const marketSection = document.getElementById('market-entry');
-  if (marketSection) {
-    if ('IntersectionObserver' in window) {
-      const mObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              marketSection.classList.add('is-market-inview');
-              mObs.unobserve(marketSection);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      mObs.observe(marketSection);
-    } else {
-      marketSection.classList.add('is-market-inview');
-    }
-  }
-
-  // Dedicated Why ALT Center-First Observer (Matches V1 is-inview)
-  const whySection = document.getElementById('why-alt');
-  if (whySection) {
-    if ('IntersectionObserver' in window) {
-      const wObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              whySection.classList.add('is-inview');
-              wObs.unobserve(whySection);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      wObs.observe(whySection);
-    } else {
-      whySection.classList.add('is-inview');
-    }
-  }
-
-  // Dedicated Strategic Partners & Advisor Sequential Bottom-to-Top Observer
-  const partnersAdvisorSection = document.getElementById('partners-advisor');
-  if (partnersAdvisorSection) {
-    if ('IntersectionObserver' in window) {
-      const paObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              partnersAdvisorSection.classList.add('is-pa-inview');
-              paObs.unobserve(partnersAdvisorSection);
-            }
-          });
-        },
-        { threshold: 0.16 }
-      );
-      paObs.observe(partnersAdvisorSection);
-    } else {
-      partnersAdvisorSection.classList.add('is-pa-inview');
-    }
-  }
-
-  // Dedicated Our Service Row-by-Row Observer (Row 1 Left -> Row 2 Right)
-  const serviceSection = document.getElementById('service');
-  if (serviceSection) {
-    if ('IntersectionObserver' in window) {
-      const sObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              serviceSection.classList.add('is-service-inview');
-              sObs.unobserve(serviceSection);
-            }
-          });
-        },
-        { threshold: 0.14 }
-      );
-      sObs.observe(serviceSection);
-    } else {
-      serviceSection.classList.add('is-service-inview');
-    }
-  }
-
-  // Line-by-line direct heading reveal observer
-  const reducedMotionBar = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  barRevealTargets.forEach((el) => ensureBarWrapper(el));
-  if (reducedMotionBar || !('IntersectionObserver' in window)) {
-    barRevealTargets.forEach((el) => el.classList.add('is-bar-revealed'));
-  } else {
-    const barObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-bar-revealed');
-          barObs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.25 }
-    );
-    barRevealTargets.forEach((el) => barObs.observe(el));
-  }
-
-  // Proof Stats Count-Up (450+, 20+)
-  const proofNums = Array.from(document.querySelectorAll('.hv2-proof-num'));
-  if (!reducedMotionBar && 'IntersectionObserver' in window && proofNums.length) {
-    const countObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const raw = el.textContent.trim();
-          const match = raw.match(/^(\d+)(\+?)$/);
-          if (match) {
-            const target = parseInt(match[1], 10);
-            const suffix = match[2] || '';
-            const duration = 950;
-            const start = performance.now();
-            const tick = (now) => {
-              const p = Math.min(1, (now - start) / duration);
-              const eased = 1 - Math.pow(1 - p, 3);
-              el.textContent = `${Math.round(target * eased)}${suffix}`;
-              if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }
-          countObs.unobserve(el);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    proofNums.forEach((el) => countObs.observe(el));
-  }
+  // Section titles: shown at once, no animation on scroll
+  barRevealTargets.forEach((el) => {
+    ensureBarWrapper(el);
+    el.classList.add('is-bar-revealed');
+  });
 
   /* ---------- Bangkok / Tokyo Circular Photo Page Transition (Matches V1) ---------- */
   let officeTransitionLocked = false;
@@ -1747,17 +1594,6 @@
   place();
 })();
 
-/* ---------- HOME V3: Strategy x Execution diagram plays when in view ---------- */
-(() => {
-  const dia = document.querySelector('.h3-diagram');
-  if (!dia) return;
-  new IntersectionObserver((seen, obs) => {
-    if (!seen.some((e) => e.isIntersecting)) return;
-    dia.classList.add('is-play');
-    obs.disconnect();
-  }, { threshold: 0.4 }).observe(dia);
-})();
-
 /* ---------- HOME V3: service list highlight + voice slider ---------- */
 (() => {
   const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
@@ -1822,4 +1658,50 @@
   box.addEventListener('pointermove', (e) => { if (dragging) move(e); });
   ['pointerup', 'pointercancel'].forEach((n) => box.addEventListener(n, () => { dragging = false; }));
   range.addEventListener('input', () => set(+range.value));
+})();
+
+// Phones: hide the floating buttons (chat, back to top) while they would cover a button of the VOICE section
+(() => {
+  const targets = document.querySelectorAll('.h3-voice .h3-vnav.is-next, .h3-voice-foot .hv2-dark-pill');
+  if (!targets.length) return;
+  const phone = window.matchMedia('(max-width: 860px)');
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const floats = [document.getElementById('altChatFab'), document.querySelector('.alt-back-to-top')]
+      .filter(Boolean).map((el) => el.getBoundingClientRect());
+    const gap = 8;
+    const hit = phone.matches && Array.from(targets).some((el) => {
+      const a = el.getBoundingClientRect();
+      return floats.some((f) => a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap);
+    });
+    document.body.classList.toggle('is-voice-btn', hit);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  check();
+})();
+
+// Speech bubble beside the chat button: appears once after the first screen, for 8 seconds
+(() => {
+  const hint = document.getElementById('altChatHint');
+  const fab = document.getElementById('altChatFab');
+  if (!hint || !fab) return;
+  let done = false;
+  const show = (on) => {
+    hint.classList.toggle('is-shown', on);
+    hint.tabIndex = on ? 0 : -1;
+  };
+  const onScroll = () => {
+    if (done || window.scrollY < window.innerHeight * 0.6) return;
+    done = true;
+    window.removeEventListener('scroll', onScroll);
+    show(true);
+    window.setTimeout(() => show(false), 8000);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  hint.addEventListener('click', () => { fab.click(); fab.focus(); });
+  fab.addEventListener('click', () => { done = true; show(false); });
+  onScroll();
 })();

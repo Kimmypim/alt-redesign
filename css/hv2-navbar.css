@@ -65,7 +65,7 @@
 }
 
 .hv2-header.is-light-top:not(.is-scrolled):not(.scrolled) .hv2-brand-tagline {
-  color: rgba(17, 17, 17, 0.72);
+  color: #111111;
 }
 
 .hv2-header.is-light-top:not(.is-scrolled):not(.scrolled) .hv2-main-nav>a,

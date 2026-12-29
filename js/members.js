@@ -338,8 +338,8 @@
       prof_badge: 'プロフィール',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -369,8 +369,8 @@
       prof_badge: 'Profile',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -400,8 +400,8 @@
       prof_badge: 'โปรไฟล์',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -448,36 +448,6 @@
   };
 
   let expandedMemberId = null;
-  const revealedIds = new Set();
-  let mbObserver = null;
-
-  const observeMemberCards = () => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = document.querySelectorAll('.mb-card.mb-reveal:not(.is-visible)');
-    if (!targets.length) return;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => {
-        el.classList.add('is-visible');
-        if (el.dataset.memberId) revealedIds.add(el.dataset.memberId);
-      });
-      return;
-    }
-    if (mbObserver) mbObserver.disconnect();
-    mbObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            if (entry.target.dataset.memberId) revealedIds.add(entry.target.dataset.memberId);
-            mbObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -28px 0px' }
-    );
-    targets.forEach((el) => mbObserver.observe(el));
-  };
-
   const renderGroup = (containerId, list) => {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -492,14 +462,10 @@
       const catchText = catchObj[currentLang] || catchObj.ja;
       const isExpanded = expandedMemberId === m.id;
 
-      const alreadyShown = revealedIds.has(m.id);
       const card = document.createElement('button');
       card.type = 'button';
       card.dataset.memberId = m.id;
-      card.className = `mb-card${isExpanded ? ' is-expanded' : ''}${alreadyShown ? '' : ' mb-reveal'}`;
-      if (!alreadyShown) {
-        card.style.setProperty('--mb-delay', `${(index % 4) * 0.09}s`);
-      }
+      card.className = `mb-card${isExpanded ? ' is-expanded' : ''}`;
       card.setAttribute('aria-expanded', String(isExpanded));
       card.setAttribute('aria-label', `${name} — ${role}`);
 
@@ -580,7 +546,6 @@
     renderGroup('gridPartners', ROSTER.partners);
     renderGroup('gridAdvisors', ROSTER.advisors);
     renderGroup('gridStrategic', ROSTER.strategic);
-    observeMemberCards();
   };
 
   // Language switch

@@ -9,8 +9,8 @@
   --bg-tile: #FFFFFF;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -110,7 +110,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -121,7 +121,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -472,7 +472,7 @@ button {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.22em;
-  color: #8a8880;
+  color: #111111;
   line-height: 1;
   margin-bottom: 6px;
 }
@@ -532,7 +532,7 @@ button {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #8d8b84;
+  color: #111111;
   text-transform: uppercase;
 }
 
@@ -544,7 +544,7 @@ button {
 
 .pr-step-desc {
   font-size: 0.92rem;
-  color: #3a3a37;
+  color: #111111;
   line-height: 1.85;
 }
 
@@ -565,7 +565,7 @@ button {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #2b2b28;
+  color: #111111;
   line-height: 1.45;
 }
 
@@ -687,7 +687,7 @@ button {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #9a9890;
+  color: #111111;
   text-transform: uppercase;
 }
 
@@ -701,7 +701,7 @@ button {
 .pr-circle-desc {
   font-size: 0.9rem;
   line-height: 1.85;
-  color: #3d3d3a;
+  color: #111111;
 }
 
 .pr-circle-notes {
@@ -1088,7 +1088,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1314,7 +1314,7 @@ body {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #6b6a64;
+  color: #111111;
   margin-bottom: 16px;
 }
 
@@ -1340,7 +1340,7 @@ body {
   font-size: 0.96rem;
   font-weight: 400;
   line-height: 1.7;
-  color: #55544f;
+  color: #111111;
   margin: 0;
 }
 
@@ -1462,7 +1462,7 @@ body {
   font-size: 1.06rem;
   font-weight: 700;
   line-height: 1.45;
-  color: #1c1c1a;
+  color: #111111;
   margin: 0;
 }
 
@@ -1476,7 +1476,7 @@ body {
   font-size: 0.92rem;
   font-weight: 400;
   line-height: 1.8;
-  color: #4a4a46;
+  color: #111111;
   margin: 0;
 }
 
@@ -1485,7 +1485,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #6b6862;
+  color: #111111;
 }
 
 .pr-step-figures {

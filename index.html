@@ -12,9 +12,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/home-v2.css?v=397" />
-  <link rel="stylesheet" href="css/mobile-type.css?v=441" />
-  <link rel="stylesheet" href="css/home-v3.css?v=468" />
+  <link rel="stylesheet" href="css/home-v2.css?v=515" />
+  <link rel="stylesheet" href="css/mobile-type.css?v=515" />
+  <link rel="stylesheet" href="css/home-v3.css?v=559" />
+  <link rel="stylesheet" href="css/contact-panel.css?v=550" />
+  <link rel="stylesheet" href="css/phone-size.css?v=546" />
 </head>
 
 <body class="is-loading is-light-hero">
@@ -37,7 +39,7 @@
   </div>
 
   <!-- ========== FLOATING GLASS PILL NAVBAR ========== -->
-  <header class="hv2-header" id="hv2Header">
+  <header class="hv2-header is-light-top" id="hv2Header">
     <div class="hv2-nav-capsule">
       <div class="hv2-brand-group">
         <a href="index.html" class="hv2-brand-logo" aria-label="ALT Design Office Home V2">
@@ -48,8 +50,8 @@
       </div>
 
       <nav class="hv2-main-nav" aria-label="Primary Navigation">
-        <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
         <a href="pages/service.html" data-i18n="nav_service">サービス</a>
+        <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
         <a href="pages/voice.html" data-i18n="nav_voice">お客様の声</a>
         <a href="pages/news.html?tab=news" data-i18n="nav_news">ニュース</a>
         <a href="pages/news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
@@ -94,8 +96,8 @@
   <!-- Mobile Drawer -->
   <div class="hv2-mobile-drawer" id="hv2MobileDrawer" aria-hidden="true">
     <div class="hv2-mobile-drawer-inner">
-      <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
       <a href="pages/service.html" data-i18n="nav_service">サービス</a>
+      <a href="pages/works.html" data-i18n="nav_works">制作実績</a>
       <a href="pages/voice.html" data-i18n="nav_voice">お客様の声</a>
       <a href="pages/news.html?tab=news" data-i18n="nav_news">ニュース</a>
       <a href="pages/news.html?tab=blog" data-i18n="nav_blog">ブログ</a>
@@ -107,6 +109,8 @@
   </div>
 
   <main>
+    <!-- hero + pick up topic: one full screen on phones (phone-size.css) -->
+    <div class="h3-first">
     <!-- ========== HERO PANEL ========== -->
     <section class="hv2-hero" id="top">
       <div class="hv2-hero-bg h3-hero-art" aria-hidden="true">
@@ -163,10 +167,12 @@
       </div>
     </section>
 
+    </div>
+
     <!-- ========== 01 / WHO WE ARE (ABOUT) ========== -->
     <section class="hv2-about" id="about">
       <div class="hv2-container hv2-about-grid">
-        <div class="hv2-about-text hv2-reveal">
+        <div class="hv2-about-text">
           <p class="hv2-about-vlabel" aria-hidden="true">WHO WE ARE</p>
           <h2 class="hv2-about-title" data-i18n-html="about_title">
             ビジネス戦略と<br />現地での実行力を<br />直結させるパートナー
@@ -186,7 +192,7 @@
           </div>
         </div>
 
-        <div class="h3-diagram hv2-reveal" role="img" aria-label="Business Strategy × Local Execution — ALT Design Office">
+        <div class="h3-diagram" role="img" aria-label="Business Strategy × Local Execution — ALT Design Office">
           <svg viewBox="690 60 580 580" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="agy" gradientUnits="userSpaceOnUse" x1="850" y1="290" x2="1190" y2="620"><stop stop-color="#efcb12"/><stop offset=".3" stop-color="#f8dd49"/><stop offset=".68" stop-color="#fbea94" stop-opacity=".75"/><stop offset="1" stop-color="#fdf6d2" stop-opacity="0"/></linearGradient>
@@ -215,15 +221,15 @@
     <!-- ========== PROOF STATS STRIP ========== -->
     <section class="hv2-proof" aria-label="Track Record">
       <div class="hv2-container hv2-proof-grid">
-        <div class="hv2-proof-item hv2-reveal">
+        <div class="hv2-proof-item">
           <p class="hv2-proof-num">450+</p>
           <p class="hv2-proof-label" data-i18n="proof_1">グループ累計&#8203;プロジェクト実績</p>
         </div>
-        <div class="hv2-proof-item hv2-reveal">
+        <div class="hv2-proof-item">
           <p class="hv2-proof-num">20+</p>
           <p class="hv2-proof-label" data-i18n="proof_2">2004年以降のタイ実務・研究経験（年）</p>
         </div>
-        <div class="hv2-proof-item hv2-reveal">
+        <div class="hv2-proof-item">
           <p class="hv2-proof-num">BKK<small class="hv2-proof-x">×</small>TYO</p>
           <p class="hv2-proof-label" data-i18n="proof_3">バンコク主導・東京連携の2拠点体制</p>
         </div>
@@ -255,16 +261,16 @@
       <div class="hv2-container">
         <h2 class="hv2-row-title-en hv2-sec-title">SERVICE</h2>
         <div class="h3-svc-grid">
-          <div class="h3-svc-visual hv2-reveal" aria-hidden="true">
+          <div class="h3-svc-visual" aria-hidden="true">
             <img class="is-on" src="assets/images/home-v3/svc-city.webp" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
             <img src="assets/images/home-v3/svc-bd.webp" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
-            <img src="assets/images/home-v3/svc-design.webp?v=2" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
+            <img src="assets/images/home-v3/svc-design.webp?v=8" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
             <img src="assets/images/home-v3/svc-tech.webp" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
             <img src="assets/images/home-v3/svc-events.webp?v=2" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
             <img src="assets/images/home-v3/svc-research.webp" alt="" width="1320" height="1360" loading="lazy" decoding="async" />
           </div>
           <div class="h3-svc-side">
-            <ul class="h3-svc-list hv2-reveal">
+            <ul class="h3-svc-list">
             <li><a href="pages/service-detail.html?id=consulting" class="h3-svc-row is-active">
               <span class="h3-svc-num" aria-hidden="true">01</span>
               <span class="h3-svc-body"><span class="h3-svc-en">BUSINESS CONSULTING</span><span class="h3-svc-title" data-i18n="srv_1_t">ビジネスコンサルティング</span><span class="h3-svc-desc"><span data-i18n="svc_s1">市場調査から参入戦略まで、タイでの事業の道筋を描きます。</span></span></span>
@@ -301,7 +307,7 @@
     <!-- ========== MARKET ENTRY PROCESS (EXACT V1 CHEVRON) ========== -->
     <section class="hv2-process" id="market-entry" hidden>
       <div class="hv2-container">
-        <div class="hv2-m-head hv2-reveal">
+        <div class="hv2-m-head">
           <div class="hv2-m-head-left">
             <h2 class="hv2-row-title-en hv2-sec-title">PROCESS</h2>
             <h3 class="hv2-process-title" data-i18n="proc_title">市場を動かす、4つの越境プロセス。</h3>
@@ -370,18 +376,18 @@
     <!-- ========== WHY ALT ========== -->
     <section class="hv2-why" id="why-alt" hidden>
       <div class="hv2-container hv2-why-grid">
-        <div class="hv2-why-left hv2-reveal">
+        <div class="hv2-why-left">
           <p class="hv2-sec-vlabel" aria-hidden="true">WHY ALT</p>
           <h2 class="hv2-why-title" data-i18n-html="why_title">
             日タイをつなぎ、<br />現場の実行力で事業の未来を創り出します
           </h2>
         </div>
 
-        <div class="hv2-why-center hv2-reveal">
+        <div class="hv2-why-center">
           <picture><source media="(min-width: 1025px)" srcset="assets/images/home-v2/team-4.jpg" /><img src="assets/images/home-v2/37f6f.jpg" alt="ALT Design Office Team" loading="lazy" decoding="async" /></picture>
         </div>
 
-        <div class="hv2-why-right hv2-reveal">
+        <div class="hv2-why-right">
           <p class="hv2-why-desc" data-i18n="why_desc">
             ALT DESIGN OFFICEは、バンコク主導・東京連携の2拠点体制と、グループ累計450+件のプロジェクト実績・代表の20年以上のタイ経験で、戦略から現地実行まで一貫伴走します。
           </p>
@@ -400,13 +406,13 @@
     <!-- ========== STRATEGIC PARTNERS & ADVISOR ========== -->
     <section class="hv2-partners-advisor" id="partners-advisor" hidden>
       <div class="hv2-container">
-        <div class="hv2-pa-head hv2-reveal">
+        <div class="hv2-pa-head">
           <h2 class="hv2-pa-title">STRATEGIC PARTNERS &amp; ADVISOR</h2>
           <p class="hv2-pa-sub" data-i18n="pa_sub">経営リーダーシップ、国境を越えたネットワーク、そして専門的な知見</p>
         </div>
 
         <div class="hv2-pa-staircase">
-          <article class="hv2-pa-card is-s1 hv2-reveal">
+          <article class="hv2-pa-card is-s1">
             <div class="hv2-pa-photo">
               <img src="assets/images/home-v2/partner-parin.jpg" alt="Parin Sarasin — Strategic Partner | Glowfish"
                 loading="lazy" decoding="async" />
@@ -419,7 +425,7 @@
             <span class="hv2-pa-vertical" data-i18n="pa_v1">経営層とのリレーション</span>
           </article>
 
-          <article class="hv2-pa-card is-s2 hv2-reveal">
+          <article class="hv2-pa-card is-s2">
             <div class="hv2-pa-photo">
               <img src="assets/images/home-v2/partner-chinnatip.jpg"
                 alt="Chinnatip Phornprapha — Strategic Partner | Siam Kokopelli" loading="lazy" decoding="async" />
@@ -432,7 +438,7 @@
             <span class="hv2-pa-vertical" data-i18n="pa_v2">越境ビジネス</span>
           </article>
 
-          <article class="hv2-pa-card is-s3 hv2-reveal">
+          <article class="hv2-pa-card is-s3">
             <div class="hv2-pa-photo">
               <img src="assets/images/home-v2/partner-nares.jpg"
                 alt="Dr. Nares Damrongchai — Strategic Advisor | Former CEO, TCELS" loading="lazy" decoding="async" />
@@ -451,14 +457,14 @@
     <!-- ========== OUR WORK (3 ALTERNATING ROWS — Figma 1377:5482) ========== -->
     <section class="h3-works" id="works">
       <div class="hv2-container">
-        <div class="hv2-wa-head hv2-reveal">
+        <div class="hv2-wa-head">
           <h2 class="hv2-row-title-en hv2-sec-title">WORK</h2>
         </div>
 
         <div class="h3-work-grid">
-          <div class="h3-work is-lead hv2-reveal">
+          <div class="h3-work is-lead">
             <div class="h3-work-media h3-cmp">
-              <img src="assets/images/home-v3/work-asew-real.jpg?v=3" alt="" width="1600" height="726" loading="lazy" decoding="async" draggable="false" />
+              <img src="assets/images/home-v3/work-asew-real.jpg?v=4" alt="" width="1600" height="726" loading="lazy" decoding="async" draggable="false" />
               <img class="h3-cmp-top" src="assets/images/home-v3/work-asew-3d.jpg" alt="" width="1600" height="726" loading="lazy" decoding="async" draggable="false" />
               <input class="h3-cmp-range" type="range" min="0" max="100" value="50" aria-label="ASEW 2025: 3D / Photo" />
               <span class="h3-cmp-bar" aria-hidden="true"><span class="h3-cmp-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5"/></svg></span></span>
@@ -470,22 +476,22 @@
             </span>
             </a>
           </div>
-          <a href="pages/work-detail.html?id=work-1945" class="h3-work hv2-reveal">
+          <a href="pages/work-detail.html?id=work-1945" class="h3-work">
             <span class="h3-work-media"><img src="assets/images/home-v3/work-start-dash.jpg?v=4" alt="" width="1860" height="974" loading="lazy" decoding="async" /></span>
             <span class="h3-work-cap">
               <span class="h3-work-text"><span class="h3-work-client">Sansan Global</span><span class="h3-work-title" data-i18n="w3_2t">2026 START DASH CONFERENCE</span><span class="h3-work-kind" data-i18n="w3_2d">イベントサイト</span></span>
               <span class="h3-ring" aria-hidden="true">→</span>
             </span>
           </a>
-          <a href="pages/work-detail.html?id=hamanetsu" class="h3-work hv2-reveal">
-            <span class="h3-work-media"><img src="assets/images/home-v3/work-hamanetsu.jpg" alt="" width="1240" height="644" loading="lazy" decoding="async" /></span>
+          <a href="pages/work-detail.html?id=hamanetsu" class="h3-work">
+            <span class="h3-work-media"><img src="assets/images/home-v3/work-hamanetsu.jpg?v=2" alt="" width="1240" height="648" loading="lazy" decoding="async" /></span>
             <span class="h3-work-cap">
               <span class="h3-work-text"><span class="h3-work-client">株式会社ハマネツ</span><span class="h3-work-title" data-i18n="w3_3t">ハマネツ 採用サイト</span><span class="h3-work-kind" data-i18n="w3_3d">企画・Webデザイン・開発</span></span>
               <span class="h3-ring" aria-hidden="true">→</span>
             </span>
           </a>
         </div>
-        <div class="hv2-sec-cta hv2-reveal">
+        <div class="hv2-sec-cta">
           <a href="pages/works.html" class="hv2-dark-pill">
             <span data-i18n="works_all_alt">実績一覧</span>
             <span aria-hidden="true">→</span>
@@ -543,7 +549,7 @@
     <!-- ========== WHO WE ARE / OFFICES (BANGKOK & TOKYO) ========== -->
     <section class="hv2-offices" id="offices" hidden>
       <div class="hv2-container">
-        <div class="hv2-offices-head hv2-reveal">
+        <div class="hv2-offices-head">
           <h2 class="hv2-offices-title" data-i18n="off_title">日本とタイをつなぐ、越境ビジネスパートナー。</h2>
           <p class="hv2-offices-lead" data-i18n="off_lead">
             バンコクと東京を拠点に、新規市場参入、パートナーシップ構築、成長プロジェクトの現地実行まで、企業と公的機関の挑戦を一貫して支援しています。
@@ -551,7 +557,7 @@
         </div>
 
         <div class="hv2-cities-grid">
-          <a href="pages/about.html?office=bangkok#company" class="hv2-city-card js-office-jump hv2-reveal"
+          <a href="pages/about.html?office=bangkok#company" class="hv2-city-card js-office-jump"
             data-office="bangkok">
             <img src="assets/images/home-v2/15ac5.jpg" alt="Bangkok Headquarters" decoding="async" />
             <div class="hv2-city-overlay" aria-hidden="true"></div>
@@ -562,7 +568,7 @@
             </div>
           </a>
 
-          <a href="pages/about.html?office=tokyo#company" class="hv2-city-card js-office-jump hv2-reveal"
+          <a href="pages/about.html?office=tokyo#company" class="hv2-city-card js-office-jump"
             data-office="tokyo">
             <img src="assets/images/home-v2/7ab65.jpg" alt="Tokyo Office" decoding="async" />
             <div class="hv2-city-overlay" aria-hidden="true"></div>
@@ -579,23 +585,23 @@
     <!-- ========== BLOG (HORIZONTAL 3-ARTICLE STRIP) ========== -->
     <section class="h3-blog" id="blog">
       <div class="hv2-container">
-        <div class="hv2-row-header hv2-reveal">
+        <div class="hv2-row-header">
           <div class="hv2-row-title-group">
             <h2 class="hv2-row-title-en hv2-sec-title">BLOG</h2>
           </div>
         </div>
 
         <div class="h3-blog-grid">
-          <a href="pages/blog.html?id=251117" class="h3-post is-lead hv2-reveal">
+          <a href="pages/blog.html?id=251117" class="h3-post is-lead">
             <img src="assets/images/blog/live/60735c3812.jpg" alt="" width="600" height="336" loading="lazy" decoding="async" />
             <span class="h3-post-body"><span class="h3-meta"><time datetime="2025-11-17">2025.11.17</time><span>Column</span></span><span class="h3-post-title" data-i18n="b1_t">タイの民俗芸能に触れて、デザインの現場を考える</span></span>
           </a>
           <div class="h3-blog-side">
-          <a href="pages/blog.html?id=251005" class="h3-post hv2-reveal">
+          <a href="pages/blog.html?id=251005" class="h3-post">
             <img src="assets/images/blog/live/d4bcbbb504.jpg" alt="" width="600" height="336" loading="lazy" decoding="async" />
             <span class="h3-post-body"><span class="h3-meta"><time datetime="2025-10-05">2025.10.05</time><span>Column</span></span><span class="h3-post-title" data-i18n="b2_t">展示会デザインは「人が動く仕組み」をつくること。弊社の現場設計とマネジメントの思想</span></span>
           </a>
-          <a href="pages/blog.html?id=250912" class="h3-post hv2-reveal">
+          <a href="pages/blog.html?id=250912" class="h3-post">
             <img src="assets/images/blog/live/0927c2ae00.jpg" alt="" width="600" height="336" loading="lazy" decoding="async" />
             <span class="h3-post-body"><span class="h3-meta"><time datetime="2025-09-12">2025.09.12</time><span>Column</span></span><span class="h3-post-title" data-i18n="b3_t">研究と実務をつなぐ作法 ―人が一歩を踏み出す接点をどう設計するか</span></span>
           </a>
@@ -655,17 +661,17 @@
     <section class="h3-contact" id="contact">
       <div class="h3-contact-panel">
         <div class="h3-contact-top">
-          <svg class="h3-contact-art" viewBox="27 501 836 214" fill="none" aria-hidden="true">
+          <svg class="h3-contact-art" viewBox="0 0 1320 338" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="cgk" gradientUnits="userSpaceOnUse" x1="590" y1="545" x2="660" y2="590"><stop stop-color="#111" stop-opacity=".22"/><stop offset="1" stop-color="#111"/></linearGradient>
-              <linearGradient id="cgy" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="720" y2="0"><stop stop-color="#f9d71c" stop-opacity=".1"/><stop offset=".45" stop-color="#f9d71c" stop-opacity=".55"/><stop offset=".9" stop-color="#f9d71c"/></linearGradient>
+              <linearGradient id="cgk" gradientUnits="userSpaceOnUse" x1="906" y1="0" x2="1042" y2="0"><stop stop-color="#c7c7c7"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="cgy" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1100" y2="0"><stop stop-color="#f5d52b" stop-opacity="0"/><stop offset=".273" stop-color="#f5d52b" stop-opacity=".155"/><stop offset=".436" stop-color="#f5d52b" stop-opacity=".287"/><stop offset=".6" stop-color="#f5d52b" stop-opacity=".45"/><stop offset=".818" stop-color="#f5d52b" stop-opacity=".72"/><stop offset="1" stop-color="#f5d52b"/></linearGradient>
             </defs>
-            <ellipse cx="701" cy="596" rx="122" ry="56" fill="#fbeeb2"/>
-            <g stroke-width="17" stroke-linecap="round">
-              <path d="M590 546 C608 578 640 591 678 591" stroke="url(#cgk)"/>
-              <path d="M706 590 H752 C838 592 842 698 752 700 C628 704 540 648 300 648 C200 648 110 660 40 676 L-10 689" stroke="url(#cgy)"/>
+            <ellipse cx="1072" cy="153.5" rx="198" ry="92" fill="#f7efc7"/>
+            <g stroke-width="30" stroke-linecap="round">
+              <path d="M896.5 73 C912 117 966 144.5 1033 144.5" stroke="url(#cgk)"/>
+              <path d="M-24 299 C-10.0 295.5 26.0 285.4 60 278 C94.0 270.6 140.0 260.4 180 254.5 C220.0 248.6 260.0 245.2 300 242.5 C340.0 239.8 380.0 238.1 420 238 C460.0 237.9 500.0 239.7 540 242 C580.0 244.3 620.0 247.6 660 252 C700.0 256.4 740.0 262.2 780 268.5 C820.0 274.8 860.0 282.4 900 289.5 C940.0 296.6 981.7 305.5 1020 311 C1058.3 316.5 1093.3 320.2 1130 322.5 C1214 325 1258.5 292 1258.5 233 C1258.5 184 1216 145 1133 145 H1082" stroke="url(#cgy)"/>
             </g>
-            <image href="assets/images/home-v3/man-olive.webp?v=330" x="185.0" y="548.9" width="32.3" height="78.7"/><image href="assets/images/home-v3/man-plan.webp?v=330" x="109.2" y="608.2" width="66.0" height="82.0"/><image href="assets/images/home-v3/man-shake.webp?v=330" x="682.0" y="537.0" width="55.6" height="83.2"/>
+            <image href="assets/images/home-v3/man-olive.webp?v=330" x="252.6" y="77.2" width="52.6" height="128.3"/><image href="assets/images/home-v3/man-plan.webp?v=330" x="133" y="171.5" width="109" height="135.5"/><image href="assets/images/home-v3/man-shake.webp?v=330" x="1026" y="56.5" width="94.6" height="141.5"/>
           </svg>
           <a href="pages/contact.html" class="h3-contact-cta">
             <h2 class="h3-contact-title">CONTACT</h2>
@@ -673,8 +679,8 @@
           </a>
         </div>
         <div class="h3-res-row">
-          <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="h3-res"><span><span class="h3-res-title">DOWNLOAD</span><span class="h3-res-desc" data-i18n="res_doc">サービス・事例資料（PDF）</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
-          <a href="pages/contact.html?topic=recruit" class="h3-res"><span><span class="h3-res-title">CAREERS</span><span class="h3-res-desc" data-i18n="res_careers">募集職種を見る</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg></a>
+          <a href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" class="h3-res"><span><span class="h3-res-title">DOWNLOAD</span><span class="h3-res-desc" data-i18n="res_doc">サービス・事例資料（PDF）</span></span><svg class="h3-res-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M14 1v25M8.2 20.2 14 26l5.8-5.8"/></svg></a>
+          <a href="pages/contact.html?topic=recruit" class="h3-res"><span><span class="h3-res-title">CAREERS</span><span class="h3-res-desc" data-i18n="res_careers">募集職種を見る</span></span><svg class="h3-res-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M1 14h25M20.2 8.2 26 14l-5.8 5.8"/></svg></a>
         </div>
       </div>
     </section>
@@ -797,6 +803,7 @@
       </form>
     </div>
 
+    <button type="button" class="alt-chat-hint" id="altChatHint" data-i18n="chat_hint" tabindex="-1">チャットボットに質問できます</button>
     <button type="button" class="alt-chat-fab" id="altChatFab" aria-label="Open ALT Concierge Chat"
       aria-expanded="false">
       <img src="assets/images/home-v2/f4c9e.png" class="fab-logo-mark" alt="ALT Design Office" />
@@ -804,7 +811,7 @@
     </button>
   </div>
 
-  <script src="js/home-v2.js?v=434"></script>
+  <script src="js/home-v2.js?v=557"></script>
   <script src="js/cat-i18n.js?v=397" defer></script>
 </body>
 

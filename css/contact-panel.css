@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap');
+/* CONTACT / DOWNLOAD / CAREERS panel above the footer, from the Figma frame (1320 x 514).
+   On desktop every size is a share of the panel width (13.2px = 1cqw), so it keeps the Figma proportions. */
+html body .h3-contact-panel { border-radius: 20px; background: #f7f5ee; container-type: inline-size; }
+html body .h3-contact-dot { background: #f5d52b; }
+html body :is(.h3-contact-title.h3-contact-title, .h3-res-title.h3-res-title) { font-family: 'Outfit', 'Noto Sans JP', 'Noto Sans Thai', sans-serif !important; }
+html body .h3-res-row { border-top: 2px solid #ccc9c0; }
+@media (max-width: 767px) {
+  html body .h3-contact-top { aspect-ratio: auto; min-height: max(140px, 42vw); padding: 0; }
+  html body .h3-contact-art { position: absolute; inset: 3.2vw 0 auto auto; width: 150%; height: auto; margin: 0; }
+  html body .h3-contact-cta { position: relative; z-index: 1; left: auto; top: auto; display: block; width: max-content; padding: 9.6vw 0 28px 20px; text-align: left; }
+  html body .h3-contact-title { font-size: clamp(25px, 7.9vw, 47px); }
+  html body .h3-contact-line { gap: 9px; margin-top: 5px; font-size: clamp(11px, 3.2vw, 17px); }
+  /* small enough to stay clear of the feet of the two men */
+  html body .h3-contact-dot { width: 28px; height: 28px; margin-block: 4px; }
+  html body .h3-res-row { grid-template-columns: 1fr; }
+  html body .h3-res + .h3-res { border-left: 0; border-top: 2px solid #ccc9c0; }
+}
+@media (min-width: 768px) {
+  html body .h3-contact-panel { padding-bottom: 1.67cqw; }
+  html body .h3-contact-top { aspect-ratio: 1320 / 361; min-height: 0; padding: 0; }
+  html body .h3-contact-art { position: absolute; margin: 0; inset: 0 0 auto 0; width: 100%; height: auto; }
+  html body .h3-contact-cta { position: absolute; padding: 0; text-align: center; left: 50%; top: 7.35cqw; transform: translateX(-50%); width: max-content; }
+  html body .h3-contact-title.h3-contact-title { font-size: 4.75cqw; line-height: 1.1; letter-spacing: 0.027em; }
+  html body .h3-contact-line { position: relative; left: 1.14cqw; gap: 1.15cqw; margin-top: -0.42cqw; font-size: max(13px, 1.515cqw); font-weight: 700; line-height: 1.5; }
+  html body .h3-contact-dot { width: 3.34cqw; height: 3.34cqw; min-width: 34px; min-height: 34px; }
+  html body .h3-res-row { grid-template-columns: repeat(2, 1fr); margin: 0 4.545cqw; padding-top: 1.29cqw; }
+  html body .h3-res { justify-content: center; text-align: center; gap: 3.4cqw; min-height: 8.33cqw; padding: 0 1.5cqw; }
+  html body .h3-res + .h3-res { border-top: 0; border-left: 2px solid #ccc9c0; padding-left: 5.7cqw; }
+  html body .h3-res-title.h3-res-title { font-size: 3.1cqw; line-height: 1.2; letter-spacing: 0.06em; }
+  html body .h3-res-desc { margin-top: -0.12cqw; font-size: max(13px, 1.515cqw); font-weight: 700; line-height: 1.5; }
+  html:lang(ja) body .h3-res-desc { letter-spacing: 0.1em; }
+  html body .h3-res-arrow { width: 2.12cqw; height: 2.12cqw; min-width: 20px; min-height: 20px; position: relative; top: 0.4cqw; }
+  html body .h3-res + .h3-res .h3-res-arrow { top: -0.1cqw; }
+}
+@media (max-width: 350px) {
+  html body .h3-contact-art { width: 130%; }
+}
+/* phones: the round button that follows the screen already goes back to the top */
+@media (max-width: 767px) {
+  html body .alt-ft-pagetop.alt-ft-pagetop { display: none; }
+}
+
+/* No animation while scrolling: titles below the page title are shown at once */
+.bar-reveal:not(h1) .bar-char-text { opacity: 1 !important; animation: none !important; }
+.bar-reveal:not(h1) .bar-char::after { display: none !important; }
+.msg-reveal, .msg-sec-title.bar-reveal + .msg-sec-sub { opacity: 1 !important; transform: none !important; transition: none !important; }

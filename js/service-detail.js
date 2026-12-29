@@ -337,7 +337,7 @@
       num: '01',
       enLabel: 'BUSINESS CONSULTING',
       image: '../assets/images/home-v2/153a0.jpg',
-      relatedWorks: ['orix', 'robit', 'itomikan'],
+      relatedWorks: ['work-1806', 'jetro-bangkok-startup-business-tour-in-japan', 'work-1829'],
       ja: {
         title: 'ビジネスコンサルティング',
         lead: 'タイで顧客・パートナー・商談機会をつくる。',
@@ -719,8 +719,8 @@
       faq_sub: 'よくある質問',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス概要・支援事例資料ダウンロード',
-      pf_recruit: '東京・バンコクで共に挑戦する仲間を募集中',
+      pf_doc: 'サービス・事例資料（PDF）',
+      pf_recruit: '募集職種を見る',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -750,8 +750,8 @@
       faq_sub: 'Frequently Asked Questions',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Download our service overview & case study deck',
-      pf_recruit: 'Join our Tokyo & Bangkok cross-border team',
+      pf_doc: 'Services and case studies (PDF)',
+      pf_recruit: 'See open positions',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -781,8 +781,8 @@
       faq_sub: 'คำถามที่พบบ่อย',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริการและกรณีศึกษา',
-      pf_recruit: 'ร่วมงานกับทีมโตเกียวและกรุงเทพฯ ของเรา',
+      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
+      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -953,50 +953,6 @@
         if (toggleEl) toggleEl.textContent = isOpen ? '−' : '+';
       });
     });
-
-    initScrollReveal();
-  };
-
-  let sdObserver = null;
-  const initScrollReveal = () => {
-    const groups = [
-      { sel: '#sdStrengthsGrid .sd-what-card', step: 0.13 },
-      { sel: '#sdSupportGrid .sd-support-item', step: 0.08 },
-      { sel: '#sdCaseGrid .sd-case-media, #sdCaseGrid .sd-case-body', step: 0.16 },
-      { sel: '.sd-mid-cta-inner', step: 0 },
-      { sel: '#sdWorksGrid .sd-work-card', step: 0.13 },
-      { sel: '#sdFaqList .sd-faq-item', step: 0.06 },
-    ];
-
-    const targets = [];
-    groups.forEach(({ sel, step }) => {
-      document.querySelectorAll(sel).forEach((el, idx) => {
-        el.classList.add('sd-reveal');
-        el.style.setProperty('--sd-delay', `${(idx * step).toFixed(2)}s`);
-        targets.push(el);
-      });
-    });
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    if (sdObserver) sdObserver.disconnect();
-    sdObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            sdObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
-    );
-
-    targets.forEach((el) => sdObserver.observe(el));
   };
 
   // Language switcher

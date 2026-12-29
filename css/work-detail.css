@@ -9,8 +9,8 @@
   --bg-tile: #FFFFFF;
   --bg-dark: #111111;
   --ink: #111111;
-  --ink-muted: #55544f;
-  --ink-soft: #6b6a64;
+  --ink-muted: #111111;
+  --ink-soft: #111111;
   --border: #d6d4cc;
   --yellow: #f5d52b;
   --font-en: 'Zen Kaku Gothic New', 'Noto Sans JP', 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
@@ -110,7 +110,7 @@ button {
 .brand-tagline {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -121,7 +121,7 @@ button {
 }
 
 .main-nav a {
-  color: #4a4a4a;
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 600;
   position: relative;
@@ -386,7 +386,7 @@ button {
 .wd-overview p {
   font-size: 0.98rem;
   line-height: 1.9;
-  color: #2b2b29;
+  color: #111111;
 }
 
 /* 2-Column Gallery */
@@ -454,7 +454,7 @@ button {
 .wd-voice-body {
   font-size: 0.92rem;
   line-height: 1.85;
-  color: #3a3936;
+  color: #111111;
 }
 
 .wd-voice-attr {
@@ -936,7 +936,7 @@ button {
 
 .footer-copy {
   font-size: 0.74rem;
-  color: #9b9991;
+  color: #111111;
   line-height: 1.65;
 }
 
@@ -1176,7 +1176,7 @@ body {
 .wd-breadcrumb {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: #969590;
+  color: #111111;
   margin-bottom: 16px;
 }
 
@@ -1198,7 +1198,7 @@ body {
 
 .wd-date {
   font-size: 0.74rem;
-  color: #8c8b86;
+  color: #111111;
 }
 
 .wd-title {
@@ -1271,7 +1271,7 @@ body {
   margin-top: 10px;
   text-align: center;
   font-size: 0.7rem;
-  color: #8c8b86;
+  color: #111111;
   line-height: 1.5;
 }
 
@@ -1298,7 +1298,7 @@ body {
 .wd-closing p {
   font-size: 0.86rem;
   line-height: 1.9;
-  color: #2b2a28;
+  color: #111111;
 }
 
 .wd-gallery-block {
@@ -1366,7 +1366,7 @@ body {
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #969590;
+  color: #111111;
   margin-bottom: 2px;
 }
 
@@ -1431,7 +1431,7 @@ body {
 
 .wd-related-sub {
   font-size: 0.78rem;
-  color: #8c8b86;
+  color: #111111;
 }
 
 .wd-related-grid {
@@ -1505,7 +1505,7 @@ body {
 
 .wd-rel-client {
   font-size: 0.68rem;
-  color: #8c8b86;
+  color: #111111;
 }
 
 .wd-rel-title {
@@ -1665,7 +1665,7 @@ body {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #6b6a64;
+  color: #111111;
   margin: 0 0 20px;
 }
 
@@ -1680,7 +1680,7 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #6b6a64;
+  color: #111111;
   margin-bottom: 4px;
 }
 
@@ -1800,7 +1800,7 @@ html body .wd-overview img { width: 100% !important; height: auto !important; ma
   .wd-related-grid .wd-rel-card .wd-rel-body { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 12px !important; padding: 18px 20px 20px !important; flex: 1; min-width: 0; }
   .wd-related-grid .wd-rel-meta { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
   .wd-related-grid .wd-rel-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: #f5d52b; color: #111; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; }
-  .wd-related-grid .wd-rel-meta .wd-rel-client { flex: 0 0 100%; order: 2; margin: 4px 0 0; font-size: 12px; font-weight: 600; color: #6b6a66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wd-related-grid .wd-rel-meta .wd-rel-client { flex: 0 0 100%; order: 2; margin: 4px 0 0; font-size: 12px; font-weight: 600; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wd-related-grid .wd-rel-title { order: 2; margin: 0; font-size: 0.92rem !important; font-weight: 700; line-height: 1.62; flex: 1; }
   .wd-related-grid .wd-rel-foot { order: 3; display: flex !important; justify-content: flex-end; padding-top: 4px; }
   .wd-related-grid .wd-rel-arrow { width: 30px; height: 30px; }
