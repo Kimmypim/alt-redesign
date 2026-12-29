@@ -17,7 +17,7 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-thumb { marg
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-body { padding: 18px 0 0; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-card .sv-body { padding: 18px 0 0; gap: 0 14px; }
 
-/* VOICE: name, quote, summary (no arrow, the whole card opens the story) */
+/* VOICE: the whole card opens the story */
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body { display: block !important; flex: none; padding: 18px 0 0 !important; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body h3 { margin: 5px 0 6px !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1.65 !important; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body::after { content: none; }
@@ -79,11 +79,21 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-cards-grid-3:has(.nc-
   html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-rel-foot, .sd-work-foot) { display: none; }
 }
 
-/* VOICE: smaller picture with white space around it, like the cards on alt-design.tech */
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:not(.is-hidden) { padding: 24px !important; border-radius: 10px !important; background: #ffffff !important; box-shadow: 0 2px 14px rgba(17, 17, 17, 0.1) !important; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px !important; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-grid { gap: 28px !important; }
-@media (max-width: 640px) { html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:not(.is-hidden) { padding: 20px !important; } }
+/* VOICE: same card as WORKS (no frame, picture, company, two lines of the quote, category, arrow).
+   The summary is on the story page. */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:not(.is-hidden) { position: relative; height: auto; padding: 0 !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-img { width: 100%; height: auto !important; min-height: 0; max-height: none; aspect-ratio: 381 / 262 !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body { padding: 18px 52px 38px 0 !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body h3 { display: -webkit-box; margin: 3px 0 5px !important; overflow: hidden; font-size: 18px !important; line-height: 1.45 !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-desc { display: none; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-cat-label { position: absolute; left: 0; right: 52px; bottom: 8px; color: #111111; font-size: 13px; font-weight: 400; line-height: 1.7; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-cat-label > span + span::before { content: ' / '; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #111111; border-radius: 50%; color: #111111; font-size: 16px; transition: background 0.25s ease, color 0.25s ease; }
+@media (hover: hover) { html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:hover .vp-go { background: #111111; color: #ffffff; } }
+@media (max-width: 640px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body { padding: 14px 52px 38px 0 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-cat-label { font-size: 12px; }
+}
 
 /* "all works / articles" button: below the cards, on the right */
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .related-all-row { display: flex; justify-content: flex-end; margin-top: 36px; }

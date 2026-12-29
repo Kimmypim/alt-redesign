@@ -588,3 +588,11 @@ html body .h3-blog-side .h3-post-body { padding-top: 6px; }
 .hv2-header.is-light-top:not(.is-scrolled) .hv2-lang-globe img { filter: brightness(0); }
 .hv2-header.is-light-top:not(.is-scrolled) .hv2-mobile-btn { background: rgba(17, 17, 17, 0.08); }
 .hv2-header.is-light-top:not(.is-scrolled) .hv2-mobile-btn span { background: #111111; }
+
+/* WORK cards: titles come from the WORKS page, so they can be long: two lines at most (as on WORKS), arrows of a row level */
+.h3-work:not(.is-lead) .h3-work-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.h3-work-text { min-width: 0; }
+@media (min-width: 861px) {
+  .h3-work:not(.is-lead) .h3-work-cap { align-items: flex-start; }
+  .h3-work:not(.is-lead) .h3-ring { margin-top: 20px; }
+}

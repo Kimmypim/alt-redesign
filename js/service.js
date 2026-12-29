@@ -143,7 +143,7 @@
       nav_policy: 'Policy',
       nav_contact: 'Contact',
       hero_sub: 'Our Services',
-      hero_lead: 'An integrated approach across 6 specialized domains.<br />Supporting your journey from market insight to local execution in Thailand and Japan.',
+      hero_lead: 'Six capabilities. One integrated approach.<br />From market understanding to execution in Thailand and Japan.',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Services and case studies (PDF)',

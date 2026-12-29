@@ -7,14 +7,14 @@ html body .sv-main .sv-breadcrumb { font-family: 'Plus Jakarta Sans', sans-serif
 /* ---------- hero: ribbon, large title, then the section heading and lead ---------- */
 html body .sv-hero { overflow: hidden; padding: 112px 0 0 !important; background: #ffffff; }
 html body .sv-art { position: absolute; right: max(0px, calc(50% - 660px)); top: 62px; display: block; width: min(1425px, 99vw); max-width: none; height: auto; pointer-events: none; }
-html body .sv-hero .av2-container { position: relative; display: grid; grid-template-columns: auto minmax(0, 640px); justify-content: space-between; align-items: center; column-gap: 48px; }
+html body .sv-hero .av2-container { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 html body .sv-breadcrumb, html body .sv-title { grid-column: 1 / -1; }
 html body .sv-breadcrumb { margin-bottom: 16px; font-size: 14px; }
 html body .sv-breadcrumb, html body .sv-breadcrumb a { color: #111111; }
 html body .sv-breadcrumb span:last-child { color: var(--ink); }
 html body .sv-title { margin: 0 0 clamp(150px, 13vw, 176px); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 70px; line-height: 1.05; text-transform: uppercase; }
 html body .sv-subtitle { margin: 0; padding-left: 14px; border-left: 4px solid var(--yellow); color: var(--ink); font-size: clamp(28px, 2.8vw, 40px) !important; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15; }
-html body .sv-lead { max-width: none; color: var(--ink-muted); font-size: 15px; line-height: 1.75; text-wrap: pretty; }
+html body .sv-lead { margin: 14px 0 0; padding-left: 18px; max-width: none; color: var(--ink-muted); font-size: 15px; line-height: 1.75; text-wrap: pretty; }
 
 /* ---------- shared card look ---------- */
 html body .sv-grid-section { padding: 48px 0 100px; }
@@ -48,6 +48,7 @@ html body .sv-desc { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
   html body .sv-title { margin-bottom: clamp(108px, 14.5vw, 172px); }
 }
 @media (max-width: 860px) {
+  html body .sv-lead { margin-top: 0; }
   html body .sv-hero .av2-container { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   html body .sv-main .av2-container { padding-left: 20px; padding-right: 20px; }
   html body .sv-breadcrumb { margin-bottom: 0; }
