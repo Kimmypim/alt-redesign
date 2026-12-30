@@ -667,3 +667,11 @@ html[lang="ja"] .h3-post-title .kp { display: inline-block; max-width: 100%; }
   /* VOICE: quote closer to the portrait */
   .h3-slide { padding-top: 87.5vw; }
 }
+
+/* line under the headline, English and Thai: normal letter spacing so each phrase reads as one group,
+   with a clear gap between the three (the English line ends level with the headline) */
+@media (min-width: 769px) {
+  html:is([lang="en"], [lang="th"]) body .hv2-hero .hv2-hero-kicker { letter-spacing: 0; }
+  html:is([lang="en"], [lang="th"]) body .hv2-hero .hv2-hero-kicker .kk { display: inline-block; white-space: nowrap; }
+  html:is([lang="en"], [lang="th"]) body .hv2-hero .hv2-hero-kicker .kk + .kk { margin-left: 0.1em; }
+}
