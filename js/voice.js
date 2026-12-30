@@ -86,7 +86,7 @@
   // 3. Detailed Case Interviews Database (JP / EN / TH)
   const stories = {
     jetro: {
-      img: '/api/media/mig-607143f9414d',
+      img: '../assets/images/voice/sansan-clean.webp',
       meta: ['2026 Series · 3 Events', '11 Pitching Companies', 'Glowfish Sathorn', 'jetro-dx.com'],
       ja: {
         cat: 'タイ進出支援',
@@ -114,7 +114,7 @@
       },
     },
     pavilion: {
-      img: '/api/media/mig-d16a47203775',
+      img: '../assets/images/voice/hamanetsu-clean.webp',
       meta: ['Techsauce Global Summit 2025', '13 Japanese Startups', 'Tokyo · Fukuoka · JETRO', 'Sushi Pitch'],
       ja: {
         cat: '展示会・イベント',
@@ -142,7 +142,7 @@
       },
     },
     tech: {
-      img: '/api/media/mig-baa826159006',
+      img: '../assets/images/voice/vector-clean.webp',
       meta: ['Sansan Global', 'Zeroboard Thailand', 'Studist / Teachme Biz', 'B2B Localization'],
       ja: {
         cat: 'Web・デジタル',
@@ -170,7 +170,7 @@
       },
     },
     asew: {
-      img: '../assets/images/about-expo.jpg',
+      img: '../assets/images/service-group.jpg',
       meta: ['ASEW 2025 · 9 Exhibitors', 'JETRO Bangkok', 'Japan Business Tour', 'TAT License 11/14322'],
       ja: {
         cat: '展示会・イベント',
@@ -309,6 +309,7 @@
       nav_tagline: '東京 × バンコク 日タイ事業デザイン支援', nav_about: '私たちについて',
       nav_message: '代表ご挨拶', nav_service: 'サービス',
       nav_process: '作業の流れ', nav_market: 'プロセス', nav_works: '制作実績', nav_voice: 'お客様の声', nav_company: '会社概要', nav_members: 'コアメンバー',
+      nav_policy: 'ポリシー', nav_contact: 'お問い合わせ',
       vp_sub: 'お客様の声',
       vp_lead: '公的機関の連続マッチング企画から、ジャパンパビリオン運営、日系テクノロジー企業のタイ市場展開まで。戦略と現地実行を共創したパートナーの皆様からの評価とプロジェクト詳細をご紹介します。',
       vp_back: 'トップページのVOICEへ戻る',
@@ -334,6 +335,7 @@
       nav_tagline: 'Tokyo × Bangkok · Japan–Thailand Business Design', nav_about: 'About Us',
       nav_message: 'Message', nav_service: 'Services',
       nav_process: 'Process', nav_market: 'Process', nav_works: 'Works', nav_voice: 'Voices', nav_company: 'Company', nav_members: 'Core Members',
+      nav_policy: 'Policy', nav_contact: 'Contact Us',
       vp_sub: 'Client Voice',
       vp_lead: 'From public-sector DX series and Japan Pavilions to localized B2B expansion for Japanese tech leaders—explore how our partners evaluate working with ALT.',
       vp_back: 'Back to Home VOICE Section',
@@ -425,29 +427,5 @@
   const hashKey = window.location.hash.replace('#', '');
   if (hashKey && stories[hashKey]) {
     setTimeout(() => openStory(hashKey), 250);
-  }
-
-  if (window.AltCMS && typeof window.AltCMS.fetchVoices === 'function') {
-    window.AltCMS.fetchVoices().then((remoteVoices) => {
-      const grid = document.getElementById('vpGrid');
-      if (!grid || !remoteVoices || !remoteVoices.length) return;
-      grid.innerHTML = '';
-      const frag = document.createDocumentFragment();
-      remoteVoices.forEach((v) => {
-        const a = document.createElement('a');
-        a.href = 'voice-detail.html?cms=' + encodeURIComponent(v.id);
-        a.className = 'vp-card is-anim-in';
-        a.dataset.cat = v.cat || 'web';
-        const headline = v.headline[currentLang] || v.headline.ja || '';
-        a.innerHTML = `
-          <div class="vp-card-thumb"><img src="${v.image}" alt="${(v.company || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position: ${v.imagePosX ?? 50}% ${v.imagePosY ?? 50}%" /></div>
-          <div class="vp-card-body">
-            <span class="vp-card-company">${v.company}</span>
-            <h2 class="vp-card-quote">${headline}</h2>
-          </div>`;
-        frag.appendChild(a);
-      });
-      grid.appendChild(frag);
-    });
   }
 })();

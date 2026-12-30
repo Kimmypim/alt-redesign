@@ -1554,7 +1554,12 @@
 /* ---------- HOME V3: service list highlight + voice slider ---------- */
 (() => {
   const rows = Array.from(document.querySelectorAll('.h3-svc-row'));
-  const pick = (row) => rows.forEach((r) => r.classList.toggle('is-active', r === row));
+  const photos = Array.from(document.querySelectorAll('.h3-svc-visual img'));
+  const pick = (row) => {
+    const idx = rows.indexOf(row);
+    rows.forEach((r) => r.classList.toggle('is-active', r === row));
+    if (photos.length && idx >= 0) photos.forEach((p, i) => p.classList.toggle('is-on', i === idx));
+  };
   rows.forEach((r) => {
     r.addEventListener('click', (e) => {
       if (!r.classList.contains('is-active') && !e.target.closest('.h3-svc-arrow')) {
@@ -1563,6 +1568,39 @@
       }
     });
   });
+
+  /* WORK lead card: before / after slider */
+  const box = document.querySelector('.h3-cmp');
+  if (box) {
+    const range = box.querySelector('.h3-cmp-range');
+    const [tagL, tagR] = box.querySelectorAll('.h3-cmp-tag');
+    let dragging = false;
+    const tags = () => {
+      const x = (box.clientWidth * range.value) / 100;
+      if (tagL) tagL.classList.toggle('is-off', x < tagL.offsetLeft + tagL.offsetWidth);
+      if (tagR) tagR.classList.toggle('is-off', x > tagR.offsetLeft);
+    };
+    const set = (v) => {
+      const n = Math.min(100, Math.max(0, v));
+      range.value = n;
+      box.style.setProperty('--pos', n + '%');
+      tags();
+    };
+    const move = (e) => {
+      const r = box.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    box.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      dragging = true;
+      box.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'mouse') move(e);
+    });
+    box.addEventListener('pointermove', (e) => { if (dragging) move(e); });
+    ['pointerup', 'pointercancel'].forEach((n) => box.addEventListener(n, () => { dragging = false; }));
+    range.addEventListener('input', () => set(+range.value));
+    if ('ResizeObserver' in window) [box, tagL, tagR].filter(Boolean).forEach((el) => new ResizeObserver(tags).observe(el));
+  }
 
   const stage = document.querySelector('.h3-voice-stage');
   if (!stage) return;

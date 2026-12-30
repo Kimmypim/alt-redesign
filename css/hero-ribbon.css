@@ -1,0 +1,17 @@
+/* Hero picture (yellow line, two people) in the same place as on WORKS, so it does not jump between pages.
+   Same picture file, size and position as .wk-hero-art in works.css. Loaded last on every page with a hero. */
+@media (min-width: 861px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.pr-hero, .vp-hero, .nc-hero, .av2-company-hero, .msg-hero, .mb-hero, .pol-v2-hero, .ct-new-hero, .sv-hero) { --hero-h: clamp(310px, 28.5vw, 410px); }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.pr-hero, .vp-hero, .nc-hero, .av2-company-hero, .msg-hero, .mb-hero, .pol-v2-hero, .ct-new-hero, .sv-hero)::before {
+    content: '' !important; position: absolute; z-index: 0; inset: 0 0 auto; display: block; width: auto; max-width: 1440px; height: var(--hero-h); margin: 0 auto; aspect-ratio: auto; pointer-events: none;
+    background: url('../assets/images/home-v3/works-hero-art.png') center bottom / 100% auto no-repeat;
+  }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-hero { position: relative; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-hero > * { z-index: 1; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-hero .sv-art, html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sv-hero > .sv-art { display: none; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.pr-breadcrumb, .vp-breadcrumb, .nc-breadcrumb, .av2-ch-breadcrumb, .msg-breadcrumb, .mb-breadcrumb, .pol-v2-breadcrumb, .ct-new-breadcrumb, .sv-breadcrumb) { line-height: 20px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.pr-hero, .vp-hero, .nc-hero, .av2-company-hero, .msg-hero, .mb-hero, .pol-v2-hero, .ct-new-hero, .sv-hero) :is(.pr-title, .vp-title, .nc-title, .av2-ch-title, .msg-title, .mb-title, .pol-v2-title, .ct-new-title, .sv-title) { margin-bottom: calc(var(--hero-h) - 193.5px) !important; }
+}
+@media (max-width: 860px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.pr-hero, .vp-hero, .nc-hero, .av2-company-hero, .msg-hero, .mb-hero, .pol-v2-hero, .ct-new-hero, .sv-hero)::before { background-image: url('../assets/images/home-v3/works-hero-art.png'); }
+}
