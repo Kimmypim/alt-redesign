@@ -2,7 +2,7 @@
 window.ALT_WORKS = [
  {
   "id": "work-1945",
-  "image": "../assets/images/works/live/work-1945.jpg?v=134",
+  "image": "../assets/images/home-v3/work-start-dash.jpg?v=4",
   "tags": [
    "Website"
   ],
