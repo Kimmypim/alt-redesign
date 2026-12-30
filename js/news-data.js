@@ -3,7 +3,7 @@ window.ALT_NEWS = [
  {
   "id": "20261203",
   "date": "2026.12.03",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "タイの製造業向けDX・AIセミナー＆商談会 Vol.3", "card": "バンコクでジェトロのDX・AI商談会を運営",
    "body": "<p>2026年12月3日、ジェトロ・バンコク事務所が、製造業向けのDX・AIセミナーと商談会をバンコクのGlowfish Sathornで開催しました。参加者が自社の業務に使える技術を探し、提供企業と直接話せるよう、オルトが当日の運営を担当しました。</p>"
@@ -20,7 +20,7 @@ window.ALT_NEWS = [
  {
   "id": "20260628",
   "date": "2026.06.28",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "タイの企業2社と研究機関1団体がStudioを導入", "card": "タイ企業2社と研究機関がStudioを導入",
    "body": "<p>ALTはWeb制作ツール「Studio」のタイ初の制作パートナーとして、現地企業2社と研究機関1団体への導入を担当しました。サイトの制作に加え、公開後に担当者自身で情報を更新できるよう支援しています。導入事例と「SYNC Design &amp; Innovation in SITE 2026」への出展が、NNAとPR TIMESで紹介されました。</p><ul class=\"art-refs\"><li><a href=\"https://prtimes.jp/main/html/rd/p/000000077.000025503.html\" target=\"_blank\" rel=\"noopener noreferrer\">prtimes.jp</a></li></ul>"
@@ -37,7 +37,7 @@ window.ALT_NEWS = [
  {
   "id": "20260604",
   "date": "2026.06.04",
-  "category": "NEWS",
+  "category": "MEDIA",
   "ja": {
    "title": "日タイ共催イベントの準備を振り返る。信藤がJTBFに寄稿", "card": "信藤が日タイ共催イベントの舞台裏をJTBFに寄稿",
    "body": "<p>日タイ・ビジネスフォーラム（JTBF）のリレーエッセイ第43回に、代表の信藤が寄稿しました。6月26日にバンコクで開かれる「SYNC Design &amp; Innovation in SITE 2026」の準備を通じて、日本とタイがそれぞれの得意分野を持ち寄るようになった経緯と、その土台にある人と人との信頼について書いています。</p><ul class=\"art-refs\"><li><a href=\"https://syncforum.asia/\" target=\"_blank\" rel=\"noopener noreferrer\">SYNC Design &amp; Innovation in SITE 2026</a></li><li><a href=\"https://www.jtbf.info/backnumber/backlog202606.html\" target=\"_blank\" rel=\"noopener noreferrer\">リレーエッセイ</a></li></ul>"
@@ -54,7 +54,7 @@ window.ALT_NEWS = [
  {
   "id": "260601",
   "date": "2026.06.01",
-  "category": "NEWS",
+  "category": "CO-CREATION",
   "ja": {
    "title": "6月26日、バンコクで「SYNC Design & Innovation in SITE 2026」", "card": "6月26日、バンコクでSYNCを開催",
    "body": "<p>2026年6月26日、サイアム・パラゴンで開かれる「SITE 2026」の特別プログラムに、日タイのデザイナーや経営者が集まります。「SYNC Design &amp; Innovation in SITE 2026」は日経BPが主催し、フォーデジットとタイ国家イノベーション庁（NIA）が共催。ALTは共催各社・機関との調整や制作、当日の運営に協力します。</p><ul class=\"art-refs\"><li><a href=\"https://syncforum.asia/\" target=\"_blank\" rel=\"noopener noreferrer\">syncforum.asia</a></li></ul>"
@@ -71,7 +71,7 @@ window.ALT_NEWS = [
  {
   "id": "260501",
   "date": "2026.05.01",
-  "category": "NEWS",
+  "category": "RESEARCH",
   "ja": {
    "title": "数学のどこでつまずいたのか。AIとの対話で探る国際共同研究に参画", "card": "数学のつまずきをAIとの対話で探る共同研究",
    "body": "<p>数学の問題が解けないとき、どんな問いかけがあれば自分で先へ進めるのか。ALTはマレーシア国際イスラム大学の共同研究に参画し、教科書をもとにAIと対話しながら学ぶ仕組みを研究します。代表の信藤がプロジェクトを率い、バングラデシュのベグム・ロケヤ大学のSemantics Labと取り組みます。</p>"
@@ -88,7 +88,7 @@ window.ALT_NEWS = [
  {
   "id": "260320",
   "date": "2026.03.20",
-  "category": "NEWS",
+  "category": "RESEARCH",
   "ja": {
    "title": "信藤がタイビジネス経済研究開発研究所の客員研究員に就任", "card": "信藤がIBERD Thailandの客員研究員に就任",
    "body": "<p>2026年3月20日、代表の信藤がタイビジネス経済研究開発研究所（IBERD Thailand）の客員研究員に就任しました。同研究所のウェルネスエコノミープロジェクトに参加し、タイの地域経済と健康関連産業の関わりを研究します。</p>"
@@ -105,7 +105,7 @@ window.ALT_NEWS = [
  {
   "id": "0208",
   "date": "2026.02.08",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "ロンドン芸術大学の修士課程にどう備えるか。卒業生として登壇", "card": "卒業生が語る、ロンドン芸術大学の大学院進学",
    "body": "<p>2月7日、バンコクのIDP Silomで開かれた「Unboxing Creativity: Study Master at UAL」に、ロンドン芸術大学（UAL）の修士課程を修了したメンバーが登壇しました。自身の出願経験をもとに、制作の意図を言葉にし、研究計画書にまとめるまでの手順を紹介しました。</p>"
@@ -122,7 +122,7 @@ window.ALT_NEWS = [
  {
   "id": "0207",
   "date": "2026.02.07",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "バンコクに続きシンガポールでも。Fusicの宇宙事業展示を支援", "card": "シンガポールでFusicの宇宙事業展示を支援",
    "body": "<p>2026年2月2日と3日、シンガポールの「Space Summit 2026」で、Fusicの宇宙事業を紹介するブースの設計と現地調整を担当しました。バンコクの「Thailand Space Expo 2025」に続き、同社の宇宙分野での出展を支援するのは今回で2度目です。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/81a764e30e.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://fusic.co.jp\" target=\"_blank\" rel=\"noopener noreferrer\">株式会社Fusic様</a></li><li><a href=\"https://jsip.asia/\" target=\"_blank\" rel=\"noopener noreferrer\">jsip.asia</a></li><li><a href=\"https://fusic.co.jp/news/1038\" target=\"_blank\" rel=\"noopener noreferrer\">fusic.co.jp</a></li></ul>"
@@ -139,7 +139,7 @@ window.ALT_NEWS = [
  {
   "id": "260124",
   "date": "2026.01.24",
-  "category": "SEMINAR",
+  "category": "WORKS",
   "ja": {
    "title": "Sansanの年始カンファレンスで特設サイト制作と告知を担当", "card": "Sansanの年始イベント特設サイトを制作",
    "body": "<p>Sansan Globalが1月28日に開く無料オンラインイベント「2026 START DASH CONFERENCE」で、ALTは特設サイトを制作し、告知方法を企画しました。日本時間の13時から18時30分まで、生成AI、海外拠点の組織づくり、顧客データの活用など、関心のあるセッションを選んで視聴できるプログラムです。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/d72177e022.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://www.sansan.com/jp/event/2026_start_dash_conference/\" target=\"_blank\" rel=\"noopener noreferrer\">sansan.com</a></li></ul>"
@@ -156,7 +156,7 @@ window.ALT_NEWS = [
  {
   "id": "251117-2",
   "date": "2025.11.17",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "1分間のピッチから個別相談へ。JETROバンコクの製造業向けDX・AI商談会", "card": "JETROの製造業向けDX・AI商談会を企画",
    "body": "<p>12月11日にJETROバンコクが主催する「製造業向けDX・AIセミナー＆商談会 2025」では、出展企業が1分ずつ自社の技術を紹介します。気になる技術を展示で確かめ、その場で各社と話せます。ALTは企画、登壇者の選定支援、デザイン、広報、当日の運営を担当します。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/f22f4beba6.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://jetro-dx.com/\" target=\"_blank\" rel=\"noopener noreferrer\">jetro-dx.com</a></li></ul>"
@@ -173,7 +173,7 @@ window.ALT_NEWS = [
  {
   "id": "251116-2",
   "date": "2025.11.16",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "Thailand Space Expo 2025でFusicのブースを企画・制作・運営", "card": "タイの宇宙展でFusicのブースを企画・運営",
    "body": "<p>2025年10月16日から18日まで、バンコクのICONSIAMで開催された「Thailand Space Expo 2025」で、内閣府ジャパンパビリオンに出展したFusicのブースを担当しました。同社のクラウド技術やAIを使った宇宙・衛星データの活用を紹介し、タイのテック系クリエイターによる取材と動画制作も行いました。</p><ul class=\"art-refs\"><li><a href=\"https://tsx.gistda.or.th/\" target=\"_blank\" rel=\"noopener noreferrer\">tsx.gistda.or.th</a></li></ul>"
@@ -190,7 +190,7 @@ window.ALT_NEWS = [
  {
   "id": "251116",
   "date": "2025.11.14",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "タイの9社が東京のスタートアップや研究施設を訪ねる「JETRO Japan Tour 2025」", "card": "JETROの訪日事業でタイ企業9社が東京へ",
    "body": "<p>11月26日と27日、タイ企業9社が東京のスタートアップや研究施設を訪問する「JETRO Japan Tour 2025」にALTが同行します。企画、デザイン、運営に携わり、参加企業が日本側と協業の可能性を話し合えるよう、訪問先での交流を支援します。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/82195cd1c8.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -207,7 +207,7 @@ window.ALT_NEWS = [
  {
   "id": "1019",
   "date": "2025.10.19",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "物流が地域に果たす役割を考える。サシン日本センターのセミナーを後援", "card": "サシン日本センターの物流セミナーを後援",
    "body": "<p>2025年11月21日、チュラロンコン大学サシン経営大学院で、日本センター主催の物流セミナー「Reimagining Logistics: From Efficiency to Social Impact」が開かれます。オルトは後援団体として、泰日経済技術振興協会（TPA）とGVA Professional Groupとの調整や、セミナーと関連プログラムの広報を担当します。</p><ul class=\"art-refs\"><li><a href=\"https://tpa.or.th/tpanew/about/about_main_jp.php\" target=\"_blank\" rel=\"noopener noreferrer\">泰日経済技術振興協会（Technology Promotion Association (Thailand-Japan)）</a></li><li><a href=\"https://gvalaw.jp/en/offices/thailand/\" target=\"_blank\" rel=\"noopener noreferrer\">GVA Professional Group</a></li><li><a href=\"https://forms.gle/CqBY2ztxyTw7wcWs6\" target=\"_blank\" rel=\"noopener noreferrer\">セミナー参加フォーム</a></li></ul>"
@@ -224,7 +224,7 @@ window.ALT_NEWS = [
  {
   "id": "1009",
   "date": "2025.10.09",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "バンコク旧市街の住民参加をテーマに、信藤が日タイシンポジウムで共同発表", "card": "日タイシンポジウムで住民参加の研究を発表",
    "body": "<p>11月23日、バンコクのKXで開かれる「Thai–Japan Symposium 2025」で、信藤がMathurada Bejrananda氏と共同発表します。バンコク旧市街のナンロン地区で15年以上続く活動をもとに、住民が地域の将来を決める場に参加できるよう、アートやサービスデザインをどう生かしてきたかを報告します。</p>"
@@ -241,7 +241,7 @@ window.ALT_NEWS = [
  {
   "id": "250824",
   "date": "2025.09.24",
-  "category": "MEDIA",
+  "category": "CO-CREATION",
   "ja": {
    "title": "数学の学習支援をめぐり、バングラデシュの2大学と覚書を締結", "card": "数学の学習支援でバングラデシュの2大学と覚書",
    "body": "<p>2025年9月21日、オルトはベグム・ロケヤ大学、ダフォディル国際大学と、数学の学習支援プロジェクト「MathAssist」に関する覚書を交わしました。バングラデシュ政府の助成を受け、子どもが自分で解き方を考える過程をAIで支える仕組みを開発します。まずはバングラデシュでの試験導入を計画しています。</p>"
@@ -258,7 +258,7 @@ window.ALT_NEWS = [
  {
   "id": "20250829",
   "date": "2025.08.29",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "代表の信藤が泰日協会に入会", "card": "代表の信藤が泰日協会に入会",
    "body": "<p>代表の信藤が、1965年から日タイの経済・文化交流に取り組む泰日協会（TJA）に入会しました。タイで暮らして約20年。現地での研究や企業支援の経験を生かし、両国の企業、自治体、研究者の交流に携わります。</p><ul class=\"art-refs\"><li><a href=\"https://thai-japanasso.or.th/\" target=\"_blank\" rel=\"noopener noreferrer\">泰日協会</a></li></ul>"
@@ -275,7 +275,7 @@ window.ALT_NEWS = [
  {
   "id": "20250815",
   "date": "2025.08.15",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "ピッチの後は、握りたての寿司を囲んで。JETROバンコクの「SUSHI PITCH」", "card": "JETROの「SUSHI PITCH」を企画・運営",
    "body": "<p>8月4日から6日の「Techsauce Global Summit 2025」に合わせ、JETROバンコクが「SUSHI PITCH」を開催しました。日本のスタートアップが技術を披露し、マグロの解体ショーや握りたての寿司をきっかけに、現地企業や投資家と話せる場を設けました。ALTは企画、デザイン、会場施工、当日の進行を担当しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/3aecae297b.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -292,7 +292,7 @@ window.ALT_NEWS = [
  {
   "id": "250810",
   "date": "2025.08.10",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "東京都・福岡市・JETROが共同出展。Techsauce 2025のジャパンパビリオンを担当", "card": "Techsauceで日本パビリオンを設計・施工",
    "body": "<p>2025年8月4日から6日まで、バンコクのクイーンシリキット国際会議場で「Techsauce Global Summit 2025」が開催されました。東京都、福岡市、JETROが共同で日本のスタートアップを紹介したジャパンパビリオンで、ALTはブースのデザイン、施工、会期中の運営を担当しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/262dc3dab0.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -309,7 +309,7 @@ window.ALT_NEWS = [
  {
   "id": "250701",
   "date": "2025.07.01",
-  "category": "NEWS",
+  "category": "MEDIA",
   "ja": {
    "title": "展示会で会話が生まれるのはどんなときか。信藤がJTBFに寄稿", "card": "展示会で会話が生まれるのはどんなときか",
    "body": "<p>バンコクの「Asia Sustainable Energy Week 2025」で、ALTはJETROジャパンパビリオンの設計・施工・運営を支援しました。出展者と来場者が初めて会話を交わし、その後も交流を続けるにはどんな場が必要か。代表の信藤が、現場で考えたことを日タイ・ビジネスフォーラム（JTBF）に寄稿しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/f431f86667.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://www.jtbf.info/\" target=\"_blank\" rel=\"noopener noreferrer\">日タイ・ビジネスフォーラム（Japan-Thailand Business Forum）</a></li></ul>"
@@ -326,7 +326,7 @@ window.ALT_NEWS = [
  {
   "id": "250625",
   "date": "2025.06.25",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "三越デパ地下タイランド、スマートフォン向けに公式サイトを先行公開", "card": "三越デパ地下タイランドの公式サイトを先行公開",
    "body": "<p>One Bangkokの「三越デパ地下タイランド」で、公式サイトの一部を先行公開しました。タイではアプリやSNSが来店のきっかけになることを踏まえ、スマートフォンでページに触れながら情報を見て回れるように設計しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/9efb96efda.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/35db0aa655.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/145d60b41e.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://www.onebangkokmitsukoshi.com\" target=\"_blank\" rel=\"noopener noreferrer\">onebangkokmitsukoshi.com</a></li><li><a href=\"https://www.facebook.com/profile.php?id=61566373754005\" target=\"_blank\" rel=\"noopener noreferrer\">Facebookページ</a></li></ul>"
@@ -343,7 +343,7 @@ window.ALT_NEWS = [
  {
   "id": "250625-2",
   "date": "2025.06.25",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "シンガポールの市場調査会社GLOBAL ANGLE、多言語サイトを公開", "card": "GLOBAL ANGLEの多言語サイトを公開",
    "body": "<p>市場調査と海外進出を支援するGLOBAL ANGLEの多言語サイトを制作しました。台湾、バングラデシュ、タイの大学関係者が参加し、デザインからコンテンツ制作、開発、検索対策、テストまで、プロジェクトの共通語は英語でした。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/8630b4706f.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/2a737d5f29.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://global-angle.com/\" target=\"_blank\" rel=\"noopener noreferrer\">global-angle.com</a></li></ul>"
@@ -360,7 +360,7 @@ window.ALT_NEWS = [
  {
   "id": "250604",
   "date": "2025.06.04",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "東広島の「道の駅 湖畔の里 福富」で、来場者の動きから案内を見直す3カ年計画", "card": "来場者の動きから東広島の道の駅の案内を見直す",
    "body": "<p>農産物直売所や遊具広場を訪れる人は、どこで立ち止まり、何を探しているのか。東広島市の「道の駅 湖畔の里 福富」と始めたプロジェクトの第一歩は、現地での行動観察です。3年をかけて、来場者の関心に応じて表示を変える案内板やアンケートを試し、AIによる行動分析も進める計画です。</p><ul class=\"art-refs\"><li><a href=\"https://kohannosato.co.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">道の駅 湖畔の里 福富</a></li></ul>"
@@ -377,7 +377,7 @@ window.ALT_NEWS = [
  {
   "id": "250601",
   "date": "2025.06.01",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "JTBFのバンコク訪問団に参加。泰日工業大学やタイ投資委員会を訪問", "card": "JTBFのバンコク訪問団に参加。大学やBOIへ",
    "body": "<p>2025年6月、日タイ・ビジネスフォーラム（JTBF）の公式訪問団に参加しました。泰日工業大学では企業と大学の連携について意見を交わし、タイ投資委員会（BOI）では進出支援制度の説明を受けました。在タイ日本国大使館を訪問し、泰日協会との合同晩餐会にも出席しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/f989a2a1a1.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/713d1a7b34.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -394,7 +394,7 @@ window.ALT_NEWS = [
  {
   "id": "250526",
   "date": "2025.05.26",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "タイの脱炭素スタートアップ8社を招き、企業視察と商談を運営", "card": "脱炭素技術を手がけるタイの8社が日本企業を訪問",
    "body": "<p>2025年5月、JETROバンコクの企画で、脱炭素技術を手がけるタイのスタートアップ8社を日本に迎えました。オルトは参加企業の選定と招聘を支援し、日本企業への訪問、セミナー、個別商談を組み合わせた2日間のプログラムを企画・運営しました。商談資料の作成や当日の通訳手配も担当しました。</p>"
@@ -411,7 +411,7 @@ window.ALT_NEWS = [
  {
   "id": "250526-2",
   "date": "2025.05.26",
-  "category": "NEWS",
+  "category": "MEDIA",
   "ja": {
    "title": "2004年のプーケットから始まったタイとの縁。信藤がJTBFに寄稿", "card": "2004年のプーケットから始まったタイとの縁",
    "body": "<p>代表の信藤が、2004年に初めて訪れたプーケット、津波被災地での支援活動、国際交流基金バンコクでの勤務を日タイ・ビジネスフォーラム（JTBF）のエッセイで振り返りました。いま日本企業のタイ進出を支える仕事に、現地の大学生と取り組む理由も綴っています。</p><ul class=\"art-refs\"><li><a href=\"https://www.jtbf.info/\" target=\"_blank\" rel=\"noopener noreferrer\">jtbf.info</a></li></ul>"
@@ -428,7 +428,7 @@ window.ALT_NEWS = [
  {
   "id": "250522",
   "date": "2025.05.22",
-  "category": "NEWS",
+  "category": "EVENT",
   "ja": {
    "title": "サシン日本センターの「タイビジネス実地ツアー2025」を後援", "card": "サシン日本センター主催の企業視察を後援",
    "body": "<p>チュラロンコン大学サシン経営大学院日本センターが、タイやASEANへの進出を考える経営者向けに、5月20日から22日までの視察ツアーを企画しました。バンコクの企業や行政機関を訪問し、現地の関係者と話せる日本語のプログラムです。ALTは後援団体として参加しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/efc7d1dfb1.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/054f71ac85.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -445,7 +445,7 @@ window.ALT_NEWS = [
  {
   "id": "250401",
   "date": "2025.04.01",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "信藤がCG-ARTS委員に再任。Webデザイナー検定の作問・審査を継続", "card": "信藤がCG-ARTS委員に再任。検定の作問を継続",
    "body": "<p>代表の信藤が、画像情報教育振興協会（CG-ARTS）の委員に再任されました。任期は2025年4月から2年間です。引き続きWebデザイナー検定の作問・審査・編集、教材の制作やカリキュラムへの助言を担当します。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/68acbcf732.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/500f201629.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -462,7 +462,7 @@ window.ALT_NEWS = [
  {
   "id": "250305",
   "date": "2025.03.05",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "チュラロンコン大学で、地域の人と進めるデザイン研究の成果を報告", "card": "チュラロンコン大学で地域との共同研究を報告",
    "body": "<p>チュラロンコン大学で、住民と一緒に地域の課題を考えるコ・デザインの共同研究を発表しました。会場には信藤が博士課程でお世話になった先生方の姿も。発表後は研究への助言をいただき、学生時代の思い出まで話が弾みました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/081f3920cb.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/ca0fe1fd85.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/1a3deb5b3e.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -479,7 +479,7 @@ window.ALT_NEWS = [
  {
   "id": "250304",
   "date": "2025.03.04",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "バンコク旧市街で住民と進めるまちづくり。都市文化研究フォーラムで発表", "card": "バンコク旧市街で住民と進めるまちづくり",
    "body": "<p>3月4日、チュラロンコン大学で開かれる第22回Urban Culture Research Forumで、信藤がMathurada Bejrananda氏、Veerapong Klangpremjit氏と登壇します。バンコク旧市街のナンロン地区での実践から、アート活動だけでは解決しきれなかった課題に、住民参加型のデザインがどう応えられるかを考えます。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/867764a761.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -496,7 +496,7 @@ window.ALT_NEWS = [
  {
   "id": "241209",
   "date": "2024.12.09",
-  "category": "NEWS",
+  "category": "RESEARCH",
   "ja": {
    "title": "ALTメンバーとSakana AIの共著論文がNeurIPS 2024に採択", "card": "Sakana AIとの共著論文がNeurIPSに採択",
    "body": "<p>カナダで開催のAI・機械学習の国際会議「NeurIPS 2024」に、ALTの機械学習エンジニアが参加しました。Sakana AIの研究者と共同で執筆した論文が同会議に採択され、現地で研究成果を発表しました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/1ffdfbf8b9.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -530,7 +530,7 @@ window.ALT_NEWS = [
  {
   "id": "240829",
   "date": "2024.08.29",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "信藤がJSIP Lounge in Bangkokでデザインと事業成長について講演", "card": "信藤がJSIPでデザインと事業成長について講演",
    "body": "<p>2024年8月29日、チュラロンコン大学サシン経営大学院で開かれた「JSIP Lounge in Bangkok」に代表の信藤が登壇しました。新規事業に携わる方を対象に、デザインを事業の成長戦略にどう取り入れるかを日本語でお話ししました。</p>"
@@ -547,7 +547,7 @@ window.ALT_NEWS = [
  {
   "id": "240811",
   "date": "2024.08.11",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "2024年夏季休業とバンコク拠点の短縮営業のお知らせ", "card": "2024年夏季休業とバンコク拠点の短縮営業",
    "body": "<p>東京本社と東広島サテライトは8月12日から16日まで夏季休業とし、バンコク拠点はタイ時間の11時から15時まで営業します。Webからのお問い合わせへの返信と通常の電話対応は8月19日に再開します。</p>"
@@ -564,7 +564,7 @@ window.ALT_NEWS = [
  {
   "id": "240603",
   "date": "2024.06.03",
-  "category": "NEWS",
+  "category": "WORKS",
   "ja": {
    "title": "バンコクの建築スタジオと歯科医院、2件の制作事例を公開", "card": "バンコクの建築スタジオと歯科医院の事例を公開",
    "body": "<p>バンコクで手がけたTIDTANG STUDIOとBelix Dental Clinicの制作事例を掲載しました。建築から映像制作まで扱うスタジオと、専門分野の異なる歯科医師が集まるクリニック。それぞれの仕事を現地の利用者に紹介するデザインを担当しました。</p><ul class=\"art-refs\"><li><a href=\"https://tidtang.marketingmaterials.info\" target=\"_blank\" rel=\"noopener noreferrer\">tidtang.marketingmaterials.info</a></li><li><a href=\"https://www.belixdental.com\" target=\"_blank\" rel=\"noopener noreferrer\">belixdental.com</a></li></ul>"
@@ -581,7 +581,7 @@ window.ALT_NEWS = [
  {
   "id": "240419",
   "date": "2024.04.19",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "2024年ゴールデンウィーク期間中の営業日", "card": "2024年ゴールデンウィーク期間中の営業日",
    "body": "<p>東京本社と東広島サテライトは4月27日から29日、5月3日から6日まで休業します。4月30日から5月2日までは通常営業です。日本の休業期間中、バンコク拠点はタイ時間の11時から16時まで営業し、通常の電話対応とWebからのお問い合わせへの返信は5月7日から再開します。</p>"
@@ -598,7 +598,7 @@ window.ALT_NEWS = [
  {
   "id": "240412",
   "date": "2024.04.12",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "信藤が日タイ・ビジネスフォーラムの広報委員に就任", "card": "信藤が日タイ・ビジネスフォーラムの広報委員に",
    "body": "<p>代表の信藤が、日タイ・ビジネスフォーラム（JTBF）の広報委員に就任しました。JTBFは、タイ駐在を経験した日本のビジネスパーソンが個人の立場でタイの関係者と対話を続けるため、2002年に設立された団体です。</p><ul class=\"art-refs\"><li><a href=\"https://www.jtbf.info/organization.html\" target=\"_blank\" rel=\"noopener noreferrer\">jtbf.info</a></li></ul>"
@@ -615,7 +615,7 @@ window.ALT_NEWS = [
  {
   "id": "240401",
   "date": "2024.04.01",
-  "category": "NEWS",
+  "category": "RESEARCH",
   "ja": {
    "title": "信藤のコミュニティデザイン研究が科研費に採択", "card": "信藤のコミュニティデザイン研究が科研費に採択",
    "body": "<p>代表の信藤が提案したコミュニティデザインの研究計画が、科学研究費助成事業（科研費）に採択されました。</p><ul class=\"art-refs\"><li><a href=\"https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-24K03585/\" target=\"_blank\" rel=\"noopener noreferrer\">kaken.nii.ac.jp</a></li></ul>"
@@ -632,7 +632,7 @@ window.ALT_NEWS = [
  {
   "id": "240214",
   "date": "2024.02.14",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "京都ロータリークラブで、災害時のSNS活用と事業継続について講演", "card": "京都で災害時のSNS活用と事業継続について講演",
    "body": "<p>2月14日、ホテルオークラ京都で開かれた京都ロータリークラブの例会で講演しました。災害時にSNSをどう使うか、企業が事業継続計画（BCP）を考える際にデザイン思考をどう生かせるかを取り上げました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/65c4adf601.jpg\" alt=\"\" loading=\"lazy\"></figure><figure class=\"art-photo\"><img src=\"../assets/images/news/d8e2669488.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"http://www.kyotorotary.com/\" target=\"_blank\" rel=\"noopener noreferrer\">kyotorotary.com</a></li></ul>"
@@ -649,7 +649,7 @@ window.ALT_NEWS = [
  {
   "id": "240128",
   "date": "2024.01.28",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "東広島市消防団の約25人と考える、災害時の情報の扱い方", "card": "東広島市消防団と考える災害時の情報の扱い方",
    "body": "<p>1月28日、東広島サテライトの生野が、東広島市消防団福富方面隊の約25人を対象に90分の講演を行いました。SNSで誤った情報が広がった例をもとに、一人ひとりができる備え、近所での助け合い、行政による支援の役割を考えました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/049609913a.jpg\" alt=\"\" loading=\"lazy\"></figure><ul class=\"art-refs\"><li><a href=\"https://www.city.higashihiroshima.lg.jp/soshiki/shobo/3/3/3729.html\" target=\"_blank\" rel=\"noopener noreferrer\">東広島市消防団</a></li></ul>"
@@ -683,7 +683,7 @@ window.ALT_NEWS = [
  {
   "id": "231216",
   "date": "2023.12.16",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "災害情報を誰もが読めるように。広島大学の公開討論に参加", "card": "広島大学で災害情報のアクセシビリティを議論",
    "body": "<p>広島大学防災・減災研究センターの公開討論に、東広島サテライトの生野が参加しました。災害への備えを地域でどう学ぶか、緊急時の連絡手段をどう確保するかについて、SNSの使い方やWebアクセシビリティの観点から意見を交わしました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/70f250afcc.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -717,7 +717,7 @@ window.ALT_NEWS = [
  {
   "id": "231014",
   "date": "2023.10.14",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "京都・みやこめっせで、Web制作の技術を地域防災に生かす取り組みを紹介", "card": "Web制作の技術を地域防災に。京都で講演",
    "body": "<p>10月14日、京都市勧業館みやこめっせの「人生100年時代応援フェア」で、東広島サテライトの生野が講演しました。地域の防災システムづくりにWeb制作の考え方を取り入れた例を挙げ、企業の事業継続計画や、今後のAI活用と情報管理にも触れました。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/b9c779a24b.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -751,7 +751,7 @@ window.ALT_NEWS = [
  {
   "id": "231004",
   "date": "2023.10.04",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "東広島市福富支所前に地域防災の研究拠点を開設", "card": "東広島市福富支所前に地域防災の研究拠点を開設",
    "body": "<p>東広島市役所福富支所の前に、ALTのサテライトを開設しました。大阪公立大学都市科学・防災研究センター、事業継続計画の専門家、セキュリティ研究者と連携し、住民や行政と一緒にデジタル防災サービスの開発やワークショップに取り組みます。</p><ul class=\"art-refs\"><li><a href=\"https://www.city.higashihiroshima.lg.jp/soshiki/somu/1_1/3/36883.html\" target=\"_blank\" rel=\"noopener noreferrer\">記事：福富地区における「生活デザイン・工学研究所」の取組について</a></li></ul>"
@@ -785,7 +785,7 @@ window.ALT_NEWS = [
  {
   "id": "230606",
   "date": "2023.06.06",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "地域にアートが残すものをどう測るか。信藤がバンコクの国際学会で発表", "card": "地域にアートが残すものをどう測るか。学会で発表",
    "body": "<p>7月30日、バンコクで開かれる国際学会「ICSHMS-2023」で、代表の信藤がバンコク旧市街のナンロン地区のコミュニティアートについて発表します。アートが地域に与える影響や活動の続けやすさを評価するため、どんな指標を設けられるか。研究計画とその実現に向けた課題を紹介します。</p><figure class=\"art-photo\"><img src=\"../assets/images/news/9e6747905c.jpg\" alt=\"\" loading=\"lazy\"></figure>"
@@ -802,7 +802,7 @@ window.ALT_NEWS = [
  {
   "id": "230524",
   "date": "2023.05.24",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "信藤がCG-ARTS委員に就任。Webデザイナー検定の作問を担当", "card": "信藤がCG-ARTS委員に。検定の作問を担当",
    "body": "<p>代表の信藤が、画像情報教育振興協会（CG-ARTS）の委員に就任しました。2025年3月までの任期中、Web制作の実務とアクセシビリティ研究の経験を生かし、Webデザイナー検定の問題を作成・審査します。</p>"
@@ -819,7 +819,7 @@ window.ALT_NEWS = [
  {
   "id": "230512",
   "date": "2023.05.12",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "シンガポール国立大学で、バングラデシュの高校生を対象としたオンライン学習研究を発表", "card": "シンガポール国立大学で高校生の学習研究を発表",
    "body": "<p>6月24日、シンガポール国立大学で開かれる教育の国際会議で、信藤がMd Mizanur Rahoman氏、Sohela Mustari氏との研究を発表します。バングラデシュの都市部と農村部の高校生を対象に、オンライン学習で教育機会の差をどう縮められるかを調べています。</p>"
@@ -836,7 +836,7 @@ window.ALT_NEWS = [
  {
   "id": "230215",
   "date": "2023.02.15",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "タイのコミュニティアートを支えるWebのあり方をマレーシアで発表", "card": "タイのコミュニティアートを支えるWebとは",
    "body": "<p>3月2日、マレーシアのイポーで開かれる都市研究の国際学会「ICUUS-23」で、信藤が発表します。タイのコミュニティアートを続けていくために、活動の情報をWebでどう発信し、幅広い人が受け取れるようにするかを取り上げます。</p>"
@@ -853,7 +853,7 @@ window.ALT_NEWS = [
  {
   "id": "230115",
   "date": "2023.01.15",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "国も専門も違う研究者をどうつなぐか。ドバイで共同開発の舞台裏を報告", "card": "国際共同研究の調整役についてドバイで発表",
    "body": "<p>2月20日・21日に開かれる国際学会「2023 SoRes Dubai」で、信藤が共同研究のコーディネーターの役割について発表します。バングラデシュの高校生向けにスマートフォンで電子書籍を読み上げる仕組みを開発するなかで、専門や文化の違いから生じた行き違いをどう解いたか、実例を交えてお話しします。</p><ul class=\"art-refs\"><li><a href=\"https://kotobank.jp/word/%E5%AD%A6%E9%9A%9B%E7%A0%94%E7%A9%B6-43597\" target=\"_blank\" rel=\"noopener noreferrer\">学際研究</a></li></ul>"
@@ -870,7 +870,7 @@ window.ALT_NEWS = [
  {
   "id": "221121",
   "date": "2022.11.21",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "AIによる電子書籍の読み上げと教育格差。バングラデシュでの研究を発表", "card": "電子書籍のAI読み上げで教育格差を縮められるか",
    "body": "<p>11月26日から12月4日まで東京学芸大学で開かれるアートミーツケア学会2022年度大会で、信藤が国際共同研究の内容を発表します。都市部と地方の高校生が等しく学習教材を使えるよう、電子書籍とAIによる音声読み上げを組み合わせた学習方法を調べています。</p>"
@@ -887,7 +887,7 @@ window.ALT_NEWS = [
  {
   "id": "220830",
   "date": "2022.08.30",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "ALTの日本法人が府省共通研究開発管理システムに研究機関として登録", "card": "ALTの日本法人がe-Radに研究機関として登録",
    "body": "<p>株式会社オルトデザインオフィスが、日本の府省共通研究開発管理システム（e-Rad）に国内研究機関として登録されました。これにより、同システムを通じて各府省の公募研究費に応募できるようになりました。</p>"
@@ -904,7 +904,7 @@ window.ALT_NEWS = [
  {
   "id": "220614",
   "date": "2022.06.14",
-  "category": "NEWS",
+  "category": "RESEARCH",
   "ja": {
    "title": "ベグム・ロケヤ大学と、AIを使った学習支援の共同研究を開始", "card": "ベグム・ロケヤ大学とAI学習支援の研究を開始",
    "body": "<p>バングラデシュのベグム・ロケヤ大学と、Webアクセシビリティに配慮した学習支援の研究開発を始めました。Md Mizanur Rahoman氏と学生約15人、日本の技術者2人、マレーシア国際イスラム大学のSohela Mustari氏らが月4回集まり、AIの活用方法を検討しています。</p>"
@@ -921,7 +921,7 @@ window.ALT_NEWS = [
  {
   "id": "220515",
   "date": "2022.05.15",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "日タイのメンバー4人がUCアドバイザーに。1人は満点で奨励賞を受賞", "card": "4人がUCアドバイザーに。1人は満点で奨励賞",
    "body": "<p>色の見え方が人によって異なることを学ぶ社内勉強会を、2021年から続けてきました。今回、タイ在住者を含むディレクター2人とデザイナー2人がユニバーサルカラーアドバイザーの資格を取得しました。うち1人は満点で、色彩検定協会奨励賞を受賞しました。</p>"
@@ -938,7 +938,7 @@ window.ALT_NEWS = [
  {
   "id": "211205",
   "date": "2021.12.05",
-  "category": "SEMINAR",
+  "category": "RESEARCH",
   "ja": {
    "title": "音声で美術を鑑賞できるか。アートミーツケア学会でWebの課題を報告", "card": "音声で美術を鑑賞できるか。学会で課題を報告",
    "body": "<p>2021年12月5日、せんだいメディアテークで開かれたアートミーツケア学会で、信藤が美術鑑賞サイトのアクセシビリティについて発表しました。スクリーンリーダーを使う人が直面する課題を取り上げ、質疑では音声読み上げ以外の支援方法や、知的障がいのある人への配慮にも話が及びました。</p>"
@@ -955,7 +955,7 @@ window.ALT_NEWS = [
  {
   "id": "211029",
   "date": "2021.10.29",
-  "category": "SEMINAR",
+  "category": "EVENT",
   "ja": {
    "title": "自分らしさが伝わるポートフォリオのつくり方。倉又がAdobe MAX 2021に登壇", "card": "倉又がAdobe MAXでポートフォリオづくりを解説",
    "body": "<p>10月27日と28日にオンラインで開催された「Adobe MAX 2021」に、ALTのデザイナー、倉又が登壇しました。担当したセッションでは、ポートフォリオを通じて作り手の個性をどう伝えるかをテーマにお話ししました。</p><ul class=\"art-refs\"><li><a href=\"https://www.adobe.com/jp/max.html\" target=\"_blank\" rel=\"noopener noreferrer\">adobe.com</a></li><li><a href=\"https://maxjapan.adobe.com/\" target=\"_blank\" rel=\"noopener noreferrer\">maxjapan.adobe.com</a></li><li><a href=\"https://portal.adobe.com/widget/adobe/am21/sessions?search=S909\" target=\"_blank\" rel=\"noopener noreferrer\">portal.adobe.com</a></li></ul>"
@@ -972,7 +972,7 @@ window.ALT_NEWS = [
  {
   "id": "210925",
   "date": "2021.09.25",
-  "category": "NEWS",
+  "category": "COMPANY",
   "ja": {
    "title": "バンコク中心部で色彩検定を。ALTがタイで3番目の海外受験認定団体に", "card": "色彩検定をバンコク中心部で受験できるように",
    "body": "<p>ALTが色彩検定協会の海外受験認定団体となり、バンコク中心部で受験できるようになりました。タイでは3団体目です。色のユニバーサルデザインを扱うUC級については、アクセシビリティを研究する代表の信藤が、無料のオンライン講座を開く予定です。</p>"

@@ -9,7 +9,7 @@
         loc: 'Bangkok / Tokyo',
         photo: '../assets/images/members/nobuto-hd.jpg',
         name: { ja: "信藤博之", en: "Hiroyuki Nobuto", th: "Hiroyuki Nobuto" },
-        role: { ja: "代表取締役 / UXリサーチャー", en: "CEO / UX Researcher", th: "CEO / UX Researcher" },
+        role: { ja: "代表取締役 / UXリサーチャー", en: "Representative Director / UX Researcher", th: "กรรมการผู้จัดการ / นักวิจัยด้านประสบการณ์ผู้ใช้" },
         bio: { ja: "国際交流基金バンコク支部、慶應義塾大学での勤務を経て、日タイの企業、行政、大学が参加する事業を企画。事業戦略を立て、Web制作や展示会の設計、業務のデジタル化まで手がける。研究では、アートやデザインを通じて、地域にさまざまな人が参加できる場をどうつくるかを探っている。", en: "Hiroyuki Nobuto brings companies, public agencies and universities together on projects in Japan and Thailand. His work ranges from business strategy and web production to exhibition design and digital transformation. A former member of staff at the Japan Foundation in Bangkok and Keio University, he also researches how art and design can widen participation in community life and help revive neighbourhoods.", th: "เคยทำงานที่เจแปนฟาวน์เดชั่น กรุงเทพฯ และมหาวิทยาลัยเคโอ ปัจจุบันวางแผนและดำเนินโครงการร่วมกับภาคธุรกิจ ภาครัฐ และมหาวิทยาลัยในไทยและญี่ปุ่น ดูแลงานตั้งแต่การวางกลยุทธ์ธุรกิจ การทำเว็บไซต์ การออกแบบพื้นที่จัดแสดง ไปจนถึงการนำเทคโนโลยีดิจิทัลมาใช้ในองค์กร อีกด้านหนึ่งทำวิจัยว่าศิลปะและการออกแบบจะเปิดโอกาสให้คนหลากหลายกลุ่มมีส่วนร่วมในการฟื้นฟูชุมชนได้อย่างไร" },
       },
       {

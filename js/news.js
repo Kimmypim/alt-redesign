@@ -163,9 +163,12 @@
   const TAB_FILTERS = {
     news: [
       { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
-      { id: 'NEWS', ja: '活動報告', en: 'Updates', th: 'ข่าวกิจกรรม' },
-      { id: 'SEMINAR', ja: 'セミナー・イベント', en: 'Seminars and events', th: 'สัมมนาและกิจกรรม' },
-      { id: 'MEDIA', ja: 'メディア掲載', en: 'Press coverage', th: 'ข่าวจากสื่อ' },
+      { id: 'EVENT', ja: 'EVENT', en: 'EVENT', th: 'EVENT' },
+      { id: 'WORKS', ja: 'WORKS', en: 'WORKS', th: 'WORKS' },
+      { id: 'CO-CREATION', ja: 'CO-CREATION', en: 'CO-CREATION', th: 'CO-CREATION' },
+      { id: 'RESEARCH', ja: 'RESEARCH', en: 'RESEARCH', th: 'RESEARCH' },
+      { id: 'MEDIA', ja: 'MEDIA', en: 'MEDIA', th: 'MEDIA' },
+      { id: 'COMPANY', ja: 'COMPANY', en: 'COMPANY', th: 'COMPANY' },
     ],
     blog: [
       { id: 'all', ja: 'すべての記事', en: 'All articles', th: 'บทความทั้งหมด' },
@@ -304,7 +307,7 @@
   const back = place && place.saved();
   if (back && back.type) {
     activeType = back.type;
-    activeCat = back.cat || 'all';
+    activeCat = (TAB_FILTERS[activeType] || []).some((f) => f.id === back.cat) ? back.cat : 'all';
     activeYear = back.year || 'all';
     currentPage = back.page || 1;
   }

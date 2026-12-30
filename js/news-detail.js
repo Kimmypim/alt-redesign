@@ -96,7 +96,7 @@
     const bcEl = document.getElementById('ndBreadcrumbTitle');
     if (bcEl) bcEl.textContent = t.title;
     const catEl = document.getElementById('ndCategory');
-    if (catEl) catEl.textContent = (({ NEWS: { ja: '活動報告', en: 'Updates', th: 'ข่าวกิจกรรม' }, SEMINAR: { ja: 'セミナー・イベント', en: 'Seminars and events', th: 'สัมมนาและกิจกรรม' }, MEDIA: { ja: 'メディア掲載', en: 'Press coverage', th: 'ข่าวจากสื่อ' } })[NEWS.category] || {})[currentLang] || NEWS.category;
+    if (catEl) catEl.textContent = NEWS.category;
     const dateEl = document.getElementById('ndDate');
     if (dateEl) {
       dateEl.textContent = NEWS.date;

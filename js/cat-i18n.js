@@ -30,8 +30,8 @@
   const INDEX = new Map();
   WORDS.forEach((w) => w.forEach((v) => INDEX.set(v.toLowerCase(), w)));
 
-  const SELECTOR = '.hv2-wa-pill, .hv2-news-cat, .hv2-blog-cat, .wk-tag, .wk-pill, .nc-news-cat, ' +
-    '.nc-wk-tag, .nc-blog-tag, .sd-work-cat, .art-cat-pill, .wd-cat-badge, .wd-rel-tag, .vd-yellow-pill';
+  const SELECTOR = '.hv2-wa-pill, .hv2-news-cat, .hv2-blog-cat, .wk-tag, .wk-pill, ' +
+    '.nc-wk-tag, .nc-blog-tag, .sd-work-cat, .art-cat-pill, .wd-cat-badge, .wd-rel-tag, .vd-yellow-pill:not(#ndCategory)';
 
   const translate = () => {
     const lang = (document.documentElement.lang || 'ja').slice(0, 2);

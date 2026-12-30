@@ -177,7 +177,7 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-lea
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-section-head:has(+ .wk-lead) { margin-bottom: 16px; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-related-sub, .art-related-sub)[hidden] { display: none !important; }
 html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-lead { font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Thai', sans-serif; }
-html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-cat { width: auto; min-width: 108px; max-width: none; white-space: nowrap; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-cat { width: auto; min-width: 128px; max-width: none; white-space: nowrap; }
 @media (min-width: 861px) {
   html[lang="en"] body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row { flex-wrap: wrap; }
   html[lang="en"] body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row .wk-filters { flex: 0 1 auto; flex-wrap: wrap; width: auto; margin: 0; padding: 0; overflow: visible; }
