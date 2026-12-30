@@ -5,7 +5,7 @@
   const ALL = window.ALT_BLOG || [];
   const wanted = new URLSearchParams(location.search).get('id');
   const POST = ALL.find((p) => p.id === wanted) || ALL[0];
-  const CATS = { COLUMN: 'Column', CONFERENCE: 'Conference Presentations' };
+  const CATS = { COLUMN: 'Perspectives', CONFERENCE: 'Conference papers' };
 
   const UI_STRINGS = {
     ja: {
@@ -22,13 +22,13 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      toc_title: '目次',
-      related_sub: '— 関連記事',
-      related_all: '記事一覧へ',
-      contact_cta: 'お問い合わせ・無料相談はこちら',
+      toc_title: 'この記事の内容',
+      related_sub: '— あわせて読みたい記事',
+      related_all: 'ブログ一覧へ',
+      contact_cta: '初回の無料相談を申し込む',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス・事例資料（PDF）',
-      pf_recruit: '募集職種を見る',
+      pf_doc: '会社案内をダウンロード（PDF）',
+      pf_recruit: '採用・インターンの問い合わせ',
     },
     en: {
       nav_tagline: 'Designing businesses in Japan and Thailand',
@@ -44,13 +44,13 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      toc_title: 'Table of Contents',
-      related_sub: '— Related Insights',
-      related_all: 'All Articles',
-      contact_cta: 'Contact Us for a Free Consultation',
+      toc_title: 'In this article',
+      related_sub: 'Related articles',
+      related_all: 'All articles',
+      contact_cta: 'Request a free consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Services and case studies (PDF)',
-      pf_recruit: 'See open positions',
+      pf_doc: 'Download our profile (PDF)',
+      pf_recruit: 'Ask about jobs and internships',
     },
     th: {
       nav_tagline: 'ออกแบบธุรกิจในไทยและญี่ปุ่น',
@@ -66,13 +66,13 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      toc_title: 'สารบัญบทความ',
+      toc_title: 'เนื้อหาในบทความ',
       related_sub: '— บทความที่เกี่ยวข้อง',
       related_all: 'ดูบทความทั้งหมด',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      contact_cta: 'นัดปรึกษาครั้งแรกฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
-      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)',
+      pf_recruit: 'สอบถามเรื่องงานและฝึกงาน',
     },
   };
 
@@ -87,7 +87,7 @@
     const t = POST[currentLang] || POST.ja;
 
     document.documentElement.lang = currentLang;
-    document.title = `${t.title} | ALT Design Office`;
+    document.title = { ja: `${t.title}｜オルトのブログ`, en: `${t.title} – ALT Blog`, th: `${t.title} – บล็อกของ ALT` }[currentLang];
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -98,6 +98,14 @@
         el.textContent = ui[key];
       }
     });
+
+    // English: one heading instead of the same words twice
+    const relHead = document.getElementById('relatedHeading');
+    const relSub = document.querySelector('[data-i18n="related_sub"]');
+    if (relHead && relSub) {
+      relSub.hidden = currentLang === 'en';
+      relHead.textContent = currentLang === 'en' ? ui.related_sub : 'Related articles';
+    }
 
     document.getElementById('artBreadcrumbTitle').textContent = t.title;
     const dateEl = document.getElementById('artDate');
@@ -144,7 +152,7 @@
     const relatedGrid = document.getElementById('artRelatedGrid');
     if (relatedGrid) {
       relatedGrid.innerHTML = ALL.filter((p) => p !== POST).slice(0, 3).map((p) => {
-        const title = (p[currentLang] || p.ja).title;
+        const title = (p[currentLang] || p.ja).card;
         return `
           <a href="blog.html?id=${encodeURIComponent(p.id)}" class="rel-card">
             <div class="rel-card-thumb">

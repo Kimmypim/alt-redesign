@@ -4,13 +4,13 @@
   // news content comes from js/news-data.js; th is our translation
   const NEWS_ITEMS = (window.ALT_NEWS || []).map((n) => ({
     id: n.id, category: n.category, date: n.date, href: `news-detail.html?id=${encodeURIComponent(n.id)}`,
-    ja: n.ja.title, en: n.en.title, th: n.th.title,
+    ja: n.ja.card, en: n.en.card, th: n.th.card,
   }));
 
   // blog content comes from js/blog-data.js
   const BLOG_CATS = {
-    COLUMN: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-    CONFERENCE: { ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
+    COLUMN: { ja: 'コラム', en: 'Perspectives', th: 'คอลัมน์' },
+    CONFERENCE: { ja: '学会発表', en: 'Conference papers', th: 'งานนำเสนอวิชาการ' },
   };
   // summary on the cards = first real paragraph of the article itself
   const leadText = (html) => {
@@ -21,7 +21,7 @@
   const BLOG_ITEMS = (window.ALT_BLOG || []).map((p) => ({
     id: p.id, category: p.category, tagLabel: BLOG_CATS[p.category], date: p.date, image: p.image,
     href: `blog.html?id=${encodeURIComponent(p.id)}`,
-    ja: p.ja.title, en: p.en.title, th: p.th.title,
+    ja: p.ja.card, en: p.en.card, th: p.th.card,
     lead: { ja: leadText(p.ja.body), en: leadText(p.en.body), th: leadText(p.th.body) },
   }));
 
@@ -162,22 +162,36 @@
 
   const TAB_FILTERS = {
     news: [
-      { id: 'all', ja: 'すべて', en: 'ALL', th: 'ทั้งหมด' },
-      { id: 'NEWS', ja: 'ニュース', en: 'NEWS', th: 'ข่าวสาร' },
-      { id: 'SEMINAR', ja: 'セミナー', en: 'SEMINAR', th: 'สัมมนา' },
-      { id: 'MEDIA', ja: 'メディア', en: 'MEDIA', th: 'สื่อ' },
+      { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
+      { id: 'NEWS', ja: '活動報告', en: 'Updates', th: 'ข่าวกิจกรรม' },
+      { id: 'SEMINAR', ja: 'セミナー・イベント', en: 'Seminars and events', th: 'สัมมนาและกิจกรรม' },
+      { id: 'MEDIA', ja: 'メディア掲載', en: 'Press coverage', th: 'ข่าวจากสื่อ' },
     ],
     blog: [
-      { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
-      { id: 'COLUMN', ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
-      { id: 'CONFERENCE', ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
+      { id: 'all', ja: 'すべての記事', en: 'All articles', th: 'บทความทั้งหมด' },
+      { id: 'COLUMN', ja: 'コラム', en: 'Perspectives', th: 'คอลัมน์' },
+      { id: 'CONFERENCE', ja: '学会発表', en: 'Conference papers', th: 'งานนำเสนอวิชาการ' },
     ],
     voice: [
       { id: 'all', ja: 'すべて', en: 'All', th: 'ทั้งหมด' },
-      { id: 'market', ja: 'タイ進出支援', en: 'Market Entry', th: 'ขยายตลาดไทย' },
-      { id: 'event', ja: '展示会・イベント', en: 'Events & Expo', th: 'งานแสดงสินค้าและอีเวนต์' },
-      { id: 'web', ja: 'Web・デジタル', en: 'Web & Digital', th: 'เว็บและดิจิทัล' },
+      { id: 'market', ja: 'タイ進出', en: 'Entering Thailand', th: 'การเข้าตลาดไทย' },
+      { id: 'event', ja: '展示会・イベント', en: 'Exhibitions and events', th: 'งานแสดงสินค้าและกิจกรรม' },
+      { id: 'web', ja: 'Web・システム', en: 'Web & software', th: 'เว็บไซต์และระบบ' },
     ],
+  };
+
+  const LEAD = {
+    news: { ja: 'セミナーや展示会の開催情報、プロジェクトの報告、研究発表、メディア掲載をお知らせします。', en: 'News about ALT’s projects, upcoming events, research presentations and press coverage.', th: 'ติดตามข่าวโครงการ งานสัมมนาและนิทรรศการ การนำเสนอผลงานวิจัย และข่าวของ ALT ในสื่อต่าง ๆ' },
+    blog: { ja: '展示ブースで来場者が足を止める場所や、Webサイトで予約をためらう理由。デザインや調査の仕事を通じて、メンバーが気づいたことを綴ります。', en: 'Where do people pause at an exhibition stand? What makes them hesitate before booking online? Our team shares observations from design and research projects.', th: 'คนหยุดดูตรงไหนในบูธ อะไรทำให้คนลังเลก่อนกดจองบนเว็บ ทีมงานเขียนถึงสิ่งที่สังเกตได้ระหว่างทำงานออกแบบและลงพื้นที่วิจัย' },
+  };
+  // browser title and search description, one set for each tab
+  const PAGE_TITLE = {
+    news: { ja: 'お知らせ｜オルトデザインオフィス', en: 'News & Events | ALT Design Office', th: 'ข่าวสารและกิจกรรมของ ALT' },
+    blog: { ja: 'オルトのブログ｜デザインとリサーチ', en: 'Design & Research | ALT Blog', th: 'บล็อก ALT ว่าด้วยงานออกแบบและวิจัย' },
+  };
+  const PAGE_DESC = {
+    news: { ja: 'オルトデザインオフィスが日本とタイで関わる展示会やセミナーの開催情報、プロジェクトの報告、研究発表、メディア掲載を紹介します。', en: 'Follow ALT’s work in Japan and Thailand through event announcements, project updates, research presentations and media coverage.', th: 'ติดตามข่าวงานแสดงสินค้าและสัมมนาในไทยและญี่ปุ่นที่ ALT มีส่วนร่วม พร้อมรายงานโครงการ การนำเสนอผลงานวิจัย และข่าวในสื่อต่าง ๆ' },
+    blog: { ja: 'Webサイトや展示ブースの設計、タイでのフィールドワークなど、オルトのメンバーが実際のプロジェクトや研究で試したことを紹介します。', en: 'ALT’s designers and researchers share observations from website projects, exhibition design and fieldwork in Thailand.', th: 'ทีมออกแบบและนักวิจัยของ ALT เล่าถึงสิ่งที่ได้ลองทำจากการออกแบบเว็บไซต์ บูทนิทรรศการ และการลงพื้นที่วิจัยในไทย' },
   };
 
   const UI = {
@@ -193,8 +207,8 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      page_sub: 'お知らせ・ブログ',
-      blog_sub: 'コラム・ブログ',
+      page_sub: 'お知らせ',
+      blog_sub: 'オルトのブログ',
       type_label: 'Contentsの3構成：',
       tab_news: 'お知らせ News',
       tab_blog: 'コラム・ブログ Blog',
@@ -203,10 +217,10 @@
       year_label: '年で絞り込む',
       read_article: '記事を読む',
       empty: '該当する記事が見つかりませんでした。フィルターを切り替えてご覧ください。',
-      contact_cta: 'お問い合わせ・無料相談はこちら',
+      contact_cta: '初回の無料相談を申し込む',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス・事例資料（PDF）',
-      pf_recruit: '募集職種を見る',
+      pf_doc: '会社案内をダウンロード（PDF）',
+      pf_recruit: '採用・インターンの問い合わせ',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -223,8 +237,8 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      page_sub: 'News · Blog',
-      blog_sub: 'Columns & Blog',
+      page_sub: 'News',
+      blog_sub: 'ALT blog',
       type_label: '3 Content Pillars:',
       tab_news: 'News',
       tab_blog: 'Blog & Insights',
@@ -233,10 +247,10 @@
       year_label: 'Filter by year',
       read_article: 'Read Article',
       empty: 'No matching articles found. Try switching the filter above.',
-      contact_cta: 'Contact Us for a Free Consultation',
+      contact_cta: 'Request a free consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Services and case studies (PDF)',
-      pf_recruit: 'See open positions',
+      pf_doc: 'Download our profile (PDF)',
+      pf_recruit: 'Ask about jobs and internships',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -253,8 +267,8 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      page_sub: 'ข่าวสาร · บทความ',
-      blog_sub: 'บทความและบล็อก',
+      page_sub: 'ข่าวสาร',
+      blog_sub: 'บล็อกของ ALT',
       type_label: 'หมวดหมู่เนื้อหา:',
       tab_news: 'ข่าวสาร News',
       tab_blog: 'บทความ Blog',
@@ -263,10 +277,10 @@
       year_label: 'กรองตามปี',
       read_article: 'อ่านบทความ',
       empty: 'ไม่พบบทความในหมวดหมู่นี้ กรุณาลองเลือกตัวกรองอื่น',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      contact_cta: 'นัดปรึกษาครั้งแรกฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
-      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)',
+      pf_recruit: 'สอบถามเรื่องงานและฝึกงาน',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -428,6 +442,11 @@
     if (heroSubEl) {
       heroSubEl.textContent = isBlogMode ? (ui.blog_sub || 'コラム・ブログ') : ui.page_sub;
     }
+    const pageKey = isBlogMode ? 'blog' : 'news';
+    const leadEl = document.getElementById('ncLead');
+    if (leadEl) leadEl.textContent = LEAD[pageKey][currentLang];
+    document.title = PAGE_TITLE[pageKey][currentLang];
+    document.querySelector('meta[name="description"]')?.setAttribute('content', PAGE_DESC[pageKey][currentLang]);
     if (bcCurrentEl) {
       bcCurrentEl.textContent = isBlogMode ? 'BLOG' : activeType === 'voice' ? 'VOICE' : 'CONTENTS';
     }

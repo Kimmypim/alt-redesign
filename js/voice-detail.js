@@ -19,10 +19,10 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      contact_cta: 'お問い合わせ・無料相談はこちら',
+      contact_cta: '初回の無料相談を申し込む',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス・事例資料（PDF）',
-      pf_recruit: '募集職種を見る',
+      pf_doc: '会社案内をダウンロード（PDF）',
+      pf_recruit: '採用・インターンの問い合わせ',
     },
     en: {
       nav_tagline: 'Designing businesses in Japan and Thailand',
@@ -38,10 +38,10 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      contact_cta: 'Contact Us for a Free Consultation',
+      contact_cta: 'Request a free consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Services and case studies (PDF)',
-      pf_recruit: 'See open positions',
+      pf_doc: 'Download our profile (PDF)',
+      pf_recruit: 'Ask about jobs and internships',
     },
     th: {
       nav_tagline: 'ออกแบบธุรกิจในไทยและญี่ปุ่น',
@@ -57,10 +57,10 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      contact_cta: 'นัดปรึกษาครั้งแรกฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
-      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)',
+      pf_recruit: 'สอบถามเรื่องงานและฝึกงาน',
     },
   };
 
@@ -77,7 +77,7 @@
     const t = voice[currentLang] || voice.ja;
 
     document.documentElement.lang = currentLang;
-    document.title = `${t.company} | CLIENT VOICE | ALT Design Office`;
+    document.title = { ja: `${t.company}｜お客様の声｜オルト`, en: `${t.company} – Client stories – ALT`, th: `${t.company} – เสียงจากลูกค้า ALT` }[currentLang];
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

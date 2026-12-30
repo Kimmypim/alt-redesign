@@ -506,7 +506,7 @@
       svc_s3: 'ブランド戦略からWeb制作、多言語対応まで一貫して担います。', svc_s4: 'DXとAI活用で、業務の自動化と仕組みづくりを進めます。',
       svc_s5: '展示会・セミナーの企画から設営、当日の運営まで担当します。', svc_s6: '大学・公的機関との共同研究と連携づくりを支援します。', svc_s7: '医療・美容・健康分野で、専門家とタイFDAへの申請を支援し、販路開拓や販促も担います。',
       service_all: 'サービス一覧を見る',
-      w3_1c: '日本貿易振興機構 バンコク事務所', w3_1t: 'ASEWで日本のエネルギー技術を紹介する展示', w3_1d: 'スタートアップ支援', w3_2c: 'Sansan Global (Thailand) Co., Ltd.', w3_2t: '2026年の海外事業戦略を伝える特設ページ', w3_2d: 'ウェブサイト', w3_3c: '株式会社ハマネツ', w3_3t: 'どんな人と働くのかが見える採用サイト', w3_3d: 'ウェブサイト',
+      w3_1c: '日本貿易振興機構 バンコク事務所', w3_1t: 'ASEWで日本のエネルギー技術を紹介する展示', w3_1d: 'スタートアップ支援', w3_2c: 'Sansan Global (Thailand) Co., Ltd.', w3_2t: '2026年の海外事業戦略を伝える特設ページ', w3_2d: 'Web制作', w3_3c: '株式会社ハマネツ', w3_3t: 'どんな人と働くのかが見える採用サイト', w3_3d: 'Web制作',
       v1_q: 'タイとシンガポールの営業を支える多言語サイト', v2_q: 'EC運営も検索対策も、同じチームに相談', v3_q: '予算と顧客の要望に応じたESGサイト制作',
       voice_read: 'インタビューを読む', res_media: 'タイのビジネス情報を読む', res_doc: '会社案内をダウンロード（PDF）', res_careers: '採用・インターンの問い合わせ',
     },
@@ -517,7 +517,7 @@
       svc_s3: 'Brand strategy, web production and multilingual content.', svc_s4: 'Automating operations and building systems with DX and AI.',
       svc_s5: 'Exhibitions and seminars, from planning to on-site operation.', svc_s6: 'Joint research and partnerships with universities and public bodies.', svc_s7: 'We help health and beauty brands with Thai FDA filings, distribution and marketing.',
       service_all: 'See all services',
-      w3_1c: 'Japan External Trade Organization (JETRO) Bangkok Office', w3_1t: 'Japan’s energy pavilion at ASEW 2025', w3_1d: 'Startup Support', w3_2c: 'Sansan Global (Thailand) Co., Ltd.', w3_2t: 'A landing page for the 2026 global strategy', w3_2d: 'Website', w3_3c: 'HAMANETSU Co., Ltd', w3_3t: 'A careers site to meet future colleagues', w3_3d: 'Website',
+      w3_1c: 'Japan External Trade Organization (JETRO) Bangkok Office', w3_1t: 'Japan’s energy pavilion at ASEW 2025', w3_1d: 'Startup support', w3_2c: 'Sansan Global (Thailand) Co., Ltd.', w3_2t: 'A landing page for the 2026 global strategy', w3_2d: 'Web design', w3_3c: 'HAMANETSU Co., Ltd', w3_3t: 'A careers site to meet future colleagues', w3_3d: 'Web design',
       v1_q: 'A multilingual site for two sales teams', v2_q: 'One team for e-commerce, SEO and ads', v3_q: 'An ESG site within the client’s budget',
       voice_read: 'Read the interview', res_media: 'Read about business in Thailand', res_doc: 'Download our profile (PDF)', res_careers: 'Ask about jobs and internships',
     },
@@ -1607,7 +1607,7 @@
   const visual = document.querySelector('.h3-svc-visual');
   const photos = visual ? Array.from(visual.querySelectorAll('img')) : [];
   const phone = window.matchMedia('(max-width: 768px)');
-  // Accordion: opens and closes on click only, one item at a time. The picture follows the open item.
+  // Accordion: opens on click, or when a mouse rests on an item; one item at a time. The picture follows the open item.
   const open = (row) => {
     rows.forEach((r) => {
       const on = r === row;
@@ -1616,11 +1616,29 @@
     });
     if (row) photos.forEach((p, i) => p.classList.toggle('is-on', i === rows.indexOf(row)));
   };
+  let timer = 0;
+  let byMouse = null; // item the mouse has just opened: the first click keeps it open, the next one closes it
   rows.forEach((r) => {
+    r.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || phone.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (r.classList.contains('is-active')) return;
+        open(r);
+        byMouse = r;
+      }, 150);
+    });
+    r.addEventListener('pointerleave', () => {
+      clearTimeout(timer);
+      byMouse = null;
+    });
     r.querySelector('.h3-svc-head').addEventListener('click', () => {
+      clearTimeout(timer);
       const isOpen = r.classList.contains('is-active');
+      const keep = byMouse === r;
+      byMouse = null;
       // on phones one item always stays open, so the page keeps its height
-      if (isOpen && phone.matches) return;
+      if (isOpen && (phone.matches || keep)) return;
       open(isOpen ? null : r);
     });
   });

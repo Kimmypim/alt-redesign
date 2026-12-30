@@ -2,22 +2,22 @@
 (() => {
   // en, ja, th, then other spellings used in the pages
   const WORDS = [
-    ['Website', 'ウェブサイト', 'เว็บไซต์'],
-    ['Event', 'イベント', 'อีเวนต์'],
-    ['Exhibition', '展示会', 'นิทรรศการ', 'Exhibitions'],
-    ['Interpretation', '通訳', 'ล่าม'],
-    ['Startup Support', 'スタートアップ支援', 'สนับสนุนสตาร์ทอัพ'],
+    ['Web design', 'Web制作', 'เว็บไซต์', 'Website', 'ウェブサイト'],
+    ['Events', 'イベント運営', 'การจัดงาน', 'Event', 'イベント', 'อีเวนต์'],
+    ['Exhibitions', '展示会', 'งานแสดงสินค้า', 'Exhibition', 'นิทรรศการ'],
+    ['Interpreting and translation', '通訳・翻訳', 'ล่ามและแปลภาษา', 'Interpretation', '通訳', 'ล่าม'],
+    ['Startup support', 'スタートアップ支援', 'สตาร์ทอัพ', 'สนับสนุนสตาร์ทอัพ'],
     ['Sustainability', 'サステナビリティ', 'ความยั่งยืน'],
-    ['Business Tour', 'ビジネスツアー', 'ทัวร์ธุรกิจ'],
+    ['Business visits', '企業視察', 'ดูงานธุรกิจ', 'Business Tour', 'ビジネスツアー', 'ビジネス視察', 'ทัวร์ธุรกิจ'],
     ['All', 'すべて', 'ทั้งหมด'],
     ['Works', '実績', 'ผลงาน'],
     ['News', 'ニュース', 'ข่าวสาร'],
     ['Voice', 'お客様の声', 'ความคิดเห็นจากลูกค้า'],
-    ['Media', 'メディア', 'สื่อ'],
-    ['Seminar', 'セミナー', 'สัมมนา'],
+    ['Press coverage', 'メディア掲載', 'ข่าวจากสื่อ', 'Media', 'メディア', 'สื่อ'],
+    ['Seminars and events', 'セミナー・イベント', 'สัมมนาและกิจกรรม', 'Seminar', 'セミナー', 'สัมมนา'],
     ['Company Catalog', '企業カタログ', 'แคตตาล็อกองค์กร'],
-    ['Column', 'コラム', 'คอลัมน์'],
-    ['Conference Presentations', '学会発表', 'นำเสนอทางวิชาการ', 'Conference'],
+    ['Perspectives', 'コラム', 'คอลัมน์', 'Column'],
+    ['Conference papers', '学会発表', 'งานนำเสนอวิชาการ', 'Conference Presentations', 'นำเสนอทางวิชาการ', 'Conference'],
     ['Co-Creation', '共創', 'การร่วมสร้างสรรค์', '共創プラットフォーム'],
     ['DX & AI', 'DX・AI', 'DX และ AI'],
     ['Market Entry', 'タイ進出支援', 'บุกตลาดไทย'],
@@ -65,7 +65,7 @@
       'Thank you for contacting us. After reviewing your message, our Tokyo or Bangkok team will get back to you.',
       'ขอบคุณที่ติดต่อเรา ทีมงานสำนักงานโตเกียวหรือกรุงเทพฯ จะติดต่อกลับหลังตรวจสอบข้อความของคุณ'],
     ['閉じる', 'Close', 'ปิด'],
-    ['実績一覧へ', 'All works', 'ดูผลงานทั้งหมด'],
+    ['実績一覧へ', 'All projects', 'ผลงานทั้งหมด', 'All works', 'ดูผลงานทั้งหมด'],
   ];
   const PH = [
     ['山田 太郎 / Taro Yamada', 'Taro Yamada', 'เช่น สมชาย ใจดี'],
@@ -124,6 +124,7 @@
     open: ['メニューを開く', 'Open menu', 'เปิดเมนู'],
     close: ['メニューを閉じる', 'Close menu', 'ปิดเมนู'],
     top: ['ページの先頭へ', 'Back to top', 'กลับขึ้นด้านบน'],
+    home: ['オルトデザインオフィス ホーム', 'ALT Design Office home', 'หน้าแรก ALT Design Office'],
     sns: ['公式アカウント', 'Follow us', 'ติดตามเรา'],
   };
   const menuBtn = document.querySelector('.hv2-mobile-btn');
@@ -137,6 +138,13 @@
     label('.hv2-lang-switch', 'lang');
     label('.alt-ft-pagetop, #altBackToTop', 'top');
     label('.alt-ft-socials', 'sns');
+    label('.hv2-brand-logo, .alt-ft-logo', 'home');
+    const pageLabel = ['{n}ページ目', 'Page {n}', 'หน้า {n}'][col];
+    document.querySelectorAll('.wk-page-btn, .vp-page-btn, .nc-page-btn').forEach((el) => {
+      const n = el.textContent.trim();
+      const text = /^\d+$/.test(n) ? pageLabel.replace('{n}', n) : ['次へ', 'Next', 'ถัดไป'][col];
+      if (el.getAttribute('aria-label') !== text) el.setAttribute('aria-label', text);
+    });
     if (menuBtn) label('.hv2-mobile-btn', menuBtn.getAttribute('aria-expanded') === 'true' ? 'close' : 'open');
   };
   if (menuBtn) new MutationObserver(translateShared).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
@@ -158,10 +166,23 @@
     ['制作・プロジェクト実績一覧', 'Project Portfolio', 'ผลงานและโปรเจกต์'],
     ['東京 × バンコク 日タイ事業デザイン支援', 'Tokyo × Bangkok Japan–Thailand Business Design Support', 'Tokyo × Bangkok บริการออกแบบธุรกิจญี่ปุ่น–ไทย'],
   ];
+  // list pages: title and search description
+  const PAGE_META = {
+    service: { title: ['日本とタイで提供する6つのサービス｜オルトデザインオフィス', 'Services in Japan and Thailand | ALT Design Office', 'บริการในไทยและญี่ปุ่น | ALT Design Office'], desc: ['日タイの事業開発、ブランディングとマーケティング、システム開発とAI活用、展示会運営、共同研究、ヘルスケア・ウェルネス分野のタイFDA申請支援など、6分野の仕事と事例を紹介します。', 'Explore ALT’s services in Japan and Thailand, from business development and design to software, events, research and support with Thai FDA applications.', 'ดูงานทั้งหกด้านของ ALT ในไทยและญี่ปุ่น ตั้งแต่พัฒนาธุรกิจ ออกแบบและทำการตลาด พัฒนาระบบและใช้ AI จัดงาน ทำวิจัย จนถึงช่วยยื่นคำขอต่อ อย. ไทย'] },
+    works: { title: ['プロジェクト実績｜オルトデザインオフィス', 'Our Projects | ALT Design Office', 'ผลงานของ ALT Design Office'], desc: ['日本経済新聞社「ScoutAsia」の2言語サイトや、ジェトロの日本パビリオンなど、オルトが日本とタイで手がけたプロジェクトと担当範囲を紹介します。', 'Explore ALT’s role in projects across Japan and Thailand, including Nikkei’s bilingual ScoutAsia website and the design and operation of JETRO’s Japan Pavilion.', 'ดูงานที่ ALT รับผิดชอบในไทยและญี่ปุ่น เช่น การออกแบบเว็บไซต์สองภาษาให้ ScoutAsia ของนิกเคอิ และการออกแบบและดูแลพาวิลเลียนญี่ปุ่นของเจโทร'] },
+    voice: { title: ['お客様の声｜オルトデザインオフィス', 'Client Stories | ALT Design Office', 'เสียงจากลูกค้า | ALT Design Office'] },
+  }[(location.pathname.match(/\/(service|works|voice)(?:\.html)?$/) || [])[1]];
   const BASE_TITLE = document.title;
   const TITLE_ROW = TITLE_MAP.find((r) => BASE_TITLE.includes(r[0]));
   const TITLE_VARIANTS = TITLE_ROW ? TITLE_ROW.map((s) => BASE_TITLE.replace(TITLE_ROW[0], s)) : [];
   const translateTitle = () => {
+    if (PAGE_META) {
+      const col = { ja: 0, en: 1, th: 2 }[(document.documentElement.lang || 'ja').slice(0, 2)] ?? 0;
+      if (document.title !== PAGE_META.title[col]) document.title = PAGE_META.title[col];
+      const meta = document.querySelector('meta[name="description"]');
+      if (PAGE_META.desc && meta && meta.content !== PAGE_META.desc[col]) meta.content = PAGE_META.desc[col];
+      return;
+    }
     if (!TITLE_ROW || !TITLE_VARIANTS.includes(document.title)) return; /* detail pages set their own title */
     const lang = (document.documentElement.lang || 'ja').slice(0, 2);
     const next = TITLE_VARIANTS[{ ja: 0, en: 1, th: 2 }[lang] ?? 0];

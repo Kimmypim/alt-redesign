@@ -182,10 +182,10 @@
       mid_cta_btn: 'お問い合わせする（無料）',
       works_sub: '— 関連する実績',
       faq_sub: 'よくあるご質問',
-      contact_cta: 'お問い合わせ・無料相談はこちら',
+      contact_cta: '初回の無料相談を申し込む',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス・事例資料（PDF）',
-      pf_recruit: '募集職種を見る',
+      pf_doc: '会社案内をダウンロード（PDF）',
+      pf_recruit: '採用・インターンの問い合わせ',
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
@@ -215,10 +215,10 @@
       mid_cta_btn: 'Contact Us (Free Consultation)',
       works_sub: '— Related work',
       faq_sub: 'Common questions',
-      contact_cta: 'Contact Us for a Free Consultation',
+      contact_cta: 'Request a free consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Services and case studies (PDF)',
-      pf_recruit: 'See open positions',
+      pf_doc: 'Download our profile (PDF)',
+      pf_recruit: 'Ask about jobs and internships',
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
@@ -248,10 +248,10 @@
       mid_cta_btn: 'ติดต่อปรึกษาทีมงาน (ฟรี)',
       works_sub: '— ผลงานที่เกี่ยวข้อง',
       faq_sub: 'คำถามที่พบบ่อย',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      contact_cta: 'นัดปรึกษาครั้งแรกฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
-      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)',
+      pf_recruit: 'สอบถามเรื่องงานและฝึกงาน',
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
@@ -404,7 +404,7 @@
       .filter(Boolean)
       .map((w) => {
         const d = w[currentLang] || w.en || w.ja;
-        const wTitle = d.title;
+        const wTitle = d.card;
         const tagsHtml = (w.tags || []).map((tg) => `<span class="sd-work-cat">${tg}</span>`).join('');
         return `
           <a href="work-detail.html?id=${w.id}" class="sd-work-card">

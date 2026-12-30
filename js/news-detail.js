@@ -25,10 +25,10 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      contact_cta: 'お問い合わせ・無料相談はこちら',
+      contact_cta: '初回の無料相談を申し込む',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
-      pf_doc: 'サービス・事例資料（PDF）',
-      pf_recruit: '募集職種を見る',
+      pf_doc: '会社案内をダウンロード（PDF）',
+      pf_recruit: '採用・インターンの問い合わせ',
     },
     en: {
       nav_tagline: 'Designing businesses in Japan and Thailand',
@@ -44,10 +44,10 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      contact_cta: 'Contact Us for a Free Consultation',
+      contact_cta: 'Request a free consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
-      pf_doc: 'Services and case studies (PDF)',
-      pf_recruit: 'See open positions',
+      pf_doc: 'Download our profile (PDF)',
+      pf_recruit: 'Ask about jobs and internships',
     },
     th: {
       nav_tagline: 'ออกแบบธุรกิจในไทยและญี่ปุ่น',
@@ -63,10 +63,10 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
+      contact_cta: 'นัดปรึกษาครั้งแรกฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
-      pf_doc: 'เอกสารบริการและผลงาน (PDF)',
-      pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      pf_doc: 'ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)',
+      pf_recruit: 'สอบถามเรื่องงานและฝึกงาน',
     },
   };
 
@@ -81,7 +81,7 @@
     const t = NEWS[currentLang] || NEWS.ja;
 
     document.documentElement.lang = currentLang;
-    document.title = `${t.title} | NEWS | ALT Design Office`;
+    document.title = { ja: `${t.title}｜オルトからのお知らせ`, en: `${t.title} – News – ALT`, th: `${t.title} – ข่าวจาก ALT` }[currentLang];
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -96,7 +96,7 @@
     const bcEl = document.getElementById('ndBreadcrumbTitle');
     if (bcEl) bcEl.textContent = t.title;
     const catEl = document.getElementById('ndCategory');
-    if (catEl) catEl.textContent = (({ NEWS: { ja: 'ニュース', en: 'NEWS', th: 'ข่าวสาร' }, SEMINAR: { ja: 'セミナー', en: 'SEMINAR', th: 'สัมมนา' }, MEDIA: { ja: 'メディア', en: 'MEDIA', th: 'สื่อ' } })[NEWS.category] || {})[currentLang] || NEWS.category;
+    if (catEl) catEl.textContent = (({ NEWS: { ja: '活動報告', en: 'Updates', th: 'ข่าวกิจกรรม' }, SEMINAR: { ja: 'セミナー・イベント', en: 'Seminars and events', th: 'สัมมนาและกิจกรรม' }, MEDIA: { ja: 'メディア掲載', en: 'Press coverage', th: 'ข่าวจากสื่อ' } })[NEWS.category] || {})[currentLang] || NEWS.category;
     const dateEl = document.getElementById('ndDate');
     if (dateEl) {
       dateEl.textContent = NEWS.date;
@@ -127,9 +127,9 @@
 
   // newer / all / older links under the article (list is newest first)
   const PAGER = {
-    ja: { newer: '新しい記事', older: '前の記事', all: 'ニュース一覧へ' },
-    en: { newer: 'Newer', older: 'Older', all: 'All news' },
-    th: { newer: 'ข่าวที่ใหม่กว่า', older: 'ข่าวก่อนหน้า', all: 'ดูข่าวทั้งหมด' },
+    ja: { newer: '次のお知らせ', older: '前のお知らせ', all: 'お知らせ一覧へ' },
+    en: { newer: 'Next update', older: 'Previous update', all: 'All news' },
+    th: { newer: 'ข่าวถัดไป', older: 'ข่าวก่อนหน้า', all: 'ข่าวทั้งหมด' },
   };
   const renderPager = () => {
     const host = document.querySelector('.art-body-section .art-container');
@@ -159,7 +159,7 @@
         l.append(' ', d);
         const t = document.createElement('span');
         t.className = 'nd-pager-title';
-        t.textContent = (item[currentLang] || item.ja).title;
+        t.textContent = (item[currentLang] || item.ja).card;
         el.append(l, t);
       }
       return el;

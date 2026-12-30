@@ -7,7 +7,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "Sansan Global 2026年 海外ビジネス戦略LP",
+   "title": "Sansan Globalの2026年海外事業戦略を紹介する特設ページ", "card": "Sansan Globalの2026年海外事業戦略を紹介",
    "company": "Sansan Global (Thailand) Co., Ltd.",
    "site": "https://www.sansan.com/",
    "location": "タイ・バンコク",
@@ -15,7 +15,7 @@ window.ALT_WORKS = [
    "body": "<p>営業支援サービスを手がけるSansan Globalのタイ法人に向けて、2026年の海外事業戦略を紹介するランディングページを制作しました。</p>\n<p><img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\"></p>"
   },
   "en": {
-   "title": "Sansan Global 2026 Overseas Business Strategy Landing Page",
+   "title": "A landing page for Sansan Global’s 2026 international strategy", "card": "Sansan Global’s 2026 international strategy",
    "company": "Sansan Global (Thailand) Co., Ltd.",
    "site": "https://www.sansan.com/",
    "location": "Bangkok, Thailand",
@@ -23,7 +23,7 @@ window.ALT_WORKS = [
    "body": "<p>We created a landing page for Sansan Global’s Thailand office to present its international business strategy for 2026.</p>\n<p>\n<img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\">\n</p>"
   },
   "th": {
-   "title": "Landing Page กลยุทธ์ธุรกิจต่างประเทศ Sansan Global 2026",
+   "title": "หน้าเว็บแนะนำกลยุทธ์ธุรกิจต่างประเทศปี 2026 ของ Sansan Global", "card": "กลยุทธ์ธุรกิจต่างประเทศปี 2026 ของ Sansan Global",
    "company": "Sansan Global (Thailand) Co., Ltd.",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "Sansan, Inc. วางแผน พัฒนา และจำหน่ายบริการ DX ด้านการขาย (Sales DX) เช่น บริการคลาวด์จัดการนามบัตร \"Sansan\" โดยแปลงข้อมูลอนาล็อก เช่น นามบัตรและสัญญาให้เป็นดิจิทัล สร้างฐานข้อมูลธุรกิจที่จัดการและแชร์ภายในองค์กรได้ในที่เดียว ช่วยเพิ่มประสิทธิภาพการทำงานและขยายยอดขาย",
@@ -37,7 +37,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "制度や実績だけでは見えない、人の魅力と社風が伝わる採用サイト",
+   "title": "どんな人と働くのか。ハマネツの採用サイト", "card": "どんな人と働くのかが見える採用サイト",
    "company": "株式会社ハマネツ",
    "site": "https://recruit.hamanetsu.co.jp/",
    "location": "静岡県浜松市",
@@ -45,7 +45,7 @@ window.ALT_WORKS = [
    "body": "<p>公園や建設現場で見かける屋外トイレをつくるハマネツ。採用サイトでは、社員の人柄や職場の雰囲気に焦点を当て、入社後の自分を思い描けるようにしました。</p>\n<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/e0e1aba72c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>"
   },
   "en": {
-   "title": "A recruitment site that conveys not only the company profile, but also the people and the workplace culture",
+   "title": "Meet the people behind Hamanetsu’s products", "card": "A careers site to meet future colleagues",
    "company": "HAMANETSU Co., Ltd",
    "site": "https://recruit.hamanetsu.co.jp/",
    "location": "Hamamatsu City, Shizuoka",
@@ -56,7 +56,7 @@ window.ALT_WORKS = [
    "company": "HAMANETSU Co., Ltd",
    "location": "เมืองฮามามัตสึ จังหวัดชิซุโอกะ",
    "business": "ผู้นำด้านผลิตภัณฑ์ยูนิตกลางแจ้ง มีสำนักงานใหญ่ที่เมืองฮามามัตสึ จังหวัดชิซุโอกะ\nครองส่วนแบ่งอันดับ 1 ในญี่ปุ่นและอยู่ในระดับแนวหน้าของโลก ด้านห้องน้ำเคลื่อนที่ที่ใช้ในไซต์ก่อสร้าง สวนสาธารณะ และสถานที่จัดงาน\nนอกจากนี้ยังพัฒนาผลิตภัณฑ์มูลค่าเพิ่มสูงที่ตอบโจทย์ยุคสมัยอย่างต่อเนื่อง เช่น ห้องน้ำสำรองสำหรับภัยพิบัติและห้องดูแลทารกกลางแจ้ง เพื่อร่วมสร้างสังคมที่ปลอดภัยและสะดวกสบาย",
-   "title": "เว็บไซต์รับสมัครงานที่ถ่ายทอดทั้งข้อมูลองค์กร ผู้คน และวัฒนธรรมการทำงาน",
+   "title": "ทำความรู้จักเพื่อนร่วมงานผ่านเว็บไซต์รับสมัครงานของ Hamanetsu", "card": "เว็บไซต์รับสมัครงานที่พาไปรู้จักเพื่อนร่วมงาน",
    "body": "<p>Hamanetsu ผลิตห้องน้ำกลางแจ้งที่พบเห็นได้ตามสวนสาธารณะและไซต์ก่อสร้างในญี่ปุ่น เราออกแบบเว็บไซต์รับสมัครงานโดยให้ผู้สมัครได้รู้จักพนักงานและเห็นบรรยากาศการทำงานก่อนตัดสินใจสมัคร</p>\n<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/0ca29eb240.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"884\"></p>"
   }
  },
@@ -67,7 +67,7 @@ window.ALT_WORKS = [
    "Event"
   ],
   "ja": {
-   "title": "サステナブルに調和するシンプルかつ機能的なイベント空間を実現",
+   "title": "会場の景観になじむ、JETROバンコクのイベント装飾", "card": "会場の雰囲気を生かしたステージの背景",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "日本貿易振興機構 バンコク事務所",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -75,7 +75,7 @@ window.ALT_WORKS = [
    "body": "<p>JETROバンコク事務所のイベントで、会場に合わせたバックドロップをデザインしました。空間の雰囲気を生かし、装飾を控えめにしています。</p>"
   },
   "en": {
-   "title": "Achieving a simple and functional space with a backdrop at events that harmonizes with the environment.",
+   "title": "An event backdrop that fits its surroundings for JETRO Bangkok", "card": "A stage backdrop that fits the venue",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "Japan External Trade Organization (JETRO)",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -86,7 +86,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "สร้างพื้นที่อีเวนต์และฉากหลังที่เรียบง่ายแต่ใช้งานได้จริง กลมกลืนกับสภาพแวดล้อม",
+   "title": "ฉากหลังงานของ JETRO กรุงเทพฯ ที่ออกแบบให้เข้ากับสถานที่", "card": "ฉากเวทีที่เข้ากับบรรยากาศของสถานที่",
    "body": "<p>เราออกแบบฉากหลังสำหรับงานของ JETRO กรุงเทพฯ โดยเลือกใช้ลวดลายเท่าที่จำเป็น เพื่อคงบรรยากาศเดิมของสถานที่ไว้</p>"
   }
  },
@@ -97,7 +97,7 @@ window.ALT_WORKS = [
    "Event"
   ],
   "ja": {
-   "title": "「製造業向けDX・AIセミナー＆商談会 2025」（企画・人選・企業選定支援・動線・デザイン・運営）",
+   "title": "ジェトロの製造業向けDX・AI商談会で、1分間のピッチを企画", "card": "ジェトロの製造業向けDX・AI商談会を企画",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "https://www.jetro-dx.com",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -105,7 +105,7 @@ window.ALT_WORKS = [
    "body": "<h3>プロジェクト概要</h3>\n<p>日本貿易振興機構（JETRO）主催のもと、在タイ日系製造業を対象に開催された<br><strong>「製造業向け DX・AI セミナー＆商談会 2025」</strong> において、<br>企画設計から出展企業選定、情報設計、Web制作までを一貫して担当しました。</p>\n<p>単なる展示会ではなく、<br><strong>製造業が次の一手を具体的に検討できる場</strong>として設計しました。</p>\n<p><img src=\"../assets/images/works/live/body/bd7a00c9aa.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"501\"></p>\n<h2>担当内容</h2>\n<h3>企画・構成設計</h3>\n<ul>\n<li>\n<p>セミナー全体の構成・動線設計を行いました</p>\n</li>\n<li>\n<p>経営層が意思決定しやすいストーリー設計を行いました</p>\n</li>\n<li>\n<p>DX・AIを「技術」ではなく「経営課題の解決手段」として整理しました</p>\n</li>\n<li>1分間ピッチの導入など、参加者を飽きさせない要素を入れ込みました</li>\n</ul>\n<ul>\n<li>当日未使用ではあるものの、展示会用マッチングアプリを開発しました</li>\n</ul>\n<h3>人選支援・交渉・企業選定支援</h3>\n<ul>\n<li>\n<p>人選支援・交渉、出展企業の選定支援および構成整理を行いました</p>\n</li>\n<li>\n<p>以下の観点で企業を選定しました</p>\n<ul>\n<li>\n<p>タイ市場での導入実績があること</p>\n</li>\n<li>\n<p>製造現場で実運用されていること</p>\n</li>\n<li>\n<p>初期導入から高度化までをカバーできること</p>\n</li>\n<li>\n<p>日系企業との協業実績があること</p>\n</li>\n</ul>\n</li>\n</ul>\n<h3>出展企業一覧（22社）</h3>\n<p><strong>業務改善・DX・製造支援分野</strong></p>\n<ul>\n<li>\n<p>CIMTOPS Corporation Thailand Representative Office<br>　i-Reporter（現場帳票電子化）</p>\n</li>\n<li>\n<p>Denso Sales (Thailand) Co., Ltd.<br>　D-QiTs（改善IoTパッケージ）</p>\n</li>\n<li>\n<p>FUJIFILM Business Innovation (Thailand) Co., Ltd.<br>　FUJIFILM IWpro / kintone（業務アプリ・ペーパーレス）</p>\n</li>\n<li>\n<p>HT Supply Chain Solution (Thailand) Co., Ltd.<br>　BPO・DX・RPA（業務プロセス自動化）</p>\n</li>\n<li>\n<p>Jobcan (Thailand) Co., Ltd.<br>　勤怠・給与・ワークフローDX</p>\n</li>\n<li>\n<p>K.U. Nomura Thai Ltd.<br>　AppSheet（ノーコード業務改善）</p>\n</li>\n<li>\n<p>Macnica Cytech (Thailand) Co., Ltd.<br>　DSF Cyclone（製造データ活用）</p>\n</li>\n<li>\n<p>Nagase (Thailand) Co., Ltd.<br>　ミキシングコンシェルジュ（流体解析）</p>\n</li>\n<li>\n<p>Neo Thai Asia Co., Ltd.<br>　desknet’s NEO（業務基盤）</p>\n</li>\n<li>\n<p>Oki Systems (Thailand) Ltd.<br>　プロジェクションアセンブリー（作業支援）</p>\n</li>\n<li>\n<p>Safie Inc. Thailand Representative Office<br>　クラウドカメラ（現場可視化）</p>\n</li>\n<li>\n<p>Sansan Global (Thailand) Co., Ltd.<br>　Bill One（経理DX）</p>\n</li>\n<li>\n<p>Siam Asahi Manufacturing Co., Ltd.<br>　iXacs（生産モニタリング）</p>\n</li>\n<li>\n<p>Studist (Thailand) Co., Ltd.<br>　Teachme Biz（AIマニュアル）</p>\n</li>\n<li>\n<p>TEPCO Energy Partner International (Thailand) Co., Ltd.<br>　エネルギー管理・省エネ支援</p>\n</li>\n<li>\n<p>TOPPAN Edge (Thailand) Limited<br>　RFID・物流DX</p>\n</li>\n<li>\n<p>Toyo Business Engineering (Thailand) Co., Ltd.<br>　MotionBoard（データ可視化・生成AI）</p>\n</li>\n<li>\n<p>YN2-Tech (Thailand) Co., Ltd.<br>　Pegasus × wattXplorer（電力管理）</p>\n</li>\n<li>\n<p>Zeroboard (Thailand) Co., Ltd.<br>　ESGデータ管理・開示支援</p>\n</li>\n<li>\n<p>アスプローバ株式会社<br>　Asprova APS（生産スケジューラ）</p>\n</li>\n<li>\n<p>株式会社APT<br>　物流自動化・マテハンソリューション</p>\n</li>\n<li>\n<p>株式会社積木製作<br>　安全体感VRトレーニング</p>\n</li>\n</ul>\n<h3>4. ウェブサイト制作・情報設計</h3>\n<ul>\n<li>\n<p>公式ウェブサイトの構成設計・制作を行いました</p>\n</li>\n<li>\n<p>出展企業情報を整理し、比較・検討しやすい構造にしました</p>\n</li>\n<li>\n<p>参加申込・回遊導線を設計しました</p>\n</li>\n</ul>\n<p>▶ <a href=\"https://jetro-dx.com/?utm_source=chatgpt.com\" target=\"_blank\" rel=\"noopener noreferrer\">https://jetro-dx.com/</a></p>\n<h3>5. 本プロジェクトの特徴</h3>\n<ul>\n<li>\n<p>公的機関と民間企業をつなぐ企画・動線設計を行いました</p>\n</li>\n<li>\n<p>技術説明に偏らず、経営判断につながる構成にしました</p>\n</li>\n<li>\n<p>商談・連携につながる場づくりを重視しました</p>\n</li>\n</ul>\n<h3>担当領域まとめ</h3>\n<p><strong>企画設計／人選支援／企業選定支援／情報設計／KV・Web制作／冊子・ノベルティ制作／日タイ間調整</strong></p>"
   },
   "en": {
-   "title": "Manufacturing DX & AI Seminar & Business Matching 2025 (Planning, Curation, Flow, Design & Operations)",
+   "title": "One-minute pitches at JETRO’s DX and AI event for manufacturers", "card": "Planning JETRO’s DX and AI business meetings",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "https://www.jetro-dx.com",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -116,7 +116,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "หน่วยงานภาครัฐที่สนับสนุนการเข้าสู่ตลาดไทยและการขยายธุรกิจของบริษัทญี่ปุ่น ด้วยการให้ข้อมูล การจับคู่ธุรกิจ และการใช้ประโยชน์จากมาตรการสนับสนุน โดยเฉพาะการสำรวจและเผยแพร่ข้อมูลตลาด ระบบ และแนวโน้มอุตสาหกรรมของไทย การเป็นสะพานเชื่อมระหว่างบริษัทญี่ปุ่นกับบริษัทและหน่วยงานรัฐของไทย การวางแผนและจัดสัมมนาและงานเจรจาธุรกิจ และการสนับสนุนเชิงปฏิบัติด้านการลงทุน การเข้าสู่ตลาด DX และการพัฒนาบุคลากร เพื่อเชื่อมโยงธุรกิจระหว่างญี่ปุ่นและไทยให้ราบรื่น",
-   "title": "สัมมนา DX และ AI ภาคการผลิต และงานจับคู่ธุรกิจ 2025 (วางแผน คัดสรรเนื้อหา กำหนดลำดับงาน ออกแบบ และดำเนินงาน)",
+   "title": "จัดช่วงนำเสนอ 1 นาทีในงานจับคู่ธุรกิจ DX และ AI ภาคการผลิตของ JETRO", "card": "วางแผนงานจับคู่ธุรกิจ DX และ AI ของ JETRO",
    "body": "<h3>ภาพรวมโครงการ</h3>\n<p>งานนี้จัดโดยองค์การส่งเสริมการค้าต่างประเทศของญี่ปุ่น (JETRO) สำหรับผู้ประกอบการภาคการผลิตญี่ปุ่นในไทย<br><strong>“สัมมนา DX และ AI ภาคการผลิต และงานจับคู่ธุรกิจ 2025”</strong><br>เราดูแลตลอดทั้งโครงการ ตั้งแต่การวางแผนและออกแบบ การคัดเลือกบริษัทผู้ร่วมงาน การออกแบบข้อมูล ไปจนถึงการผลิตเว็บไซต์</p>\n<p>เราออกแบบให้เป็นมากกว่างานแสดงสินค้าทั่วไป<br>แต่เป็น<strong>พื้นที่ที่ภาคการผลิตได้พิจารณาก้าวต่อไปของตนอย่างเป็นรูปธรรม</strong></p>\n<p><img src=\"../assets/images/works/live/body/bd7a00c9aa.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"501\"></p>\n<h2>ขอบเขตงานที่รับผิดชอบ</h2>\n<h3>การวางแผนและออกแบบโครงสร้างงาน</h3>\n<ul>\n<li><p>ออกแบบโครงสร้างของงานสัมมนาและเส้นทางการเดินของผู้เข้าร่วมทั้งหมด</p></li>\n<li><p>ออกแบบเรื่องราวที่ช่วยให้ผู้บริหารตัดสินใจได้ง่าย</p></li>\n<li><p>จัดวาง DX และ AI ให้เป็น “เครื่องมือแก้ปัญหาทางธุรกิจ” ไม่ใช่เพียง “เทคโนโลยี”</p></li>\n<li>ใส่องค์ประกอบที่ไม่ทำให้ผู้เข้าร่วมเบื่อ เช่น การพิตช์ 1 นาที</li>\n<li>พัฒนาแอปจับคู่ธุรกิจสำหรับงานแสดงสินค้า (ไม่ได้ใช้ในวันงานจริง)</li>\n</ul>\n<h3>การสนับสนุนการคัดเลือกผู้ร่วมงาน การเจรจา และการเลือกบริษัท</h3>\n<ul>\n<li><p>สนับสนุนการคัดเลือกบุคคลและการเจรจา การเลือกบริษัทผู้ร่วมแสดง และการจัดโครงสร้างโปรแกรม</p></li>\n<li><p>คัดเลือกบริษัทตามเกณฑ์ต่อไปนี้</p>\n<ul>\n<li><p>มีผลงานการใช้งานจริงในตลาดไทย</p></li>\n<li><p>ใช้งานจริงในไลน์การผลิต</p></li>\n<li><p>รองรับได้ตั้งแต่การเริ่มใช้งานจนถึงการยกระดับขั้นสูง</p></li>\n<li><p>มีประสบการณ์ร่วมงานกับบริษัทญี่ปุ่น</p></li>\n</ul>\n</li>\n</ul>\n<h3>รายชื่อบริษัทผู้ร่วมแสดง (22 บริษัท)</h3>\n<p><strong>ด้านการปรับปรุงงาน DX และการสนับสนุนการผลิต</strong></p>\n<ul>\n<li><p>CIMTOPS Corporation Thailand Representative Office<br>　i-Reporter (แปลงแบบฟอร์มหน้างานเป็นดิจิทัล)</p></li>\n<li><p>Denso Sales (Thailand) Co., Ltd.<br>　D-QiTs (ชุด IoT เพื่อการปรับปรุงงาน)</p></li>\n<li><p>FUJIFILM Business Innovation (Thailand) Co., Ltd.<br>　FUJIFILM IWpro / kintone (แอปธุรกิจและการทำงานไร้กระดาษ)</p></li>\n<li><p>HT Supply Chain Solution (Thailand) Co., Ltd.<br>　BPO, DX และ RPA (ระบบอัตโนมัติของกระบวนการทำงาน)</p></li>\n<li><p>Jobcan (Thailand) Co., Ltd.<br>　DX ด้านการลงเวลา เงินเดือน และเวิร์กโฟลว์</p></li>\n<li><p>K.U. Nomura Thai Ltd.<br>　AppSheet (ปรับปรุงงานแบบ No-code)</p></li>\n<li><p>Macnica Cytech (Thailand) Co., Ltd.<br>　DSF Cyclone (ใช้ประโยชน์จากข้อมูลการผลิต)</p></li>\n<li><p>Nagase (Thailand) Co., Ltd.<br>　Mixing Concierge (วิเคราะห์การไหลของของไหล)</p></li>\n<li><p>Neo Thai Asia Co., Ltd.<br>　desknet’s NEO (แพลตฟอร์มสำหรับงานธุรกิจ)</p></li>\n<li><p>Oki Systems (Thailand) Ltd.<br>　Projection Assembly (ช่วยงานประกอบ)</p></li>\n<li><p>Safie Inc. Thailand Representative Office<br>　กล้องคลาวด์ (มองเห็นภาพรวมหน้างาน)</p></li>\n<li><p>Sansan Global (Thailand) Co., Ltd.<br>　Bill One (DX งานบัญชี)</p></li>\n<li><p>Siam Asahi Manufacturing Co., Ltd.<br>　iXacs (ติดตามการผลิต)</p></li>\n<li><p>Studist (Thailand) Co., Ltd.<br>　Teachme Biz (คู่มือด้วย AI)</p></li>\n<li><p>TEPCO Energy Partner International (Thailand) Co., Ltd.<br>　การบริหารพลังงานและสนับสนุนการประหยัดพลังงาน</p></li>\n<li><p>TOPPAN Edge (Thailand) Limited<br>　RFID และ DX ด้านโลจิสติกส์</p></li>\n<li><p>Toyo Business Engineering (Thailand) Co., Ltd.<br>　MotionBoard (แสดงข้อมูลเป็นภาพและ Generative AI)</p></li>\n<li><p>YN2-Tech (Thailand) Co., Ltd.<br>　Pegasus × wattXplorer (บริหารไฟฟ้า)</p></li>\n<li><p>Zeroboard (Thailand) Co., Ltd.<br>　การจัดการข้อมูล ESG และสนับสนุนการเปิดเผยข้อมูล</p></li>\n<li><p>Asprova Corporation<br>　Asprova APS (ระบบวางแผนการผลิต)</p></li>\n<li><p>APT Co., Ltd.<br>　ระบบอัตโนมัติด้านโลจิสติกส์และโซลูชันงานขนถ่ายวัสดุ</p></li>\n<li><p>Tsumiki Seisaku Co., Ltd.<br>　การฝึกอบรมความปลอดภัยด้วย VR</p></li>\n</ul>\n<h3>การผลิตเว็บไซต์และการออกแบบข้อมูล</h3>\n<ul>\n<li><p>ออกแบบโครงสร้างและผลิตเว็บไซต์ทางการ</p></li>\n<li><p>จัดระเบียบข้อมูลบริษัทผู้ร่วมแสดงให้เปรียบเทียบและพิจารณาได้ง่าย</p></li>\n<li><p>ออกแบบเส้นทางการสมัครเข้าร่วมและการเรียกดูข้อมูลในเว็บไซต์</p></li>\n</ul>\n<p>▶ <a href=\"https://jetro-dx.com/\" target=\"_blank\" rel=\"noopener noreferrer\">https://jetro-dx.com/</a></p>\n<h3>จุดเด่นของโครงการ</h3>\n<ul>\n<li><p>วางแผนและออกแบบเส้นทางที่เชื่อมหน่วยงานภาครัฐกับบริษัทเอกชน</p></li>\n<li><p>จัดโครงสร้างให้นำไปสู่การตัดสินใจของผู้บริหาร ไม่เน้นแต่การอธิบายเทคโนโลยี</p></li>\n<li><p>ให้ความสำคัญกับการสร้างพื้นที่ที่นำไปสู่การเจรจาธุรกิจและความร่วมมือ</p></li>\n</ul>\n<h3>สรุปขอบเขตงานที่รับผิดชอบ</h3>\n<p><strong>วางแผนและออกแบบ / สนับสนุนการคัดเลือกผู้ร่วมงาน / สนับสนุนการเลือกบริษัท / ออกแบบข้อมูล / Key Visual และผลิตเว็บไซต์ / ผลิตสูจิบัตรและของที่ระลึก / ประสานงานระหว่างญี่ปุ่นและไทย</strong></p>"
   }
  },
@@ -127,7 +127,7 @@ window.ALT_WORKS = [
    "Business Tour"
   ],
   "ja": {
-   "title": "タイの財閥企業を引率し日本企業視察・ビジネスマッチングツアーを実施（企画・デザイン・ツアー運営）",
+   "title": "JETRO Japan Tour 2025でタイ企業の東京視察を企画・運営", "card": "タイ企業の東京視察と商談を企画・運営",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -135,7 +135,7 @@ window.ALT_WORKS = [
    "body": "<h2>Japan Tour 2025</h2>\n<p>JETRO主催 日本企業視察ツアー運営支援</p>\n<p>2025年11月、ジェトロ・バンコク事務所主催の「Japan Tour」において、弊社はツアー全体の企画・運営を担当しました。</p>\n<p>本ツアーは、タイ企業関係者を日本に招き、日本企業の技術や取り組みを実際に体感してもらうことを目的としたものです。複数の企業訪問や移動、セミナー、ネットワーキングを含む行程となり、円滑な進行と現場対応力が求められる内容でした。</p>\n<h3>実施概要</h3>\n<ul>\n<li>\n<p>実施期間：2025年11月25日〜28日</p>\n</li>\n<li>\n<p>主催：ジェトロ・バンコク事務所</p>\n</li>\n<li>\n<p>実施場所：東京（新宿・清瀬・六本木・飯田橋・虎ノ門 ほか）</p>\n</li>\n</ul>\n<h3>主な対応内容</h3>\n<h4>ツアー全体の設計・進行管理</h4>\n<p>訪問先や移動スケジュールの設計、関係各所との事前調整、ホテル調整・当日の進行管理を担当しました。<br>現地での状況変化にも柔軟に対応しながら、全体が滞りなく進行するよう調整を行いました。</p>\n<p><img src=\"../assets/images/works/live/body/82195cd1c8.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"435\"></p>\n<h4>企業訪問・セミナー対応</h4>\n<p>企業・拠点を訪問し、企業説明や意見交換の場を設けました。</p>\n<p>各訪問先では、通訳の手配や進行サポートを行い、参加者が内容を十分に理解できる環境づくりを行いました。</p>\n<p>\n<h4><strong>ロジスティクス・現地対応</strong></h4>\n<ul>\n<li>\n<p>大型バスの手配および移動管理</p>\n</li>\n<li>\n<p>VIP対応を業務としている日本語・タイ語対応のコーディネーターおよび通訳手配</p>\n</li>\n<li>\n<p>宿泊（10名×3泊）の管理・ケア</p>\n</li>\n<li>\n<p>当日のイレギュラー対応・調整業務</p>\n</li>\n</ul>\n<p>複数日にわたる行程でも、参加者が安心して行動できるようサポートしました。</p>\n<h4><strong>制作物</strong></h4>\n<ul>\n<li>\n<p>ツアー用撮影ボード（記録・広報用）</p>\n</li>\n<li>\n<p>参加者向けオリジナルピンバッジ</p>\n</li>\n</ul>\n<p>現場での使用を想定し、サイズや素材も含めて制作を行いました。</p>\n<p><img src=\"../assets/images/works/live/body/46c202a89c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"390\"></p>\n<p> <img src=\"../assets/images/works/live/body/2d87952996.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"390\"></p>\n<h3>成果と所感</h3>\n<p>本ツアーを通じて、日本企業とタイ企業が直接対話し、具体的な関心や課題を共有する機会が生まれました。<br>単なる視察にとどまらず、今後の連携につながる関係づくりの第一歩となるプログラムになったと感じています。</p>\n<h3>担当範囲</h3>\n<ul>\n<li>\n<p>ツアー企画・進行管理支援</p>\n</li>\n<li>\n<p>各所との調整・現地対応</p>\n</li>\n<li>\n<p>制作物ディレクション</p>\n</li>\n<li>\n<p>運営支援</p>\n</li>\n</ul>"
   },
   "en": {
-   "title": "Led a Japan business tour and matchmaking program for Thai conglomerates (planning, design, and operations).",
+   "title": "Planning company visits in Tokyo for JETRO Japan Tour 2025", "card": "Company visits in Tokyo for Thai businesses",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -146,7 +146,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "วางแผน ออกแบบ และดำเนินโครงการทัวร์ธุรกิจญี่ปุ่นและการจับคู่ธุรกิจสำหรับกลุ่มธุรกิจขนาดใหญ่ของไทย",
+   "title": "วางแผนและจัดการดูงานในโตเกียวให้บริษัทไทยในโครงการ JETRO Japan Tour 2025", "card": "จัดดูงานและเจรจาธุรกิจในโตเกียวให้บริษัทไทย",
    "body": "<h2>Japan Tour 2025</h2>\n<p><strong>สนับสนุนการดำเนินงานคณะผู้แทนธุรกิจที่นำโดย JETRO</strong></p>\n<p>ในเดือนพฤศจิกายน 2025 เราให้การสนับสนุนการดำเนินงานแบบครบวงจรแก่ “Japan Tour” ที่จัดโดย JETRO กรุงเทพฯ</p>\n<p>โครงการนี้เชิญผู้นำธุรกิจชาวไทยไปญี่ปุ่นเพื่อสัมผัสเทคโนโลยีและวิธีการทำธุรกิจของญี่ปุ่นด้วยตนเอง<br>โครงการประกอบด้วยการเยี่ยมชมบริษัท สัมมนา และกิจกรรมเครือข่าย ซึ่งต้องอาศัยการประสานงานที่แม่นยำและการดูแลหน้างานอย่างใกล้ชิด</p>\n<h3>ภาพรวม</h3>\n<ul>\n<li><strong>ระยะเวลา:</strong>25–28 พฤศจิกายน 2025</li>\n<li><strong>ผู้จัด:</strong>JETRO กรุงเทพฯ</li>\n<li><strong>สถานที่:</strong>โตเกียว (ชินจูกุ คิโยเสะ Roppongi อีดาบาชิ โทราโนมง ฯลฯ)</li>\n</ul>\n<h3>ขอบเขตงานหลัก</h3>\n<h4>วางแผนทัวร์และดูแลหน้างาน</h4>\n<p>เรารับผิดชอบการออกแบบกำหนดการเดินทางทั้งหมด ประสานงานกับผู้เกี่ยวข้อง<br>จัดการที่พัก และกำกับดูแลการปฏิบัติงานหน้างานตลอดโครงการ<br>เราดำเนินงานอย่างราบรื่นด้วยการรับมือกับการเปลี่ยนแปลงและความต้องการแบบเรียลไทม์อย่างยืดหยุ่น</p>\n<p>\n<img src=\"../assets/images/works/live/body/82195cd1c8.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"435\">\n</p>\n<h4>การเยี่ยมชมบริษัทและเซสชันธุรกิจ</h4>\n<p>ทัวร์ประกอบด้วยการเยี่ยมชมและเซสชันธุรกิจที่องค์กรต่อไปนี้</p>\n<ul>\n<li>Obayashi Corporation – สถาบันวิจัยเทคนิค (คิโยเสะ)</li>\n<li>Innoqua (อีดาบาชิ)</li>\n<li>ASUENE (โทราโนมง)</li>\n<li>สำนักงานใหญ่ JETRO (Roppongi)</li>\n</ul>\n<p>ในแต่ละแห่ง เราจัดล่ามและอำนวยความสะดวกด้านการสื่อสาร เพื่อให้การแลกเปลี่ยนเกิดผลอย่างเต็มที่</p>\n<p>\n<img src=\"../assets/images/works/live/body/1f1f17bb21.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"408\">\n</p>\n<h4>โลจิสติกส์และการประสานงานหน้างาน</h4>\n<ul>\n<li>จัดเตรียมและบริหารรถบัสเช่าเหมาลำ</li>\n<li>ประสานผู้ประสานงานและล่ามสองภาษาญี่ปุ่น–ไทยที่มีประสบการณ์ดูแลแขก VIP</li>\n<li>บริหารที่พักสำหรับผู้เข้าร่วม 10 ท่านเป็นเวลา 3 คืน</li>\n<li>แก้ไขปัญหาหน้างานและปรับกำหนดการ</li>\n</ul>\n<p>ตลอดโครงการหลายวัน เรามั่นใจได้ว่าผู้เข้าร่วมทุกท่านจะมีสมาธิกับเนื้อหาโดยไม่ต้องกังวลเรื่องโลจิสติกส์</p>\n<h4>งานผลิต</h4>\n<ul>\n<li>บอร์ดถ่ายภาพแบบสั่งทำเพื่อใช้บันทึกภาพและสื่อสารสื่อมวลชน</li>\n<li>เข็มที่ระลึกต้นแบบสำหรับผู้เข้าร่วม</li>\n</ul>\n<p>สื่อทั้งหมดออกแบบและผลิตขึ้นโดยเฉพาะเพื่อใช้งานหน้างาน</p>\n<p>\n<img src=\"../assets/images/works/live/body/46c202a89c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"390\">\n</p>\n<p>\n<img src=\"../assets/images/works/live/body/2d87952996.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"390\">\n</p>\n<h3>ผลลัพธ์</h3>\n<p>ทัวร์นี้เปิดโอกาสให้องค์กรญี่ปุ่นและไทยได้พูดคุยโดยตรง ช่วยให้ทั้งสองฝ่ายเข้าใจความต้องการและแนวทางความร่วมมือที่เป็นไปได้ของกันและกันลึกซึ้งขึ้น<br>โครงการนี้ไม่ใช่เพียงการเยี่ยมชมครั้งเดียว แต่เป็นก้าวสำคัญสู่การพัฒนาความเป็นพันธมิตรระยะยาว</p>\n<h3>บทบาทของเรา</h3>\n<ul>\n<li>วางแผนทัวร์และประสานงานภาพรวม</li>\n<li>ประสานงานกับองค์กรที่เข้าร่วม</li>\n<li>ดำเนินงานและแก้ไขปัญหาหน้างาน</li>\n<li>กำกับงานสร้างสรรค์และบริหารงานผลิต</li>\n</ul>"
   }
  },
@@ -157,7 +157,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "製造業向けDX・AIセミナー＆商談会の集客用ウェブサイト制作",
+   "title": "製造業向けDX・AIセミナーと商談会の参加案内サイト", "card": "製造業向けDX・AIセミナーの参加案内サイト",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "https://www.jetro-dx.com",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -165,7 +165,7 @@ window.ALT_WORKS = [
    "body": "<h2>JETRO DXイベント 集客サイト制作</h2>\n<p><strong>DXイベントへの参加促進を目的とした情報設計・サイト構築</strong></p>\n<p>JETROが主催するDX関連イベントの集客を目的として、<br>\n専用プロモーションサイト（<a href=\"https://jetro-dx.com/\" target=\"_blank\" rel=\"noopener noreferrer\">https://jetro-dx.com/</a>）の企画・制作を担当しました。</p>\n<p>本サイトは、イベントの内容や意義を分かりやすく伝え、<br>\n参加検討者が「自分に関係があるイベントだ」と理解できることを目的に設計しています。</p>\n<p>単なる告知ページではなく、参加へのハードルを下げるための情報整理と導線設計を重視しました。</p>\n<h3>背景・課題</h3>\n<p>DXをテーマとしたイベントは関心が高い一方で、<br>\n「自社にとって何が得られるのか」が分かりづらく、参加判断につながりにくいという課題がありました。</p>\n<p>また、情報が制度寄り・専門寄りになりやすく、<br>\n現場担当者や意思決定層に届きにくいという点も課題となっていました。</p>\n<h3>取り組み内容</h3>\n<h4>1. イベント参加を想定した情報設計</h4>\n<p>来場者が「自分が参加する意味」をイメージできるよう、イベントの狙い・対象・得られる内容を整理。<br>\nプログラム紹介ではなく、“参加価値”が伝わる構成を意識しました。</p>\n<h4>2. コンテンツ設計・コピーライティング</h4>\n<p>専門用語を極力避け、DXに詳しくない層でも理解できる表現に整理。<br>\n読み進めることで自然と関心が高まり、次のアクションにつながる流れを設計しました。</p>\n<h4>3. デザイン・UI設計</h4>\n<p>公的イベントとしての信頼感を保ちつつ、堅くなりすぎないトーンでデザインを構成。<br>\nスマートフォンでの閲覧も意識し、情報の視認性と回遊性を重視しています。</p>\n<h4>4. 制作進行・公開対応</h4>\n<p>関係各所との調整を行いながら、構成案の整理、原稿調整、公開までを一貫して対応しました。</p>\n<h3>成果・反響</h3>\n<p>イベント内容が分かりやすく整理されたことで、参加検討者からの反応が向上し、<br>\n「内容が分かりやすい」「参加イメージが湧いた」といった声につながりました。</p>\n<p>単なる告知ページではなく、イベントへの参加意欲を高めるための導線として機能しています。</p>\n<h3>担当範囲</h3>\n<ul>\n<li>サイト構成・情報設計</li>\n<li>コピーライティング</li>\n<li>UI設計ディレクション</li>\n<li>制作進行・関係者調整</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/bb500048da.jpg?v=135\" alt=\"\" loading=\"lazy\" width=\"328\"></p>"
   },
   "en": {
-   "title": "Built a lead-generation website for a manufacturing DX & AI seminar and business matching event.",
+   "title": "A website for JETRO’s DX and AI seminar and business meetings", "card": "A website for JETRO’s DX and AI seminar",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "https://www.jetro-dx.com",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -176,7 +176,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "สร้างเว็บไซต์เพื่อดึงผู้สนใจสำหรับสัมมนา DX และ AI ภาคการผลิต และงานจับคู่ธุรกิจ",
+   "title": "เว็บไซต์แนะนำงานสัมมนาและจับคู่ธุรกิจ DX และ AI ของ JETRO", "card": "เว็บไซต์แนะนำงานสัมมนา DX และ AI ของ JETRO",
    "body": "<img src=\"../assets/images/works/live/body/bc9adb0d4d.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/31ad05f12b.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<h2>เว็บไซต์ประชาสัมพันธ์งาน JETRO DX</h2>\n<p><strong>ออกแบบโครงสร้างข้อมูลและพัฒนาเว็บไซต์เพื่อกระตุ้นการเข้าร่วมงาน DX</strong></p>\n<p>เรารับผิดชอบการวางแผนและพัฒนาเว็บไซต์ประชาสัมพันธ์เฉพาะสำหรับงานด้าน DX ที่จัดโดย JETRO<br>เว็บไซต์นี้สร้างขึ้นเพื่อกระตุ้นการมีส่วนร่วมของผู้เข้าร่วมและเพิ่มจำนวนผู้เข้างาน</p>\n<p>เว็บไซต์ออกแบบมาเพื่อสื่อสารวัตถุประสงค์และคุณค่าของงานอย่างชัดเจน ช่วยให้ผู้สนใจเข้าใจ<br>ว่างานนี้เกี่ยวข้องกับพวกเขาอย่างไร และจะเป็นประโยชน์ต่อธุรกิจของพวกเขาอย่างไร</p>\n<p>ไม่ใช่เพียงหน้าประกาศธรรมดา แต่โครงสร้างเว็บไซต์ถูกออกแบบมาเพื่อลดอุปสรรคในการเข้าร่วม<br>ผ่านข้อความที่ชัดเจนและเส้นทางผู้ใช้ที่จัดไว้อย่างเป็นระบบ</p>\n<h3>ที่มาและความท้าทาย</h3>\n<p>แม้ความสนใจต่อโครงการที่เกี่ยวกับ DX จะสูง แต่หลายบริษัทยังไม่แน่ใจว่างานลักษณะนี้เกี่ยวข้องกับธุรกิจของตนอย่างไร<br>ข้อมูลมักเป็นเทคนิคหรือเชิงนโยบายมาก ทำให้ผู้บริหารและเจ้าหน้าที่หน้างานเข้าถึงได้ยาก</p>\n<p>โครงการนี้จึงมุ่งแก้ปัญหาการแปลงข้อมูลเชิงสถาบันที่ซับซ้อนให้เป็นเนื้อหาที่เข้าใจง่ายและนำไปปฏิบัติได้</p>\n<h3>แนวทางของเรา</h3>\n<h4>1. โครงสร้างข้อมูลที่ยึดผู้ใช้เป็นศูนย์กลาง</h4>\n<p>เราจัดโครงสร้างเว็บไซต์จากมุมมองของผู้เข้าร่วม โดยอธิบายวัตถุประสงค์ของงานให้ชัด<br>งานนี้เหมาะกับใคร และผู้เข้าร่วมจะได้รับอะไรบ้าง<br>เน้นการสื่อสารคุณค่า ไม่ใช่เพียงการระบุรายละเอียดโปรแกรม</p>\n<h4>2. วางแผนเนื้อหาและเขียนคำโปรย</h4>\n<p>ลดศัพท์เทคนิคให้น้อยที่สุด เพื่อให้ผู้ที่ไม่ใช่ผู้เชี่ยวชาญเข้าถึงได้<br>คำโปรยใช้ภาษาที่ชัดเจนและใช้งานได้จริง นำผู้อ่านไปสู่การเข้าร่วมอย่างเป็นธรรมชาติ</p>\n<h4>3. ทิศทางการออกแบบและ UI</h4>\n<p>งานออกแบบสร้างสมดุลระหว่างความน่าเชื่อถือและความเป็นกันเอง คงโทนมืออาชีพโดยไม่เป็นทางการจนเกินไป<br>ให้ความสำคัญเป็นพิเศษกับความอ่านง่ายและการใช้งานบนมือถือ</p>\n<h4>4. งานผลิตและบริหารการเปิดตัว</h4>\n<p>เราประสานงานกับผู้เกี่ยวข้องทุกฝ่าย จัดการการแก้ไข และกำกับกระบวนการเผยแพร่ เพื่อให้เปิดตัวได้อย่างราบรื่น</p>\n<h3>ผลลัพธ์</h3>\n<p>การนำเสนอวัตถุประสงค์และประโยชน์ของงานอย่างชัดเจน ช่วยเพิ่มการมีส่วนร่วมและลดกำแพงทางใจในการเข้าร่วม</p>\n<p>ไม่ใช่เพียงหน้าประกาศ แต่เป็นประตูใช้งานจริงที่กระตุ้นให้ผู้ใช้ก้าวสู่ขั้นตอนต่อไปของการเข้าร่วม</p>\n<h3>ขอบเขตงาน</h3>\n<ul>\n<li>ออกแบบโครงสร้างข้อมูลและวางแผนเนื้อหา</li>\n<li>เขียนคำโปรย</li>\n<li>กำหนดทิศทางการออกแบบ UI</li>\n<li>ประสานงานโครงการและส่งมอบงาน</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/bb500048da.jpg?v=135\" alt=\"\" loading=\"lazy\" width=\"451\"></p>"
   }
  },
@@ -187,7 +187,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "2025年最新トレンドで魅せる、成果につながるウェブデザイン",
+   "title": "シンガポールの市場調査会社、GLOBAL ANGLEのWebデザイン", "card": "シンガポールの市場調査会社のWebデザイン",
    "company": "GLOBAL ANGLE Pte. Ltd.",
    "site": "GLOBAL ANGLE Pte. Ltd.",
    "location": "シンガポール",
@@ -195,7 +195,7 @@ window.ALT_WORKS = [
    "body": "<p>シンガポールを拠点に市場調査を手がけるGLOBAL ANGLEのWebデザインを担当しました。</p>\n<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
   },
   "en": {
-   "title": "Cutting-edge 2025 trend-driven web design that delivers measurable results",
+   "title": "Web design for Singapore research firm GLOBAL ANGLE", "card": "Web design for a Singapore research firm",
    "company": "GLOBAL ANGLE Pte. Ltd.",
    "site": "https://global-angle.com/",
    "location": "Singapore",
@@ -206,7 +206,7 @@ window.ALT_WORKS = [
    "company": "GLOBAL ANGLE Pte. Ltd.",
    "location": "สิงคโปร์",
    "business": "วิจัยตลาด",
-   "title": "งานออกแบบเว็บที่ขับเคลื่อนด้วยเทรนด์ล้ำสมัยปี 2025 และสร้างผลลัพธ์ที่วัดผลได้",
+   "title": "ออกแบบเว็บไซต์ให้ GLOBAL ANGLE บริษัทวิจัยตลาดในสิงคโปร์", "card": "ออกแบบเว็บให้บริษัทวิจัยตลาดในสิงคโปร์",
    "body": "<p>เราออกแบบเว็บไซต์ให้ GLOBAL ANGLE บริษัทวิจัยตลาดที่มีฐานอยู่ในสิงคโปร์</p>\n<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
   }
  },
@@ -217,7 +217,7 @@ window.ALT_WORKS = [
    "Exhibition"
   ],
   "ja": {
-   "title": "バンコクの成長を意識した、三井住友銀行バンコック支店 × SBCS社 連続セミナー用バックドロップ",
+   "title": "バンコクの街並みを描いた、SMBCとSBCSのセミナー背景", "card": "バンコクの街並みを描いたセミナーの舞台背景",
    "company": "三井住友銀行 バンコック支店",
    "site": "",
    "location": "タイ・バンコク",
@@ -225,7 +225,7 @@ window.ALT_WORKS = [
    "body": "<p>セミナーという場にふさわしく、</p>\n<p><strong>「Forward Looking Design（未来を見据えたデザイン）」をテーマに制作。</strong></p>\n<p><br>三井住友銀行さまからは次のようなご要望をいただきました。</p>\n<ul>\n<li>\n<p>SMBC・SBCSのロゴカラーをベースにしたモダンなデザイン</p>\n</li>\n<li>\n<p>ロゴサイズをより大きく強調</p>\n</li>\n<li>\n<p>タイ、またはバンコクの市街景観を取り入れたデザイン</p>\n</li>\n</ul>\n<p>そこで弊社では、東京藝術大学で教鞭をとる、経験値のあるシニアデザイナーをアサイン。<br>\n大手銀行のイベントにふさわしい、存在感のあるデザインを5点提案し、<br>\nそこから2点に絞り込んだ上で制作を行いました。</p>\n<p><strong>ご提案したのは2案。</strong></p>\n<p><img src=\"../assets/images/works/live/body/b7358f3aeb.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"648\"></p>\n<p><strong><br>\nA案</strong><br>タイのランドマークや建築物を背景に、<br>\n「成長・発展・希望」を象徴するグラフィック効果を加えることで、<br>\n<strong>ポジティブな価値を提供するという企業イメージ</strong>を補強。</p>\n<p><strong>B案</strong><br>円・三角・四角・線といった基本的な幾何学形状をリズミカルに配置し、<br>\n<strong>「多様性」「柔軟性」「構造化された発展」を表現。</strong></p>\n<p>最終的に<strong>A案が採用</strong>となり、その後すべての共同イベントでご活用いただいています。<br>\n「とても使いやすい」とのお声もいただき、私たちにとっても大変うれしい成果となりました。</p>"
   },
   "en": {
-   "title": "Backdrop Design for the Joint Seminar of SMBC Bangkok Branch × SBCS, Inspired by Bangkok’s Future",
+   "title": "Bangkok’s skyline as the backdrop for SMBC and SBCS seminars", "card": "Bangkok’s skyline on the seminar stage",
    "company": "Sumitomo Mitsui Banking Corporation, Bangkok",
    "site": "",
    "location": "Bangkok, Thailand",
@@ -236,7 +236,7 @@ window.ALT_WORKS = [
    "company": "Sumitomo Mitsui Banking Corporation, Bangkok",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "สาขากรุงเทพฯ ของธนาคารซูมิโตโม มิตซุย ให้บริการทางการเงินสำหรับนิติบุคคลแก่บริษัทญี่ปุ่นที่เข้ามาดำเนินธุรกิจในไทยและธุรกิจท้องถิ่น บริการหลักได้แก่ สินเชื่อ เงินฝาก ธุรกรรมแลกเปลี่ยนเงินตราต่างประเทศ การระดมทุน และการบริหารเงินสด นอกจากนี้ยังทำหน้าที่ที่ปรึกษาสนับสนุนการเข้าสู่ตลาดและการขยายธุรกิจของบริษัทญี่ปุ่น เป็นศูนย์กลางทางการเงินที่เชื่อมญี่ปุ่นกับไทย",
-   "title": "ออกแบบฉากหลังสำหรับสัมมนาร่วมของ SMBC สาขากรุงเทพฯ × SBCS โดยได้แรงบันดาลใจจากอนาคตของกรุงเทพฯ",
+   "title": "นำเส้นขอบฟ้ากรุงเทพฯ มาเป็นฉากหลังงานสัมมนาของ SMBC และ SBCS", "card": "ฉากงานสัมมนาที่ถ่ายทอดทิวทัศน์กรุงเทพฯ",
    "body": "<h3>Forward Looking Design – คอนเซปต์ที่เหมาะกับงานสัมมนา</h3>\n<p>สำหรับโครงการนี้ เรายึดธีม<strong>“Forward Looking Design”</strong>เพื่อสร้างภาพที่เหมาะกับบรรยากาศของงานสัมมนาระดับสูง</p>\n<p>ธนาคารซูมิโตโม มิตซุย แบงกิ้ง คอร์ปอเรชัน (SMBC) ให้ข้อกำหนดดังนี้</p>\n<ul>\n<li>\n<p>งานออกแบบทันสมัยที่อิงสีประจำองค์กรของ SMBC และ SBCS</p>\n</li>\n<li>\n<p>เน้นขนาดโลโก้ให้โดดเด่นยิ่งขึ้น</p>\n</li>\n<li>\n<p>งานออกแบบที่ผสานทัศนียภาพเมืองของประเทศไทย โดยเฉพาะกรุงเทพฯ</p>\n</li>\n</ul>\n<p>เพื่อตอบโจทย์เหล่านี้ เราเชิญนักออกแบบชั้นนำท่านหนึ่งจาก<strong>มหาวิทยาลัยศิลปะแห่งโตเกียว</strong>ซึ่งเป็นอาจารย์ประจำที่นั่นด้วย ร่วมกันสร้างงานออกแบบที่มีพลังและคู่ควรกับงานของสถาบันการเงินรายใหญ่</p>\n<p>เรานำเสนอ<strong>แบบออกแบบสองทางเลือก</strong> :</p>\n<p><img src=\"../assets/images/works/live/body/719f18b038.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"567\"></p>\n<p><strong>ทางเลือก A</strong><br>นำสถานที่สำคัญและลวดลายสถาปัตยกรรมของไทยมาไว้ในฉากหลัง และใส่เอฟเฟกต์กราฟิกที่สื่อถึง<em>การเติบโต ความก้าวหน้า และความหวัง</em>ช่วยตอกย้ำภาพลักษณ์องค์กรที่ส่งมอบคุณค่าเชิงบวก</p>\n<p><strong>ทางเลือก B</strong><br>ใช้รูปทรงเรขาคณิตพื้นฐาน ได้แก่ วงกลม สามเหลี่ยม สี่เหลี่ยม และเส้น จัดเรียงอย่างมีจังหวะ เพื่อสื่อถึง<em>ความหลากหลาย ความยืดหยุ่น และการพัฒนาอย่างเป็นระบบ</em>ผ่านองค์ประกอบภาพที่มีพลัง</p>\n<p>ในที่สุด<strong>ทางเลือก A</strong>ได้รับเลือกและถูกใช้ในงานร่วมครั้งต่อ ๆ มาทั้งหมด เรายินดีที่ลูกค้าให้ความเห็นว่างานออกแบบนี้<em>“ใช้งานง่ายมาก”</em>ทำให้โครงการนี้เป็นผลงานที่ทีมของเราภาคภูมิใจอย่างแท้จริง</p>"
   }
  },
@@ -248,7 +248,7 @@ window.ALT_WORKS = [
    "Exhibition"
   ],
   "ja": {
-   "title": "ASEW 2025：東南アジア最大級のエネルギー展・JETROジャパンパビリオン企画・運営",
+   "title": "ASEW 2025で日本のエネルギー技術を紹介するパビリオン", "card": "ASEWで日本のエネルギー技術を紹介する展示",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "日本貿易振興機構 バンコク事務所",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -256,7 +256,7 @@ window.ALT_WORKS = [
    "body": "<h3>ASEW 2025 ジャパンパビリオン（バンコク・QSNCC）</h3>\n<p>アジア最大級のエネルギー展示会「Asia Sustainable Energy Week 2025（ASEW 2025）」において、<br>\nJETROバンコク主催「ジャパンパビリオン」の 企画からデザイン、現場施工、出展企業対応、来場者への説明・集客までをワンストップでマネジメントいたしました。一際目立ち、展示会のなかの“オアシス”のような空間を目指した設計としています。</p>\n<p>テーマ： 「最新技術で目指すカーボンニュートラル」<br>\n日本企業の最先端ソリューションを通じ、持続可能な社会への道筋を発信しました。</p>\n<h4>展示概要</h4>\n<ul>\n<li><strong>開催日程</strong>：2025年7月2日（水）～4日（金）10:00–18:00</li>\n<li><strong>会場</strong>：Queen Sirikit National Convention Center（QSNCC）ホール4・ブースW11</li>\n<li><strong>主催</strong>：JETROバンコク</li>\r\n<li><strong>出展企業（9社）</strong>（アルファベット順）：\n<ul>\n<li><a href=\"https://algalbio.co.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Algal Bio Co.,Ltd</a></li>\n<li><a href=\"https://asuene.com/th/\" target=\"_blank\" rel=\"noopener noreferrer\">ASUENE (Thailand) Ltd.</a></li>\n<li><a href=\"https://www.emotion-fleet.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">eMotion Fleet Inc.</a></li>\n<li><a href=\"https://group.nagase.com/th/th/\" target=\"_blank\" rel=\"noopener noreferrer\">Nagase (Thailand)</a></li>\n<li><a href=\"https://www.sojitz.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">SOJITZ (THAILAND) CO., LTD.</a></li>\n<li><a href=\"https://spacecool.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">SPACECOOL INC.</a></li>\n<li><a href=\"https://taisei-thailand.co.th/\" target=\"_blank\" rel=\"noopener noreferrer\">TAISEI (THAILAND) CO., LTD.</a></li>\n<li><a href=\"https://tsubame-bhb.co.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Tsubame BHB Co., Ltd</a></li>\n<li><a href=\"https://th.zeroboard.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Zeroboard (Thailand) Co., Ltd.</a></li>\n</ul>\n</li>\n</ul>\n<h4>実施内容</h4>\n<ul>\n<li><strong>展示会企画・コンセプト設計</strong></li>\n<li><strong>ブースデザイン・施工管理</strong>（現場オペレーションまで含む）</li>\n<li><strong>出展企業との調整・現場サポート</strong>（アテンド・通訳含む）</li>\n<li><strong>政府機関・業界団体向けPR活動</strong>\n<ul>\n<li>カーボンニュートラル関連団体・公的機関への周知・集客を実施</li>\n</ul>\n</li>\n<li><strong>デザイン</strong>\n<ul>\n<li>招待状・リーフレット、出展企業の掲示物デザインなど紙媒体の制作</li>\n<li>タッチパネル内のデザインおよびコーディング</li>\n</ul>\n</li>\n<li><strong>JETRO本部・バンコク支部の職員との協働</strong>\n<ul>\n<li>当日の運営・来場者対応を共同で実施</li>\n</ul>\n</li>\n<li><strong>来場者への説明・コミュニケーション対応</strong>（英語・タイ語含む）</li>\n</ul>\n<h4>成果</h4>\n<ul>\n<li>\n<p>一際目立つブースであったため、来場者数も非常に多く、注目を集めました。</p>\n</li>\n<li>\n<p>出展者と来場者との円滑なコミュニケーションを促進</p>\n</li>\n<li>\n<p>政府関係者（工業省）や産業界のキーパーソンを来場に誘致し、日本企業に説明の機会を提供</p>\n</li>\n<li>\n<p>出展企業の現地ネットワーク構築を支援</p>\n</li>\n<li>\n<p>来場者にとって“分かりやすい体験導線”を設計</p>\n</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/f431f86667.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"528\"></p>\n<p><img src=\"../assets/images/works/live/body/9881fbd2b0.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/e5735b695f.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/a2df75f773.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/821c2d374e.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/2c1f3f4b12.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/f4f19fdb97.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/fedaa6a932.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/0eb6b551ee.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>"
   },
   "en": {
-   "title": "ASEW 2025 : JETRO Japan Pavilion at Southeast Asia’s Largest Energy Exhibition",
+   "title": "Japan’s energy technology pavilion at ASEW 2025", "card": "Japan’s energy pavilion at ASEW 2025",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "https://www.jetro.go.jp/thailand/",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -267,7 +267,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "JETRO กรุงเทพฯ ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และให้การสนับสนุนอย่างครบวงจรในรูปแบบกะทัดรัด ตั้งแต่การสำรวจวิจัยไปจนถึงการช่วยเหลือหน้างาน แก่ SME สตาร์ทอัพ หน่วยงานภาครัฐ และองค์กรหลากหลายประเภทที่เข้าสู่ตลาดไทย",
-   "title": "ASEW 2025 : ศาลาญี่ปุ่นของ JETRO ในงานแสดงสินค้าด้านพลังงานที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้",
+   "title": "พาวิลเลียนญี่ปุ่นในงาน ASEW 2025 ที่กรุงเทพฯ", "card": "พาวิลเลียนพลังงานญี่ปุ่นในงาน ASEW 2025",
    "body": "<h3>ศาลาญี่ปุ่น ASEW 2025 (กรุงเทพฯ · QSNCC)</h3>\n<p>ในงานแสดงสินค้าด้านพลังงานที่ใหญ่ที่สุดในเอเชีย “Asia Sustainable Energy Week 2025 (ASEW 2025)”<br>เราบริหารจัดการ “ศาลาญี่ปุ่น” ที่จัดโดย JETRO กรุงเทพฯ แบบครบวงจร<br>ตั้งแต่การวางแผน ออกแบบ ก่อสร้างหน้างาน ประสานงานกับผู้ออกบูธ<br>ไปจนถึงการต้อนรับผู้เข้าชมและประชาสัมพันธ์ บูธถูกออกแบบให้โดดเด่นเป็นเหมือน<br>“โอเอซิส” ท่ามกลางห้องแสดงสินค้า</p>\n<p>ธีม: “สู่ความเป็นกลางทางคาร์บอนด้วยเทคโนโลยีล่าสุด”<br>ผ่านโซลูชันล้ำสมัยของญี่ปุ่น เราแสดงให้เห็นเส้นทางสู่อนาคตที่ยั่งยืน</p>\n<h4>ภาพรวมงานแสดงสินค้า</h4>\n<ul>\n<li><strong>วันที่</strong>: 2 (พุธ) – 4 (ศุกร์) กรกฎาคม 2025 เวลา 10:00–18:00</li>\n<li><strong>สถานที่</strong>: ศูนย์การประชุมแห่งชาติสิริกิติ์ (QSNCC) ฮอลล์ 4 · บูธ W11</li>\n<li><strong>ผู้จัด</strong>: JETRO กรุงเทพฯ</li>\n<li><strong>บริษัทที่เข้าร่วม (9 ราย)</strong>(เรียงตามตัวอักษร):<ul>\n<li><a href=\"https://algalbio.co.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Algal Bio Co.,Ltd</a></li>\n<li><a href=\"https://asuene.com/th/\" target=\"_blank\" rel=\"noopener noreferrer\">ASUENE (Thailand) Ltd.</a></li>\n<li><a href=\"https://www.emotion-fleet.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">eMotion Fleet Inc.</a></li>\n<li><a href=\"https://group.nagase.com/th/th/\" target=\"_blank\" rel=\"noopener noreferrer\">Nagase (Thailand)</a></li>\n<li><a href=\"https://www.sojitz.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">SOJITZ (THAILAND) CO., LTD.</a></li>\n<li><a href=\"https://spacecool.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">SPACECOOL INC.</a></li>\n<li><a href=\"https://taisei-thailand.co.th/\" target=\"_blank\" rel=\"noopener noreferrer\">TAISEI (THAILAND) CO., LTD.</a></li>\n<li><a href=\"https://tsubame-bhb.co.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Tsubame BHB Co., Ltd</a></li>\n<li><a href=\"https://th.zeroboard.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Zeroboard (Thailand) Co., Ltd.</a></li>\n</ul>\n</li>\n</ul>\n<h4>ขอบเขตงาน</h4>\n<ul>\n<li><strong>วางแผนงานแสดงสินค้าและพัฒนาคอนเซปต์</strong></li>\n<li><strong>ออกแบบบูธและบริหารงานก่อสร้าง</strong>(รวมถึงการดำเนินงานหน้างาน)</li>\n<li><strong>ประสานงานและสนับสนุนผู้ออกบูธ</strong>(รวมถึงการลงทะเบียนและล่าม)</li>\n<li><strong>กิจกรรมประชาสัมพันธ์สำหรับหน่วยงานรัฐและองค์กรภาคอุตสาหกรรม</strong>\n<ul>\n<li>ประชาสัมพันธ์และเชิญชวนผู้เข้าชมจากองค์กรและหน่วยงานรัฐที่เกี่ยวข้องกับความเป็นกลางทางคาร์บอน</li>\n</ul>\n</li>\n<li><strong>งานออกแบบ</strong>\n<ul>\n<li>ผลิตสื่อสิ่งพิมพ์ เช่น บัตรเชิญ แผ่นพับ และป้ายของผู้ออกบูธ</li>\n<li>ออกแบบอินเทอร์เฟซและเขียนโค้ดหน้าจอสัมผัส</li>\n</ul>\n</li>\n</ul>\n<ul>\n<li><strong>ประสานงานร่วมกับสำนักงานใหญ่ JETRO และสำนักงานกรุงเทพฯ</strong>\n<ul>\n<li>ดำเนินงานร่วมกันและช่วยเหลือผู้เข้าชมระหว่างงาน</li>\n</ul>\n</li>\n<li><strong>การต้อนรับและสื่อสารกับผู้เข้าชม</strong>(รวมภาษาอังกฤษและภาษาไทย)</li>\n</ul>\n<h4>ผลลัพธ์</h4>\n<ul>\n<li>\n<p>ศาลาญี่ปุ่นโดดเด่นอย่างยิ่ง ดึงดูดผู้เข้าชมจำนวนมากและได้รับความสนใจสูง</p>\n</li>\n<li>\n<p>อำนวยความสะดวกในการสื่อสารระหว่างผู้ออกบูธและผู้เข้าชมอย่างราบรื่น</p>\n</li>\n<li>\n<p>ดึงดูดเจ้าหน้าที่ภาครัฐ (กระทรวงอุตสาหกรรม) และผู้นำภาคอุตสาหกรรม เปิดโอกาสให้บริษัทญี่ปุ่นได้นำเสนอเทคโนโลยี</p>\n</li>\n<li>\n<p>สนับสนุนการสร้างเครือข่ายในพื้นที่ให้แก่บริษัทที่เข้าร่วม</p>\n</li>\n<li>\n<p>ออกแบบ “เส้นทางประสบการณ์ผู้เข้าชม” ที่เข้าใจง่าย</p>\n</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/f431f86667.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"528\"></p>\n<p><img src=\"../assets/images/works/live/body/9881fbd2b0.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/e5735b695f.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/a2df75f773.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/821c2d374e.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/2c1f3f4b12.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/f4f19fdb97.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/fedaa6a932.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>\n<p><img src=\"../assets/images/works/live/body/0eb6b551ee.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"650\"></p>"
   }
  },
@@ -279,7 +279,7 @@ window.ALT_WORKS = [
    "Startup Support"
   ],
   "ja": {
-   "title": "国際スタートアップ ピッチイベント「Sushi Pitch」の企画・デザイン・施工・PR・運営",
+   "title": "ピッチの後は、マグロの解体ショー。日タイの交流イベント「SUSHI PITCH」", "card": "日タイの企業が交流するSUSHI PITCH",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -287,7 +287,7 @@ window.ALT_WORKS = [
    "body": "<h2>SUSHI PITCH</h2>\n<p>日タイ両国のスタートアップおよび企業が集結するピッチイベント<strong>「SUSHI PITCH（スシ・ピッチ）」</strong>を開催しました。開会では <strong>JETROバンコク所長 阿部一郎氏</strong>によるオープニングリマーク、続いて <strong>ZUPPORTS × Zeroboard</strong> によるパネルセッション「Startup to Startup!! – Accelerating Thailand–Japan Collaboration through Startup Synergy」を実施。その後は登壇各社によるピッチ、終盤には<strong>鮪の解体ショー</strong>を交えたネットワーキングを行い、産学官を横断した活発な交流の場となりました。</p>\n<h3>プログラム</h3>\n<table>\n<thead>\n<tr>\n<th>時間</th>\n<th>内容</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>17:15</td>\n<td>Door Open</td>\n</tr>\n<tr>\n<td>17:30</td>\n<td>Opening Remarks — Ichiro Abe, President of JETRO Bangkok</td>\n</tr>\n<tr>\n<td>17:30</td>\n<td>Panel Session：ZUPPORTS × Zeroboard<br>\n“Startup to Startup!! Accelerating Thailand–Japan Collaboration through Startup Synergy”</td>\n</tr>\n<tr>\n<td>17:45</td>\n<td>Pitching Stage by Startup and Corporate</td>\n</tr>\n<tr>\n<td>18:30</td>\n<td>Tuna Cutting Show and Networking</td>\n</tr>\n</tbody>\n</table>\n<h3>登壇企業（Pitching Startups）</h3>\n<ul>\n<li><a href=\"https://aeterlink.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">エイターリンク株式会社（Aeterlink）</a></li>\n<li><a href=\"https://corp.asuene.com/\" target=\"_blank\" rel=\"noopener noreferrer\">アスエネ株式会社（ASUENE）</a></li>\n<li><a href=\"https://cuoncrop.com/\" target=\"_blank\" rel=\"noopener noreferrer\">クオンクロップ株式会社（cuoncrop）</a></li>\n<li><a href=\"https://emulsion-flow.tech/en/\" target=\"_blank\" rel=\"noopener noreferrer\">株式会社エマルションフローテクノロジーズ（Emulsion Flow Technologies）</a></li>\n<li><a href=\"https://www.helicalfusion.com/en\" target=\"_blank\" rel=\"noopener noreferrer\">Helical Fusion株式会社</a></li>\n<li><a href=\"https://www.mii-bio.com/\" target=\"_blank\" rel=\"noopener noreferrer\">ミーバイオ株式会社（miibio）</a></li>\n<li><a href=\"https://corp.innoqua.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">Innoqua株式会社</a></li>\n<li><a href=\"https://tb-m.com/eng/\" target=\"_blank\" rel=\"noopener noreferrer\">株式会社TBM（LIMEX）</a></li>\n<li><a href=\"https://zeroboard.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">株式会社ゼロボード（Zeroboard）</a></li>\n</ul>\n<h4>ゲストピッチ</h4>\n<ul>\n<li><a href=\"https://www.obayashi.co.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">株式会社大林組（OBAYASHI）</a></li>\n<li><a href=\"https://www.scgchemicals.com/\" target=\"_blank\" rel=\"noopener noreferrer\">SCGC（SCG Chemicals）</a></li>\n<li><a href=\"https://www.carbonwize.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Carbonwize（カーボンワイズ）</a></li>\n</ul>\n<h3>招待者用フライヤー</h3>\n<p><img src=\"../assets/images/works/live/body/987a427d31.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3>イベント光景（静止画）</h3>\n<p><img src=\"../assets/images/works/live/body/3aecae297b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3>制作プロダクト</h3>\n<p><img src=\"../assets/images/works/live/body/494fddc854.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3><strong>Behind the scenes</strong></h3>\n<p><img src=\"../assets/images/works/live/body/1c4038074b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/eea6a91c44.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/dd0c088a21.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/5d9fe98f56.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   },
   "en": {
-   "title": "Business Pitching Event “Sushi Pitch” by JETRO Bangkok",
+   "title": "Japanese and Thai startups meet over fresh tuna at SUSHI PITCH", "card": "SUSHI PITCH for Japanese and Thai businesses",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -298,7 +298,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "งานธุรกิจพิชชิ่ง “Sushi Pitch” โดย JETRO กรุงเทพฯ",
+   "title": "SUSHI PITCH เวทีธุรกิจไทย–ญี่ปุ่นที่ปิดท้ายด้วยโชว์แล่ปลาทูน่า", "card": "SUSHI PITCH เวทีพบปะของบริษัทไทยและญี่ปุ่น",
    "body": "<h2>SUSHI PITCH</h2>\n<p>งาน<strong>“SUSHI PITCH”</strong>รวมสตาร์ทอัพและบริษัทจากญี่ปุ่นและไทย พิธีเปิดกล่าวโดย<strong>คุณอิจิโระ อาเบะ ประธาน JETRO กรุงเทพฯ</strong>ตามด้วยเสวนาโดย<strong>ZUPPORTS × Zeroboard</strong>หัวข้อ “Startup to Startup!! – เร่งความร่วมมือไทย–ญี่ปุ่นด้วยการผนึกกำลังสตาร์ทอัพ” ช่วงพิชชิ่งมีบริษัทนวัตกรรมหลากหลายขึ้นนำเสนอ และปิดท้ายค่ำคืนด้วย<strong>การแสดงแล่ปลาทูน่า</strong>และการสร้างเครือข่าย เป็นเวทีที่น่าสนใจเพื่อความร่วมมือระหว่างภาครัฐ เอกชน และสถาบันการศึกษา</p>\n<h3>โปรแกรม</h3>\n<table>\n<thead>\n<tr>\n<th>Time</th>\n<th>Details</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>17:15</td>\n<td>Door Open</td>\n</tr>\n<tr>\n<td>17:30</td>\n<td>Opening Remarks — Ichiro Abe, President of JETRO Bangkok</td>\n</tr>\n<tr>\n<td>17:30</td>\n<td>Panel Session: ZUPPORTS × Zeroboard<br>\n        “Startup to Startup!! Accelerating Thailand–Japan Collaboration through Startup Synergy”</td>\n</tr>\n<tr>\n<td>17:45</td>\n<td>Pitching Stage by Startup and Corporate</td>\n</tr>\n<tr>\n<td>18:30</td>\n<td>Tuna Cutting Show and Networking</td>\n</tr>\n</tbody>\n</table>\n<h3>สตาร์ทอัพที่พิชชิ่ง</h3>\n<ul>\n<li><a href=\"https://aeterlink.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Aeterlink Inc.</a></li>\n<li><a href=\"https://corp.asuene.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Asuene Inc.</a></li>\n<li><a href=\"https://cuoncrop.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Cuoncrop Inc.</a></li>\n<li><a href=\"https://emulsion-flow.tech/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Emulsion Flow Technologies Inc.</a></li>\n<li><a href=\"https://www.helicalfusion.com/en\" target=\"_blank\" rel=\"noopener noreferrer\">Helical Fusion Inc.</a></li>\n<li><a href=\"https://www.mii-bio.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Miibio Inc.</a></li>\n<li><a href=\"https://corp.innoqua.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">Innoqua Inc.</a></li>\n<li><a href=\"https://tb-m.com/eng/\" target=\"_blank\" rel=\"noopener noreferrer\">TBM Co., Ltd. (LIMEX)</a></li>\n<li><a href=\"https://zeroboard.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Zeroboard Inc.</a></li>\n</ul>\n<h4>พิชชิ่งรับเชิญ</h4>\n<ul>\n<li><a href=\"https://www.obayashi.co.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Obayashi Corporation</a></li>\n<li><a href=\"https://www.scgchemicals.com/\" target=\"_blank\" rel=\"noopener noreferrer\">SCGC (SCG Chemicals)</a></li>\n<li><a href=\"https://www.carbonwize.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Carbonwize</a></li>\n</ul>\n<h3>ไฮไลต์งาน (วิดีโอสั้น)</h3>\n<iframe src=\"https://www.youtube.com/embed/wcytFYYesg4\" title=\"YouTube video\" loading=\"lazy\" allowfullscreen></iframe>\n<h3>แผ่นพับเชิญ</h3>\n<p><img src=\"../assets/images/works/live/body/987a427d31.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3>ไฮไลต์งาน (ภาพถ่าย)</h3>\n<p><img src=\"../assets/images/works/live/body/3aecae297b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3>ผลงานที่ผลิต</h3>\n<p><img src=\"../assets/images/works/live/body/494fddc854.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<h3><strong>เบื้องหลังการทำงาน</strong></h3>\n<p><img src=\"../assets/images/works/live/body/1c4038074b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/eea6a91c44.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/dd0c088a21.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/5d9fe98f56.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   }
  },
@@ -310,7 +310,7 @@ window.ALT_WORKS = [
    "Exhibition"
   ],
   "ja": {
-   "title": "東南アジア最大級 IT展示会「Techsauce」ジャパンパビリオンの企画・デザイン・施工・PR・運営",
+   "title": "Techsauce 2025に13社が出展。ジャパンパビリオンの設計と運営", "card": "Techsauceの日本パビリオン設計と運営",
    "company": "東京都・福岡市・JETRO",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -318,7 +318,7 @@ window.ALT_WORKS = [
    "body": "<h2>Techsauce Global Summit 2025 Japan Pavilion</h2>\n<p>タイ・バンコクのQSNCC（Queen Sirikit National Convention Center）で開催された Techsauce Global Summit 2025 にて、ジャパンパビリオンおよびサイドイベントの企画・運営を担当しました。<br>\n本プロジェクトでは、施工企画段階から参画し、ブース設計・3Dデザイン・会場施工・運営までを一貫して実施しました。</p>\n<ul>\n<li>ブース設計・空間デザイン・演出（パビリオンおよびサイドイベント会場）の統括</li>\n<li>日本スタートアップと現地大手企業・投資家をつなぐビジネスマッチング支援</li>\n<li>東京都・福岡市・JETROとの連携を通じた自治体・公的機関との調整・統合運営</li>\n<li>事前準備から当日運営、ネットワーキング促進までの総合サポート</li>\n</ul>\n<p>特にサイドイベント「SUSHI PITCH」では、ステージ設計、空間演出、当日の運営を含む総合プロデュースを実施。<br>\nマグロ解体ショーや日本酒試飲などの文化的演出を交え、スタートアップと東南アジア市場の新たな接点を創出しました。</p>\n今回は、東京都、福岡市、JETRO の各支援枠から合計13社が出展。<br>\n脱炭素、バイオ、核融合、通信、素材開発など多様な分野の技術が紹介されました。<br>\n本パビリオンは、日タイ間のスタートアップ協業を促進し、アジア市場における日本企業のプレゼンス向上を目的として設立されました。</p>\n<p>各社は脱炭素、エネルギー、医療、素材、通信、環境など幅広い分野で革新的な技術を発表し、現地企業や投資家とのネットワーキングを通じて新たなビジネス機会を創出しました。</p>\n<p>弊社 オルトデザインオフィスは、パビリオン全体のデザイン・施工・運営を実施しました。</p>\n<h3>Sushi Pitch 施工</h3>\n<p><img src=\"../assets/images/works/live/body/5cc2baea6d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/67d73a3ebc.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/2b3cfffee5.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/951e78b7d3.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/619d6c2361.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/6b63c897a2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/1b30b4a7bf.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/787a66d206.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d6106a750b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/eaa8d79f3e.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<h3>ジャパンパビリオン：東京都・福岡市・JETRO共同ブース施工</h3>\n<p><img src=\"../assets/images/works/live/body/5d6cd87f47.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/a7bab32c5c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/405c9095bb.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/786b4d3418.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/753bd2c9ed.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/5f85abc7f9.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d973bd01d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/3bc86dafc6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d632c0965f.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<h3><strong>Behind the scenes</strong></h3>\n<p><img src=\"../assets/images/works/live/body/1c4038074b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/eea6a91c44.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/dd0c088a21.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/5d9fe98f56.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>"
   },
   "en": {
-   "title": "Planning, Design, Construction, PR, and Management of ”Techsauce”, one of Southeast Asia’s largest IT exhibitions",
+   "title": "One Japan Pavilion for 13 companies at Techsauce 2025", "card": "Designing the Japan Pavilion at Techsauce",
    "company": "Tokyo, Fukuoka-City, JETRO",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -329,7 +329,7 @@ window.ALT_WORKS = [
    "company": "Tokyo, Fukuoka-City, JETRO",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "",
-   "title": "วางแผน ออกแบบ ก่อสร้าง ประชาสัมพันธ์ และบริหาร “Techsauce” หนึ่งในงานแสดงสินค้าไอทีที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้",
+   "title": "พาวิลเลียนญี่ปุ่นที่รวม 13 บริษัทไว้ในงาน Techsauce 2025", "card": "ออกแบบและดูแลพาวิลเลียนญี่ปุ่นในงาน Techsauce",
    "body": "<h2>ศาลาญี่ปุ่น Techsauce Global Summit 2025</h2>\n<p>ในงาน<strong>Techsauce Global Summit 2025</strong>ที่จัดขึ้นที่ QSNCC (ศูนย์การประชุมแห่งชาติสิริกิติ์) กรุงเทพฯ ทีมของเราบริหารจัดการภาพรวมของ<strong>ศาลาญี่ปุ่น</strong>และกิจกรรมเสริมต่าง ๆ<br>ตั้งแต่ขั้นวางแผนเริ่มต้น การออกแบบบูธ ภาพจำลอง 3 มิติ การก่อสร้างหน้างาน ไปจนถึงการดำเนินงาน เราให้การสนับสนุนอย่างครบวงจรตลอดโครงการ</p>\n<ul>\n<li>กำกับการออกแบบบูธโดยรวม การวางผังพื้นที่ และงานสร้างสรรค์ ทั้งของศาลาญี่ปุ่นและกิจกรรมเสริม</li>\n<li>อำนวยความสะดวกในการจับคู่ธุรกิจระหว่างสตาร์ทอัพญี่ปุ่นกับบริษัทใหญ่และนักลงทุนในท้องถิ่น</li>\n<li>ประสานงานกับรัฐบาลกรุงโตเกียว เมืองฟุกุโอกะ และ JETRO เพื่อให้ความร่วมมือระหว่างผู้เกี่ยวข้องหลายฝ่ายเป็นไปอย่างราบรื่น</li>\n<li>สนับสนุนครบวงจรตั้งแต่การเตรียมงานจนถึงการดำเนินงานหน้างาน รวมถึงการต้อนรับผู้เข้าชมและส่งเสริมการสร้างเครือข่าย</li>\n</ul>\n<p>โดยเฉพาะในกิจกรรมเสริม<strong>“SUSHI PITCH”</strong>เราดูแลการออกแบบเวที การสร้างบรรยากาศพื้นที่ และการบริหารหน้างาน<br>สร้างประสบการณ์ข้ามวัฒนธรรมที่ไม่เหมือนใคร ทั้งการแสดงแล่ปลาทูน่า การชิมซูชิ และการชิมสาเก<br>งานนี้ประสบความสำเร็จในการเชื่อมสตาร์ทอัพญี่ปุ่นกับผู้เล่นสำคัญในตลาดเอเชียตะวันออกเฉียงใต้</p>\n<p>มีทั้งหมด<strong>13 บริษัท</strong>เข้าร่วมภายใต้โครงการสนับสนุนของ<strong>รัฐบาลกรุงโตเกียว</strong>, <strong>เมืองฟุกุโอกะ</strong>และ<strong>JETRO</strong>,<br>โดยนำเสนอเทคโนโลยีล้ำสมัยในหลากหลายสาขา เช่น การลดคาร์บอน เทคโนโลยีชีวภาพ ฟิวชันนิวเคลียร์ โทรคมนาคม และวัสดุขั้นสูง</p>\n<h3>รัฐบาลกรุงโตเกียว</h3>\n<ul>\n<li><a href=\"https://green-carbon.co.jp/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Green Carbon Inc.</a></li>\n<li><a href=\"https://emulsion-flow.tech/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Emulsion Flow Technologies Inc.</a></li>\n</ul>\n<h3>JETRO กรุงเทพฯ / ศาลาญี่ปุ่น</h3>\n<ul>\n<li><a href=\"https://aeterlink.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Aeterlink Inc.</a></li>\n<li><a href=\"https://corp.asuene.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Asuene Inc.</a></li>\n<li><a href=\"https://cuoncrop.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Cuoncrop Inc.</a></li>\n<li><a href=\"https://www.helicalfusion.com/en\" target=\"_blank\" rel=\"noopener noreferrer\">Helical Fusion Inc.</a></li>\n<li><a href=\"https://www.mii-bio.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Miibio Inc.</a></li>\n<li><a href=\"https://corp.innoqua.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">Innoqua Inc.</a></li>\n<li><a href=\"https://tb-m.com/eng/\" target=\"_blank\" rel=\"noopener noreferrer\">TBM Co., Ltd. (LIMEX)</a></li>\n<li><a href=\"https://zeroboard.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Zeroboard Inc.</a></li>\n</ul>\n<h3>เมืองฟุกุโอกะ</h3>\n<ul>\n<li><a href=\"https://www.kaicoltd.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">KAICO Ltd.</a></li>\n<li><a href=\"https://napas.co.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">NAPAS Inc.</a></li>\n<li><a href=\"https://beeforce.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">Beeforce Inc.</a></li>\n</ul>\n<p>ศาลาญี่ปุ่นจัดตั้งขึ้นเพื่อส่งเสริมความร่วมมือระหว่างสตาร์ทอัพญี่ปุ่นและไทย และยกระดับบทบาทของนวัตกรรมญี่ปุ่นในตลาดเอเชีย<br>แต่ละบริษัทที่เข้าร่วมนำเสนอเทคโนโลยีนวัตกรรมในสาขา เช่น พลังงานสะอาด สุขภาพ วัสดุ และความยั่งยืนด้านสิ่งแวดล้อม<br>พร้อมสร้างเครือข่ายและหารือความร่วมมือกับธุรกิจและนักลงทุนในท้องถิ่นอย่างคึกคัก</p>\n<p><strong>Alt Design Office</strong>รับผิดชอบไม่เพียงการออกแบบ ก่อสร้าง และดำเนินงานศาลาญี่ปุ่น<br>แต่ยัง<strong>จัดเซสชันจับคู่ธุรกิจและอำนวยความสะดวกในการเชื่อมต่อ</strong>ระหว่างสตาร์ทอัพญี่ปุ่นและพันธมิตรไทย ทั้งบริษัท มหาวิทยาลัย และหน่วยงานปกครองท้องถิ่น<br>ด้วยการประสานการประชุมและสนับสนุนการติดตามผล เราช่วยให้สตาร์ทอัพที่เข้าร่วมได้รับความช่วยเหลือด้านการเข้าสู่ตลาดที่เป็นรูปธรรมและเห็นผลลัพธ์</p>\n<h3>กิจกรรมเสริม Techsauce:<br>อีเวนต์พิชชิ่งโดยสตาร์ทอัพชั้นนำของญี่ปุ่นและไทย<br>“Sushi Pitch” (วิดีโอสั้น)</h3>\n<p><iframe src=\"https://www.youtube.com/embed/wcytFYYesg4?feature=oembed\" title=\"YouTube video\" loading=\"lazy\" allowfullscreen></iframe></p>\n<h3>การติดตั้ง Sushi Pitch</h3>\n<p><img src=\"../assets/images/works/live/body/5cc2baea6d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/67d73a3ebc.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/2b3cfffee5.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/951e78b7d3.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/619d6c2361.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/6b63c897a2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/1b30b4a7bf.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/787a66d206.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d6106a750b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/eaa8d79f3e.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<h3>ศาลาญี่ปุ่น: การติดตั้งแบบเรียบง่ายสำหรับบูธร่วมของรัฐบาลกรุงโตเกียว เมืองฟุกุโอกะ และ JETRO</h3>\n<p><img src=\"../assets/images/works/live/body/5d6cd87f47.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/a7bab32c5c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/405c9095bb.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/786b4d3418.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/753bd2c9ed.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/5f85abc7f9.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d973bd01d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/3bc86dafc6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/d632c0965f.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<h3><strong>เบื้องหลังการทำงาน</strong></h3>\n<p><img src=\"../assets/images/works/live/body/1c4038074b.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/eea6a91c44.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/dd0c088a21.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>\n<p><img src=\"../assets/images/works/live/body/5d9fe98f56.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>"
   }
  },
@@ -340,7 +340,7 @@ window.ALT_WORKS = [
    "Event"
   ],
   "ja": {
-   "title": "来場者を惹きつける体験型の公開イベントを、空間演出から運営までトータルでサポート",
+   "title": "Caltexの新アンバサダーを迎える、トークとライブの公開イベント", "card": "トークとライブで迎える新アンバサダー発表会",
    "company": "カルテックス（タイランド）",
    "site": "",
    "location": "タイ・バンコク",
@@ -348,7 +348,7 @@ window.ALT_WORKS = [
    "body": "<p>Caltex ブランドアンバサダー グランドオープニングイベント<br>日付：2025年3月1日<br>会場：One Bangkok（Gフロア The Storeys Square）<br>時間：12:45 – 16:00</p>\n<p>本イベントでは、Caltexブランドの新アンバサダー就任を記念し、発表ステージ・トークセッション・ライブパフォーマンスを組み合わせた体験型プログラムを実施しました。私たちは、会場レイアウトデザイン、ステージ演出、進行台本の構成、来場者動線の設計、当日の運営管理まで、クライアントと共に一貫して担当。</p>\n<p>ブランドメッセージを直感的に伝える空間演出に加え、インタラクティブ要素を取り入れたことで、来場者が自然に参加し、SNSで拡散される仕掛けをつくりました。その結果、会場は終始活気にあふれ、ブランド価値を高める成功事例となりました。</p>\n<iframe src=\"https://www.youtube.com/embed/tnVnjacoWg0\" title=\"YouTube video\" loading=\"lazy\" allowfullscreen></iframe>\n<p><img src=\"../assets/images/works/live/body/34e4f42c30.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/fa822212af.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/ed3b9dc162.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/5155170068.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/ef0bd531ac.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   },
   "en": {
-   "title": "Produced a public event as an immersive experience that attracted visitors, supporting everything from spatial design to event operations.",
+   "title": "A live show to introduce Caltex Thailand’s new brand ambassador", "card": "A live show for a new brand ambassador",
    "company": "Caltex Thailand",
    "site": "",
    "location": "Bangkok, Thailand",
@@ -359,7 +359,7 @@ window.ALT_WORKS = [
    "company": "Caltex Thailand",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "Caltex Thailand ดำเนินเครือข่ายสถานีบริการทั่วประเทศ จำหน่ายน้ำมันเบนซิน ดีเซล และเชื้อเพลิงอื่น ๆ พร้อมผลิตและจัดหาน้ำมันหล่อลื่นสำหรับยานยนต์และอุตสาหกรรม\nนอกจากนี้ยังเน้น \"ธุรกิจนอกเหนือน้ำมัน\" เช่น ร้านสะดวกซื้อและร้านอาหารเครื่องดื่ม เพื่อเพิ่มความสะดวกและประสบการณ์แบรนด์\nด้วยโรงกลั่นและเครือข่ายโลจิสติกส์ ทำให้จัดหาพลังงานได้อย่างมั่นคงทั้งในและต่างประเทศ",
-   "title": "จัดอีเวนต์สาธารณะให้เป็นประสบการณ์ที่ดึงดูดผู้เข้าชม พร้อมสนับสนุนทุกด้านตั้งแต่การออกแบบพื้นที่ไปจนถึงการดำเนินงานอีเวนต์",
+   "title": "งานเปิดตัวแบรนด์แอมบาสเดอร์คนใหม่ของคาลเท็กซ์ ประเทศไทย", "card": "งานเปิดตัวแบรนด์แอมบาสเดอร์พร้อมการแสดงสด",
    "body": "<p>งานเปิดตัวแบรนด์แอมบาสเดอร์ Caltex อย่างเป็นทางการ<br>วันที่: 1 มีนาคม 2025<br>สถานที่: One Bangkok ชั้น G – The Storeys Square<br>เวลา: 12:45 – 16:00</p>\n<p>งานนี้เฉลิมฉลองการแต่งตั้งแบรนด์แอมบาสเดอร์คนใหม่ของ Caltex ด้วยโปรแกรมเชิงประสบการณ์ที่ผสมผสานการประกาศบนเวที เซสชันพูดคุย และการแสดงสด เราทำงานใกล้ชิดกับลูกค้า ดูแลทุกอย่างตั้งแต่การออกแบบผังสถานที่ งานผลิตเวที การเขียนสคริปต์ การวางแผนการเคลื่อนที่ของผู้เข้าชม ไปจนถึงการบริหารอีเวนต์หน้างาน</p>\n<p>นอกจากการออกแบบพื้นที่ที่สื่อสารข้อความของแบรนด์ได้อย่างเข้าใจง่ายแล้ว เรายังใส่องค์ประกอบเชิงโต้ตอบที่กระตุ้นให้ผู้เข้าร่วมมีส่วนร่วมและแชร์บนโซเชียลมีเดียโดยธรรมชาติ ส่งผลให้บรรยากาศในงานคึกคักตลอดทั้งวัน และกลายเป็นกรณีศึกษาที่ประสบความสำเร็จในการเพิ่มคุณค่าของแบรนด์</p>\n<iframe src=\"https://www.youtube.com/embed/tnVnjacoWg0\" title=\"YouTube video\" loading=\"lazy\" allowfullscreen></iframe>\n<p><img src=\"../assets/images/works/live/body/34e4f42c30.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/fa822212af.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/ed3b9dc162.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/5155170068.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>\n<p><img src=\"../assets/images/works/live/body/ef0bd531ac.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   }
  },
@@ -371,7 +371,7 @@ window.ALT_WORKS = [
    "Business Tour"
   ],
   "ja": {
-   "title": "タイのスタートアップによる脱炭素分野 日本企業視察・ビジネスマッチングツアー（企画・運営・引率）",
+   "title": "タイの脱炭素関連企業と訪ねた、日本の技術開発の現場", "card": "タイ企業と訪ねた日本の脱炭素技術の開発現場",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -379,7 +379,7 @@ window.ALT_WORKS = [
    "body": "<h2>JETRO Bangkok「Decarbonization Startup Tour in Japan」</h2>\n<p>Alt Design Office は、JETROバンコク主催の脱炭素分野視察ツアーにおいて、企画設計から当日運営までを一貫支援。面談設定・アジェンダ設計・通訳・ファシリテーションまで実施しました。今回は、タイの脱炭素関連企業・スタートアップ11社が参加し、日本側企業・拠点との連携機会を創出しました。</p>\n<h3>Alt Design Officeの役割</h3>\n<ul>\n<li>行程設計（訪問先選定／時間設計）とロジスティクス統括（会場・移動・通訳）</li>\n<li>主催者・参加企業・訪問先間の三者調整、および当日運営一体化</li>\n</ul>\n<h3>行程</h3>\n<h4>Day 1｜2025年5月8日（木）</h4>\n<table>\n<thead>\n<tr>\n<th>時刻</th>\n<th>訪問先・内容</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>08:30</td>\n<td>AOTSトレーニングセンター発（バス）</td>\n</tr>\n<tr>\n<td>10:00–11:30</td>\n<td>大成建設 R&amp;D施設（Zero Emission Building） 見学</td>\n</tr>\n<tr>\n<td>14:30–16:00</td>\n<td>Aeterlink（無線給電システム）訪問</td>\n</tr>\n<tr>\n<td>16:30–17:30</td>\n<td>Zeroboard（GHG可視化・削減の取り組み）訪問</td>\n</tr>\n<tr>\n<td>17:45–20:00</td>\n<td>Zeroboard近傍にてビジネス・ネットワーキング</td>\n</tr>\n</tbody>\n</table>\n<h4>Day 2｜2025年5月9日（金）</h4>\n<table>\n<thead>\n<tr>\n<th>時刻</th>\n<th>訪問先・内容</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>09:00</td>\n<td>AOTSトレーニングセンター発（バス）</td>\n</tr>\n<tr>\n<td>10:00–14:00</td>\n<td>SusHi Tech Tokyo（スタートアップ訪問・交流）</td>\n</tr>\n<tr>\n<td>15:30–17:00</td>\n<td>TBM（循環型素材LIMEX関連／見学・意見交換）</td>\n</tr>\n</tbody>\n</table>\n<h3>タイから参加したスタートアップ企業（社名・事業概要）</h3>\n<ul>\n<li><strong>Edupark Co., Ltd.</strong>：EdTech。SDGs対応のLMSやSTEM評価を通じたグリーン人材育成プログラムを提供。</li>\n<li><strong>Northern Gulf Petroleum Pte. Ltd.</strong>：石油開発からのトランジションを模索。温室効果ガス削減技術の導入検討。</li>\n<li><strong>OmegaAI (Thailand) Co., Ltd.</strong>：AIカーボン会計プラットフォーム。排出量の可視化と監査対応レポートを自動化。</li>\n<li><strong>PAC Corporation (Thailand) Co., Ltd.</strong>：省エネ型ヒートポンプ等の熱ソリューション。産業分野でのエネルギー効率化を支援。</li>\n<li><strong>Sahaviriya Steel Industries PCL. (SSI)</strong>：大手鉄鋼。水素エコシステム／CCUS等の導入でカーボンニュートラルを目指す。</li>\n<li><strong>SCI Electric Public Co., Ltd.</strong>：送配電・変電EPCのワンストップ事業者。再エネ投資・インフラ構築を推進。</li>\n<li><strong>TPG X Co., Ltd.</strong>：Tri Petch GroupのCVC。モビリティ／アフターサービス領域での新規事業開発・協業を推進。</li>\n<li><strong>VEKIN (Thailand) Co., Ltd.</strong>：「AI for Climate Financing」「AI Carbon Auditor」等、気候金融向けAI解析を提供。</li>\n<li><strong>ZPS Corporation Co., Ltd.（ZUPPORTS）</strong>：製造業向けの貿易・調達DX基盤。入札最適化、無紙化、出荷・決済効率化を実現。</li>\n</ul>\n<h3>成果</h3>\n<ul>\n<li>日本側拠点との個別面談・技術協議を多数実施し、複数社でPoCや共同研究の検討段階へ進展。</li>\n<li>ネットワーキングを通じて、事業連携・投資検討・共同実証の具体的な接点を形成。</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/a813330b94.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1000\"></p>"
   },
   "en": {
-   "title": "Thai Startups’ Japan Decarbonization Business Matching & Corporate Visit Tour",
+   "title": "Inside Japan’s R&D facilities with Thai climate technology companies", "card": "Thai firms explore low-carbon tech in Japan",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -390,7 +390,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "ทัวร์ธุรกิจจับคู่และเยี่ยมชมบริษัทด้านการลดคาร์บอนในญี่ปุ่นสำหรับสตาร์ทอัพไทย",
+   "title": "พาคณะธุรกิจด้านการลดคาร์บอนจากไทยไปเยือนแหล่งวิจัยและพัฒนาในญี่ปุ่น", "card": "พาบริษัทไทยไปดูงานเทคโนโลยีลดคาร์บอนในญี่ปุ่น",
    "body": "<h2>JETRO กรุงเทพฯ “Decarbonization Startup Tour in Japan”</h2>\n<p><strong>Alt Design Office</strong>ให้การสนับสนุนอย่างครบวงจรแก่ “Decarbonization Startup Tour” ของ JETRO กรุงเทพฯ ตั้งแต่การวางแผนและประสานงานไปจนถึงการดำเนินงานหน้างาน ทีมงานจัดการนัดหมายประชุม ออกแบบวาระ ล่าม และการอำนวยความสะดวก มีสตาร์ทอัพไทยด้านการลดคาร์บอน 11 รายเข้าร่วม พบปะกับบริษัทและศูนย์วิจัยของญี่ปุ่นเพื่อสำรวจโอกาสความร่วมมือ</p>\n<h3>บทบาทของ Alt Design Office</h3>\n<ul>\n<li>ออกแบบโปรแกรม (เลือกสถานที่เยี่ยมชม จัดตารางเวลา) และประสานงานโลจิสติกส์ (สถานที่ การเดินทาง ล่าม)</li>\n<li>ประสานงานระหว่างผู้จัด ผู้เข้าร่วม และองค์กรเจ้าภาพ เพื่อให้การดำเนินงานราบรื่นตลอดโครงการ</li>\n</ul>\n<h3>กำหนดการเดินทาง</h3>\n<h4>วันที่ 1｜8 พฤษภาคม 2025 (พฤหัสบดี)</h4>\n<table>\n<thead>\n<tr>\n<th>เวลา</th>\n<th>สถานที่ / กิจกรรม</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>08:30</td>\n<td>ออกเดินทางจากศูนย์ฝึกอบรม AOTS (โดยรถบัส)</td>\n</tr>\n<tr>\n<td>10:00–11:30</td>\n<td>เยี่ยมชม<strong>ศูนย์วิจัยและพัฒนา Taisei Corporation (อาคารปล่อยมลพิษเป็นศูนย์)</strong></td>\n</tr>\n<tr>\n<td>14:30–16:00</td>\n<td>เยี่ยมชม<strong>Aeterlink</strong>(ระบบส่งพลังงานไร้สาย)</td>\n</tr>\n<tr>\n<td>16:30–17:30</td>\n<td>เยี่ยมชม<strong>Zeroboard</strong>(การแสดงภาพและลดก๊าซเรือนกระจก)</td>\n</tr>\n<tr>\n<td>17:45–20:00</td>\n<td>พบปะแลกเปลี่ยนทางธุรกิจใกล้สำนักงาน Zeroboard</td>\n</tr>\n</tbody>\n</table>\n<h4>วันที่ 2｜9 พฤษภาคม 2025 (ศุกร์)</h4>\n<table>\n<thead>\n<tr>\n<th>เวลา</th>\n<th>สถานที่ / กิจกรรม</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>09:00</td>\n<td>ออกเดินทางจากศูนย์ฝึกอบรม AOTS (โดยรถบัส)</td>\n</tr>\n<tr>\n<td>10:00–14:00</td>\n<td><strong>SusHi Tech Tokyo</strong>(เยี่ยมชมสตาร์ทอัพและสร้างเครือข่าย)</td>\n</tr>\n<tr>\n<td>15:30–17:00</td>\n<td>เยี่ยมชม<strong>TBM</strong>(ชมโรงงานวัสดุหมุนเวียน “LIMEX” และหารือ)</td>\n</tr>\n</tbody>\n</table>\n<h3>สตาร์ทอัพไทยที่เข้าร่วม (ภาพรวมบริษัท)</h3>\n<ul>\n<li><strong>Edupark Co., Ltd.</strong>: บริษัท EdTech ที่ให้บริการ LMS และโปรแกรมสะเต็มเพื่อส่งเสริมการพัฒนาบุคลากรสีเขียวสอดคล้องกับ SDGs</li>\n<li><strong>Northern Gulf Petroleum Pte. Ltd.</strong>: กำลังเปลี่ยนผ่านจากการพัฒนาน้ำมันสู่พลังงานคาร์บอนต่ำ และสำรวจเทคโนโลยีลดก๊าซเรือนกระจก</li>\n<li><strong>OmegaAI (Thailand) Co., Ltd.</strong>: ให้บริการแพลตฟอร์มบัญชีคาร์บอนด้วย AI ที่แสดงภาพการปล่อยมลพิษและจัดทำรายงานพร้อมสำหรับการตรวจสอบโดยอัตโนมัติ</li>\n<li><strong>PAC Corporation (Thailand) Co., Ltd.</strong>: พัฒนาโซลูชันปั๊มความร้อนและการนำความร้อนกลับมาใช้ที่ประหยัดพลังงานสำหรับภาคอุตสาหกรรม</li>\n<li><strong>Sahaviriya Steel Industries PCL (SSI)</strong>: ผู้ผลิตเหล็กชั้นนำที่มุ่งสู่ความเป็นกลางทางคาร์บอนผ่านระบบนิเวศไฮโดรเจนและโครงการ CCUS</li>\n<li><strong>SCI Electric Public Co., Ltd.</strong>: ผู้ให้บริการ EPC ครบวงจรด้านระบบส่งและสถานีไฟฟ้าย่อย กำลังขยายสู่โครงสร้างพื้นฐานพลังงานหมุนเวียน</li>\n<li><strong>TPG X Co., Ltd.</strong>: หน่วยลงทุนเชิงกลยุทธ์ (CVC) ของกลุ่มไตรเพชร ส่งเสริมการพัฒนาธุรกิจใหม่และความร่วมมือในภาคโมบิลิตี้และบริการหลังการขาย</li>\n<li><strong>VEKIN (Thailand) Co., Ltd.</strong>: ให้บริการ “AI for Climate Financing” และ “AI Carbon Auditor” ซึ่งเป็นการวิเคราะห์ด้วย AI สำหรับการเงินเพื่อสภาพภูมิอากาศ</li>\n<li><strong>ZPS Corporation Co., Ltd. (ZUPPORTS)</strong>: ให้บริการแพลตฟอร์มดิจิทัลแบบครบวงจรสำหรับการค้าและจัดซื้อ เพิ่มประสิทธิภาพขั้นตอนการประมูล การแปลงเป็นดิจิทัล และโลจิสติกส์</li>\n</ul>\n<h3>ผลลัพธ์</h3>\n<ul>\n<li>มีการประชุมธุรกิจแบบตัวต่อตัวและการหารือด้านเทคนิคกับพันธมิตรญี่ปุ่นจำนวนมาก หลายบริษัทกำลังเดินหน้าสู่ PoC และการวิจัยร่วม</li>\n<li>กิจกรรมสร้างเครือข่ายสร้างความสัมพันธ์ที่เป็นรูปธรรม นำไปสู่การหารือเรื่องความร่วมมือ การลงทุน และโครงการนำร่อง</li>\n</ul>\n<p><img src=\"../assets/images/works/live/body/a813330b94.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1000\"><img src=\"../assets/images/works/live/body/98d9e4f8ba.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1000\"></p>"
   }
  },
@@ -402,7 +402,7 @@ window.ALT_WORKS = [
    "Exhibition"
   ],
   "ja": {
-   "title": "複数事業を視覚的に整理、ブランド統一感ある展示バナー",
+   "title": "JETROの二つの部門をつなぐ展示バナー", "card": "JETROの支援事業を紹介する展示バナー",
    "company": "日本貿易振興機構 バンコク事務所",
    "site": "日本貿易振興機構 バンコク事務所",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -410,7 +410,7 @@ window.ALT_WORKS = [
    "body": "<p>JETROバンコク事務所のサステナブルビジネスデスクおよびDX推進支援部門の合同プロジェクトとして、展示会出展用のロールアップバナーをデザインしました。</p>\n<p>サステナブルビジネスやスタートアップ支援、DX推進をテーマに、両部門の取り組みを統合的に表現するビジュアルデザインを担当しました。</p>"
   },
   "en": {
-   "title": "Visually organized activities related to sustainability and digital transformation (DX) projects, creating exhibition banners with a unified brand identity.",
+   "title": "One banner series for two JETRO Bangkok teams", "card": "Banners for two teams at JETRO Bangkok",
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "site": "Japan External Trade Organization (JETRO)",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
@@ -421,7 +421,7 @@ window.ALT_WORKS = [
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
-   "title": "จัดระเบียบกิจกรรมที่เกี่ยวกับโครงการความยั่งยืนและการเปลี่ยนผ่านสู่ดิจิทัล (DX) ด้วยภาพ และสร้างแบนเนอร์นิทรรศการที่มีเอกลักษณ์แบรนด์เป็นหนึ่งเดียว",
+   "title": "โรลอัปชุดเดียวที่เล่างานของสองฝ่ายใน JETRO กรุงเทพฯ", "card": "ออกแบบโรลอัปแนะนำงานของ JETRO สองฝ่าย",
    "body": "<p>ออกแบบแบนเนอร์โรลอัปสำหรับงานแสดงสินค้า ในฐานะโครงการร่วมของฝ่าย Sustainable Business Desk และฝ่ายสนับสนุนการส่งเสริม DX ของ JETRO สำนักงานกรุงเทพฯ</p>\n<p>รับผิดชอบงานออกแบบภาพที่สื่อถึงการดำเนินงานของทั้งสองฝ่ายอย่างเป็นหนึ่งเดียว ภายใต้ธีมธุรกิจยั่งยืน การสนับสนุนสตาร์ทอัพ และการส่งเสริม DX</p>"
   }
  },
@@ -432,7 +432,7 @@ window.ALT_WORKS = [
    "Company Catalog"
   ],
   "ja": {
-   "title": "リフィル容器やD&Iなど、ESGの具体例をわかりやすく表現した誌面を制作",
+   "title": "化粧品のリフィル容器から読み解く、ポーラのESG", "card": "化粧品のリフィル容器から読み解くESG",
    "company": "株式会社 ポーラ",
    "site": "株式会社 ポーラ",
    "location": "東京都品川区",
@@ -440,7 +440,7 @@ window.ALT_WORKS = [
    "body": "<p>ポーラの企業カタログで、ESGに関するページを制作しました。化粧品のリフィル容器や、多様な人が働きやすい職場づくりを例に、環境や社会への取り組みを紹介しました。</p>"
   },
   "en": {
-   "title": "Designed a clear layout showcasing ESG efforts like refillable containers and D&I.",
+   "title": "POLA’s ESG work, seen through a refillable container", "card": "ESG through the lens of refillable packaging",
    "company": "Pola Inc.",
    "site": "Pola Inc.",
    "location": "Shinagawa City, Tokyo, Japan",
@@ -451,7 +451,7 @@ window.ALT_WORKS = [
    "company": "Pola Inc.",
    "location": "เขตชินากาวะ โตเกียว ประเทศญี่ปุ่น",
    "business": "แบรนด์เครื่องสำอางจากญี่ปุ่น นำเสนอผลิตภัณฑ์ดูแลผิวและต่อต้านริ้วรอยคุณภาพสูง พร้อมสนับสนุนความงามและสุขภาพผ่านการขายแบบพบหน้าและบริการเสริมความงาม",
-   "title": "ออกแบบเลย์เอาต์ที่ชัดเจนเพื่อแสดงความมุ่งมั่นด้าน ESG เช่น ภาชนะรีฟิลและความหลากหลายและการมีส่วนร่วม (D&I)",
+   "title": "มองงาน ESG ของ POLA ผ่านบรรจุภัณฑ์เครื่องสำอางแบบรีฟิล", "card": "เล่าเรื่อง ESG ผ่านบรรจุภัณฑ์แบบรีฟิล",
    "body": "<p>เราออกแบบหน้าที่แนะนำงาน ESG ในเอกสารแนะนำองค์กรของ POLA โดยยกตัวอย่างบรรจุภัณฑ์เครื่องสำอางแบบรีฟิลและการสร้างที่ทำงานที่เปิดรับความหลากหลาย เพื่อให้เห็นภาพว่านโยบายด้านสิ่งแวดล้อมและสังคมนำไปใช้จริงอย่างไร</p>"
   }
  },
@@ -462,7 +462,7 @@ window.ALT_WORKS = [
    "Company Catalog"
   ],
   "ja": {
-   "title": "ESGの取り組みを分かりやすく伝える誌面構成",
+   "title": "ポーラの企業カタログで紹介する、サステナビリティの取り組み", "card": "企業カタログで伝えるサステナビリティの実践",
    "company": "株式会社 ポーラ",
    "site": "株式会社 ポーラ",
    "location": "東京都品川区",
@@ -470,7 +470,7 @@ window.ALT_WORKS = [
    "body": "<p>ポーラの企業カタログで、環境・社会・ガバナンスに関する取り組みを紹介する誌面の構成とデザインを担当しました。</p>"
   },
   "en": {
-   "title": "Created a publication layout that clearly communicates ESG initiatives, including refillable containers and diversity & inclusion (D&I) measures",
+   "title": "Sustainability in POLA’s corporate brochure", "card": "Sustainability in a corporate brochure",
    "company": "Pola Inc.",
    "site": "Pola Inc.",
    "location": "Shinagawa City, Tokyo, Japan",
@@ -481,7 +481,7 @@ window.ALT_WORKS = [
    "company": "Pola Inc.",
    "location": "เขตชินากาวะ โตเกียว ประเทศญี่ปุ่น",
    "business": "ผลิตและจำหน่ายเครื่องสำอางและธุรกิจที่เกี่ยวข้อง โดยดำเนินแบรนด์หลัก เช่น POLA และ ORBIS",
-   "title": "จัดทำเลย์เอาต์สิ่งพิมพ์ที่สื่อสารโครงการ ESG ได้อย่างชัดเจน รวมถึงภาชนะรีฟิลและมาตรการด้านความหลากหลายและการมีส่วนร่วม (D&I)",
+   "title": "การนำเสนอเรื่องความยั่งยืนในเอกสารแนะนำองค์กรของ POLA", "card": "งานด้านความยั่งยืนในเอกสารแนะนำองค์กร",
    "body": "<p>เราวางโครงเรื่องและออกแบบหน้าที่นำเสนอการดำเนินงานด้านสิ่งแวดล้อม สังคม และธรรมาภิบาลในเอกสารแนะนำองค์กรของ POLA</p>"
   }
  },
@@ -492,7 +492,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "“伝わる”をかたちにした、ToC向けデザイン",
+   "title": "東広島の道の駅「湖畔の里 福富」のWebサイトと運用ガイド", "card": "東広島の道の駅「湖畔の里 福富」のWebサイト",
    "company": "道の駅 湖畔の里福富",
    "site": "道の駅 湖畔の里福富",
    "location": "広島県 東広島市",
@@ -500,7 +500,7 @@ window.ALT_WORKS = [
    "body": "<p>東広島の道の駅を一日の目的地として紹介するため、「一日遊び尽くそう」を合言葉にWebサイトを制作しました。公開後もスタッフが地域の魅力を発信できるよう、SNSとオンラインショップの運用ガイドも作成しました。</p>\n<img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
   },
   "en": {
-   "title": "Design that brings “communication” to life for consumers",
+   "title": "A website and staff guides for Kohan no Sato Fukutomi", "card": "Kohan no Sato Fukutomi’s visitor website",
    "company": "Roadside Station Kohan-no-Sato Fukutomi",
    "site": "https://kohannosato.co.jp/",
    "location": "Higashihiroshima in Hiroshima Prefecture",
@@ -511,7 +511,7 @@ window.ALT_WORKS = [
    "company": "Roadside Station Kohan-no-Sato Fukutomi",
    "location": "เมืองฮิงาชิฮิโรชิมะ จังหวัดฮิโรชิมะ",
    "business": "สถานีริมทาง (\"มิจิโนะเอกิ\") คือสิ่งอำนวยความสะดวกสาธารณะที่ตั้งอยู่ริมถนนสายหลักทั่วญี่ปุ่น นอกจากเป็นจุดพักรถแล้ว ยังมีร้านจำหน่ายผลิตภัณฑ์พิเศษและผลผลิตทางการเกษตรของท้องถิ่น และเป็นศูนย์กลางด้านการท่องเที่ยวและการพัฒนาท้องถิ่น",
-   "title": "งานออกแบบที่ทำให้ “การสื่อสาร” มีชีวิตสำหรับผู้บริโภค",
+   "title": "เว็บไซต์และคู่มือสำหรับทีมงานจุดพักรถ Kohan no Sato Fukutomi", "card": "เว็บไซต์แนะนำจุดพักรถ Kohan no Sato Fukutomi",
    "body": "<p>เราออกแบบเว็บไซต์ชวนคนมาใช้เวลาทั้งวันที่จุดพักรถแห่งนี้ในเมืองฮิกาชิฮิโรชิมะ พร้อมจัดทำคู่มือให้ทีมงานใช้ดูแลโซเชียลมีเดียและร้านค้าออนไลน์เพื่อแนะนำของดีในท้องถิ่นได้เอง</p>\n<p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        <img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
   }
  },
@@ -523,7 +523,7 @@ window.ALT_WORKS = [
    "Startup Support"
   ],
   "ja": {
-   "title": "クレジット創出・登録・申請・販売までを一気通貫で支援するプラットフォーム",
+   "title": "カーボンクレジットの創出から販売までを紹介するGreenCarbonのWebサイト", "card": "カーボンクレジットの仕組みを伝えるサイト",
    "company": "GreenCarbon 株式会社",
    "site": "GreenCarbon 株式会社",
    "location": "東京都千代田区",
@@ -531,7 +531,7 @@ window.ALT_WORKS = [
    "body": "<p>GreenCarbonのプラットフォームを紹介するWebサイトを制作しました。カーボンクレジットの創出、登録、申請、販売の各段階で受けられる支援を紹介しています。</p>\n<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">"
   },
   "en": {
-   "title": "End-to-end platform for credit creation, registration, application, and sales with seamless UI/UX design.",
+   "title": "A website for GreenCarbon’s carbon credit platform", "card": "A web guide to carbon credit services",
    "company": "GreenCarbon Co., Ltd.",
    "site": "https://agreen.cloud/",
    "location": "Chiyoda-ku, Tokyo, Japan",
@@ -542,7 +542,7 @@ window.ALT_WORKS = [
    "company": "GreenCarbon Co., Ltd.",
    "location": "เขตชิโยดะ โตเกียว ประเทศญี่ปุ่น",
    "business": "โครงการลดการปล่อย CO₂\nการวิจัยและพัฒนาด้านพืชและจุลินทรีย์\nโครงการซื้อขายคาร์บอนเครดิต\nโครงการที่เกี่ยวข้องกับการเกษตรและสิ่งแวดล้อม\nบริการที่ปรึกษาด้าน ESG",
-   "title": "แพลตฟอร์มครบวงจรสำหรับการสร้างเครดิต ลงทะเบียน ยื่นขอ และจำหน่าย พร้อมงานออกแบบ UI/UX ที่ลื่นไหล",
+   "title": "เว็บไซต์แนะนำแพลตฟอร์มคาร์บอนเครดิตของ GreenCarbon", "card": "เว็บแนะนำบริการด้านคาร์บอนเครดิต",
    "body": "<p>เราจัดทำเว็บไซต์แนะนำแพลตฟอร์มของ GreenCarbon เพื่ออธิบายว่าบริษัทช่วยลูกค้าในแต่ละขั้นตอนอย่างไร ตั้งแต่การสร้างคาร์บอนเครดิต การขึ้นทะเบียน และการยื่นคำขอ ไปจนถึงการขาย</p>\n<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">"
   }
  },
@@ -553,7 +553,7 @@ window.ALT_WORKS = [
    "Company Catalog"
   ],
   "ja": {
-   "title": "読みやすさと信頼感を両立した紙面設計をUI/UX視点で実現",
+   "title": "飯田グループホールディングスの企業カタログ", "card": "読みやすさを考えた住宅グループの企業案内",
    "company": "飯田グループホールディングス",
    "site": "飯田グループホールディングス",
    "location": "東京都武蔵野市",
@@ -561,7 +561,7 @@ window.ALT_WORKS = [
    "body": "<p>住宅事業を手がける飯田グループホールディングスの企業カタログをデザインしました。見出しや本文に強弱をつけ、各ページの要点が目に入るようにしました。</p>"
   },
   "en": {
-   "title": "Achieved a layout design that balances readability and trustworthiness from a UI/UX perspective.",
+   "title": "Corporate brochure design for Iida Group Holdings", "card": "A housing group’s corporate brochure",
    "company": "Iida Group Holdings",
    "site": "Iida Group Holdings",
    "location": "Musashino City, Tokyo, Japan",
@@ -572,7 +572,7 @@ window.ALT_WORKS = [
    "company": "Iida Group Holdings",
    "location": "เมืองมูซาชิโนะ โตเกียว ประเทศญี่ปุ่น",
    "business": "บริษัทโฮลดิ้งที่กำกับดูแลบริษัทในกลุ่มซึ่งดำเนินธุรกิจจำหน่ายบ้านเดี่ยวและคอนโดมิเนียมและงานก่อสร้างรับเหมา รวมถึงบริหารจัดการและดำเนินธุรกิจที่เกี่ยวข้อง",
-   "title": "สร้างเลย์เอาต์ที่สมดุลระหว่างความอ่านง่ายและความน่าเชื่อถือในมุมมอง UI/UX",
+   "title": "ออกแบบเอกสารแนะนำองค์กรให้ Iida Group Holdings", "card": "ออกแบบเอกสารแนะนำกลุ่มธุรกิจที่อยู่อาศัย",
    "body": "<p>เราออกแบบเอกสารแนะนำองค์กรให้ Iida Group Holdings กลุ่มธุรกิจที่อยู่อาศัยของญี่ปุ่น โดยจัดลำดับความเด่นของเนื้อหาให้ผู้อ่านเห็นว่าเปิดแต่ละหน้าแล้วควรเริ่มอ่านตรงไหน</p>"
   }
  },
@@ -584,7 +584,7 @@ window.ALT_WORKS = [
    "Startup Support"
   ],
   "ja": {
-   "title": "技術と成長を伝える、戦略的デザインの実践",
+   "title": "ロビットのものづくりを、製品と技術の両面から伝えるサイト", "card": "製品と技術からものづくりを伝える企業サイト",
    "company": "株式会社ロビット",
    "site": "https://robit.co.jp/",
    "location": "東京都板橋区",
@@ -592,7 +592,7 @@ window.ALT_WORKS = [
    "body": "<p>\n                    <img src=\"../assets/images/works/live/body/7123c0413f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/eb6f7de409.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        </p>\n<p>ROBIT社のコーポレートサイトを制作するにあたり、企業理念や事業の強みを的確に伝え、信頼と共感を醸成できるようなデザインを心がけました。</p>\n<h3>企業理念を端的に表現</h3>\n<p>「作る」を効率化し、「創る」に資源を集中させるというROBIT社の未来志向の理念を、シンプルなレイアウトと余白の活用、明快なキーワードによって直感的に伝えました。これにより、訪問者は第一印象で企業の方向性を理解でき、ブランドの世界観に引き込まれます。</p>\n<h3>技術力と革新性をわかりやすく提示</h3>\n<p>高度なハードウェアと最先端ソフトウェアの融合というROBIT社の独自性を、一文でわかりやすく提示しました。複雑な技術を過不足なく表現することで、専門性と革新性を兼ね備えた企業であることを、投資家・採用希望者・顧客のいずれにも強く印象づけています。</p>\n<h3>スムーズな情報導線を設計</h3>\n<p>「About」「Products」「News」「Recruit」「Contact」という導線を、訪問者の関心の流れに合わせて整理しました。これにより、企業理解から製品情報、最新ニュース、採用エントリー、問い合わせへと自然に行動がつながり、実際にお問い合わせ率や採用応募率の向上につながっています。</p>\n<h3>更新性と信頼性の両立</h3>\n<p>「News」セクションでは、展示会出展やメディア掲載といった活動実績を継続的に発信できる仕組みを整えました。これにより、企業の成長をタイムリーに伝えられるだけでなく、外部からの信頼感も一層高めています。</p>\n<p>本サイトは単なる企業紹介にとどまらず、ROBIT社のブランド価値を高め、新たな顧客との接点や優秀な人材との出会いを生み出すコミュニケーション基盤として機能しています。企業の持つ理念や強みを最大限に引き出し、ビジネス成果につながるウェブサイトを提供することで、訪問者に「この会社に相談したい」「この企業と共に成長したい」と感じていただける体験をデザインしています。</p>\n<p><img src=\"../assets/images/works/live/body/8ae5976cb9.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   },
   "en": {
-   "title": "Strategic Design for Brand Value and Growth",
+   "title": "How ROBIT brings hardware and software together", "card": "A manufacturer’s site for buyers and talent",
    "company": "Robit Inc.",
    "site": "https://robit.co.jp/",
    "location": "Tokyo, Japan",
@@ -603,7 +603,7 @@ window.ALT_WORKS = [
    "company": "Robit Inc.",
    "location": "โตเกียว ประเทศญี่ปุ่น",
    "business": "ROBIT Inc. เป็นบริษัทนวัตกรรมที่ผสานฮาร์ดแวร์ขั้นสูงเข้ากับ AI และซอฟต์แวร์\nธุรกิจหลักได้แก่ ระบบตรวจสอบด้วย AI ซีรีส์ TESRAY สำหรับอาหาร เกษตรกรรม และชิ้นส่วนยานยนต์ หุ่นยนต์ CUTR ที่ตัดอาหารรูปทรงไม่สม่ำเสมอโดยอัตโนมัติ และผลิตภัณฑ์ IoT ม่านอัจฉริยะ \"Mornin' Plus\"\nพันธกิจของบริษัทคือทำให้การ \"ผลิต\" มีประสิทธิภาพ เพื่อให้ผู้คนมุ่งไปที่การ \"สร้างสรรค์\"",
-   "title": "การออกแบบเชิงกลยุทธ์เพื่อคุณค่าแบรนด์และการเติบโต",
+   "title": "เว็บไซต์ที่เล่าถึงการทำงานร่วมกันของฮาร์ดแวร์และซอฟต์แวร์ที่ ROBIT", "card": "เว็บแนะนำเทคโนโลยีและผลิตภัณฑ์ของผู้ผลิต",
    "body": "<p>\n                    <img src=\"../assets/images/works/live/body/7123c0413f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/eb6f7de409.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        </p>\n<p>ที่ Alt Design Office เราออกแบบเว็บไซต์องค์กรของ ROBIT Inc. โดยมุ่งส่งมอบคุณค่าทางธุรกิจอย่างชัดเจน<br>สื่อสารวิสัยทัศน์ จุดแข็ง และนวัตกรรมของบริษัทในแบบที่สร้างความไว้วางใจและเร่งการมีส่วนร่วม</p>\n<h3>1. สื่อสารปรัชญาองค์กรอย่างชัดเจน</h3>\n<p>เราเน้นข้อความที่กระชับ คือการเปลี่ยนทรัพยากรจากการ “ผลิต” ไปสู่การ “สร้างสรรค์” ปรัชญาที่มองไปข้างหน้าของ ROBIT ถูกถ่ายทอดผ่านเลย์เอาต์มินิมอล พื้นที่ว่างที่กว้างขวาง และคีย์เวิร์ดที่ทรงพลัง แนวทางนี้ช่วยเสริมอัตลักษณ์แบรนด์ และวางตำแหน่ง ROBIT เป็นพันธมิตรที่มองไปข้างหน้าสำหรับลูกค้าและผู้มีส่วนได้ส่วนเสีย</p>\n<h3>2. สื่อสารนวัตกรรมอย่างชัดเจน</h3>\n<p>จุดแข็งของ ROBIT คือการผสานฮาร์ดแวร์ขั้นสูงเข้ากับซอฟต์แวร์ล้ำสมัย เรากลั่นความซับซ้อนนี้ให้เป็นข้อความที่กระชับและเข้าถึงง่าย ทำให้ความเป็นเลิศทางเทคโนโลยีและจิตวิญญาณแห่งนวัตกรรมเป็นที่จดจำได้ทันที ความชัดเจนนี้ไม่เพียงเสริมการสื่อสารภายนอก แต่ยังช่วยการสรรหาบุคลากรด้วยการแสดงเสน่ห์ของการทำงานกับบริษัทผู้บุกเบิก</p>\n<h3>3. ออกแบบเส้นทางผู้ใช้ที่ลื่นไหล</h3>\n<p>โครงสร้างการนำทาง<br>About, Products, News, Recruit, Contact ถูกจัดวางอย่างพิถีพิถันให้ตรงกับกระบวนการตัดสินใจของผู้เข้าชม การออกแบบที่เข้าใจง่ายนี้ทำให้ค้นหาข้อมูลได้ง่ายและนำผู้เข้าชมไปสู่ขั้นตอนต่อไปอย่างเป็นธรรมชาติ ไม่ว่าจะเป็นการสำรวจผลิตภัณฑ์ สมัครงาน หรือติดต่อบริษัทโดยตรง ส่งผลให้โอกาสในการเกิดคอนเวอร์ชันสูงสุดในกลุ่มผู้ใช้ที่หลากหลาย</p>\n<h3>4. สร้างความไว้วางใจด้วยการอัปเดตสม่ำเสมอ</h3>\n<p>ส่วน News นำเสนอข่าวสื่อและการเข้าร่วมงานแสดงสินค้า แสดงให้เห็นถึงกิจกรรมและการเติบโตอย่างต่อเนื่อง ความสม่ำเสมอนี้เสริมความน่าเชื่อถือ ดึงผู้มีส่วนได้ส่วนเสียให้ติดตาม และแสดงต่อลูกค้าและพันธมิตรที่มีศักยภาพว่า ROBIT เป็นผู้เล่นที่ active และเชื่อถือได้ในสาขาของตน</p>\n<p>เว็บไซต์ ROBIT ไม่ใช่เพียงโปรไฟล์ดิจิทัล แต่เป็นแพลตฟอร์มการสื่อสารเชิงกลยุทธ์ที่เสริมอัตลักษณ์แบรนด์ สนับสนุนการสรรหาบุคลากร และสร้างโอกาสทางธุรกิจใหม่<br>ที่ Alt Design Office เราไม่ได้หยุดที่ความสวยงามของงานออกแบบ แต่สร้างเว็บไซต์ที่สร้างผลลัพธ์ที่วัดได้ เว็บไซต์ที่ทำให้ผู้เข้าชมคิดว่า “นี่คือบริษัทที่เราอยากปรึกษา” และ “นี่คือพันธมิตรที่เราอยากเติบโตไปด้วยกัน”</p>\n<p><img src=\"../assets/images/works/live/body/8ae5976cb9.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"700\"></p>"
   }
  },
@@ -614,7 +614,7 @@ window.ALT_WORKS = [
    "Company Catalog"
   ],
   "ja": {
-   "title": "ペーパーレスや多様性などのESG施策を整理し、伝わりやすく",
+   "title": "電子取引と職場の多様性から見る、インフォマートのESG", "card": "電子取引と職場の多様性から見るESG",
    "company": "株式会社 インフォマート",
    "site": "株式会社 インフォマート",
    "location": "東京都港区",
@@ -622,7 +622,7 @@ window.ALT_WORKS = [
    "body": "<p>企業間の受発注や請求を電子化するインフォマートの企業カタログを制作しました。事業を通じて紙の使用を減らす取り組みと、社内の多様性を大切にする取り組みを取り上げました。</p>"
   },
   "en": {
-   "title": "Organized ESG initiatives such as paperless operations and diversity, achieving a clear and effective publication layout.",
+   "title": "Paperless transactions and workplace diversity at Infomart", "card": "Paperless transactions and diversity at work",
    "company": "Infomart Corporation",
    "site": "Infomart Corporation",
    "location": "Minato City, Tokyo, Japan",
@@ -633,7 +633,7 @@ window.ALT_WORKS = [
    "company": "Infomart Corporation",
    "location": "เขตมินาโตะ โตเกียว ประเทศญี่ปุ่น",
    "business": "พัฒนาและให้บริการ \"BtoB Platform\" ที่ทำให้ธุรกรรมระหว่างธุรกิจเป็นดิจิทัล ทั้งการสั่งซื้อ ใบแจ้งหนี้ และสัญญา",
-   "title": "จัดระเบียบโครงการ ESG เช่น การทำงานแบบไร้กระดาษและความหลากหลาย ให้ได้เลย์เอาต์สิ่งพิมพ์ที่ชัดเจนและมีประสิทธิภาพ",
+   "title": "ธุรกรรมไร้กระดาษและความหลากหลายในที่ทำงานของ Infomart", "card": "ธุรกรรมไร้กระดาษและความหลากหลายในที่ทำงาน",
    "body": "<p>เราออกแบบหน้าแนะนำงาน ESG ในเอกสารของ Infomart ผู้ให้บริการระบบสั่งซื้อและวางบิลระหว่างธุรกิจ เนื้อหาครอบคลุมทั้งการลดการใช้กระดาษผ่านธุรกรรมดิจิทัลและการส่งเสริมความหลากหลายในองค์กร</p>"
   }
  },
@@ -644,7 +644,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "視認性と可読性を追求し、コンバージョン率を最大化するサイト設計",
+   "title": "アジアの企業情報を探しやすく。日経「ScoutAsia」の2言語サイト", "card": "日経の企業情報サービスScoutAsiaを2言語で",
    "company": "株式会社 日本経済新聞社",
    "site": "株式会社 日本経済新聞社",
    "location": "東京",
@@ -652,7 +652,7 @@ window.ALT_WORKS = [
    "body": "<p>本制作では、視認性・可読性を高めるために情報整理を徹底し、検索フィルターのカスタマイズや分かりやすいグラフを取り入れ、ユーザーが必要な情報に迅速にアクセスできるインターフェースを構築しました。</p>\n<p>2言語展開にて、ファーストビューには3つの訴求ポイントを配置し、コンバージョン率アップに繋がる設計を採用しています。</p>\n                    <img src=\"../assets/images/works/live/body/d615844881.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/0462176fed.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/21c19effa5.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"666\"></p>\n<p>デザイン：オルトデザインオフィス<br>\nフロントエンド：オルトデザインオフィス<br>\nCMS：株式会社COLSIS</p>"
   },
   "en": {
-   "title": "A website design that prioritizes visibility and readability to maximize conversion rates.",
+   "title": "A bilingual search experience for Nikkei’s ScoutAsia", "card": "Nikkei’s bilingual ScoutAsia website",
    "company": "Nikkei Inc. Nikkei Scout Asia Group",
    "site": "https://www.scout.asia/",
    "location": "Tokyo",
@@ -663,7 +663,7 @@ window.ALT_WORKS = [
    "company": "Nikkei Inc. Nikkei Scout Asia Group",
    "location": "โตเกียว",
    "business": "\"Scout Asia\" แพลตฟอร์มภาษาอังกฤษที่ Nikkei ดำเนินการในระดับโลก ให้ข้อมูลธุรกิจที่เชื่อถือได้แก่ผู้เชี่ยวชาญด้านธุรกิจที่แข่งขันในตลาดเอเชีย",
-   "title": "งานออกแบบเว็บไซต์ที่ให้ความสำคัญกับการมองเห็นและความอ่านง่าย เพื่อเพิ่มอัตราคอนเวอร์ชันสูงสุด",
+   "title": "ออกแบบเว็บไซต์สองภาษาให้ค้นข้อมูลธุรกิจเอเชียบน ScoutAsia ได้ง่ายขึ้น", "card": "เว็บไซต์สองภาษาของ ScoutAsia จากนิกเคอิ",
    "body": "<p>ในงานนี้ เราจัดระเบียบข้อมูลอย่างละเอียดเพื่อเพิ่มการมองเห็นและความอ่านง่าย ปรับแต่งตัวกรองการค้นหา ใช้กราฟที่เข้าใจง่าย และสร้างอินเทอร์เฟซที่ช่วยให้ผู้ใช้เข้าถึงข้อมูลที่ต้องการได้อย่างรวดเร็ว<br>First View มีจุดขาย 3 ข้อ และออกแบบมาเพื่อเพิ่มอัตราคอนเวอร์ชัน</p>\n                    <img src=\"../assets/images/works/live/body/d615844881.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/0462176fed.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/21c19effa5.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"666\"></p>\n<p>ออกแบบ: Alt Design Office</p>\n<p>Front End: Alt Design Office<br>CMS: COLSIS Inc.</p>"
   }
  },
@@ -674,7 +674,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "顧客の3C分析と市場調査を実施。 コンバージョンの大幅アップを狙ったサイト設計",
+   "title": "競合11社を調べて決めた、オリックスの市場調査サービスの見せ方", "card": "競合11社を調べて制作した市場調査サービスのLP",
    "company": "株式会社 オリックス",
    "site": "",
    "location": "日本国内",
@@ -682,7 +682,7 @@ window.ALT_WORKS = [
    "body": "<h2>課題</h2>\r\n<p>ダイレクトマーケティングでの営業やWeb広告の出稿、<br>営業代行会社を活用した電話営業をおこなってはいるものの、<br>コンバージョンの獲得になかなか繋がらない。</p>\r\n<hr>\r\n<h2>ターゲット</h2>\r\n<ul>\r\n<li>グローバル市場に進出している、もしくは検討中の企業</li>\r\n<li>ベンチャーキャピタルでの投資先として先端企業を検索している方</li>\r\n<li>部長職クラスの上位マネージメント層</li>\r\n<li>少なくとも売上高500億円以上の企業</li>\r\n</ul>\r\n<hr>\r\n<h2>制作内容</h2>\r\n<p>Web経由で月10件の商談獲得を目標に、<br>既存広告にフィットしたランディングページ（LP）を制作したい。</p>\r\n<hr>\r\n<h2>お客様からのご要望</h2>\r\n<p>「無料トライアル」「ホワイトペーパーのダウンロード」「お問い合わせ」の3CVを軸に、<br>月10件程度の商談獲得を目指したい。</p>\r\n<hr>\r\n<h2>弊社の工夫</h2>\r\n<p>現状サイトのキャッチコピーが冗長であったため、<br>コンバージョン獲得の肝となるファーストビューの掲載内容については<br><strong>「このサービスのベネフィットは何なのか？」</strong>を意識したリサーチを行いました。</p>\r\n<p>また質的リサーチの結果として、<strong>実際に市場調査を担当するユーザーが着目するポイントは</strong><br><strong>「調査方法」と「アナリストの質」の2点である</strong>との仮説が立ったことから、<br>そこに注力した訴求としています。</p>\r\n<p>その上で、CV獲得に直結するフォームに関しては、追従バナーのように<br><strong>「スクロールした際に常にフォームが右側に固定されている」レイアウトを採用</strong>し、<br>クライアント様が活用されているMAツールとの繋ぎ込みを行っています。</p>\r\n<hr>\r\n<h2>制作内容</h2>\r\n<p>本サービスが有している情報のほとんどが未公開情報で、<br>かつ優秀な国際コンサルタントを数多く抱えていることから、<strong>「サービスの質」を優先的に訴求</strong>しました。</p>\r\n<p>なお、構成の確定にあたっては「3C分析」を活用し、<br><strong>競合11社のサービスに対する顧客ニーズや、メリット・デメリットの洗い出し</strong>をおこないました。</p>\r\n<p>また競合企業が活用している広告出稿媒体、検索・URLキーワード、<br>メタ情報の「タイトル」と「ディスクリプション」をリストアップし、<br><strong>クライアント様のサービスとの比較調査</strong>を実施しました。</p>\r\n<hr>\r\n<h2>サービスの信頼性と価値の強調</h2>\r\n<figure><img src=\"../assets/images/works/live/body/7dbfe5a24c.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>明確なメッセージにより、ユーザーに対して明確なメッセージを伝えることで、<br>サービスの信頼性と価値を強調しました。<br>また、各理由を大きな数字とタイトルで強調することで、<br>視覚的なインパクトを与え、ユーザーの注意を引いています。<br>その上で、各理由には具体的な証拠を記述。<br>ユーザーに対してサービスの価値と信頼性を具体的に示しています。</p>\r\n<hr>\r\n<h2>各ステップの視覚的な強調</h2>\r\n<figure><img src=\"../assets/images/works/live/body/fff788fe30.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>市場調査から進出までのプロセスを明確に示すことで、<br>その内容が一目でわかるようにしています。<br>これにより、ユーザーはサービスの流れを追いやすくなります。<br><br>また各ステップに具体的な説明が付けることで、<br>サービスの詳細とその価値を理解することができるよう工夫しています。</p>\r\n<hr>\r\n<h2>直感的なレイアウトによる、効率的な情報理解</h2>\r\n<figure><img src=\"../assets/images/works/live/body/b626b8b792.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>このセクションでは、3つの主要な機能を分け、視覚的に強調しました。<br>直感的なレイアウトにて、ユーザーが自然に情報を追いやすくしており、<br>ユーザーがサービスの価値を効率的に把握できるようにしています。</p>"
   },
   "en": {
-   "title": "Conducted customer 3C analysis and market research. Designed the website aiming for a significant increase in conversions.",
+   "title": "What 11 competitors taught us about presenting ORIX’s research service", "card": "A review of 11 rivals shaped ORIX’s site",
    "company": "ORIX Corporation",
    "site": "",
    "location": "Within Japan",
@@ -693,7 +693,7 @@ window.ALT_WORKS = [
    "company": "ORIX Corporation",
    "location": "ภายในประเทศญี่ปุ่น",
    "business": "จำหน่ายรายงานตลาดเทคโนโลยีล้ำสมัยในรูปแบบสมาชิกรายเดือน",
-   "title": "วิเคราะห์ 3C ของลูกค้าและทำวิจัยตลาด ออกแบบเว็บไซต์โดยตั้งเป้าเพิ่มคอนเวอร์ชันอย่างมีนัยสำคัญ",
+   "title": "ศึกษาคู่แข่ง 11 รายก่อนออกแบบหน้าแนะนำบริการวิจัยตลาดของ ORIX", "card": "ศึกษาคู่แข่ง 11 รายก่อนทำเว็บบริการวิจัยตลาด",
    "body": "<h2>ความท้าทาย</h2>\r\n<p>แม้จะใช้ไดเร็กต์มาร์เก็ตติ้ง โฆษณาออนไลน์ และเทเลมาร์เก็ตติ้งผ่านตัวแทนขาย การแปลงให้เป็นการสอบถามยังคงเป็นความท้าทาย</p>\r\n<hr>\r\n<h2>กลุ่มเป้าหมาย</h2>\r\n<ul>\r\n<li>บริษัทที่กำลังดำเนินธุรกิจหรือพิจารณาขยายสู่ตลาดโลก</li>\r\n<li>บุคคลหรือบริษัทที่มองหาบริษัทล้ำสมัยเพื่อลงทุนเวนเจอร์แคปิตอล</li>\r\n<li>ผู้บริหารระดับสูง (ระดับผู้อำนวยการขึ้นไป)</li>\r\n<li>บริษัทที่มียอดขายต่อปี 50,000 ล้านเยนขึ้นไป</li>\r\n</ul>\r\n<hr>\r\n<h2>ขอบเขตงาน</h2>\r\n<p>ตั้งเป้าสร้างนัดหมายธุรกิจ 10 ครั้งต่อเดือนผ่านช่องทางเว็บ<br>เป้าหมายของเราคือพัฒนา Landing Page (LP) ที่ตรงกับโฆษณาปัจจุบันของคุณอย่างแม่นยำ</p>\r\n<hr>\r\n<h2>ความต้องการของลูกค้า</h2>\r\n<p>เป้าหมายคือสร้างนัดหมายธุรกิจประมาณ 10 ครั้งต่อเดือน โดยขับเคลื่อนผ่านจุดคอนเวอร์ชันหลัก 3 จุด ได้แก่ ทดลองใช้ฟรี ดาวน์โหลดไวต์เปเปอร์ และสอบถาม</p>\r\n<hr>\r\n<h2>แนวทางของเรา</h2>\r\n<p>เมื่อพบว่าแคตช์คอปปี้ของเว็บไซต์เดิมยาวเกินไป เราจึงวิจัยอย่างละเอียดเพื่อระบุประโยชน์หลักของบริการนี้ และสร้าง First View อย่างพิถีพิถันเพื่อขับเคลื่อนคอนเวอร์ชัน</p>\r\n<p>จากการวิจัยเชิงคุณภาพ เราพบว่าผู้ที่เกี่ยวข้องกับการวิจัยตลาดให้ความสำคัญหลัก 2 ด้าน คือ<strong>ระเบียบวิธีวิจัย</strong>และ<strong>คุณภาพของนักวิเคราะห์</strong>จากการพิจารณานี้ ข้อความของเราจึงเน้นสองประเด็นนี้เป็นหลัก</p>\r\n<p>เพื่อเพิ่มประสิทธิภาพคอนเวอร์ชัน เราใช้<strong>เลย์เอาต์ฟอร์มแบบ Sticky</strong>ที่ตรึงอยู่ด้านขวาเมื่อผู้ใช้เลื่อนหน้า การออกแบบนี้เชื่อมต่อโดยตรงกับเครื่องมือ Marketing Automation (MA) ที่ลูกค้าใช้อยู่ ทำให้การเก็บข้อมูลลีดเป็นไปอย่างราบรื่น</p>\r\n<hr>\r\n<h2>รายละเอียดโครงการ</h2>\r\n<p>เนื่องจากข้อมูลบริการส่วนใหญ่เป็นความลับเฉพาะ และเรามีที่ปรึกษาต่างชาติที่มีความสามารถสูงจำนวนมาก เราจึง<strong>ให้ความสำคัญกับการเน้นคุณภาพของบริการ</strong>ในข้อความที่สื่อสาร</p>\r\n<p>เพื่อสรุปโครงสร้างเว็บไซต์ เราใช้<strong>การวิเคราะห์ 3C</strong>ระบุความต้องการของลูกค้าอย่างละเอียด รวมถึงจุดแข็งและจุดอ่อนของบริการจากคู่แข่ง 11 ราย</p>\r\n<p>เรายังรวบรวมรายการแพลตฟอร์มโฆษณา คีย์เวิร์ดการค้นหาและ URL รวมถึงเมตาไทเทิลและคำอธิบายของคู่แข่ง ซึ่งทำให้เราเปรียบเทียบกับบริการของลูกค้าได้อย่างครอบคลุม</p>\r\n<hr>\r\n<h2>เน้นความน่าเชื่อถือและคุณค่าของบริการ</h2>\r\n<figure><img src=\"../assets/images/works/live/body/7dbfe5a24c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"552\"></figure>\r\n<p>เราเน้น<strong>ความน่าเชื่อถือและคุณค่าของบริการ</strong>ด้วยการสื่อสารข้อความที่ชัดเจนแก่ผู้ใช้ และใช้ตัวเลขและหัวข้อที่โดดเด่นเพื่อเน้นแต่ละประเด็น สร้าง<strong>ผลกระทบทางสายตาและดึงดูดความสนใจของผู้ใช้</strong>นอกจากนี้ แต่ละประเด็นยังมี<strong>หลักฐานที่เป็นรูปธรรม</strong>รองรับ แสดงคุณค่าและความน่าเชื่อถือของบริการให้ผู้ใช้เห็นอย่างมีประสิทธิภาพ</p>\r\n<hr>\r\n<h2>เน้นแต่ละขั้นตอนด้วยภาพ</h2>\r\n<figure><img src=\"../assets/images/works/live/body/fff788fe30.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"546\"></figure>\r\n<p>เราทำให้กระบวนการตั้งแต่วิจัยตลาดจนถึงการเข้าสู่ตลาดชัดเจนทันทีด้วยการแสดงแต่ละขั้นตอนด้วยภาพ ผู้ใช้จึงเข้าใจขั้นตอนของบริการได้ในแวบเดียว</p>\r\n<p><br>นอกจากนี้ เรายังจัดทำ<strong>คำอธิบายโดยละเอียดสำหรับแต่ละขั้นตอน</strong>เพื่อให้เข้าใจบริการและคุณค่าในตัวได้อย่างครบถ้วน</p>\r\n<hr>\r\n<h2>เข้าใจข้อมูลได้อย่างมีประสิทธิภาพด้วยเลย์เอาต์ที่ใช้งานง่าย</h2>\r\n<figure><img src=\"../assets/images/works/live/body/b626b8b792.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"552\"></figure>\r\n<p>ในส่วนนี้ เรา<strong>เน้นคุณสมบัติหลัก 3 ข้อด้วยภาพ</strong>โดยใช้<strong>เลย์เอาต์ที่ใช้งานง่าย</strong>ให้ผู้ใช้ติดตามข้อมูลได้อย่างเป็นธรรมชาติ การออกแบบนี้ช่วยให้ผู้ใช้<strong>เข้าใจคุณค่าของบริการได้อย่างมีประสิทธิภาพ</strong></p>"
   }
  },
@@ -704,7 +704,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "シンプルで分かりやすい構成とライティングにて、 営業活動の武器となるサイトを実現",
+   "title": "商談で事例を見せながら話せる、大広「ミラスト」のサイト", "card": "商談で事例を見せながら話せるサービスサイト",
    "company": "株式会社 大広",
    "site": "https://www.daiko.co.jp/mirast/",
    "location": "東京都港区",
@@ -712,7 +712,7 @@ window.ALT_WORKS = [
    "body": "<h2>\n                    <img src=\"../assets/images/works/live/body/d3ccb71312.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/c3176b94a5.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        </h2>\r\n<h2>弊社の工夫</h2>\r\n<ul>\r\n<li>サイト全体を通じて一貫したビジュアルテーマを作り上げ、<br>ブランドのメッセージとイメージの強化に努めました。</li>\r\n<li>ユーザーフレンドリーな設計で、情報を簡単に見つけることのできる直感的なナビゲーションとしました。</li>\r\n<li>ミラストが何を提供し、それがどのように役立つかを具体的にわかりやすく表現しました。</li>\r\n<li>サービスが実際にどのように機能するか、成功事例を提示することで、<br>ミラストのアプローチが実際のビジネス環境でどのように機能するかを具体的に理解できるようにしました。</li>\r\n</ul>\r\n<hr>\r\n<h2>ビジョンとミッションの明確化</h2>\r\n<figure><img src=\"../assets/images/works/live/body/961117df0b.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>デザインにてミラストのビジョンとミッションをより明確とし、<br>ウェブサイト訪問者が本サービスの目指す方向と目標を理解できるよう努めました。</p>\r\n<hr>\r\n<h2>サービスを簡単に探すことのできる直感的なナビゲーション</h2>\r\n<figure><img src=\"../assets/images/works/live/body/b45a5ad0f9.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>グリッドレイアウトで配置し、ビジュアル要素を通じてユーザーの興味を引きつける工夫をしました。<br>ビジュアルとテキストのバランスにより、ユーザー体験を最適化しています。</p>\r\n<hr>\r\n<h2>サービスが目指すアプローチの強調</h2>\r\n<figure><img src=\"../assets/images/works/live/body/6fc38c6262.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>ミラストのビジョンとミッションに焦点を当て、<br>それがクライアントにどのように利益をもたらすかを明確に説明しています。</p>\r\n<hr>\r\n<h2>事例紹介による信頼性の強化</h2>\r\n<figure><img src=\"../assets/images/works/live/body/e0c5694a17.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>本サービスが実際にどのように機能するかを示す事例をシンプルに明示することで、<br>ミラストのアプローチが実際のビジネス環境でどのように機能するかを直感的に理解できるよう努めました。</p>"
   },
   "en": {
-   "title": "Creating a website with a simple and easy-to-understand structure and writing, serving as a powerful tool for sales activities.",
+   "title": "A website for Daiko’s sales team to show Mirast in action", "card": "Case studies for sales conversations",
    "company": "Daiko Advertising Inc.",
    "site": "https://www.daiko.co.jp/mirast/",
    "location": "Minato City, Tokyo Metropolis",
@@ -723,7 +723,7 @@ window.ALT_WORKS = [
    "company": "Daiko Advertising Inc.",
    "location": "เขตมินาโตะ โตเกียว",
    "business": "รับดำเนินการโฆษณาประชาสัมพันธ์ทุกประเภท โดยมีสื่อหลักคือหนังสือพิมพ์ นิตยสาร วิทยุ และโทรทัศน์\nวางแผนและบริหารงานอีเวนต์ด้านวัฒนธรรมและกีฬา\nวางแผน ผลิต และจัดทำแม่พิมพ์งานโฆษณา",
-   "title": "สร้างเว็บไซต์ที่มีโครงสร้างและการเขียนเรียบง่ายเข้าใจง่าย เป็นเครื่องมือทรงพลังสำหรับงานขาย",
+   "title": "เว็บไซต์ Mirast ที่ทีมขายของ Daiko ใช้เล่าผ่านกรณีจริง", "card": "เว็บที่ทีมขายใช้เล่าผ่านตัวอย่างผลงานจริง",
    "body": "<img src=\"../assets/images/works/live/body/d3ccb71312.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/c3176b94a5.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<h2>แนวทางของเรา</h2>\r\n<ul>\r\n<li>เราสร้าง<strong>ธีมภาพที่สอดคล้องกันทั่วทั้งเว็บไซต์</strong>เพื่อเสริมข้อความและภาพลักษณ์ของแบรนด์</li>\r\n<li>เราใช้<strong>ระบบนำทางที่ใช้งานง่าย</strong>ที่มี<strong>การออกแบบที่เป็นมิตรกับผู้ใช้</strong>ให้ผู้เข้าชมค้นหาข้อมูลได้ง่าย</li>\r\n<li>เราสื่อสารอย่างชัดเจนว่า Mirast นำเสนออะไร และมีประโยชน์ต่อผู้ใช้โดยตรงอย่างไร</li>\r\n<li>ด้วยการนำเสนอ<strong>เรื่องราวความสำเร็จ</strong>ที่แสดงให้เห็นว่าบริการทำงานอย่างไร เราช่วยให้เข้าใจอย่างเป็นรูปธรรมว่าแนวทางของ Mirast ทำงานในสภาพแวดล้อมธุรกิจจริงอย่างไร</li>\r\n</ul>\r\n<hr>\r\n<h2>ชี้แจงวิสัยทัศน์และพันธกิจของเรา</h2>\r\n<figure><img src=\"../assets/images/works/live/body/961117df0b.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>เราตั้งใจชี้แจงวิสัยทัศน์และพันธกิจของ Mirast ผ่านงานออกแบบ เพื่อให้ผู้เข้าชมเว็บไซต์เข้าใจทิศทางและเป้าหมายของบริการ</p>\r\n<hr>\r\n<h2>การนำทางที่ใช้งานง่ายเพื่อค้นพบบริการอย่างไม่ยุ่งยาก</h2>\r\n<figure><img src=\"../assets/images/works/live/body/b45a5ad0f9.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>เราใช้<strong>เลย์เอาต์แบบกริด</strong>จัดวางเนื้อหา ซึ่งออกแบบเป็นพิเศษเพื่อ<strong>ดึงดูดความสนใจของผู้ใช้ด้วยองค์ประกอบภาพที่น่าสนใจ</strong>ด้วยการสร้างสมดุลระหว่างภาพและข้อความ เรา<strong>ปรับปรุงประสบการณ์ผู้ใช้โดยรวมให้ดีที่สุด</strong>.</p>\r\n<hr>\r\n<h2>เน้นแนวทางการให้บริการของเรา</h2>\r\n<figure><img src=\"../assets/images/works/live/body/6fc38c6262.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>เราอธิบายวิสัยทัศน์และพันธกิจของ Mirast อย่างชัดเจน และประโยชน์ที่ลูกค้าจะได้รับโดยตรง</p>\r\n<hr>\r\n<h2>เสริมความน่าเชื่อถือด้วยกรณีศึกษา</h2>\r\n<figure><img src=\"../assets/images/works/live/body/e0c5694a17.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>เราตั้งใจให้เข้าใจได้ง่ายว่าแนวทางของ Mirast ทำงานในสภาพแวดล้อมธุรกิจจริงอย่างไร โดยแสดงตัวอย่างการทำงานของบริการอย่างเรียบง่าย</p>"
   }
  },
@@ -735,7 +735,7 @@ window.ALT_WORKS = [
    "Startup Support"
   ],
   "ja": {
-   "title": "SEO施策とSNS連携で、お問い合わせが10倍増加。売り上げも約3倍アップ",
+   "title": "収穫期以外も、畑の様子が届く伊藤ミカン園のサイト", "card": "収穫期以外も畑の様子が届くミカン園のサイト",
    "company": "株式会社 伊藤ミカン園",
    "site": "",
    "location": "熊本県玉名郡和水町",
@@ -743,7 +743,7 @@ window.ALT_WORKS = [
    "body": "<h2>課題</h2>\r\n<p>認知度の低い希少なミカンをブランディングし、<br>ユーザーとの直接取引を増やしたい</p>\r\n<h2>ターゲット</h2>\r\n<ul>\r\n<li>農家との直接取引で希少性の高いミカンを安く買いたいユーザー</li>\r\n<li>伊藤ミカン園が育てる「金峰ミカン」のブランディング</li>\r\n</ul>\r\n<h2>制作内容</h2>\r\n<p>直接取引の増加を目標とするコーポレートサイトの制作・運用</p>\r\n<h2>お客様からのご要望</h2>\r\n<ul>\r\n<li>ミカン収穫期前後だけでなく、日々の活動を知ってもらいたい。</li>\r\n<li>金峰ミカンの知名度を上げたい。</li>\r\n<li>スーパー等への出荷に依存しないお客様との直接取引を増やしたい。</li>\r\n</ul>\r\n<h2>弊社の工夫</h2>\r\n<ul>\r\n<li>常に動きのあるサイトを実現するため、サイトを主要SNSと連動させました。</li>\r\n<li>農園の動きや商品の性質を深く理解するため、<br>コンテンツ作成においては代表へのインタビューを毎週行いました。</li>\r\n<li>SEO・MEO、ウェブアクセシビリティ部分の作り込みに時間をかけることで、<br>お問い合わせまでの窓口を最大限にまで広げました。</li>\r\n<li>より多くのユーザーとの直取引を実現するために、<br>コンビニ払いのできる外部決済APIサービスをご提案しました。</li>\r\n</ul>\r\n<h2>生産者の日常がみえるコンテンツ</h2>\r\n<figure><img src=\"../assets/images/works/live/body/ded5eca0bb.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1740\"></figure>\r\n<p>消費者があまり目にすることのない生産者の日常を可視化することで、<br>商品への「安心感」や「親近感」の醸成につながるコンテンツづくりを行いました。</p>\r\n<h2>数値で商品の特徴を見える化</h2>\r\n<figure><img src=\"../assets/images/works/live/body/90107dd44c.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>商品の特徴を具体的な数字でもって表現することで、他種との差別化を試みました。<br>ほかにも図表を活用することで、商品のもつ価値を際立たせる工夫を行いました。</p>\r\n<h2>SNSでお客様とつながるサイト設計</h2>\r\n<figure><img src=\"../assets/images/works/live/body/d2668f6f9a.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>InstagramやFacebookを活用することで、<br>生産者とユーザーが気軽にコミュニケーションを取れるような設計としました。</p>\r\n<h2>お客様の声</h2>\r\n<p>知人からの紹介のため安心感があり、<br>きめ細やかに対応していただける印象でしたので仕事を任せたいと思っていました。</p>\r\n<p>実際にご依頼したところ、複数パターンのデザイン提案があったため、<br>デザインを比較しながら進行できました。</p>\r\n<p>また修正もしっかり対応していただけたことから、<br>最終的に自分の思い通りのデザインになりました。</p>\r\n<p>なによりもページ経由の電話での問い合わせが明らかに増え（年間約3件から約30件と約10倍の増加）、<br>自社サイト開設後のオーダー数が約2〜3倍に増えました。なかには海外の方からのオーダーもありました。</p>\r\n<p>SEO対策もしっかりとしていただき、検索で上位表示されており満足しています。</p>"
   },
   "en": {
-   "title": "With SEO measures and SNS integration, inquiries increased tenfold, and sales grew approximately threefold.",
+   "title": "A year in the orchard at Ito Mikan Farm", "card": "An orchard website beyond harvest season",
    "company": "Ito Mikan Orchard",
    "site": "",
    "location": "Nagomi Town, Tamana District, Kumamoto Prefecture",
@@ -754,7 +754,7 @@ window.ALT_WORKS = [
    "company": "Ito Mikan Orchard",
    "location": "เมืองนาโกมิ อำเภอทามานะ จังหวัดคุมาโมโตะ",
    "business": "ปลูก \"ส้มอิโตะ คินโปว\" มาเป็นเวลากว่า 80 ปี",
-   "title": "ด้วยมาตรการ SEO และการเชื่อมต่อโซเชียล ทำให้การสอบถามเพิ่มขึ้นสิบเท่า และยอดขายเติบโตประมาณสามเท่า",
+   "title": "เว็บไซต์ที่พาไปดูสวนส้มอิโตะตลอดทั้งปี", "card": "เว็บไซต์ที่เล่าเรื่องสวนส้มตลอดทั้งปี",
    "body": "<h2>ความท้าทาย</h2>\r\n<p>เป้าหมายคือสร้างแบรนด์ให้ส้มพันธุ์หายากที่ยังไม่เป็นที่รู้จัก และเพิ่มยอดขายตรงถึงผู้บริโภค</p>\r\n<h2><strong>กลุ่มเป้าหมาย</strong></h2>\r\n<ul>\r\n<li>ผู้ใช้ที่ต้องการซื้อส้มพันธุ์หายากโดยตรงจากเกษตรกรในราคาที่เหมาะสม</li>\r\n<li></li>\r\n</ul>\r\n<h2>การผลิตเนื้อหา</h2>\r\n<p>ออกแบบและดูแลเว็บไซต์องค์กรเพื่อเพิ่มการซื้อขายโดยตรง</p>\r\n<h2>ความต้องการของลูกค้า</h2>\r\n<ul>\r\n<li>เราอยากให้ผู้คนรู้จักไม่เพียงฤดูเก็บเกี่ยวส้ม แต่รวมถึงกิจกรรมประจำวันตลอดทั้งปีของเรา</li>\r\n<li>เราตั้งเป้าสร้างการรับรู้เกี่ยวกับส้มคินโปว์</li>\r\n<li>เป้าหมายของเราคือขยายยอดขายตรงถึงลูกค้า และลดการพึ่งพาการกระจายสินค้าผ่านซูเปอร์มาร์เก็ตและช่องทางทำนองเดียวกัน</li>\r\n</ul>\r\n<h2>สิ่งที่เราคิดค้น</h2>\r\n<ul>\r\n<li>เพื่อสร้างเว็บไซต์ที่มีชีวิตชีวาและพัฒนาอยู่เสมอ เราเชื่อมต่อเว็บไซต์กับแพลตฟอร์มโซเชียลมีเดียหลัก</li>\r\n<li>เพื่อทำความเข้าใจการดำเนินงานของฟาร์มและลักษณะของผลิตภัณฑ์ให้ลึกซึ้ง เราสัมภาษณ์ตัวแทนของฟาร์มทุกสัปดาห์ระหว่างการผลิตเนื้อหา</li>\r\n<li>ด้วยการทุ่มเวลาอย่างมากกับการปรับปรุง SEO, MEO และการเข้าถึงเว็บ เราจึงเพิ่มช่องทางที่ลูกค้าติดต่อเราได้สูงสุด</li>\r\n<li>เพื่อให้ทำธุรกรรมกับผู้ใช้ได้โดยตรงมากขึ้น เราเสนอบริการ Payment API ภายนอกที่รองรับการชำระเงินผ่านร้านสะดวกซื้อ</li>\r\n</ul>\r\n<h2>เนื้อหาที่เผยให้เห็นชีวิตประจำวันของผู้ผลิต</h2>\r\n<figure><img src=\"../assets/images/works/live/body/ded5eca0bb.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1740\"></figure>\r\n<p>ด้วยการนำเสนอชีวิตประจำวันของผู้ผลิต ซึ่งผู้บริโภคแทบไม่เคยเห็น เราจึงสร้างเนื้อหาที่ปลูกฝังความไว้วางใจและความคุ้นเคยกับผลิตภัณฑ์</p>\r\n<h2>แสดงคุณสมบัติผลิตภัณฑ์ด้วยข้อมูลเชิงปริมาณ</h2>\r\n<figure><img src=\"../assets/images/works/live/body/90107dd44c.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>ด้วยการแสดงคุณสมบัติของผลิตภัณฑ์เป็นตัวเลขที่เป็นรูปธรรม เราตั้งใจสร้างความแตกต่างจากผลิตภัณฑ์คู่แข่ง และใช้แผนภูมิและกราฟเพื่อเน้นคุณค่าเฉพาะตัวของผลิตภัณฑ์</p>\r\n<h2>ออกแบบเว็บไซต์ที่เชื่อมลูกค้าผ่านโซเชียลมีเดีย</h2>\r\n<figure><img src=\"../assets/images/works/live/body/d2668f6f9a.jpg?v=134\" alt=\"\" loading=\"lazy\"></figure>\r\n<p>ด้วยการใช้ Instagram และ Facebook เราออกแบบแพลตฟอร์มให้ผู้ผลิตและผู้ใช้สื่อสารกันได้ง่ายและเป็นกันเอง</p>\r\n<h2>เสียงจากลูกค้า</h2>\r\n<p>การได้รับการแนะนำผ่านคนรู้จักที่ไว้ใจได้ทำให้รู้สึกอุ่นใจ และประทับใจกับการดูแลที่ใส่ใจและพิถีพิถัน ทำให้มั่นใจที่จะมอบหมายงาน</p>\r\n<p>เมื่อมอบหมายโครงการ เราได้รับข้อเสนอการออกแบบหลายแบบ ทำให้สามารถเปรียบเทียบและเลือกแบบที่เหมาะสมที่สุดได้</p>\r\n<p>นอกจากนี้ ด้วยการจัดการแก้ไขอย่างละเอียด งานออกแบบสุดท้ายจึงตรงกับที่คาดหวังไว้อย่างสมบูรณ์</p>\r\n<p>ที่น่าประทับใจที่สุดคือการโทรสอบถามผ่านเว็บไซต์เพิ่มขึ้นอย่างมาก จากประมาณ 3 สายต่อปีเป็นประมาณ 30 สาย หรือเพิ่มขึ้นสิบเท่า นอกจากนี้ จำนวนคำสั่งซื้อหลังเปิดเว็บไซต์บริษัทยังเพิ่มขึ้นประมาณสองถึงสามเท่า บางคำสั่งซื้อมาจากลูกค้าต่างประเทศด้วย</p>\r\n<p>เราพึงพอใจกับมาตรการ SEO ที่ทำอย่างละเอียด ซึ่งทำให้เว็บไซต์ของเราติดอันดับสูงในผลการค้นหา</p>"
   }
  },
@@ -765,7 +765,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "子育ての先輩ママの声を集め、ニーズ分析を実施。 ユーザー層に寄り添った構成にて、高いCVRを実現！",
+   "title": "初めての出産準備で迷うことから考えた、ナイスベビーのカタログ請求ページ", "card": "初めての出産準備に役立つカタログ請求ページ",
    "company": "株式会社 ベビーリース (ナイスベビー)",
    "site": "https://www.nicebaby.co.jp/?srsltid=AfmBOopGiAa0CyjAg6hLygYwX01ALypHcaTsmRxidYCjC6zQftw2yKgB",
    "location": "千葉県松戸市",
@@ -773,7 +773,7 @@ window.ALT_WORKS = [
    "body": "<h2>\n                    <img src=\"../assets/images/works/live/body/3d85cb5089.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/d8db302451.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        </h2>\r\n<h2>課題</h2>\r\n<p>コーポレートサイト上にて『ナイスベビー』の魅力を伝えきれておらず、カタログ請求への導線も乏しい。</p>\r\n<p>そのため、より多くのユーザーに『ナイスベビー』を知っていただき、<br>カタログを気軽に取り寄せてもらえるようなランディングページを制作したい。</p>\r\n<hr>\r\n<h2>ターゲット</h2>\r\n<ul>\r\n<li>妊娠中期・後期の妊婦の方</li>\r\n<li>出産間近で何を準備して良いか分からない方</li>\r\n</ul>\r\n<hr>\r\n<h2>制作内容</h2>\r\n<p>「カタログを手に取るメリット」に訴求軸を置いたランディングページ（LP）の制作</p>\r\n<hr>\r\n<h2>お客様からのご要望</h2>\r\n<ul>\r\n<li>カタログを手に入れるメリットを伝えたい。</li>\r\n<li>レンタルのメリットを伝えたい。</li>\r\n<li>ナイスベビーが選んだ「良いもの」を沢山の人にレンタルできるよう、<br>ストックを多く保有していることを訴求したい。</li>\r\n<li>スマートフォンでのアクセス数が非常に多いため「モバイルファースト」にて、<br>スマホでの閲覧ユーザーを優先したページづくりとしたい。</li>\r\n</ul>\r\n<hr>\r\n<h2>弊社の工夫</h2>\r\n<ul>\r\n<li>アクセス時にユーザーの視点がいくファーストビューに「サービス内容とメリット」を訴求し、<br>コンバージョンへと繋げるためのCVボタンを設置しました。</li>\r\n<li>ファーストビュー以下においては、\bストレスや不安を感じることなくCVまで到達できるよう、<br>子育ての「先輩ママ」の声を随所に取り入れることで、<br>ユーザーが共感を覚えながら読み進めていける導線設計としました。</li>\r\n</ul>\r\n<hr>\r\n<h2>ターゲットペルソナの設定</h2>\r\n<figure><img src=\"../assets/images/works/live/body/7ae0954dad.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"862\"></figure>\r\n<p>ペルソナ像を以下のように設定しました。</p>\r\n<ul>\r\n<li>妊娠中期以降の妊婦さん</li>\r\n<li>初産</li>\r\n<li>初めての出産なので何が必要なのか調べている</li>\r\n<li>関東一円に住んでいる</li>\r\n<li>里帰り出産も検討中</li>\r\n<li>ネットで調べると断片的な情報ばかりなので、まとめた形の冊子などがあれば良いなと思っている。</li>\r\n</ul>\r\n<p>その上で、ターゲットは<strong>出産に関する情報収集をおこなっており、</strong><br><strong>一覧性のある情報を求めているユーザー</strong>であるとの仮説を立てました。</p>\r\n<hr>\r\n<h2>ストーリーラインの作成</h2>\r\n<figure><img src=\"../assets/images/works/live/body/01924ca9b1.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"865\"></figure>\r\n<p>ターゲットとなるペルソナを対象に、起承転結にて構成（ワイヤーフレーム）を作成しました。</p>\r\n<ul>\r\n<li>起：レンタルの利点を示す</li>\r\n<li>承：Nicebabyの品揃えやメリットを書く</li>\r\n<li>転：品揃え以外のメリットを訴求</li>\r\n<li>結：実際の使用感を伝えることでCV前の不安を払拭</li>\r\n</ul>\r\n<p>その上で、子育ての「先輩ママ」の声を随所に取り入れることで、ユーザーの懸念点となりうる、</p>\r\n<ul>\r\n<li>出産後の不安解消</li>\r\n<li>衛生面について</li>\r\n<li>壊れたときの対応</li>\r\n<li>返却日の柔軟対応</li>\r\n</ul>\r\n<p>上記4点を丁寧に安心できる心理状態へとつなげてゆく訴求としていきました。</p>\r\n<hr>\r\n<h2>ペルソナとカタログの関係性</h2>\r\n<figure><img src=\"../assets/images/works/live/body/47d82af727.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"644\"></figure>\r\n<p>子育て経験のある「先輩ママ」にヒアリングを行うことで、<br>資料請求とペルソナ像の関係性を以下の4点に分けて整理し、訴求すべき内容を検討しました。</p>\r\n<p>検討内容</p>\r\n<ul>\r\n<li>カタログ申し込み（欲しくなる理由・期待・不安）</li>\r\n<li>出産準備・不安（育児に必要なものは何か？）</li>\r\n<li>カタログがあったらどうなるか？（育児に必要なことが一冊にまとまっている）</li>\r\n<li>ナイスベビーのカタログのすごいところは何か？</li>\r\n</ul>\r\n<hr>\r\n<h2>ファーストビューにおける工夫</h2>\r\n<figure><img src=\"../assets/images/works/live/body/d9416919ce.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"500\"></figure>\r\n<ul>\r\n<li>アクセス時にユーザーの視点がいく<strong>ファーストビュー内に「サービス内容とメリット」を訴求し、</strong><br><strong>コンバージョンへと繋げるためのCVボタンを設置</strong>しました。</li>\r\n<li>ウェブサイトを閲覧する際、人間の目の動きは「F」の字を描くため、<br><strong>ユーザー視線にあわせたレイアウト</strong>としています。</li>\r\n</ul>"
   },
   "en": {
-   "title": "Collected feedback from experienced mothers and conducted needs analysis. Designed with a user-centric structure to achieve a high conversion rate (CVR)!",
+   "title": "What first-time parents want to know before renting baby gear", "card": "Baby gear catalogue requests made easier",
    "company": "Baby Lease Co., Ltd. (Nice Baby)",
    "site": "https://www.nicebaby.co.jp/?srsltid=AfmBOopGiAa0CyjAg6hLygYwX01ALypHcaTsmRxidYCjC6zQftw2yKgB",
    "location": "Matsudo City, Chiba Prefecture",
@@ -784,7 +784,7 @@ window.ALT_WORKS = [
    "company": "Baby Lease Co., Ltd. (Nice Baby)",
    "location": "เมืองมัตสึโดะ จังหวัดชิบะ",
    "business": "ให้เช่าและจำหน่ายออนไลน์ผลิตภัณฑ์สำหรับเด็กทารก และจำหน่ายออนไลน์ของขวัญตอบแทนสำหรับงานมงคล",
-   "title": "รวบรวมความเห็นจากคุณแม่ที่มีประสบการณ์และวิเคราะห์ความต้องการ ออกแบบด้วยโครงสร้างที่ยึดผู้ใช้เป็นหลักเพื่อให้ได้อัตราคอนเวอร์ชัน (CVR) สูง!",
+   "title": "ออกแบบหน้าขอแค็ตตาล็อก Nice Baby จากคำถามของพ่อแม่มือใหม่", "card": "หน้าขอแค็ตตาล็อกของใช้เด็กสำหรับพ่อแม่มือใหม่",
    "body": "<h2>\n                    <img src=\"../assets/images/works/live/body/3d85cb5089.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/d8db302451.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        </h2>\r\n<h2>ความท้าทาย</h2>\r\n<p>เว็บไซต์องค์กรยังสื่อเสน่ห์ของ ‘Nice Baby’ ได้ไม่เต็มที่ และขาดเส้นทางที่ชัดเจนสำหรับการขอแคตตาล็อก</p>\r\n<p>ดังนั้นเราจึงตั้งเป้าสร้าง Landing Page ที่แนะนำ ‘Nice Baby’ ให้ผู้คนวงกว้างขึ้น และทำให้ผู้ใช้ขอแคตตาล็อกได้ง่าย</p>\r\n<hr>\r\n<h2>กลุ่มเป้าหมาย</h2>\r\n<ul>\r\n<li>หญิงตั้งครรภ์ไตรมาสที่สองและสาม</li>\r\n<li>ผู้ใกล้คลอดที่ยังไม่แน่ใจว่าต้องเตรียมอะไรบ้าง</li>\r\n</ul>\r\n<hr>\r\n<h2>ขอบเขตงาน</h2>\r\n<p>สร้าง Landing Page (LP) ที่เน้นย้ำประโยชน์ของการรับแคตตาล็อก</p>\r\n<hr>\r\n<h2>ความต้องการของลูกค้า</h2>\r\n<ul>\r\n<li>เราต้องการสื่อสารประโยชน์ของการรับแคตตาล็อก</li>\r\n<li>เราต้องการสื่อสารประโยชน์ของบริการเช่า</li>\r\n<li>เราต้องการเน้นว่า Nice Baby มีสินค้าคงคลังจำนวนมาก ทำให้ผู้คนจำนวนมากเช่าสินค้าคุณภาพสูงที่ Nice Baby คัดสรรมาอย่างพิถีพิถันได้</li>\r\n<li>เนื่องจากมีการเข้าชมจากสมาร์ทโฟนเป็นจำนวนมาก เราจึงตั้งใจใช้แนวทาง Mobile-first โดยให้ความสำคัญกับการออกแบบหน้าที่เหมาะสมกับผู้ใช้มือถือ</li>\r\n</ul>\r\n<hr>\r\n<h2>สิ่งที่เราคิดค้น</h2>\r\n<ul>\r\n<li>เราวาง ‘รายละเอียดและประโยชน์ของบริการ’ ไว้อย่างโดดเด่นใน First View เมื่อผู้ใช้เข้าสู่หน้า และติดตั้งปุ่มคอนเวอร์ชัน (CV) เพื่อกระตุ้นให้เกิดการกระทำ</li>\r\n<li>ใต้ First View เว็บไซต์ออกแบบให้นำผู้ใช้ไปสู่คอนเวอร์ชัน (CV) อย่างราบรื่นโดยไม่ก่อให้เกิดความเครียดหรือความกังวล ด้วยการใส่เสียงของคุณแม่ที่มีประสบการณ์ไว้ตลอดเนื้อหา ให้ผู้ใช้เห็นอกเห็นใจและมีส่วนร่วมไปตามลำดับ</li>\r\n</ul>\r\n<hr>\r\n<h2>กำหนดเพอร์โซนาของกลุ่มเป้าหมาย</h2>\r\n<figure><img src=\"../assets/images/works/live/body/7ae0954dad.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"862\"></figure>\r\n<p>เรากำหนดโปรไฟล์เพอร์โซนาดังนี้</p>\r\n<ul>\r\n<li>หญิงตั้งครรภ์ตั้งแต่ไตรมาสที่สองเป็นต้นไป</li>\r\n<li>คลอดบุตรคนแรก</li>\r\n<li>เนื่องจากเป็นการคลอดครั้งแรก จึงกำลังค้นหาว่าต้องเตรียมอะไรบ้าง</li>\r\n<li>อาศัยอยู่ทั่วภูมิภาคคันโต</li>\r\n<li>กำลังพิจารณาคลอดที่บ้านเกิดด้วย</li>\r\n<li>เมื่อค้นหาออนไลน์ มักพบแต่ข้อมูลที่กระจัดกระจาย จึงคิดว่าการมีหนังสือเล่มเล็กหรือแหล่งข้อมูลที่รวบรวมไว้จะเป็นประโยชน์</li>\r\n</ul>\r\n<p>จากนี้ เราตั้งสมมติฐานว่าผู้ใช้เป้าหมายกำลังมองหาข้อมูลเกี่ยวกับการคลอดบุตรอย่างจริงจัง และชอบข้อมูลที่นำเสนอชัดเจนเป็นระเบียบ</p>\r\n<hr>\r\n<h2>พัฒนาเรื่องราว</h2>\r\n<figure><img src=\"../assets/images/works/live/body/01924ca9b1.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"865\"></figure>\r\n<p>เราสร้างไวร์เฟรมที่มีโครงเรื่องแบบ เกริ่นนำ–พัฒนา–หักมุม–สรุป สำหรับเพอร์โซนาที่กำหนด</p>\r\n<ul>\r\n<li>เกริ่นนำ: นำเสนอข้อได้เปรียบของบริการเช่า</li>\r\n<li>พัฒนา: อธิบายไลน์ผลิตภัณฑ์ของ Nice Baby และประโยชน์ที่ได้รับ</li>\r\n<li>หักมุม: เน้นประโยชน์ที่นอกเหนือจากการเลือกสินค้า</li>\r\n<li>สรุป: คลายความกังวลก่อนคอนเวอร์ชันด้วยการสื่อสารประสบการณ์จริงของผู้ใช้</li>\r\n</ul>\r\n<p>นอกจากนี้ การใส่เสียงรับรองจากคุณแม่ผู้มีประสบการณ์ไว้ตลอดเนื้อหาช่วยคลายความกังวลที่อาจเกิดขึ้นของผู้ใช้</p>\r\n<ul>\r\n<li>ความอุ่นใจจากความกังวลหลังคลอด</li>\r\n<li>เรื่องสุขอนามัย</li>\r\n<li>การรับมืออุปกรณ์ขัดข้อง</li>\r\n<li>นโยบายวันคืนที่ยืดหยุ่น</li>\r\n</ul>\r\n<p>เราวาง 4 ประเด็นข้างต้นอย่างพิถีพิถันเพื่อสร้างความรู้สึกอุ่นใจและไว้วางใจให้แก่ผู้ใช้</p>\r\n<hr>\r\n<h2>ความสัมพันธ์ระหว่างเพอร์โซนากับแคตตาล็อก</h2>\r\n<figure><img src=\"../assets/images/works/live/body/47d82af727.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"644\"></figure>\r\n<p>จากการสัมภาษณ์คุณแม่ที่มีประสบการณ์ เราจัดกลุ่มความสัมพันธ์ระหว่างการขอแคตตาล็อกกับโปรไฟล์เพอร์โซนาเป็น 4 ประเด็นต่อไปนี้ และพิจารณาข้อความสำคัญที่ควรสื่อสาร</p>\r\n<p>หัวข้อที่พิจารณา</p>\r\n<ul>\r\n<li>การขอแคตตาล็อก (เหตุผลที่สนใจ ความคาดหวัง และความกังวล)</li>\r\n<li>การเตรียมตัวคลอดและความกังวล (ต้องใช้อะไรบ้างในการเลี้ยงลูก?)</li>\r\n<li>จะเป็นอย่างไรถ้ามีแคตตาล็อก? (ข้อมูลการเลี้ยงลูกที่จำเป็นทั้งหมดรวมเป็นเล่มเดียว)</li>\r\n</ul>\r\n<hr>\r\n<h2>ข้อพิจารณาในการออกแบบ First View</h2>\r\n<figure><img src=\"../assets/images/works/live/body/d9416919ce.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"500\"></figure>\r\n<ul>\r\n<li>ใน First View ที่เห็นเมื่อเข้าสู่หน้า เราเน้นรายละเอียดและประโยชน์ของบริการ และติดตั้งปุ่มคอนเวอร์ชัน (CV) เพื่อนำผู้ใช้ไปสู่การกระทำ</li>\r\n<li>เมื่อดูเว็บไซต์ สายตามนุษย์มักเคลื่อนตามรูปแบบตัว ‘F’ ดังนั้นเลย์เอาต์จึงออกแบบให้สอดคล้องกับสายตาตามธรรมชาติของผู้ใช้</li>\r\n</ul>"
   }
  },
@@ -795,7 +795,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "アクセシビリティを意識した直感的なナビゲーション",
+   "title": "チューリッヒ生命のWebサービスで、目的の機能にたどり着きやすく", "card": "生命保険のサイトで迷わず使えるメニュー設計",
    "company": "チューリッヒ生命保険株式会社",
    "site": "",
    "location": "東京都",
@@ -803,7 +803,7 @@ window.ALT_WORKS = [
    "body": "<figure><img src=\"../assets/images/works/live/body/1107c52635.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1920\"></figure>\r\n<p>本サービスの設計と開発においては、UX/UIの最適化に注力いたしました。<br>具体的には、直感的なUIデザインを通じて、<br>ユーザーが求める情報や機能に迅速かつ容易にアクセスできるように配慮しています。</p>"
   },
   "en": {
-   "title": "Navigation designed intuitively with a strong emphasis on accessibility.",
+   "title": "Clearer navigation for Zurich Life’s online service", "card": "Clearer navigation for a life insurance site",
    "company": "Zurich Life Insurance Co., Ltd.",
    "site": "",
    "location": "Tokyo Metropolis",
@@ -814,7 +814,7 @@ window.ALT_WORKS = [
    "company": "Zurich Life Insurance Co., Ltd.",
    "location": "โตเกียว",
    "business": "ให้บริการประกันภัยที่หลากหลายแก่ลูกค้าบุคคลผ่านหลายช่องทาง ทั้งธุรกิจขายตรงและธุรกิจพันธมิตร\nมีผลิตภัณฑ์ เช่น ประกันรถยนต์ ประกันมอเตอร์ไซค์ ประกันอัคคีภัย ประกันทรัพย์สินในบ้าน ประกันสัตว์เลี้ยง ประกันแคมป์ปิ้ง ประกันการเดินทาง และประกันอุบัติเหตุ",
-   "title": "การนำทางออกแบบให้เข้าใจง่าย โดยให้ความสำคัญกับการเข้าถึงอย่างมาก",
+   "title": "ปรับเมนูบริการออนไลน์ของ Zurich Life ให้หาเครื่องมือที่ต้องการได้ง่ายขึ้น", "card": "ออกแบบเมนูเว็บไซต์ประกันชีวิตให้ค้นหาง่าย",
    "body": "<p>เนื้อหานี้อยู่ระหว่างการจัดเตรียม<br>ขอความกรุณารอจนกว่าจะเผยแพร่เนื้อหา</p>\r\n<figure><img src=\"../assets/images/works/live/body/1107c52635.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1920\"></figure>\r\n<p>ในการออกแบบและพัฒนาบริการนี้ เราให้ความสำคัญอย่างมากกับการเพิ่มประสิทธิภาพ UX/UI<br>โดยเฉพาะผ่านการออกแบบ UI ที่ใช้งานง่าย<br>เรามั่นใจว่าผู้ใช้เข้าถึงข้อมูลและฟังก์ชันที่ต้องการได้อย่างรวดเร็วและง่ายดาย</p>"
   }
  },
@@ -825,7 +825,7 @@ window.ALT_WORKS = [
    "Website"
   ],
   "ja": {
-   "title": "クリーンでミニマルなコンセプトを維持することで、クリニックのブランディングにマッチした設計を実現",
+   "title": "バンコクの歯科医院、Belix Dental Clinicを患者の目線で紹介", "card": "患者の目線で紹介するバンコクの歯科医院",
    "company": "Belix Dental Clinic",
    "site": "https://www.belixdental.com/",
    "location": "タイ・バンコク",
@@ -833,7 +833,7 @@ window.ALT_WORKS = [
    "body": "<p>初めて受診する人が知りたいことをクリニックの皆さんと話し合い、すっきりとしたデザインのWebサイトにまとめました。そこで見つけた医院の特徴を、動画やSNSでも紹介しました。</p>\n<img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
   },
   "en": {
-   "title": "We achieve a design that perfectly matches the clinic's branding by maintaining a clean and minimalist concept",
+   "title": "A patient’s view of Belix Dental Clinic in Bangkok", "card": "A patient’s view of a Bangkok dental clinic",
    "company": "Belix Dental Clinic",
    "site": "https://www.belixdental.com/",
    "location": "Bangkok, Thailand",
@@ -844,7 +844,7 @@ window.ALT_WORKS = [
    "company": "Belix Dental Clinic",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "ในฐานะคลินิกทันตกรรมเอกชน เรามีทีมผู้เชี่ยวชาญวัย 30–40 ปีประมาณ 15 คน ซึ่งหาได้ยาก และลงทุนในเครื่องมือล้ำสมัยหลายชนิดที่แม้แต่ในญี่ปุ่นก็พบเห็นได้น้อย\nตั้งอยู่ใจกลางกรุงเทพฯ ทันตแพทย์ส่วนใหญ่ผ่านการฝึกฝนในระดับบัณฑิตศึกษาที่ยุโรปและอเมริกาเหนือ จึงมีเทคนิคที่ประณีตและการให้บริการผู้ป่วยในระดับสูง\nขอแนะนำคลินิกนี้อย่างยิ่งสำหรับผู้ที่กังวลเรื่องการรักษาฟันในไทย",
-   "title": "เราสร้างงานออกแบบที่ตรงกับแบรนดิ้งของคลินิกอย่างสมบูรณ์ ด้วยคอนเซปต์ที่สะอาดและมินิมอล",
+   "title": "เล่าเรื่อง Belix Dental Clinic ในกรุงเทพฯ ผ่านมุมมองของคนไข้", "card": "คลินิกทันตกรรมในกรุงเทพฯ ผ่านมุมมองคนไข้",
    "body": "<p>เราคุยกับทีมคลินิกถึงสิ่งที่คนไข้อยากรู้ก่อนมาใช้บริการครั้งแรก แล้วนำมาจัดทำเว็บไซต์ที่เรียบง่ายและอ่านสะดวก พร้อมเล่าจุดเด่นของคลินิกผ่านวิดีโอและโซเชียลมีเดีย</p>\n<img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
   }
  }
