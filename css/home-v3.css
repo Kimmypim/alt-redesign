@@ -644,3 +644,26 @@ html body .alt-back-to-top.is-away, html body #altChatFab.is-away, html body .al
 
 /* Japanese lines break between phrases, not inside a word */
 html[lang="ja"] :is(.h3-post-title, .h3-quote-text, .h3-work-title, .hv2-body-text) { word-break: auto-phrase; }
+/* BLOG titles: same result in browsers without auto-phrase; phrases (.kp, js/home-v2.js) stay on one line */
+html[lang="ja"] .h3-post-title .kp { display: inline-block; max-width: 100%; }
+.h3-post:hover .h3-post-title .kp { text-decoration: inherit; text-underline-offset: inherit; }
+/* BLOG, iPad landscape: slightly smaller side pictures, more room for the titles */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .h3-blog-side .h3-post { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+}
+/* SERVICE, iPad landscape and small laptops: + / - signs stay clear of the floating buttons; the whole row still opens
+   (up to 860px the buttons step aside instead, js/home-v2.js) */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .h3-svc-head { padding-right: 80px; }
+  .h3-svc-desc { padding-right: 80px; }
+}
+/* iPad portrait */
+@media (min-width: 601px) and (max-width: 860px) {
+  /* WORK: first project full width, the next two side by side */
+  .h3-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .h3-work:not(.is-lead) .h3-work-cap { align-items: flex-start; gap: 12px; }
+  .h3-work:not(.is-lead) .h3-work-title { font-size: 16px; }
+  .h3-work:not(.is-lead) .h3-ring { margin-top: 20px; }
+  /* VOICE: quote closer to the portrait */
+  .h3-slide { padding-top: 87.5vw; }
+}
