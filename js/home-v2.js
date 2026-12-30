@@ -1674,11 +1674,19 @@
   const box = document.querySelector('.h3-cmp');
   if (!box) return;
   const range = box.querySelector('.h3-cmp-range');
+  const [tagL, tagR] = box.querySelectorAll('.h3-cmp-tag');
   let dragging = false;
+  // a label shows only while its own picture is behind it
+  const tags = () => {
+    const x = (box.clientWidth * range.value) / 100;
+    tagL.classList.toggle('is-off', x < tagL.offsetLeft + tagL.offsetWidth);
+    tagR.classList.toggle('is-off', x > tagR.offsetLeft);
+  };
   const set = (v) => {
     const n = Math.min(100, Math.max(0, v));
     range.value = n;
     box.style.setProperty('--pos', n + '%');
+    tags();
   };
   const move = (e) => {
     const r = box.getBoundingClientRect();
@@ -1693,6 +1701,7 @@
   box.addEventListener('pointermove', (e) => { if (dragging) move(e); });
   ['pointerup', 'pointercancel'].forEach((n) => box.addEventListener(n, () => { dragging = false; }));
   range.addEventListener('input', () => set(+range.value));
+  if ('ResizeObserver' in window) [box, tagL, tagR].forEach((el) => new ResizeObserver(tags).observe(el));
 })();
 
 // Hide the floating buttons (chat, back to top) while they would cover a button: SERVICE at every width.

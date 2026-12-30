@@ -21,88 +21,28 @@
     },
     {
       id: 'bd',
-      kicker: '02 · BUSINESS DEVELOPMENT',
+      kicker: '02 · JAPAN–THAILAND BUSINESS DEVELOPMENT',
       image: '../assets/images/home-v2/32a19.jpg',
-      ja: {
-        title: '事業開発・販路開拓',
-        desc: '現地パートナー探索、アウトリーチ、B2B商談アレンジから継続的な市場開拓まで伴走します。',
-      },
-      en: {
-        title: 'Business Development',
-        desc: 'Partner discovery, outreach, B2B meetings and continued market development.',
-      },
-      th: {
-        title: 'พัฒนาธุรกิจและขยายช่องทางขาย',
-        desc: 'ค้นหาพันธมิตร ติดต่อประสานงาน นัดหมายเจรจาธุรกิจ B2B และพัฒนาตลาดอย่างต่อเนื่อง',
-      },
     },
     {
       id: 'design',
       kicker: '03 · DESIGN & MARKETING',
       image: '../assets/images/home-v2/def64.jpg',
-      ja: {
-        title: 'デザイン・マーケティング',
-        desc: 'ブランド戦略、ウェブサイト制作、ローカライズ、リード獲得施策、コミュニケーション設計を提供します。',
-      },
-      en: {
-        title: 'Design & Marketing',
-        desc: 'Brand strategy, websites, localization, lead generation and communications.',
-      },
-      th: {
-        title: 'ดีไซน์และการตลาด',
-        desc: 'วางกลยุทธ์แบรนด์ เว็บไซต์ การปรับเนื้อหาให้เข้ากับท้องถิ่น การสร้างลีด และการสื่อสาร',
-      },
     },
     {
       id: 'tech',
       kicker: '04 · TECHNOLOGY & AI',
       image: '../assets/images/home-v2/a7694.jpg',
-      ja: {
-        title: 'テクノロジー・AI活用',
-        desc: 'デジタルトランスフォーメーション（DX）、AI活用ワークフロー、業務自動化、システム構築を推進します。',
-      },
-      en: {
-        title: 'Technology & AI',
-        desc: 'Digital transformation, AI-enabled workflows, automation and systems.',
-      },
-      th: {
-        title: 'เทคโนโลยีและ AI',
-        desc: 'การเปลี่ยนผ่านดิจิทัล เวิร์กโฟลว์ที่ใช้ AI ระบบอัตโนมัติ และระบบเทคโนโลยี',
-      },
     },
     {
       id: 'events',
       kicker: '05 · EVENTS & EXHIBITIONS',
       image: '../assets/images/home-v2/f0934.jpg',
-      ja: {
-        title: '展示会・イベント企画運営',
-        desc: 'パビリオン、カンファレンス、ビジネスミッション、イベント制作およびビジネスマッチングを統括します。',
-      },
-      en: {
-        title: 'Events & Exhibitions',
-        desc: 'Pavilions, conferences, business missions, event production and matching.',
-      },
-      th: {
-        title: 'นิทรรศการและอีเวนต์',
-        desc: 'พาวิลเลียน งานประชุม คณะดูงานธุรกิจ การผลิตอีเวนต์ และการจับคู่ธุรกิจ',
-      },
     },
     {
       id: 'research',
-      kicker: '06 · RESEARCH & PARTNERSHIPS',
+      kicker: '06 · RESEARCH & INNOVATION',
       image: '../assets/images/home-v2/c0985.jpg',
-      ja: {
-        title: 'リサーチ・産官学連携',
-        desc: '産業リサーチ、大学・研究機関との学術連携、イノベーションエコシステム構築を支援します。',
-      },
-      en: {
-        title: 'Research & Partnerships',
-        desc: 'Industry research, academic collaboration and innovation ecosystems.',
-      },
-      th: {
-        title: 'งานวิจัยและความร่วมมือพันธมิตร',
-        desc: 'วิจัยอุตสาหกรรม ความร่วมมือทางวิชาการ และระบบนิเวศนวัตกรรม',
-      },
     },
   ];
 
@@ -200,17 +140,20 @@
     if (!gridEl) return;
 
     gridEl.innerHTML = SERVICES.map((s, idx) => {
-      const t = s[currentLang] || s.ja;
+      const copy = (window.SERVICE_COPY || {})[s.id];
+      const c = copy && (copy[currentLang] || copy.ja);
+      const t = c ? { title: c.name, desc: c.card } : s[currentLang] || s.ja;
+      const kicker = currentLang === 'en' ? `${s.kicker.slice(0, 2)} · SERVICE` : s.kicker;
       return `
-        <a href="service-detail.html?id=${s.id}" class="sv-card" style="animation-delay: ${idx * 75}ms">
+        <a href="service-detail.html?id=${s.id}" class="sv-card" aria-label="${t.title.replace(/"/g, '&quot;')}" aria-describedby="svDesc${idx}" style="animation-delay: ${idx * 75}ms">
           <div class="sv-media">
             <img src="${s.image}" alt="${t.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
           </div>
           <div class="sv-body">
-            <p class="sv-kicker">${s.kicker}</p>
+            <p class="sv-kicker">${kicker}</p>
             <h2 class="sv-card-title">${t.title}</h2>
             <div class="sv-row">
-              <p class="sv-desc">${t.desc}</p>
+              <p class="sv-desc" id="svDesc${idx}">${t.desc}</p>
               <span class="sv-arrow" aria-hidden="true">→</span>
             </div>
           </div>

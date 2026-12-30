@@ -37,7 +37,7 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      hero_sub: '会社概要',
+      hero_sub: "会社概要",
       hero_tagline: '世界中の誰もが平等に情報にアクセスできる社会の構築。',
       pill_phil: '企業理念',
       pill_policy: '経営方針',
@@ -46,29 +46,18 @@
       pill_access: 'アクセス',
       phil_eyebrow: '企業理念 / OUR PHILOSOPHY',
       philHtml: '世界中の誰もが<br />平等に情報にアクセスできる<br />社会の構築',
-      tag_philosophy: '企業理念',
+      tag_philosophy: "オルトについて",
       tag_company: '会社情報',
-      tab_bangkok: 'バンコク（タイ）',
-      tab_tokyo: '東京（日本）',
+      tab_bangkok: "バンコク本社",
+      tab_tokyo: "東京法人",
       tag_access: 'Access',
-      mottoHtml: '<span class="nb">世界中の</span><wbr /><span class="nb">誰もが</span><wbr /><span class="nb">平等に</span><wbr /><span class="nb">情報に</span><wbr /><span class="nb">アクセスできる</span><br /><span class="nb">社会の構築</span>',
+      mottoHtml: "オルトデザインオフィスは、バンコクに本社、東京に日本法人を置く会社です。企業や公的機関、大学とともに、日本とタイで新規事業の立ち上げやデザイン、研究に取り組んでいます。",
       policy_sub: '— 経営方針',
       policies: [
-        {
-          num: '01',
-          title: 'アクセシビリティの達成',
-          desc: 'すべての人がスムーズに情報へアクセスできる環境づくりを目指し、年齢や特性を問わず誰もが使いやすいインクルーシブな体験を設計します。',
-        },
-        {
-          num: '02',
-          title: '課題解決に導く導線設計のご提案',
-          desc: '学術的な知見と現地での実務経験を組み合わせ、クライアントの課題を本質的に解決する戦略的なユーザー体験と事業導線を設計します。',
-        },
-        {
-          num: '03',
-          title: 'ホスピタリティ',
-          desc: 'クリエイティブを「おもてなし」のかたちと捉え、丁寧なデザインと確かな成果を通じて、信頼と満足を生み出す体験を届けます。',
-        },
+        { num: '01', title: "「オルト」という名前の由来", desc: "Webページの画像には、画像が見えないときに代わりに読める文章を添えられます。社名の由来は、その文章を入れるHTMLの「alt属性」です。誰に何を伝えるかを考えるのは、私たちの仕事の出発点です。" },
+        { num: '02', title: "使う人の立場で確かめる", desc: "画面を音声で読み上げても、必要な情報を探せるか。色の違いがわからなくても、操作できるかを確かめます。" },
+        { num: '03', title: "迷う場所を見つける", desc: "会場の入口から目当てのブースへ、商品ページから問い合わせへ。途中で人が迷う場所を見つけて、案内や配置を見直します。" },
+        { num: '04', title: "現地の言葉で伝える", desc: "日本でおなじみの製品も、タイでは初めて見る方がいます。現地の言葉に合わせ、事例や説明の順序を選びます。" },
       ],
       info_sub: '— 会社概要',
       infoRows: [
@@ -104,6 +93,9 @@
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
+      comp_title: "会社情報",
+      page_title: "会社概要・バンコク本社と東京法人｜オルトデザインオフィス",
+      page_desc: "オルトデザインオフィスのバンコク本社と東京法人の所在地、事業内容、主な取引先を掲載。社名の由来と、事業開発やデザインで大切にしていることも紹介します。",
     },
 
     en: {
@@ -118,7 +110,7 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      hero_sub: 'Company Profile',
+      hero_sub: "Company",
       hero_tagline: 'Toward a society where no one is left behind from information.',
       pill_phil: 'Philosophy',
       pill_policy: 'Policy',
@@ -127,29 +119,18 @@
       pill_access: 'Access',
       phil_eyebrow: 'OUR PHILOSOPHY',
       philHtml: 'Toward a society where<br />no one is left behind<br />from information.',
-      tag_philosophy: 'Our Philosophy',
+      tag_philosophy: "About ALT",
       tag_company: 'Company Information',
-      tab_bangkok: 'BANGKOK (TH)',
-      tab_tokyo: 'TOKYO (JP)',
+      tab_bangkok: "Bangkok head office",
+      tab_tokyo: "Tokyo affiliate",
       tag_access: 'Access',
-      mottoHtml: 'Toward a society where no one is left behind <br />from information.',
+      mottoHtml: "ALT Design Office has its head office in Bangkok and a Japanese affiliate in Tokyo. We work with businesses, public agencies and universities on new ventures, design and research in Japan and Thailand.",
       policy_sub: '— Management Policy',
       policies: [
-        {
-          num: '01',
-          title: 'Accessibility for All',
-          desc: 'We strive to create environments where everyone can access information smoothly, and we design inclusive experiences for users of all ages and abilities.',
-        },
-        {
-          num: '02',
-          title: 'Effective Pathways to Solve Challenges',
-          desc: 'By combining academic insights with hands-on field experience, we design strategic user journeys that effectively address client challenges.',
-        },
-        {
-          num: '03',
-          title: 'Hospitality Through Creative Work',
-          desc: 'We see creativity as a form of hospitality. We deliver thoughtful design and meaningful results that build lasting trust and satisfaction.',
-        },
+        { num: '01', title: "Where the name ALT comes from", desc: "An image on a web page can have a written description for people who can’t see it. Our name comes from the HTML attribute that holds that text, alt. Our work also starts by asking who needs to know what." },
+        { num: '02', title: "Design for access", desc: "Can people find information with a screen reader and use the controls without relying on colour? We check both." },
+        { num: '03', title: "See where people hesitate", desc: "We look at where people hesitate on the way to a stand or a contact form. Then we adjust the signs, links or layout." },
+        { num: '04', title: "Write for each market", desc: "A familiar product in Japan can be new to Thai buyers. We select local terms and examples to suit each audience." },
       ],
       info_sub: '— Corporate Profile',
       infoRows: [
@@ -185,6 +166,9 @@
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
+      comp_title: "Company details",
+      page_title: "About ALT Design Office | Bangkok and Tokyo",
+      page_desc: "Find ALT’s office locations in Bangkok and Tokyo, services and selected clients. Learn where our name comes from and how we approach business development and design.",
     },
 
     th: {
@@ -199,7 +183,7 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      hero_sub: 'ข้อมูลบริษัท',
+      hero_sub: "เกี่ยวกับเรา",
       hero_tagline: 'มุ่งสู่สังคมที่ทุกคนเข้าถึงข้อมูลได้อย่างเท่าเทียมและไม่ทิ้งใครไว้ข้างหลัง',
       pill_phil: 'ปรัชญาองค์กร',
       pill_policy: 'นโยบายการบริหาร',
@@ -208,29 +192,18 @@
       pill_access: 'การเดินทาง',
       phil_eyebrow: 'ปรัชญาองค์กร / OUR PHILOSOPHY',
       philHtml: 'มุ่งสู่สังคมที่ทุกคนบนโลก<br />เข้าถึงข้อมูลได้อย่างเท่าเทียม<br />และไม่ทิ้งใครไว้ข้างหลัง',
-      tag_philosophy: 'ปรัชญาองค์กร',
+      tag_philosophy: "เกี่ยวกับ ALT",
       tag_company: 'ข้อมูลบริษัท',
-      tab_bangkok: 'กรุงเทพฯ (ไทย)',
-      tab_tokyo: 'โตเกียว (ญี่ปุ่น)',
+      tab_bangkok: "สำนักงานใหญ่กรุงเทพฯ",
+      tab_tokyo: "บริษัทในโตเกียว",
       tag_access: 'Access',
-      mottoHtml: '<span class="nb">มุ่งสู่สังคม</span><wbr /><span class="nb">ที่ทุกคน</span><wbr /><span class="nb">เข้าถึงข้อมูลได้</span><wbr /><span class="nb">อย่างเท่าเทียม</span><wbr /><br /><span class="nb">และไม่ทิ้งใคร</span><wbr /><span class="nb">ไว้ข้างหลัง</span>',
+      mottoHtml: "ALT Design Office มีสำนักงานใหญ่ในกรุงเทพฯ และบริษัทในเครือที่โตเกียว เราร่วมกับภาคธุรกิจ หน่วยงานรัฐ และมหาวิทยาลัยในไทยและญี่ปุ่น พัฒนาธุรกิจใหม่ ออกแบบ และทำวิจัย",
       policy_sub: '— นโยบายการบริหาร',
       policies: [
-        {
-          num: '01',
-          title: 'การเข้าถึงสำหรับทุกคน (Accessibility)',
-          desc: 'สร้างสภาพแวดล้อมที่ทุกคนสามารถเข้าถึงข้อมูลได้อย่างราบรื่น ครอบคลุมผู้ใช้งานทุกช่วงวัยและทุกความสามารถ',
-        },
-        {
-          num: '02',
-          title: 'ออกแบบเส้นทางแก้ปัญหาอย่างตรงจุด',
-          desc: 'ผสานองค์ความรู้เชิงวิชาการเข้ากับประสบการณ์หน้างานจริง เพื่อออกแบบกลยุทธ์และประสบการณ์ผู้ใช้ที่แก้โจทย์ลูกค้าได้จริง',
-        },
-        {
-          num: '03',
-          title: 'งานสร้างสรรค์ด้วยหัวใจการบริการ (Hospitality)',
-          desc: 'เรามองงานดีไซน์เป็นรูปแบบหนึ่งของการดูแลเอาใจใส่ ส่งมอบผลงานที่พิถีพิถันและสร้างความไว้วางใจในระยะยาว',
-        },
+        { num: '01', title: "ที่มาของชื่อ ALT", desc: "บนเว็บ เราเขียนข้อความแทนภาพให้คนที่มองไม่เห็นภาพเข้าใจเนื้อหาได้ ชื่อ ALT มาจากแอตทริบิวต์ alt ใน HTML ที่ใช้ใส่ข้อความนี้ งานของเราก็เริ่มจากคำถามว่าใครต้องรู้อะไร" },
+        { num: '02', title: "ออกแบบให้เข้าถึงได้", desc: "เราตรวจว่าผู้ใช้หาเนื้อหาด้วยโปรแกรมอ่านหน้าจอได้ไหม และใช้งานได้หรือไม่หากแยกสีได้ยาก" },
+        { num: '03', title: "มองหาจุดที่ทำให้ลังเล", desc: "เราดูว่าคนติดขัดตรงไหนระหว่างเดินไปที่บูทหรือกดจากหน้าสินค้าไปติดต่อบริษัท แล้วปรับป้าย ลิงก์ และการจัดวาง" },
+        { num: '04', title: "สื่อสารให้ตรงกับคนในพื้นที่", desc: "สินค้าที่คนญี่ปุ่นคุ้นเคยอาจเป็นของใหม่ในไทย เราเลือกคำและตัวอย่างให้เหมาะกับคนอ่านในแต่ละตลาด" },
       ],
       info_sub: '— ข้อมูลองค์กร',
       infoRows: [
@@ -266,6 +239,9 @@
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
+      comp_title: "ข้อมูลบริษัท",
+      page_title: "รู้จัก ALT Design Office ในกรุงเทพฯ และโตเกียว",
+      page_desc: "ดูที่อยู่สำนักงานในกรุงเทพฯ และโตเกียว บริการ และตัวอย่างลูกค้า พร้อมรู้จักที่มาของชื่อ ALT และแนวคิดที่เราใช้ในการพัฒนาธุรกิจและออกแบบ",
     },
   };
 
@@ -278,6 +254,8 @@
   const render = () => {
     const t = DATA[currentLang] || DATA.ja;
     document.documentElement.lang = currentLang;
+    document.title = t.page_title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.page_desc);
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -342,7 +320,7 @@
             cardTitle: 'ALT DESIGN OFFICE Co., Ltd.',
             cardAddr: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
             openLabel: 'マップで開く',
-            officeTitle: 'バンコク本社',
+            officeTitle: "バンコク本社",
             postal: 'Bangkok 10400, Thailand',
             address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
@@ -350,7 +328,7 @@
             cardTitle: 'ALT DESIGN OFFICE Co., Ltd.',
             cardAddr: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
             openLabel: 'Open in Maps',
-            officeTitle: 'Bangkok Head Office',
+            officeTitle: "Bangkok head office",
             postal: 'Bangkok 10400, Thailand',
             address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
@@ -358,68 +336,68 @@
             cardTitle: 'ALT DESIGN OFFICE Co., Ltd.',
             cardAddr: '8 ซอยเป็นเลิศเพื่อน เขตดินแดง กรุงเทพฯ 10400',
             openLabel: 'เปิดใน Google Maps',
-            officeTitle: 'สำนักงานใหญ่กรุงเทพฯ',
+            officeTitle: "สำนักงานใหญ่กรุงเทพฯ",
             postal: 'กรุงเทพมหานคร 10400',
             address: '8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand',
           },
         },
         rows: {
           ja: [
-            ['会社名', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">タイ本社（バンコク）</p>'],
+            ['商号', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">タイ本社（バンコク）</p>'],
             ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['創業', '2018年12月17日'],
             ['設立', '2021年1月22日'],
-            ['代表取締役', '信藤 博之（のぶとう ひろゆき）'],
+            ['代表者', '信藤 博之（のぶとう ひろゆき）'],
             ['CTO', 'ナワラット・プラムクサン（Nawarat Pramuksan）'],
             ['資本金', '2,000,000バーツ'],
-            ['主要事業内容', '<div class="av2-comp-services-stack"><p>Webサイト制作</p><p>展示会ブース設営・デザイン・運営・PR</p><p>日本企業タイ進出サポート</p><p>カタログデザイン</p><p>データ分析・UX/UI改善</p><p>AI/システム開発</p><p>ビジネスツアー（日・タイ）企画・運営</p></div>'],
-            ['主要取引先', '<div class="av2-comp-services-stack"><p>朝日放送テレビ 株式会社</p><p>イー・エム・シー 株式会社</p><p>株式会社 カヤック</p><p>株式会社 ジンズ</p><p>株式会社 大広</p><p>株式会社 大広WEDO</p><p>株式会社 デイトナ・インターナショナル</p><p>株式会社 博報堂プロダクツ</p><p>株式会社 ハマネツ</p><p>株式会社 ベクトル</p><p>株式会社 CADネットワークサービス</p><p>株式会社 Fusic</p><p>株式会社 WACUL</p><p>デロイト トーマツ ベンチャーサポート株式会社</p><p>日本貿易振興機構（JETRO）バンコク事務所</p><p>福岡市</p><p>BLEZ ASIA Co., Ltd.</p><p>Chulalongkorn University</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Green Carbon 株式会社</p><p>JSIP Pte. Ltd.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Yn2-Tech (Thailand) Co., Ltd.</p><p>Zeroboard (Thailand) Co., Ltd.</p><p>（五十音順）</p></div>'],
+            ['事業内容', '<div class="av2-comp-services-stack"><p>Webサイト制作</p><p>展示会ブース設営・デザイン・運営・PR</p><p>日本企業タイ進出サポート</p><p>カタログデザイン</p><p>データ分析・UX/UI改善</p><p>AI/システム開発</p><p>ビジネスツアー（日・タイ）企画・運営</p></div>'],
+            ['主なお取引先', '<div class="av2-comp-services-stack"><p>朝日放送テレビ 株式会社</p><p>イー・エム・シー 株式会社</p><p>株式会社 カヤック</p><p>株式会社 ジンズ</p><p>株式会社 大広</p><p>株式会社 大広WEDO</p><p>株式会社 デイトナ・インターナショナル</p><p>株式会社 博報堂プロダクツ</p><p>株式会社 ハマネツ</p><p>株式会社 ベクトル</p><p>株式会社 CADネットワークサービス</p><p>株式会社 Fusic</p><p>株式会社 WACUL</p><p>デロイト トーマツ ベンチャーサポート株式会社</p><p>日本貿易振興機構（JETRO）バンコク事務所</p><p>福岡市</p><p>BLEZ ASIA Co., Ltd.</p><p>Chulalongkorn University</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Green Carbon 株式会社</p><p>JSIP Pte. Ltd.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Yn2-Tech (Thailand) Co., Ltd.</p><p>Zeroboard (Thailand) Co., Ltd.</p><p>（五十音順）</p></div>'],
             ['電話番号', '<p>+66 (0) 2-063-8145（タイ直通：国際通話料金）</p><p>+81 (0) 50-1792-1117（代表電話：日本国内通話料金）</p><p class="av2-comp-sub-line">※受付 タイ時間09:00ー18:00（土日祝除く）</p>'],
             ['連絡先', '<p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a></p>'],
             ['顧問弁護士', '<div class="av2-comp-services-stack"><p>松田昌明 六甲法律事務所（日本）</p><p>藤江大輔 GVA国際法律事務所（タイ）</p></div>'],
             ['顧問税理士', '<p>土師弘之 土師弘之税理士事務所</p><p class="av2-comp-sub-line">※日本国内取引および国際取引対応</p>'],
             ['タイ国会計士（CPA）', '<p>Prachaya Nimnuan</p><p class="av2-comp-sub-line">※タイ国内取引・日タイ取引対応</p>'],
-            ['加盟団体', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ</span><p>泰日協会</p><p>日タイ・ビジネスフォーラム</p><p>SBICクラブ</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本</span><p>大阪公立大学 都市科学・防災研究センター</p><p>公益財団法人 画像情報教育振興協会</p><p>一般社団法人 情報処理学会</p><p>地域活性学会</p><p>アートミーツケア学会</p></div></div>'],
+            ['所属団体', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ</span><p>泰日協会</p><p>日タイ・ビジネスフォーラム</p><p>SBICクラブ</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本</span><p>大阪公立大学 都市科学・防災研究センター</p><p>公益財団法人 画像情報教育振興協会</p><p>一般社団法人 情報処理学会</p><p>地域活性学会</p><p>アートミーツケア学会</p></div></div>'],
             ['税務情報', '<p>TAX ID: 0105564013335</p><p class="av2-comp-sub-line">（在タイ企業様向け）</p>'],
-            ['ライセンス', '観光業営業許可番号（TAT License No. 11/14322）'],
+            ['許認可・認定', '観光業営業許可番号（TAT License No. 11/14322）'],
           ],
           en: [
-            ['Company Name', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">Thailand Head Office (Bangkok)</p>'],
-            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
+            ['Registered name', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">Thailand Head Office (Bangkok)</p>'],
+            ['Office address', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['Founded', 'December 17, 2018'],
             ['Incorporated', 'January 22, 2021'],
-            ['CEO', 'Hiroyuki Nobuto'],
+            ['Representative', 'Hiroyuki Nobuto'],
             ['CTO', 'Nawarat Pramuksan'],
-            ['Capital', '2,000,000 THB'],
-            ['Main Services', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
-            ['Key Clients', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>JSIP Pte. Ltd.</p><p>Kayac Inc.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p></div>'],
+            ['Registered capital', '2,000,000 THB'],
+            ['Services', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
+            ['Selected clients', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>JSIP Pte. Ltd.</p><p>Kayac Inc.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p></div>'],
             ['Phone', '<p>+66 (0) 2-063-8145 (Thailand)</p><p>+81 (0) 50-1792-1117 (Japan)</p><p class="av2-comp-sub-line">Office hours: 09:00–18:00 (Thailand, weekdays only)</p>'],
             ['Email', '<p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a></p>'],
             ['Legal Advisor (Japan)', '<div class="av2-comp-services-stack"><p>Masaaki Matsuda – Rokko Law Office</p><p>Daisuke Fujie – GVA Law Office (Thailand) Co., Ltd.</p></div>'],
             ['Tax Advisor (Japan-Thailand)', '<p>Hiroyuki Haji – Haji Tax Accountant Office</p><p class="av2-comp-sub-line">Supports both domestic and international transactions</p>'],
             ['Certified Public Accountant (Thailand)', '<p>Prachaya Nimnuan</p><p class="av2-comp-sub-line">Handles domestic and cross-border transactions</p>'],
-            ['Memberships &amp; Affiliations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>Thailand SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>Computer Graphic Arts Society (CG-ARTS)</p><p>The Japan Association of Regional Development and Vitalization</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div></div>'],
+            ['Memberships', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>Thailand SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>Computer Graphic Arts Society (CG-ARTS)</p><p>The Japan Association of Regional Development and Vitalization</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div></div>'],
             ['Tax ID', '<p>0105564013335</p><p class="av2-comp-sub-line">For clients in Thailand</p>'],
-            ['License', 'Tourism Authority of Thailand (TAT) License No. 11/14322'],
+            ['Licences and certifications', 'Tourism Authority of Thailand (TAT) License No. 11/14322'],
           ],
           th: [
-            ['ชื่อบริษัท', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</p>'],
+            ['ชื่อจดทะเบียน', '<p>ALT DESIGN OFFICE Co., Ltd.</p><p class="av2-comp-sub-line">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</p>'],
             ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>Alt Design Office, Inc. — Tokyo, Japan</p></div></div>'],
             ['ก่อตั้ง', '17 ธันวาคม 2018'],
             ['จดทะเบียนนิติบุคคล', '22 มกราคม 2021'],
-            ['CEO', 'Hiroyuki Nobuto (信藤 博之)'],
+            ['ผู้แทนบริษัท', 'Hiroyuki Nobuto (信藤 博之)'],
             ['CTO', 'Nawarat Pramuksan'],
             ['ทุนจดทะเบียน', '2,000,000 บาท'],
-            ['ธุรกิจหลัก', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
-            ['ลูกค้าหลัก', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>JSIP Pte. Ltd.</p><p>Kayac Inc.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p></div>'],
+            ['บริการ', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
+            ['ลูกค้าบางส่วน', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>FOURDIGIT (Thailand) Co., Ltd.</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>JSIP Pte. Ltd.</p><p>Kayac Inc.</p><p>Nagase (Thailand) Co., Ltd.</p><p>Sansan Global (Thailand) Co., Ltd.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p></div>'],
             ['โทรศัพท์', '<p>+66 (0) 2-063-8145 (ไทย)</p><p>+81 (0) 50-1792-1117 (ญี่ปุ่น)</p><p class="av2-comp-sub-line">เวลาทำการ 09:00–18:00 (เวลาไทย วันจันทร์–ศุกร์)</p>'],
             ['อีเมล', '<p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a></p>'],
             ['ที่ปรึกษากฎหมาย (ญี่ปุ่น)', '<div class="av2-comp-services-stack"><p>Masaaki Matsuda – Rokko Law Office</p><p>Daisuke Fujie – GVA Law Office (Thailand) Co., Ltd.</p></div>'],
             ['ที่ปรึกษาภาษี (ญี่ปุ่น–ไทย)', '<p>Hiroyuki Haji – Haji Tax Accountant Office</p><p class="av2-comp-sub-line">รองรับธุรกรรมในประเทศและระหว่างประเทศ</p>'],
             ['ผู้สอบบัญชีรับอนุญาต (ไทย)', '<p>Prachaya Nimnuan</p><p class="av2-comp-sub-line">รองรับธุรกรรมในไทยและระหว่างไทย–ญี่ปุ่น</p>'],
-            ['สมาคมและเครือข่าย', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ไทย</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>Thailand SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ญี่ปุ่น</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>Computer Graphic Arts Society (CG-ARTS)</p><p>The Japan Association of Regional Development and Vitalization</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div></div>'],
+            ['องค์กรที่เป็นสมาชิก', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ไทย</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>Thailand SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ญี่ปุ่น</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>Computer Graphic Arts Society (CG-ARTS)</p><p>The Japan Association of Regional Development and Vitalization</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div></div>'],
             ['เลขประจำตัวผู้เสียภาษี', '<p>0105564013335</p><p class="av2-comp-sub-line">สำหรับลูกค้าในประเทศไทย</p>'],
-            ['ใบอนุญาต', 'Tourism Authority of Thailand (TAT) License No. 11/14322'],
+            ['ใบอนุญาตและการรับรอง', 'Tourism Authority of Thailand (TAT) License No. 11/14322'],
           ],
         },
       },
@@ -434,7 +412,7 @@
             cardTitle: '株式会社オルトデザインオフィス',
             cardAddr: '日本、〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階',
             openLabel: 'マップで開く',
-            officeTitle: '東京オフィス',
+            officeTitle: "東京法人",
             postal: '〒150-0044',
             address: '東京都渋谷区円山町5-5 Navi渋谷V 3階',
           },
@@ -442,7 +420,7 @@
             cardTitle: 'Alt Design Office, Inc.',
             cardAddr: 'Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044',
             openLabel: 'Open in Maps',
-            officeTitle: 'Tokyo Office',
+            officeTitle: "Tokyo affiliate",
             postal: '〒150-0044',
             address: 'Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo, Japan',
           },
@@ -450,53 +428,53 @@
             cardTitle: 'Alt Design Office, Inc. (株式会社オルトデザインオフィス)',
             cardAddr: '5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044 (Navi Shibuya V 3F)',
             openLabel: 'เปิดใน Google Maps',
-            officeTitle: 'สำนักงานโตเกียว',
+            officeTitle: "บริษัทในโตเกียว",
             postal: '〒150-0044',
             address: '東京都渋谷区円山町5-5 Navi渋谷V 3階 (Shibuya-ku, Tokyo, Japan)',
           },
         },
         rows: {
           ja: [
-            ['会社名', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">日本関連法人（東京オフィス）</p>'],
+            ['商号', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">日本関連法人（東京オフィス）</p>'],
             ['所在地', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本拠点（東京オフィス）</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ本社（バンコク）</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['創業', '2019年11月13日'],
             ['設立', '2022年4月27日'],
-            ['代表取締役', '信藤 博之（Hiroyuki Nobuto, Ph.D.）'],
+            ['代表者', '信藤 博之（Hiroyuki Nobuto, Ph.D.）'],
             ['資本金', '960万円：2024年6月14日現在（グループ全体）'],
-            ['主要事業内容', '<div class="av2-comp-services-stack"><p>Webサイト制作</p><p>データ分析・UX/UI改善</p><p>AI/システム開発</p><p>ビジネスインバウンド・アウトバウンドツアー企画・運営</p><p>展示会ブース運営・設営・設計・PR</p><p>紙媒体デザイン</p></div>'],
+            ['事業内容', '<div class="av2-comp-services-stack"><p>Webサイト制作</p><p>データ分析・UX/UI改善</p><p>AI/システム開発</p><p>ビジネスインバウンド・アウトバウンドツアー企画・運営</p><p>展示会ブース運営・設営・設計・PR</p><p>紙媒体デザイン</p></div>'],
             ['役割・事業内容', '日タイ間のクライアント窓口、市場参入アドバイザリー、越境プロジェクト統括および産官学連携支援'],
-            ['主要取引先', '<div class="av2-comp-services-stack"><p>朝日放送テレビ 株式会社</p><p>イー・エム・シー 株式会社</p><p>株式会社 カヤック</p><p>株式会社 クオリティア</p><p>株式会社 サイカ</p><p>株式会社 ジンズ</p><p>株式会社 大広</p><p>株式会社 大広WEDO</p><p>株式会社 デイトナ・インターナショナル</p><p>株式会社 博報堂プロダクツ</p><p>株式会社 ニューステクノロジー</p><p>株式会社 ハマネツ</p><p>株式会社 フォーデジット</p><p>株式会社 ベクトル</p><p>株式会社 CADネットワークサービス</p><p>株式会社 COLSIS</p><p>株式会社 Fusic</p><p>株式会社 WACUL</p><p>Green Carbon 株式会社</p><p>長瀬産業株式会社</p><p>（五十音順）</p></div>'],
+            ['主なお取引先', '<div class="av2-comp-services-stack"><p>朝日放送テレビ 株式会社</p><p>イー・エム・シー 株式会社</p><p>株式会社 カヤック</p><p>株式会社 クオリティア</p><p>株式会社 サイカ</p><p>株式会社 ジンズ</p><p>株式会社 大広</p><p>株式会社 大広WEDO</p><p>株式会社 デイトナ・インターナショナル</p><p>株式会社 博報堂プロダクツ</p><p>株式会社 ニューステクノロジー</p><p>株式会社 ハマネツ</p><p>株式会社 フォーデジット</p><p>株式会社 ベクトル</p><p>株式会社 CADネットワークサービス</p><p>株式会社 COLSIS</p><p>株式会社 Fusic</p><p>株式会社 WACUL</p><p>Green Carbon 株式会社</p><p>長瀬産業株式会社</p><p>（五十音順）</p></div>'],
             ['連絡先', '<p>050-1792-1117（代表電話） / 050-6881-4627（制作部署直通）</p><p class="av2-comp-sub-line">※受付 11:00ー20:00（土日祝除く）</p><p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a>（担当・森）</p>'],
             ['顧問・専門家体制', '<div class="av2-comp-services-stack"><p>松田昌明 六甲法律事務所（日本）</p><p>藤江大輔 GVA国際法律事務所（タイ）</p><p>土師弘之 土師弘之税理士事務所 ※日本国内取引および国際取引対応</p></div>'],
-            ['加盟団体', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本</span><p>大阪公立大学 都市科学・防災研究センター</p><p>公益財団法人 画像情報教育振興協会</p><p>一般社団法人 情報処理学会</p><p>地域活性学会</p><p>アートミーツケア学会</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ</span><p>泰日協会</p><p>日タイ・ビジネスフォーラム</p><p>SBICクラブ</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University</p><p>公益社団法人 色彩検定協会（海外認定団体）</p></div></div>'],
+            ['所属団体', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">日本</span><p>大阪公立大学 都市科学・防災研究センター</p><p>公益財団法人 画像情報教育振興協会</p><p>一般社団法人 情報処理学会</p><p>地域活性学会</p><p>アートミーツケア学会</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">タイ</span><p>泰日協会</p><p>日タイ・ビジネスフォーラム</p><p>SBICクラブ</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University</p><p>公益社団法人 色彩検定協会（海外認定団体）</p></div></div>'],
           ],
           en: [
-            ['Company Name', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">Japan Affiliate (Tokyo Office)</p>'],
-            ['Locations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
+            ['Registered name', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">Japan Affiliate (Tokyo Office)</p>'],
+            ['Office address', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan Office (Tokyo Affiliate)</span><p>Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand Head Office (Bangkok)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['Founded', 'November 13, 2019'],
             ['Incorporated', 'April 27, 2022'],
             ['Representative', 'Hiroyuki Nobuto, Ph.D. / CEO'],
-            ['Capital', '9.6 million JPY (as of June 14, 2024 – Group total)'],
-            ['Main Services', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
+            ['Registered capital', '9.6 million JPY (as of June 14, 2024 – Group total)'],
+            ['Services', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
             ['Role &amp; Scope', 'Japan–Thailand client liaison, strategic market-entry advisory, cross-border project coordination, and university–industry partnerships'],
-            ['Key Clients', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>COLSIS Inc.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>Kayac Inc.</p><p>Nagase &amp; Co., Ltd.</p><p>News Technology Inc.</p><p>Qualitia Co., Ltd.</p><p>Saika Inc.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p><p>XICA Co., Ltd.</p></div>'],
+            ['Selected clients', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>COLSIS Inc.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>Kayac Inc.</p><p>Nagase &amp; Co., Ltd.</p><p>News Technology Inc.</p><p>Qualitia Co., Ltd.</p><p>Saika Inc.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p><p>XICA Co., Ltd.</p></div>'],
             ['Contact', '<p>+81 (0) 50-1792-1117 (Main) / +81 (0) 50-6881-4627 (Production Department)</p><p class="av2-comp-sub-line">Office Hours: 11:00 – 20:00 (JST, weekdays only)</p><p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a> (Attn: Mori)</p>'],
             ['Legal &amp; Tax Network', '<div class="av2-comp-services-stack"><p>Masaaki Matsuda – Rokko Law Office</p><p>Daisuke Fujie – GVA Law Office (Thailand) Co., Ltd.</p><p>Hiroyuki Haji – Haji Tax Accountant Office (supports domestic and international transactions)</p></div>'],
-            ['Memberships &amp; Affiliations', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>The Visual Information Education Foundation (CG-ARTS)</p><p>Japan Association of Regional Vitalization (JARV)</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div></div>'],
+            ['Memberships', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Japan</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>The Visual Information Education Foundation (CG-ARTS)</p><p>Japan Association of Regional Vitalization (JARV)</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">Thailand</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div></div>'],
           ],
           th: [
-            ['ชื่อบริษัท', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">บริษัทในเครือประเทศญี่ปุ่น (โตเกียว)</p>'],
+            ['ชื่อจดทะเบียน', '<p>Alt Design Office, Inc.</p><p class="av2-comp-sub-line">บริษัทในเครือประเทศญี่ปุ่น (โตเกียว)</p>'],
             ['ที่ตั้งสำนักงาน', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานประเทศญี่ปุ่น (โตเกียว)</span><p>〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階 (Shibuya-ku, Tokyo)</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">สำนักงานใหญ่ประเทศไทย (กรุงเทพฯ)</span><p>8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p></div></div>'],
             ['ก่อตั้ง', '13 พฤศจิกายน 2019'],
             ['จดทะเบียนนิติบุคคล', '27 เมษายน 2022'],
-            ['ผู้บริหาร', 'Hiroyuki Nobuto, Ph.D. / CEO'],
+            ['ผู้แทนบริษัท', 'Hiroyuki Nobuto, Ph.D. / CEO'],
             ['ทุนจดทะเบียน', '9.6 ล้านเยน (ณ วันที่ 14 มิถุนายน 2024 – รวมทั้งกลุ่ม)'],
-            ['ธุรกิจหลัก', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
+            ['บริการ', '<div class="av2-comp-services-stack"><p>Website Design &amp; Development</p><p>Exhibition Booth Design, Setup, Operation &amp; PR</p><p>Japan-to-Thailand Market Entry Support</p><p>Catalog Design</p><p>Data Analysis &amp; Digital Marketing</p><p>AI &amp; System Development</p><p>Japan–Thailand Business Tour Planning &amp; Operation</p></div>'],
             ['บทบาทและขอบเขตงาน', 'ประสานงานลูกค้าไทย–ญี่ปุ่น ให้คำปรึกษากลยุทธ์เข้าสู่ตลาด บริหารโครงการข้ามพรมแดน และเชื่อมโยงภาครัฐ–มหาวิทยาลัย'],
-            ['ลูกค้าหลัก', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>COLSIS Inc.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>Kayac Inc.</p><p>Nagase &amp; Co., Ltd.</p><p>News Technology Inc.</p><p>Qualitia Co., Ltd.</p><p>Saika Inc.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p><p>XICA Co., Ltd.</p></div>'],
+            ['ลูกค้าบางส่วน', '<div class="av2-comp-services-stack"><p>Asahi Broadcasting Television Corporation</p><p>CAD Network Service Co., Ltd.</p><p>COLSIS Inc.</p><p>Daiko Advertising Inc.</p><p>Daiko WEDO Inc.</p><p>Daytona International Co., Ltd.</p><p>Deloitte Tohmatsu Venture Support Co., Ltd.</p><p>EMC Corporation</p><p>Fukuoka City</p><p>Fusic Co., Ltd.</p><p>Green Carbon Inc.</p><p>Hakuhodo Products Inc.</p><p>Hamanetsu Co., Ltd.</p><p>JETRO (Japan External Trade Organization)</p><p>JINS Inc.</p><p>Kayac Inc.</p><p>Nagase &amp; Co., Ltd.</p><p>News Technology Inc.</p><p>Qualitia Co., Ltd.</p><p>Saika Inc.</p><p>SBCS Co., Ltd.</p><p>Vector Inc.</p><p>WACUL Inc.</p><p>XICA Co., Ltd.</p></div>'],
             ['ช่องทางติดต่อ', '<p>+81 (0) 50-1792-1117 (สายหลัก) / +81 (0) 50-6881-4627 (ฝ่ายผลิต)</p><p class="av2-comp-sub-line">เวลาทำการ 11:00 – 20:00 (เวลาญี่ปุ่น วันจันทร์–ศุกร์)</p><p><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a> (ผู้ติดต่อ: Mori)</p>'],
             ['เครือข่ายที่ปรึกษากฎหมายและภาษี', '<div class="av2-comp-services-stack"><p>Masaaki Matsuda – Rokko Law Office</p><p>Daisuke Fujie – GVA Law Office (Thailand) Co., Ltd.</p><p>Hiroyuki Haji – Haji Tax Accountant Office (ธุรกรรมในประเทศและระหว่างประเทศ)</p></div>'],
-            ['สมาคมและเครือข่าย', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ญี่ปุ่น</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>The Visual Information Education Foundation (CG-ARTS)</p><p>Japan Association of Regional Vitalization (JARV)</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ไทย</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div></div>'],
+            ['องค์กรที่เป็นสมาชิก', '<div class="av2-comp-locations"><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ญี่ปุ่น</span><p>Urban Resilience Research Center (UReC), Osaka Metropolitan University</p><p>Information Processing Society of Japan (IPSJ)</p><p>The Visual Information Education Foundation (CG-ARTS)</p><p>Japan Association of Regional Vitalization (JARV)</p><p>Japan Color Certification Association</p><p>Arts Meets Care Society</p></div><div class="av2-comp-loc-group"><span class="av2-comp-loc-label">ไทย</span><p>Thai Japanese Association (TJA)</p><p>Japan-Thailand Business Forum (JTBF)</p><p>SBIC Club</p><p>Urban Resilience Research Center (UReC), Chulalongkorn University (Partner with OMU)</p></div></div>'],
           ],
         },
       },
@@ -519,7 +497,7 @@
       // client list on phones: the first four names, then a button (css/guide-fixes.css)
       const MORE = { ja: ['すべて見る', '閉じる'], en: ['Show all', 'Show less'], th: ['ดูทั้งหมด', 'ย่อรายชื่อ'] };
       dl.querySelectorAll('.av2-comp-row').forEach((row) => {
-        if (!/^(主要取引先|Key Clients|ลูกค้าหลัก)$/.test(row.querySelector('dt').textContent)) return;
+        if (!/^(主なお取引先|Selected clients|ลูกค้าบางส่วน)$/.test(row.querySelector('dt').textContent)) return;
         const names = row.querySelectorAll('.av2-comp-services-stack > p');
         if (names.length < 6) return;
         const label = MORE[currentLang] || MORE.ja;
@@ -548,10 +526,6 @@
       mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`;
       mapLink.textContent = { ja: '地図で見る', en: 'View map', th: 'ดูแผนที่' }[currentLang] || '地図で見る';
     });
-    const compTitleEl = document.querySelector('[data-i18n="comp_title"]');
-    if (compTitleEl) {
-      compTitleEl.textContent = currentLang === 'en' ? 'Company Information' : currentLang === 'th' ? 'ข้อมูลบริษัท' : '会社概要';
-    }
 
     const membersGrid = document.getElementById('av2MembersGrid');
     if (membersGrid) {
@@ -575,19 +549,35 @@
 
   // Office buttons (Bangkok / Tokyo)
   const officeTabs = document.getElementById('av2OfficeTabs');
-  const setOffice = (office) => {
+  const setOffice = (office, updateUrl) => {
     if (officeTabs) officeTabs.dataset.activeOffice = office;
     document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((btn) => {
       const on = btn.dataset.office === office;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
     });
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('office', office);
+      url.hash = 'company';
+      window.history.replaceState(window.history.state, '', url.href);
+    }
     document.querySelectorAll('[data-office-block]').forEach((block) => {
       block.hidden = block.dataset.officeBlock !== office;
     });
   };
   document.querySelectorAll('#av2OfficeTabs .av2-comp-tab').forEach((btn) => {
-    btn.addEventListener('click', () => setOffice(btn.dataset.office));
+    btn.addEventListener('click', () => setOffice(btn.dataset.office, true));
+  });
+  officeTabs?.addEventListener('keydown', (e) => {
+    const tabs = Array.from(officeTabs.querySelectorAll('.av2-comp-tab'));
+    const at = tabs.indexOf(e.target);
+    const to = { ArrowLeft: (at + tabs.length - 1) % tabs.length, ArrowRight: (at + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+    if (at < 0 || to === undefined) return;
+    e.preventDefault();
+    tabs[to].focus({ preventScroll: true });
+    setOffice(tabs[to].dataset.office, true);
   });
   setOffice(urlOffice === 'tokyo' ? 'tokyo' : 'bangkok');
 

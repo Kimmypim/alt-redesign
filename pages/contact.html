@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONTACT | ALT Design Office — お問い合わせ・無料相談</title>
+  <title>ご相談・お問い合わせ｜オルトデザインオフィス</title>
   <meta name="description"
     content="ALT Design Office（バンコク本社・東京拠点）へのお問い合わせ・無料相談フォーム。タイ進出、展示会、Web制作、AI開発など1営業日以内にご返信いたします。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="../css/hero-ribbon.css?v=515" />
   <link rel="stylesheet" href="../css/contact-panel.css?v=591" />
   <link rel="stylesheet" href="../css/phone-size.css?v=546" />
-  <link rel="stylesheet" href="../css/guide-fixes.css?v=592" />
+  <link rel="stylesheet" href="../css/guide-fixes.css?v=595" />
 </head>
 
 <body>
@@ -112,8 +112,8 @@
           </nav>
 
           <h1 class="ct-new-title">CONTACT</h1>
-          <p class="ct-new-subtitle" data-i18n="hero_sub">お問い合わせ・ご相談</p>
-          <p class="ct-new-lead" data-i18n="hero_lead">タイ進出・事業開発・展示会・Web/AI制作など、初回のご相談は無料です。通常1営業日以内に東京またはバンコク拠点の担当者よりご返信いたします。</p>
+          <p class="ct-new-subtitle" data-i18n="hero_sub">ご相談・お問い合わせ</p>
+          <p class="ct-new-lead" data-i18n="hero_lead">ご相談やお見積もりのご依頼は、日本語、タイ語、英語でお受けしています。初回のご相談は無料です。</p>
         </div>
       </section>
 
@@ -123,14 +123,15 @@
             <!-- Left: White Rounded Form Card -->
             <div class="ct-new-form-card">
               <form class="ct-new-form" id="ctNewForm">
+                <p class="ct-note" data-i18n="req_note">＊は必須項目です。</p>
                 <div class="ct-new-row-2">
                   <div class="ct-new-field">
                     <label for="newName"><span data-i18n="lbl_name">お名前</span> <span class="ct-req">*</span></label>
-                    <input type="text" id="newName" name="name" required placeholder="例）山田 太郎" data-i18n-ph="ph_name" />
+                    <input type="text" id="newName" name="name" required placeholder="お名前をご記入ください" data-i18n-ph="ph_name" />
                   </div>
                   <div class="ct-new-field">
-                    <label for="newCompany"><span data-i18n="lbl_company">会社名</span></label>
-                    <input type="text" id="newCompany" name="company" placeholder="例）株式会社○○" data-i18n-ph="ph_company" />
+                    <label for="newCompany"><span data-i18n="lbl_company">会社・団体名</span></label>
+                    <input type="text" id="newCompany" name="company" placeholder="会社名または団体名" data-i18n-ph="ph_company" />
                   </div>
                 </div>
 
@@ -141,14 +142,14 @@
                   </div>
                   <div class="ct-new-field">
                     <label for="newPhone"><span data-i18n="lbl_phone">電話番号</span></label>
-                    <input type="tel" id="newPhone" name="phone" placeholder="例）+66 2 000 0000" data-i18n-ph="ph_phone" />
+                    <input type="tel" id="newPhone" name="phone" placeholder="国番号からご入力ください" data-i18n-ph="ph_phone" />
                   </div>
                 </div>
 
                 <div class="ct-new-field">
-                  <label for="newType"><span data-i18n="lbl_type">お問い合わせ種別</span> <span class="ct-req">*</span></label>
-                  <select id="newType" name="type" required>
-                    <option value="" disabled selected data-i18n="opt_default">選択してください</option>
+                  <label for="newType"><span data-i18n="lbl_type">ご相談の分野</span> <span class="ct-req">*</span></label>
+                  <select id="newType" name="type" required aria-describedby="newTypeNote">
+                    <option value="" disabled selected data-i18n="opt_default">近いものをお選びください</option>
                     <option value="consulting" data-i18n="opt_o1">01 ビジネスコンサルティング</option>
                     <option value="bd" data-i18n="opt_o2">02 事業開発・販路開拓</option>
                     <option value="design" data-i18n="opt_o3">03 デザイン・マーケティング</option>
@@ -156,14 +157,16 @@
                     <option value="events" data-i18n="opt_o5">05 展示会・イベント企画運営</option>
                     <option value="research" data-i18n="opt_o6">06 リサーチ・産官学連携</option>
                     <option value="document" data-i18n="opt_o7">資料ダウンロード（サービス概要・支援事例）</option>
-                    <option value="other" data-i18n="opt_o8">その他のお問い合わせ</option>
+                    <option value="recruit" data-i18n="opt_recruit">採用・インターン</option>
+                    <option value="other" data-i18n="opt_o8">その他・まだ決まっていない</option>
                   </select>
+                  <p class="ct-note" id="newTypeNote" data-i18n="type_note">複数の分野にまたがる場合は、いちばん近いものを一つお選びください。</p>
                 </div>
 
                 <div class="ct-new-field">
                   <label for="newMessage"><span data-i18n="lbl_message">ご相談内容</span> <span class="ct-req">*</span></label>
                   <textarea id="newMessage" name="message" rows="6" required
-                    placeholder="ご相談内容をご記入ください" data-i18n-ph="ph_msg"></textarea>
+                    placeholder="例　タイの展示会に初めて出展します。ブースのデザインと、現地企業との商談の手配をお願いできますか。" data-i18n-ph="ph_msg"></textarea>
                 </div>
 
                 <label class="ct-new-checkbox">
@@ -173,7 +176,7 @@
 
                 <div class="ct-new-submit-wrap">
                   <button type="submit" class="ct-new-submit-btn">
-                    <span data-i18n="btn_submit">送信する</span>
+                    <span data-i18n="btn_submit">この内容で送信する</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>
@@ -188,10 +191,11 @@
             </div>
 
             <!-- Right: 3 Office & Document Cards -->
-            <aside class="ct-new-sidebar" aria-label="Office Information">
+            <aside class="ct-new-sidebar" aria-labelledby="ctOffices">
+              <h2 class="ct-office-title" id="ctOffices" data-i18n="office_title">各拠点へのお問い合わせ</h2>
               <div class="ct-new-info-card">
                 <span class="ct-new-card-eyebrow">BANGKOK OFFICE</span>
-                <h2 class="ct-new-card-company">ALT DESIGN OFFICE Co., Ltd.</h2>
+                <h3 class="ct-new-card-company">ALT DESIGN OFFICE Co., Ltd.</h3>
                 <p class="ct-new-card-text">8 Soi Pen Lea Peaun, Din Daeng, Bangkok 10400, Thailand</p>
                 <p class="ct-new-card-text"><a href="tel:+6620638145">+66 (0)2 063 8145</a></p>
                 <p class="ct-new-card-text"><a href="mailto:contact@alt-design.tech">contact@alt-design.tech</a></p>
@@ -199,16 +203,15 @@
 
               <div class="ct-new-info-card">
                 <span class="ct-new-card-eyebrow">TOKYO OFFICE</span>
-                <h2 class="ct-new-card-company">Alt Design Office, Inc.</h2>
+                <h3 class="ct-new-card-company">Alt Design Office, Inc.</h3>
                 <p class="ct-new-card-text" data-i18n="tyo_addr">〒150-0044 東京都渋谷区円山町5-5 Navi渋谷V 3階</p>
               </div>
 
               <div class="ct-new-doc-card">
                 <span class="ct-new-doc-eyebrow">DOCUMENT</span>
-                <h2 class="ct-new-doc-title" data-i18n="doc_title">サービス概要・支援事例資料ダウンロード</h2>
-                <button type="button" class="ct-new-doc-link" id="ctNewDocShortcut">
-                  <span data-i18n="doc_link">→ 資料をダウンロード</span>
-                </button>
+                <h2 class="ct-new-doc-title" data-i18n="doc_title">会社案内</h2>
+                <p class="ct-doc-desc" data-i18n="doc_desc">オルトのサービスと、日本やタイで手がけたプロジェクトをまとめた会社案内です。</p>
+                <a class="ct-new-doc-link" id="ctNewDocShortcut" href="https://alt-design.tech/wp-content/uploads/2025/10/profile.pdf" target="_blank" rel="noopener" data-i18n="doc_link">会社案内をダウンロード（PDF）</a>
               </div>
             </aside>
           </div>
@@ -324,7 +327,7 @@
   </footer>
 
   <!-- Floating Contact Version Switcher (V1 Split Banner | V2 Light Gold Glow) -->
-  <script src="../js/contact.js?v=592"></script>
+  <script src="../js/contact.js?v=595"></script>
   <script src="../js/nav-dropdown.js?v=592" defer></script>
   <script src="../js/cat-i18n.js?v=591" defer></script>
   <script>document.getElementById('siteHeader').classList.add('is-light-top');</script>

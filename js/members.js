@@ -325,17 +325,16 @@
       nav_members: 'メンバー',
       nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
-      hero_sub: '主要メンバー',
-      hero_lead: '主要メンバーを中心に、大学教員や専門家、日タイ両国のパートナー企業・専門チームと協働し、多様な人材が連携する体制を整えています。',
+      hero_sub: "オルトのメンバー",
+      hero_lead: "日タイの事業開発やマーケティング、デザイン、システム開発、イベント運営、研究を担当するメンバーをご紹介します。",
       jump_bkk: 'バンコクオフィス (11)',
       jump_partners: '東京オフィス (13)',
       jump_advisors: 'アドバイザー (3)',
       jump_gallery: 'Core Gallery View ↗',
-      sec_bangkok: 'バンコクオフィス',
-      sec_partners: '東京オフィス',
-      sec_advisors: 'アドバイザー',
-      sec_strategic: '戦略パートナー・アドバイザー',
-      prof_badge: 'プロフィール',
+      sec_bangkok: "バンコクのチーム",
+      sec_partners: "東京のチーム",
+      sec_advisors: "アドバイザー",
+      sec_strategic: "事業パートナー",
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
       pf_doc: 'サービス・事例資料（PDF）',
@@ -343,6 +342,10 @@
       modal_title: 'お問い合わせ・無料相談',
       modal_desc: 'タイ進出・展示会・Web制作など、お気軽にご相談ください。1営業日以内に担当者よりご連絡いたします。',
       modal_submit: '送信する →',
+      prof_open: "プロフィールを見る",
+      prof_close: "プロフィールを閉じる",
+      page_title: "バンコクと東京のメンバー｜オルトデザインオフィス",
+      page_desc: "バンコクと東京で事業開発やマーケティング、デザイン、システム開発、イベント運営、研究に取り組むメンバーの経歴と専門分野を紹介します。",
     },
     en: {
       nav_tagline: 'Designing businesses in Japan and Thailand',
@@ -356,17 +359,16 @@
       nav_members: 'Our team',
       nav_policy: 'Policy',
       nav_contact: 'Contact',
-      hero_sub: 'Core Team, Partners & Advisors',
-      hero_lead: 'We work closely with professors, experts, and partners in Japan and Thailand, led by our core members.',
+      hero_sub: "Our team",
+      hero_lead: "Meet the people behind our business development, marketing, design, software, events and research in Japan and Thailand.",
       jump_bkk: 'Bangkok Office (11)',
       jump_partners: 'Tokyo Office (13)',
       jump_advisors: 'Co-Research Members (3)',
       jump_gallery: 'Core Gallery View ↗',
-      sec_bangkok: '',
-      sec_partners: '',
-      sec_advisors: '',
-      sec_strategic: '',
-      prof_badge: 'Profile',
+      sec_bangkok: "",
+      sec_partners: "",
+      sec_advisors: "",
+      sec_strategic: "",
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Services and case studies (PDF)',
@@ -374,6 +376,10 @@
       modal_title: 'Contact & Free Consultation',
       modal_desc: 'Reach out for Thailand market entry, exhibitions, UX design, or AI development. We reply within 1 business day.',
       modal_submit: 'Send Message →',
+      prof_open: "View profile",
+      prof_close: "Close profile",
+      page_title: "Our Team in Bangkok and Tokyo | ALT Design Office",
+      page_desc: "Meet the people who lead ALT’s business development, marketing, design, software, events and research projects in Bangkok and Tokyo.",
     },
     th: {
       nav_tagline: 'ออกแบบธุรกิจในไทยและญี่ปุ่น',
@@ -387,17 +393,16 @@
       nav_members: 'ทีมงาน',
       nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
-      hero_sub: 'ทีมงานหลัก พาร์ทเนอร์ และที่ปรึกษา',
-      hero_lead: 'นำโดยสมาชิกหลักของเรา ร่วมงานอย่างใกล้ชิดกับคณาจารย์ ผู้เชี่ยวชาญ และพันธมิตรทั้งในญี่ปุ่นและไทย',
+      hero_sub: "ทีมงานของเรา",
+      hero_lead: "รู้จักทีมพัฒนาธุรกิจ การตลาด ออกแบบ พัฒนาระบบ จัดงาน และวิจัยของเราในไทยและญี่ปุ่น",
       jump_bkk: 'สำนักงานกรุงเทพฯ (11)',
       jump_partners: 'สำนักงานโตเกียว (13)',
       jump_advisors: 'ที่ปรึกษา (3)',
       jump_gallery: 'มุมมองแกลเลอรี Core ↗',
-      sec_bangkok: 'สำนักงานกรุงเทพฯ',
-      sec_partners: 'สำนักงานโตเกียว',
-      sec_advisors: 'ที่ปรึกษา',
-      sec_strategic: 'พาร์ทเนอร์และที่ปรึกษาเชิงกลยุทธ์',
-      prof_badge: 'โปรไฟล์',
+      sec_bangkok: "ทีมกรุงเทพฯ",
+      sec_partners: "ทีมโตเกียว",
+      sec_advisors: "ที่ปรึกษา",
+      sec_strategic: "พันธมิตรทางธุรกิจ",
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
       pf_doc: 'เอกสารบริการและผลงาน (PDF)',
@@ -405,6 +410,10 @@
       modal_title: 'ติดต่อสอบถาม / ปรึกษาฟรี',
       modal_desc: 'สอบถามเรื่องการขยายตลาดไทย งานแสดงสินค้า เว็บไซต์ หรือระบบ AI ทีมงานติดต่อกลับภายใน 1 วันทำการ',
       modal_submit: 'ส่งข้อความ →',
+      prof_open: "ดูประวัติ",
+      prof_close: "ปิดประวัติ",
+      page_title: "รู้จักทีมกรุงเทพฯ และโตเกียว | ALT Design Office",
+      page_desc: "ทำความรู้จักประสบการณ์และความเชี่ยวชาญของทีมพัฒนาธุรกิจ การตลาด ออกแบบ พัฒนาระบบ จัดงาน และวิจัยในกรุงเทพฯ และโตเกียว",
     },
   };
 
@@ -462,61 +471,75 @@
       const catchText = catchObj[currentLang] || catchObj.ja;
       const isExpanded = expandedMemberId === m.id;
 
-      const card = document.createElement('button');
-      card.type = 'button';
+      const card = document.createElement('article');
       card.dataset.memberId = m.id;
       card.className = `mb-card${isExpanded ? ' is-expanded' : ''}`;
-      card.setAttribute('aria-expanded', String(isExpanded));
-      card.setAttribute('aria-label', `${name} — ${role}`);
 
       const mediaHtml = m.photo
         ? `<img src="${m.photo}" alt="${name.replace(/"/g, '&quot;')}" loading="lazy" />`
         : `<div class="mb-monogram"><span class="mb-mono-letters">${m.initials}</span><span class="mb-mono-loc">${m.loc}</span></div>`;
-
-      card.innerHTML = `
-        <div class="mb-card-visual">
-          <div class="mb-photo-box">
-            ${mediaHtml}
-            <span class="mb-prof-badge">${ui.prof_badge}</span>
-          </div>
-          <div class="mb-card-meta">
+      const faceHtml = (badge) => `
+          <span class="mb-photo-box">
+            ${mediaHtml}${badge}
+          </span>
+          <span class="mb-card-meta">
             <span class="mb-card-role">${role}</span>
             <span class="mb-card-name">${name}</span>
-          </div>
-        </div>
-        <div class="mb-inline-detail">
+          </span>`;
+
+      // Nothing to open: a plain card, not a button
+      if (!m.bio) {
+        card.classList.add('is-static');
+        card.innerHTML = `<div class="mb-card-visual">${faceHtml('')}</div>`;
+        container.appendChild(card);
+        return;
+      }
+
+      card.innerHTML = `
+        <button type="button" class="mb-card-visual mb-toggle" aria-controls="member-bio-${m.id}">${faceHtml(
+          '<span class="mb-prof-badge" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 1.5v10M1.5 6.5h10"/></svg></span>'
+        )}</button>
+        <div class="mb-inline-detail" id="member-bio-${m.id}" role="group" aria-labelledby="member-name-${m.id}">
           <div class="mb-inline-top">
             <span class="mb-inline-role">${role}${m.loc ? ' · ' + m.loc : ''}</span>
-            <span class="mb-inline-close" aria-hidden="true">×</span>
+            <button type="button" class="mb-inline-close" aria-label="${ui.prof_close}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
           </div>
-          <span class="mb-inline-name">${name}</span>
+          <span class="mb-inline-name" id="member-name-${m.id}">${name}</span>
           ${m.plain ? '' : `<span class="mb-inline-catch">${catchText}</span>`}
           <p class="mb-inline-bio">${bio.replace(/\n/g, '<br><br>')}</p>
         </div>
       `;
 
-      if (!m.bio) {
-        card.classList.add('is-static');
-        card.removeAttribute('aria-expanded');
-        card.querySelector('.mb-prof-badge').remove();
-        card.querySelector('.mb-inline-detail').remove();
-        card.classList.remove('has-badge');
-      } else card.addEventListener('click', () => {
-        const wasExpanded = card.classList.contains('is-expanded');
-
-        // Collapse any currently expanded card across all sections
-        document.querySelectorAll('.mb-card.is-expanded').forEach((openCard) => {
-          openCard.classList.remove('is-expanded');
-          openCard.setAttribute('aria-expanded', 'false');
-        });
-
-        if (wasExpanded) {
-          expandedMemberId = null;
-        } else {
-          expandedMemberId = m.id;
-          card.classList.add('is-expanded');
-          card.setAttribute('aria-expanded', 'true');
-          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const toggle = card.querySelector('.mb-toggle');
+      const setOpen = (open) => {
+        card.classList.toggle('is-expanded', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', `${name} · ${role} · ${open ? ui.prof_close : ui.prof_open}`);
+        if (open) expandedMemberId = m.id;
+        else if (expandedMemberId === m.id) expandedMemberId = null;
+      };
+      const collapse = () => {
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ block: 'nearest' });
+      };
+      card.closeProfile = () => setOpen(false);
+      setOpen(isExpanded);
+      toggle.addEventListener('click', () => {
+        if (card.classList.contains('is-expanded')) {
+          collapse();
+          return;
+        }
+        // One profile at a time, across all sections
+        document.querySelectorAll('.mb-card.is-expanded').forEach((openCard) => openCard.closeProfile());
+        setOpen(true);
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      card.querySelector('.mb-inline-close').addEventListener('click', collapse);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && card.classList.contains('is-expanded')) {
+          e.preventDefault();
+          collapse();
         }
       });
 
@@ -527,6 +550,8 @@
   const renderAll = () => {
     const ui = UI[currentLang] || UI.ja;
     document.documentElement.lang = currentLang;
+    document.title = ui.page_title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', ui.page_desc);
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

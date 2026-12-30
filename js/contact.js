@@ -22,23 +22,23 @@
       opt_o5: '05 展示会・イベント企画運営',
       opt_o6: '06 リサーチ・産官学連携',
       opt_o7: '資料ダウンロード（サービス概要・支援事例）',
-      opt_o8: 'その他のお問い合わせ',
-      ph_name: '例）山田 太郎',
-      ph_company: '例）株式会社○○',
-      ph_email: 'name@example.com',
-      ph_phone: '例）+66 2 000 0000',
-      ph_msg: 'ご相談内容をご記入ください',
-      hero_sub: 'お問い合わせ・ご相談',
-      hero_lead: 'タイ進出・事業開発・展示会・Web/AI制作など、初回のご相談は無料です。通常1営業日以内に東京またはバンコク拠点の担当者よりご返信いたします。',
-      lbl_name: 'お名前',
-      lbl_company: '会社名',
+      opt_o8: "その他・まだ決まっていない",
+      ph_name: "お名前をご記入ください",
+      ph_company: "会社名または団体名",
+      ph_email: "name@example.com",
+      ph_phone: "国番号からご入力ください",
+      ph_msg: "例　タイの展示会に初めて出展します。ブースのデザインと、現地企業との商談の手配をお願いできますか。",
+      hero_sub: "ご相談・お問い合わせ",
+      hero_lead: "ご相談やお見積もりのご依頼は、日本語、タイ語、英語でお受けしています。初回のご相談は無料です。",
+      lbl_name: "お名前",
+      lbl_company: "会社・団体名",
       lbl_role: '部署 / 役職名',
-      lbl_email: 'メールアドレス',
-      lbl_phone: '電話番号',
+      lbl_email: "メールアドレス",
+      lbl_phone: "電話番号",
       lbl_phone_no_hyphen: '電話番号（ハイフンなし）',
-      lbl_type: 'お問い合わせ種別',
-      opt_default: '選択してください',
-      lbl_message: 'ご相談内容',
+      lbl_type: "ご相談の分野",
+      opt_default: "近いものをお選びください",
+      lbl_message: "ご相談内容",
       lbl_privacy: 'プライバシーポリシーに同意する',
       v2_headline: 'お気軽に<br />ご相談を',
       v2_p1: 'タイ進出支援・事業開発・展示会・Web/AI制作に関する資料ダウンロード、および初回無料相談はこちらで承ります。',
@@ -51,17 +51,25 @@
       v2_p4_post: 'でもご覧いただけます。',
       v2_privacy: 'ALT Design Officeのプライバシーポリシーに同意します。',
       v2_newsletter: 'ALT Design Officeからのニュースレターや最新レポートを受け取ります。',
-      btn_submit: '送信する',
+      btn_submit: "この内容で送信する",
       succ_title: 'お問い合わせを受け付けました',
       succ_desc: 'ご連絡ありがとうございます。内容を確認のうえ、1営業日以内に東京またはバンコク拠点の担当者より折り返しご連絡いたします。',
       succ_btn: '別の内容を送信する',
       office_hours: '受付時間：平日 09:00–18:00（タイ時間）',
-      doc_title: 'サービス概要・支援事例資料ダウンロード',
-      doc_link: '→ 資料をダウンロード',
+      doc_title: "会社案内",
+      doc_link: "会社案内をダウンロード（PDF）",
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
       pf_doc: 'サービス・事例資料（PDF）',
       pf_recruit: '募集職種を見る',
+      req_note: "＊は必須項目です。",
+      type_note: "複数の分野にまたがる場合は、いちばん近いものを一つお選びください。",
+      opt_recruit: "採用・インターン",
+      ph_recruit: "希望する仕事と時期、これまでの経験をお書きください。作品を紹介するURLも添えていただけます。",
+      office_title: "各拠点へのお問い合わせ",
+      doc_desc: "オルトのサービスと、日本やタイで手がけたプロジェクトをまとめた会社案内です。",
+      page_title: "ご相談・お問い合わせ｜オルトデザインオフィス",
+      page_desc: "日タイの販路開拓やデザイン、システム開発、展示会、調査、タイFDAへの申請支援などのご相談・お見積もりを日本語、タイ語、英語で受け付けています。初回相談は無料です。",
     },
     en: {
       tyo_addr: 'Navi Shibuya V 3F, 5-5 Maruyamacho, Shibuya-ku, Tokyo 150-0044, Japan',
@@ -83,23 +91,23 @@
       opt_o5: '05 Events & Exhibitions',
       opt_o6: '06 Research & Partnerships',
       opt_o7: 'Document Download (services & case studies)',
-      opt_o8: 'Other inquiries',
-      ph_name: 'e.g. Taro Yamada',
-      ph_company: 'Company or organization',
-      ph_email: 'name@example.com',
-      ph_phone: 'e.g. +66 2 000 0000',
-      ph_msg: 'Tell us what you would like to discuss',
-      hero_sub: 'Inquiries & Free Consultation',
-      hero_lead: 'Initial consultations for Thailand market entry, exhibitions, UX design, or AI development are free. Our Bangkok or Tokyo team replies within 1\u00a0business\u00a0day.',
-      lbl_name: 'Your Name',
-      lbl_company: 'Company Name',
+      opt_o8: "Other or not sure yet",
+      ph_name: "Your full name",
+      ph_company: "Name of your organisation",
+      ph_email: "name@example.com",
+      ph_phone: "Include your country code",
+      ph_msg: "We’re exhibiting in Thailand for the first time. Can you design our stand and arrange meetings with local companies?",
+      hero_sub: "Contact us",
+      hero_lead: "Contact us in Japanese, Thai or English to discuss a project or request a quote. Your first consultation is free.",
+      lbl_name: "Name",
+      lbl_company: "Company or organisation",
       lbl_role: 'Department / Title',
-      lbl_email: 'Email Address',
-      lbl_phone: 'Phone Number',
+      lbl_email: "Email address",
+      lbl_phone: "Phone number",
       lbl_phone_no_hyphen: 'Phone Number (no hyphens)',
-      lbl_type: 'Inquiry Type',
-      opt_default: 'Please select',
-      lbl_message: 'Message',
+      lbl_type: "What can we help with?",
+      opt_default: "Choose the closest topic",
+      lbl_message: "Tell us about your project",
       lbl_privacy: 'I agree to the Privacy Policy',
       v2_headline: "Let's Start<br />a Conversation",
       v2_p1: 'Request our Corporate Profile PDF or book a free initial consultation for Thailand market entry, exhibitions, UX design, or AI systems.',
@@ -112,17 +120,25 @@
       v2_p4_post: 'at any time.',
       v2_privacy: 'I agree to the ALT Design Office Privacy Policy.',
       v2_newsletter: 'I would like to receive newsletters and Thailand business insights from ALT.',
-      btn_submit: 'Send Message',
+      btn_submit: "Send enquiry",
       succ_title: 'Your inquiry has been received',
       succ_desc: 'Thank you for reaching out. Our Bangkok or Tokyo team will reply within 1 business day.',
       succ_btn: 'Send another inquiry',
       office_hours: 'Office hours: 09:00–18:00 (Thailand, weekdays)',
-      doc_title: 'Download Corporate Profile & Case Studies',
-      doc_link: '→ Request Document PDF',
+      doc_title: "Company profile",
+      doc_link: "Download our profile (PDF)",
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
       pf_doc: 'Services and case studies (PDF)',
       pf_recruit: 'See open positions',
+      req_note: "Fields marked * are required.",
+      type_note: "If several topics apply, choose the closest match.",
+      opt_recruit: "Jobs and internships",
+      ph_recruit: "Tell us about your interests, availability and experience. You can also include a link to your portfolio.",
+      office_title: "Contact our offices",
+      doc_desc: "Our company profile introduces our services and selected projects in Japan and Thailand.",
+      page_title: "Contact Us | ALT Design Office",
+      page_desc: "Contact ALT in Japanese, Thai or English for a quote or a free first consultation on business development, design, technology, events, research or healthcare.",
     },
     th: {
       tyo_addr: 'Navi Shibuya V ชั้น 3 เลขที่ 5-5 มารุยามะโจ เขตชิบุยะ โตเกียว 150-0044 ประเทศญี่ปุ่น',
@@ -144,23 +160,23 @@
       opt_o5: '05 นิทรรศการและอีเวนต์',
       opt_o6: '06 งานวิจัยและความร่วมมือพันธมิตร',
       opt_o7: 'ดาวน์โหลดเอกสาร (บริการและกรณีศึกษา)',
-      opt_o8: 'สอบถามเรื่องอื่น ๆ',
-      ph_name: 'เช่น สมชาย ใจดี',
-      ph_company: 'ชื่อบริษัทหรือองค์กร',
-      ph_email: 'name@example.com',
-      ph_phone: 'เช่น +66 2 000 0000',
-      ph_msg: 'โปรดระบุรายละเอียดที่ต้องการปรึกษา',
-      hero_sub: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
-      hero_lead: 'ปรึกษาเบื้องต้นฟรีสำหรับงานขยายตลาดไทย จัดงานแสดงสินค้า พัฒนาเว็บไซต์ หรือระบบ AI ทีมงานกรุงเทพฯ และโตเกียวติดต่อกลับภายใน 1 วันทำการ',
-      lbl_name: 'ชื่อ–นามสกุล',
-      lbl_company: 'ชื่อบริษัท / องค์กร',
+      opt_o8: "อื่น ๆ หรือยังไม่แน่ใจ",
+      ph_name: "กรอกชื่อและนามสกุล",
+      ph_company: "ชื่อบริษัทหรือหน่วยงาน",
+      ph_email: "name@example.com",
+      ph_phone: "ระบุรหัสประเทศด้วย",
+      ph_msg: "ตัวอย่าง บริษัทจะออกงานแสดงสินค้าในไทยเป็นครั้งแรก ช่วยออกแบบบูทและนัดเจรจากับบริษัทในไทยได้ไหม",
+      hero_sub: "ติดต่อเรา",
+      hero_lead: "ปรึกษาโครงการหรือขอใบเสนอราคาได้ทั้งภาษาไทย ญี่ปุ่น และอังกฤษ โดยไม่มีค่าใช้จ่ายในการปรึกษาครั้งแรก",
+      lbl_name: "ชื่อและนามสกุล",
+      lbl_company: "บริษัทหรือหน่วยงาน",
       lbl_role: 'แผนก / ตำแหน่ง',
-      lbl_email: 'อีเมล',
-      lbl_phone: 'เบอร์โทรศัพท์',
+      lbl_email: "อีเมล",
+      lbl_phone: "หมายเลขโทรศัพท์",
       lbl_phone_no_hyphen: 'เบอร์โทรศัพท์ (ไม่ต้องใส่ขีด)',
-      lbl_type: 'หัวข้อที่ต้องการติดต่อ',
-      opt_default: 'กรุณาเลือกหัวข้อ',
-      lbl_message: 'รายละเอียดที่ต้องการปรึกษา',
+      lbl_type: "เรื่องที่ต้องการปรึกษา",
+      opt_default: "เลือกหัวข้อที่ใกล้เคียงที่สุด",
+      lbl_message: "รายละเอียดที่อยากปรึกษา",
       lbl_privacy: 'ยินยอมตามนโยบายความเป็นส่วนตัว (Privacy Policy)',
       v2_headline: 'ปรึกษาทีมงาน<br />ได้ทุกเรื่อง',
       v2_p1: 'ขอรับเอกสารแนะนำบริษัท หรือขอรับคำปรึกษาเบื้องต้นฟรีสำหรับงานขยายตลาดไทย จัดงานแสดงสินค้า ออกแบบเว็บไซต์ และระบบ AI ได้ที่นี่',
@@ -173,17 +189,25 @@
       v2_p4_post: 'ได้เช่นกัน',
       v2_privacy: 'ยินยอมตามนโยบายความเป็นส่วนตัวของ ALT Design Office',
       v2_newsletter: 'ต้องการรับข่าวสารและรายงานอินไซต์ธุรกิจไทย–ญี่ปุ่นจาก ALT Design Office',
-      btn_submit: 'ส่งข้อความ',
+      btn_submit: "ส่งข้อความ",
       succ_title: 'ได้รับข้อความของคุณเรียบร้อยแล้ว',
       succ_desc: 'ขอบคุณที่ติดต่อเรา ทีมงานสำนักงานกรุงเทพฯ หรือโตเกียวจะติดต่อกลับภายใน 1 วันทำการ',
       succ_btn: 'ส่งข้อความอื่นเพิ่มเติม',
       office_hours: 'เวลาทำการ: จันทร์–ศุกร์ 09:00–18:00 น. (เวลาไทย)',
-      doc_title: 'ดาวน์โหลดเอกสารแนะนำบริษัทและกรณีศึกษา',
-      doc_link: '→ ขอรับเอกสาร PDF',
+      doc_title: "เอกสารแนะนำบริษัท",
+      doc_link: "ดาวน์โหลดเอกสารแนะนำบริษัท (PDF)",
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
       pf_doc: 'เอกสารบริการและผลงาน (PDF)',
       pf_recruit: 'ดูตำแหน่งที่เปิดรับ',
+      req_note: "กรุณากรอกช่องที่มีเครื่องหมาย *",
+      type_note: "หากเกี่ยวข้องกับหลายหัวข้อ ให้เลือกข้อที่ตรงที่สุดเพียงข้อเดียว",
+      opt_recruit: "สมัครงานและฝึกงาน",
+      ph_recruit: "บอกงานที่สนใจ ช่วงเวลาที่สะดวก และประสบการณ์ที่ผ่านมา หากมีพอร์ตผลงาน ใส่ลิงก์ได้เลย",
+      office_title: "ติดต่อแต่ละสำนักงาน",
+      doc_desc: "ดูบริการของ ALT และตัวอย่างโครงการที่เราทำในไทยและญี่ปุ่นได้ในเอกสารแนะนำบริษัท",
+      page_title: "ติดต่อ ALT Design Office",
+      page_desc: "ปรึกษาหรือขอใบเสนอราคาเรื่องหาคู่ค้า ออกแบบ พัฒนาระบบ จัดงาน วิจัย หรือยื่นคำขอต่อ อย. ไทยได้ทั้งภาษาไทย ญี่ปุ่น และอังกฤษ ปรึกษาครั้งแรกฟรี",
     },
   };
 
@@ -196,6 +220,8 @@
   const applyLang = () => {
     const t = UI[currentLang] || UI.ja;
     document.documentElement.lang = currentLang;
+    document.title = t.page_title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.page_desc);
 
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
       const v = t[el.getAttribute('data-i18n-ph')];
@@ -254,15 +280,17 @@
     if (opt) newTypeSelect.value = preTopic;
   }
 
-  const selectDocAndScroll = () => {
-    if (newTypeSelect) newTypeSelect.value = 'document';
-    const target = document.getElementById('contactNewCard');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    document.getElementById('newName')?.focus();
+  // Jobs and internships ask for other details than a project does
+  const newMessage = document.getElementById('newMessage');
+  const setMessageHint = () => {
+    if (!newTypeSelect || !newMessage) return;
+    const recruit = newTypeSelect.value === 'recruit';
+    newMessage.dataset.i18nPh = recruit ? 'ph_recruit' : 'ph_msg';
+    newMessage.placeholder = (UI[currentLang] || UI.ja)[newMessage.dataset.i18nPh];
+    newMessage.rows = recruit ? 9 : 6;
   };
-
-  document.getElementById('pfDocBtn')?.addEventListener('click', selectDocAndScroll);
-  document.getElementById('ctNewDocShortcut')?.addEventListener('click', selectDocAndScroll);
+  newTypeSelect?.addEventListener('change', setMessageHint);
+  setMessageHint();
 
   // Messages under the fields, in the language of the page
   const ERR = {
@@ -281,7 +309,8 @@
     if (!key) {
       p?.remove();
       el.removeAttribute('aria-invalid');
-      el.removeAttribute('aria-describedby');
+      if (el === newTypeSelect) el.setAttribute('aria-describedby', 'newTypeNote');
+      else el.removeAttribute('aria-describedby');
       return;
     }
     if (!p) {
@@ -293,7 +322,7 @@
     p.dataset.err = key;
     p.textContent = (ERR[currentLang] || ERR.ja)[key];
     el.setAttribute('aria-invalid', 'true');
-    el.setAttribute('aria-describedby', p.id);
+    el.setAttribute('aria-describedby', el === newTypeSelect ? `newTypeNote ${p.id}` : p.id);
   };
   if (newForm) newForm.noValidate = true;
   fields.forEach((el) => {
@@ -327,6 +356,7 @@
   if (newResetBtn && newForm && newSuccess) {
     newResetBtn.addEventListener('click', () => {
       newForm.reset();
+      setMessageHint();
       fields.forEach((el) => showError(el, ''));
       newForm.hidden = false;
       newSuccess.hidden = true;
