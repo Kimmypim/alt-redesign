@@ -17,7 +17,6 @@
       nav_news: 'ニュース',
       nav_blog: 'ブログ',
       nav_members: 'コアメンバー',
-      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
@@ -36,7 +35,6 @@
       nav_news: 'News',
       nav_blog: 'Blog',
       nav_members: 'Core Members',
-      nav_policy: 'Policy',
       nav_contact: 'Contact',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
@@ -55,7 +53,6 @@
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
-      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
@@ -70,10 +67,14 @@
     if (saved && UI_STRINGS[saved]) currentLang = saved;
   } catch (_) {}
 
+  let cmsVoiceOverride = null;
+
   const renderVoice = () => {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ja;
-    const id = new URLSearchParams(window.location.search).get('id');
-    const voice = (window.VOICE_DATA || {})[id] || (window.VOICE_DATA || {}).tmcl;
+    const params = new URLSearchParams(window.location.search);
+    const cmsId = params.get('cms') || '';
+    const id = params.get('id') || cmsId.replace(/^voice-/, '');
+    const voice = cmsVoiceOverride || (window.VOICE_DATA || {})[id] || (window.VOICE_DATA || {}).tmcl;
     const t = voice[currentLang] || voice.ja;
 
     document.documentElement.lang = currentLang;
@@ -132,6 +133,45 @@
     });
   };
 
+  const translatedLangs = {};
+  const splitParas = (html) =>
+    String(html || '')
+      .replace(/<\/p>\s*<p>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .split(/\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const ensureVoiceTranslation = (lang) => {
+    const cid = new URLSearchParams(window.location.search).get('cms');
+    if (!cid || !cmsVoiceOverride || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = cmsVoiceOverride[lang];
+    if (t && t.title && t.title !== cmsVoiceOverride.ja.title) {
+      translatedLangs[lang] = true;
+      return;
+    }
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cid, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          cmsVoiceOverride[lang] = {
+            ...cmsVoiceOverride[lang],
+            title: res.i18n.title || cmsVoiceOverride.ja.title,
+            company: res.i18n.subtitle || cmsVoiceOverride[lang].company || cmsVoiceOverride.ja.company,
+            paragraphs: res.i18n.body ? splitParas(res.i18n.body) : cmsVoiceOverride[lang].paragraphs,
+          };
+          if (currentLang === lang) renderVoice();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
+  };
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.lang;
@@ -141,6 +181,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderVoice();
+      ensureVoiceTranslation(currentLang);
     });
   });
 
@@ -172,4 +213,45 @@
   });
 
   renderVoice();
+
+  const cmsId = new URLSearchParams(window.location.search).get('cms');
+  if (cmsId) {
+    fetch('/api/items?type=voice', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rows = Array.isArray(data?.items) ? data.items : [];
+        const found = rows.find((r) => r.id === cmsId);
+        if (!found) return;
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const i18n = extra.i18n || {};
+        const slug = cmsId.replace(/^voice-/, '');
+        const fbAll = (window.VOICE_DATA || {})[slug] || {};
+        const fallback = fbAll.ja || {};
+        const paras = found.body ? splitParas(found.body) : (fallback.paragraphs || []);
+        const jaContent = {
+          title: found.title || fallback.title || '',
+          company: found.subtitle || fallback.company || '',
+          location: extra.location || fallback.location || '',
+          business: extra.services || fallback.business || '',
+          paragraphs: paras,
+        };
+        const buildLang = (l) => ({
+          title: i18n[l]?.title || fbAll[l]?.title || jaContent.title,
+          company: i18n[l]?.subtitle || fbAll[l]?.company || jaContent.company,
+          location: fbAll[l]?.location || jaContent.location,
+          business: fbAll[l]?.business || jaContent.business,
+          paragraphs: i18n[l]?.body ? splitParas(i18n[l].body) : (fbAll[l]?.paragraphs || jaContent.paragraphs),
+        });
+        cmsVoiceOverride = {
+          image: found.image_url || '',
+          ja: jaContent,
+          en: buildLang('en'),
+          th: buildLang('th'),
+        };
+        renderVoice();
+        ensureVoiceTranslation(currentLang);
+      })
+      .catch(() => {});
+  }
 })();

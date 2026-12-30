@@ -217,7 +217,7 @@
   };
 
   const DEFAULT_CASE = {
-    image: '../assets/images/service-case.jpg',
+    image: '../assets/images/service-detail/case-study.jpg',
     ja: {
       title: '国内トップシェアの市場調査ツールのタイ市場参入支援',
       overview: '日本国内でトップシェアを持つ市場調査ツールの、タイ市場参入を支援しました。市場調査だけで終わらせず、現地向けの訴求整理、営業資料・Webのローカライズ、展示会出展、行政機関や経営者層との接点づくりまで一体で設計し、商談機会につながる土台をつくりました。',
@@ -616,7 +616,7 @@
     },
     techsauce: {
       id: 'techsauce',
-      img: '../assets/images/service-rel-3.png',
+      img: '../assets/images/service-detail/rel-3.png',
       cat: 'EXHIBITION',
       client: '東京都・福岡市・JETRO',
       title: {
@@ -627,7 +627,7 @@
     },
     asew: {
       id: 'asew',
-      img: '../assets/images/service-rel-1.png',
+      img: '../assets/images/service-detail/rel-1.png',
       cat: 'SUSTAINABILITY',
       client: 'JETRO Bangkok',
       title: {
@@ -638,7 +638,7 @@
     },
     sansan: {
       id: 'sansan',
-      img: '../assets/images/service-rel-2.png',
+      img: '../assets/images/service-detail/rel-2.png',
       cat: 'WEBSITE',
       client: 'Sansan Global',
       title: {
@@ -704,7 +704,6 @@
       nav_works: '制作実績',
       nav_voice: 'お客様の声',
       nav_members: 'コアメンバー',
-      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       cta_consult: 'このサービスについて相談する',
       strengths_sub: '— サービスの強みと特徴',
@@ -735,7 +734,6 @@
       nav_works: 'Works',
       nav_voice: 'Voice',
       nav_members: 'Core Members',
-      nav_policy: 'Policy',
       nav_contact: 'Contact',
       cta_consult: 'Consult on This Service',
       strengths_sub: '— Strengths & Advantages',
@@ -766,7 +764,6 @@
       nav_works: 'ผลงาน',
       nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
-      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       cta_consult: 'ปรึกษาบริการนี้',
       strengths_sub: '— จุดแข็งและจุดเด่นของบริการ',
@@ -912,7 +909,7 @@
             </div>
             <div class="sd-work-body">
               <div class="sd-work-meta">
-                <span class="sd-work-tags">${tagsHtml}</span>
+                ${tagsHtml}
                 <span class="sd-work-client">${d.company || ''}</span>
               </div>
               <h3 class="sd-work-title">${wTitle}</h3>
@@ -965,7 +962,7 @@
       { sel: '#sdCaseGrid .sd-case-media, #sdCaseGrid .sd-case-body', step: 0.16 },
       { sel: '.sd-mid-cta-inner', step: 0 },
       { sel: '#sdWorksGrid .sd-work-card', step: 0.13 },
-      { sel: '#sdFaqList .sd-faq-item', step: 0.06 },
+      { sel: '#sdFaqList', step: 0 },
     ];
 
     const targets = [];
@@ -1075,4 +1072,31 @@
   }
 
   render();
+
+  /* ---------- Live Cloudflare D1 CMS Hydration for Service Detail ---------- */
+  fetch('/api/items?type=service')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const list = Array.isArray(data?.items) ? data.items : [];
+      const row = list.find((it) => it.category === serviceId || it.id === `service-${serviceId}`);
+      if (!row) return;
+      let ex = {};
+      try { ex = JSON.parse(row.extra_json || '{}') || {}; } catch (_) {}
+      const stripFirstP = (html) => {
+        const m = String(html || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+        return m ? m[1].replace(/<[^>]+>/g, '').trim() : String(html || '').replace(/<[^>]+>/g, '').trim();
+      };
+      if (row.title) service.ja.title = row.title;
+      if (row.subtitle) service.ja.lead = row.subtitle;
+      if (row.body) service.ja.desc = stripFirstP(row.body) || service.ja.desc;
+      if (ex.titleEn) service.en.title = ex.titleEn;
+      if (ex.subtitleEn) service.en.lead = ex.subtitleEn;
+      if (ex.descEn || ex.bodyEn) service.en.desc = ex.descEn || stripFirstP(ex.bodyEn) || service.en.desc;
+      if (ex.titleTh) service.th.title = ex.titleTh;
+      if (ex.subtitleTh) service.th.lead = ex.subtitleTh;
+      if (ex.descTh || ex.bodyTh) service.th.desc = ex.descTh || stripFirstP(ex.bodyTh) || service.th.desc;
+      if (row.image_url) service.heroImg = row.image_url.startsWith('/') || row.image_url.startsWith('http') ? row.image_url : `../${row.image_url}`;
+      render();
+    })
+    .catch(() => {});
 })();

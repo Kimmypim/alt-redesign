@@ -1,10 +1,12 @@
 (() => {
   'use strict';
 
-  // ?id= picks the article from js/news-data.js
+  // ?id= picks from js/news-data.js, ?cms= fetches the exact article from D1 CMS
   const ALL = window.ALT_NEWS || [];
-  const wanted = new URLSearchParams(location.search).get('id');
-  const NEWS = ALL.find((n) => n.id === wanted) || ALL[0];
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('id');
+  const cmsId = params.get('cms');
+  let NEWS = cmsId ? null : (ALL.find((n) => n.id === wanted) || ALL[0]);
 
   const EVENT_INFO = {
     '20260604': { date: { ja: '2026年6月26日', en: 'June 26, 2026', th: '26 มิถุนายน 2026' } },
@@ -23,7 +25,6 @@
       nav_news: 'ニュース',
       nav_blog: 'ブログ',
       nav_members: 'コアメンバー',
-      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       contact_cta: 'お問い合わせ・無料相談はこちら',
       pf_media: 'タイ進出・現地ビジネスの最新情報を発信',
@@ -42,7 +43,6 @@
       nav_news: 'News',
       nav_blog: 'Blog',
       nav_members: 'Core Members',
-      nav_policy: 'Policy',
       nav_contact: 'Contact',
       contact_cta: 'Contact Us for a Free Consultation',
       pf_media: 'Latest insights on Thailand market entry & local business',
@@ -61,7 +61,6 @@
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
-      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
       pf_media: 'อัปเดตข่าวสารและอินไซต์ธุรกิจไทย–ญี่ปุ่นล่าสุด',
@@ -78,10 +77,7 @@
 
   const renderNews = () => {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ja;
-    const t = NEWS[currentLang] || NEWS.ja;
-
     document.documentElement.lang = currentLang;
-    document.title = `${t.title} | NEWS | ALT Design Office`;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -92,6 +88,10 @@
         el.textContent = ui[key];
       }
     });
+
+    if (!NEWS) return;
+    const t = NEWS[currentLang] || NEWS.ja;
+    document.title = `${t.title} | NEWS | ALT Design Office`;
 
     const bcEl = document.getElementById('ndBreadcrumbTitle');
     if (bcEl) bcEl.textContent = t.title;
@@ -125,50 +125,32 @@
     });
   };
 
-  // newer / all / older links under the article (list is newest first)
-  const PAGER = {
-    ja: { newer: '新しい記事', older: '前の記事', all: 'ニュース一覧へ' },
-    en: { newer: 'Newer', older: 'Older', all: 'All news' },
-    th: { newer: 'ข่าวที่ใหม่กว่า', older: 'ข่าวก่อนหน้า', all: 'ดูข่าวทั้งหมด' },
-  };
-  const renderPager = () => {
-    const host = document.querySelector('.art-body-section .art-container');
-    if (!host || !NEWS) return;
-    let nav = document.getElementById('ndPager');
-    if (!nav) {
-      nav = document.createElement('nav');
-      nav.id = 'ndPager';
-      nav.className = 'nd-pager';
-      host.appendChild(nav);
+  const translatedLangs = {};
+  const ensureNewsTranslation = (lang) => {
+    if (!cmsId || !NEWS || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = NEWS[lang];
+    if (t && t.title && t.title !== NEWS.ja.title) {
+      translatedLangs[lang] = true;
+      return;
     }
-    const s = PAGER[currentLang] || PAGER.ja;
-    nav.setAttribute('aria-label', s.all);
-    nav.textContent = '';
-    const i = ALL.indexOf(NEWS);
-    const side = (item, cls, label) => {
-      const el = document.createElement(item ? 'a' : 'span');
-      el.className = `nd-pager-item ${cls}`;
-      if (item) {
-        el.href = `news-detail.html?id=${encodeURIComponent(item.id)}`;
-        const l = document.createElement('span');
-        l.className = 'nd-pager-label';
-        l.textContent = label;
-        const d = document.createElement('time');
-        d.dateTime = item.date.replace(/\./g, '-');
-        d.textContent = item.date;
-        l.append(' ', d);
-        const t = document.createElement('span');
-        t.className = 'nd-pager-title';
-        t.textContent = (item[currentLang] || item.ja).title;
-        el.append(l, t);
-      }
-      return el;
-    };
-    const all = document.createElement('a');
-    all.className = 'nd-pager-all';
-    all.href = 'news.html?tab=news';
-    all.textContent = s.all;
-    nav.append(side(ALL[i - 1], 'is-newer', s.newer), all, side(ALL[i + 1], 'is-older', s.older));
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cmsId, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          NEWS[lang] = {
+            title: res.i18n.title || NEWS.ja.title,
+            body: formatCmsBody(res.i18n.body || NEWS.ja.body),
+          };
+          if (currentLang === lang) renderNews();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
   };
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -180,7 +162,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderNews();
-      renderPager();
+      ensureNewsTranslation(currentLang);
     });
   });
 
@@ -211,6 +193,54 @@
     });
   });
 
-  renderNews();
-  renderPager();
+  const formatCmsBody = (raw) => {
+    const str = String(raw || '').trim();
+    if (!str) return '';
+    if (/<[a-z][\s\S]*>/i.test(str)) return str;
+    return str
+      .split(/\n{2,}/)
+      .map((p) => `<p>${p.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br />')}</p>`)
+      .join('');
+  };
+
+  if (cmsId) {
+    renderNews();
+    fetch('/api/items?type=news')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const list = Array.isArray(data) ? data : (data?.items || []);
+        const row = list.find((r) => String(r.id) === String(cmsId));
+        if (row) {
+          let extra = {};
+          try { extra = JSON.parse(row.extra_json || '{}'); } catch (_) {}
+          const i18n = extra.i18n || {};
+          const staticMatch = ALL.find((n) => n.id === String(row.id) || `news-${n.id}` === String(row.id));
+          const titleJa = row.title || '';
+          const bodyJa = row.body || '';
+          const titleEn = i18n.en?.title || staticMatch?.en?.title || titleJa;
+          const bodyEn = i18n.en?.body || staticMatch?.en?.body || bodyJa;
+          const titleTh = i18n.th?.title || staticMatch?.th?.title || titleJa;
+          const bodyTh = i18n.th?.body || staticMatch?.th?.body || bodyJa;
+          NEWS = {
+            id: String(row.id),
+            category: String(row.category || 'NEWS').toUpperCase(),
+            date: String(row.published_date || '').replace(/-/g, '.'),
+            ja: { title: titleJa, body: formatCmsBody(bodyJa) },
+            en: { title: titleEn, body: formatCmsBody(bodyEn) },
+            th: { title: titleTh, body: formatCmsBody(bodyTh) },
+          };
+        } else {
+          NEWS = ALL[0] || null;
+        }
+        renderNews();
+        ensureNewsTranslation(currentLang);
+      })
+      .catch(() => {
+        NEWS = ALL[0] || null;
+        renderNews();
+        ensureNewsTranslation(currentLang);
+      });
+  } else {
+    renderNews();
+  }
 })();

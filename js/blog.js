@@ -3,8 +3,10 @@
 
   // ?id= picks the post from js/blog-data.js
   const ALL = window.ALT_BLOG || [];
-  const wanted = new URLSearchParams(location.search).get('id');
-  const POST = ALL.find((p) => p.id === wanted) || ALL[0];
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('id');
+  const cmsId = params.get('cms');
+  let POST = ALL.find((p) => p.id === wanted) || ALL[0];
   const CATS = { COLUMN: 'Column', CONFERENCE: 'Conference Presentations' };
 
   const UI_STRINGS = {
@@ -20,7 +22,6 @@
       nav_news: 'ニュース',
       nav_blog: 'ブログ',
       nav_members: 'コアメンバー',
-      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       toc_title: '目次',
       related_sub: '— 関連記事',
@@ -42,7 +43,6 @@
       nav_news: 'News',
       nav_blog: 'Blog',
       nav_members: 'Core Members',
-      nav_policy: 'Policy',
       nav_contact: 'Contact',
       toc_title: 'Table of Contents',
       related_sub: '— Related Insights',
@@ -64,7 +64,6 @@
       nav_news: 'ข่าวสาร',
       nav_blog: 'บล็อก',
       nav_members: 'ทีมงานหลัก',
-      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       toc_title: 'สารบัญบทความ',
       related_sub: '— บทความที่เกี่ยวข้อง',
@@ -103,7 +102,7 @@
     const dateEl = document.getElementById('artDate');
     dateEl.textContent = POST.date;
     dateEl.setAttribute('datetime', POST.date.replace(/\./g, '-'));
-    document.getElementById('artCategory').textContent = CATS[POST.category];
+    document.getElementById('artCategory').textContent = CATS[POST.category] || POST.category || 'Column';
     document.getElementById('artTitle').textContent = t.title;
     const heroEl = document.getElementById('artHero');
     if (heroEl) {
@@ -167,6 +166,31 @@
     });
   };
 
+  const translatedLangs = {};
+  const ensureBlogTranslation = (lang) => {
+    if (!cmsId || !POST || (lang !== 'en' && lang !== 'th')) return;
+    if (translatedLangs[lang]) return;
+    const t = POST[lang];
+    if (t && t.title && t.title !== POST.ja.title) {
+      translatedLangs[lang] = true;
+      return;
+    }
+    translatedLangs[lang] = true;
+    fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: cmsId, lang }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && res.i18n) {
+          POST[lang] = { title: res.i18n.title || POST.ja.title, body: res.i18n.body || POST.ja.body };
+          if (currentLang === lang) renderArticle();
+        }
+      })
+      .catch(() => { translatedLangs[lang] = false; });
+  };
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.lang;
@@ -176,6 +200,7 @@
         localStorage.setItem('alt_lang', currentLang);
       } catch (_) {}
       renderArticle();
+      ensureBlogTranslation(currentLang);
     });
   });
 
@@ -207,4 +232,38 @@
   });
 
   renderArticle();
+
+  if (cmsId) {
+    fetch('/api/items?type=blog', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rows = Array.isArray(data?.items) ? data.items : [];
+        const found = rows.find((r) => r.id === cmsId);
+        if (!found) return;
+        let extra = {};
+        try { extra = JSON.parse(found.extra_json || '{}'); } catch (_) {}
+        const i18n = extra.i18n || {};
+        const fmtDate = (found.published_date || '').replace(/-/g, '.') || '2026.12.16';
+        const jaContent = { title: found.title || '', body: found.body || '' };
+        const staticMatch = ALL.find((p) => p.id === found.id || `blog-${p.id}` === found.id);
+        POST = {
+          id: found.id,
+          category: found.category || 'COLUMN',
+          date: fmtDate,
+          image: found.image_url || '',
+          ja: jaContent,
+          en: {
+            title: i18n.en?.title || staticMatch?.en?.title || jaContent.title,
+            body: i18n.en?.body || staticMatch?.en?.body || jaContent.body,
+          },
+          th: {
+            title: i18n.th?.title || staticMatch?.th?.title || jaContent.title,
+            body: i18n.th?.body || staticMatch?.th?.body || jaContent.body,
+          },
+        };
+        renderArticle();
+        ensureBlogTranslation(currentLang);
+      })
+      .catch(() => {});
+  }
 })();

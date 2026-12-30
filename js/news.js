@@ -12,17 +12,10 @@
     COLUMN: { ja: 'コラム', en: 'Column', th: 'คอลัมน์' },
     CONFERENCE: { ja: '学会発表', en: 'Conference Presentations', th: 'นำเสนอทางวิชาการ' },
   };
-  // summary on the cards = first real paragraph of the article itself
-  const leadText = (html) => {
-    const doc = new DOMParser().parseFromString(String(html || '').replace(/<br\s*\/?>/gi, ' '), 'text/html');
-    const texts = [...doc.querySelectorAll('p')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    return texts.find((s) => s.length > 40) || texts[0] || '';
-  };
   const BLOG_ITEMS = (window.ALT_BLOG || []).map((p) => ({
     id: p.id, category: p.category, tagLabel: BLOG_CATS[p.category], date: p.date, image: p.image,
     href: `blog.html?id=${encodeURIComponent(p.id)}`,
     ja: p.ja.title, en: p.en.title, th: p.th.title,
-    lead: { ja: leadText(p.ja.body), en: leadText(p.en.body), th: leadText(p.th.body) },
   }));
 
   const VOICE_ITEMS = [
@@ -52,7 +45,7 @@
       id: 'pavilion',
       category: 'event',
       company: 'JAPAN PAVILION',
-      image: '../assets/images/voice-2.jpg',
+      image: '../assets/images/service-stage.jpg',
       href: 'voice-detail.html?id=pavilion',
       ja: {
         title: '「パビリオン設計・施工からSushi Pitch・商談創出まで一気通貫」',
@@ -74,7 +67,7 @@
       id: 'tech',
       category: 'web',
       company: 'TECH & B2B',
-      image: '../assets/images/voice-3.jpg',
+      image: '../assets/images/service-seminar.jpg',
       href: 'voice-detail.html?id=tech',
       ja: {
         title: '「タイ市場に根ざしたローカライズと継続的なB2B開拓を実現」',
@@ -191,7 +184,6 @@
       nav_works: '制作実績',
       nav_voice: 'お客様の声',
       nav_members: 'コアメンバー',
-      nav_policy: 'ポリシー',
       nav_contact: 'お問い合わせ',
       page_sub: 'お知らせ・ブログ',
       blog_sub: 'コラム・ブログ',
@@ -199,8 +191,7 @@
       tab_news: 'お知らせ News',
       tab_blog: 'コラム・ブログ Blog',
       tab_voice: 'お客様の声 Voice',
-      all_years: 'すべての年',
-      year_label: '年で絞り込む',
+      read_more: '詳しく見る',
       read_article: '記事を読む',
       empty: '該当する記事が見つかりませんでした。フィルターを切り替えてご覧ください。',
       contact_cta: 'お問い合わせ・無料相談はこちら',
@@ -221,7 +212,6 @@
       nav_works: 'Works',
       nav_voice: 'Voice',
       nav_members: 'Core Members',
-      nav_policy: 'Policy',
       nav_contact: 'Contact',
       page_sub: 'News · Blog',
       blog_sub: 'Columns & Blog',
@@ -229,8 +219,7 @@
       tab_news: 'News',
       tab_blog: 'Blog & Insights',
       tab_voice: 'Client Voice',
-      all_years: 'All years',
-      year_label: 'Filter by year',
+      read_more: 'Read more',
       read_article: 'Read Article',
       empty: 'No matching articles found. Try switching the filter above.',
       contact_cta: 'Contact Us for a Free Consultation',
@@ -251,7 +240,6 @@
       nav_works: 'ผลงาน',
       nav_voice: 'ความคิดเห็นจากลูกค้า',
       nav_members: 'ทีมงานหลัก',
-      nav_policy: 'นโยบาย',
       nav_contact: 'ติดต่อเรา',
       page_sub: 'ข่าวสาร · บทความ',
       blog_sub: 'บทความและบล็อก',
@@ -259,8 +247,7 @@
       tab_news: 'ข่าวสาร News',
       tab_blog: 'บทความ Blog',
       tab_voice: 'ความคิดเห็นจากลูกค้า Voice',
-      all_years: 'ทุกปี',
-      year_label: 'กรองตามปี',
+      read_more: 'ดูรายละเอียด',
       read_article: 'อ่านบทความ',
       empty: 'ไม่พบบทความในหมวดหมู่นี้ กรุณาลองเลือกตัวกรองอื่น',
       contact_cta: 'ติดต่อสอบถามและขอรับคำปรึกษาฟรี',
@@ -284,7 +271,6 @@
 
   let activeType = ['news', 'blog', 'voice'].includes(initialTab) ? initialTab : 'news';
   let activeCat = 'all';
-  let activeYear = 'all'; // news only
   let currentPage = 1;
 
   const filterRowEl = document.getElementById('ncFilterRow');
@@ -310,17 +296,6 @@
     const targetEl = (activeType === 'news' || activeType === 'blog') ? heroFiltersEl : filterRowEl;
     if (!targetEl) return;
     const filters = TAB_FILTERS[activeType] || TAB_FILTERS.news;
-    // same buttons as before: only switch the active one, so the colour fades like on WORKS
-    const key = `${activeType}-${currentLang}`;
-    if (targetEl.dataset.key === key) {
-      targetEl.querySelectorAll('.nc-filter-pill').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.cat === activeCat);
-      });
-      const yearEl = targetEl.querySelector('.nc-year-select');
-      if (yearEl) yearEl.value = activeYear;
-      return;
-    }
-    targetEl.dataset.key = key;
     targetEl.innerHTML = '';
     filters.forEach((f) => {
       const btn = document.createElement('button');
@@ -335,24 +310,6 @@
       });
       targetEl.appendChild(btn);
     });
-    if (activeType === 'news') {
-      const ui = UI[currentLang] || UI.ja;
-      const years = [...new Set(NEWS_ITEMS.map((n) => n.date.slice(0, 4)))].sort().reverse();
-      const wrap = document.createElement('label');
-      wrap.className = 'nc-year';
-      const select = document.createElement('select');
-      select.className = 'nc-year-select';
-      select.setAttribute('aria-label', ui.year_label);
-      select.append(new Option(ui.all_years, 'all'), ...years.map((y) => new Option(y, y)));
-      select.value = activeYear;
-      select.addEventListener('change', () => {
-        activeYear = select.value;
-        currentPage = 1;
-        renderUI();
-      });
-      wrap.appendChild(select);
-      targetEl.appendChild(wrap);
-    }
   };
 
   const renderUI = () => {
@@ -424,8 +381,7 @@
     const sourceList =
       activeType === 'blog' ? BLOG_ITEMS : activeType === 'voice' ? VOICE_ITEMS : NEWS_ITEMS;
     const filtered = sourceList.filter(
-      (item) => (activeCat === 'all' || item.category === activeCat)
-        && (!isNewsMode || activeYear === 'all' || item.date.startsWith(activeYear))
+      (item) => activeCat === 'all' || item.category === activeCat
     );
 
     if (countEl) {
@@ -433,7 +389,7 @@
       countEl.textContent = `${String(filtered.length).padStart(2, '0')} ${unit}`;
     }
 
-    const perPage = isBlogMode || isNewsMode ? 10 : 9; // blog: 1 large card + 9
+    const perPage = 9;
     const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
     if (currentPage > totalPages) currentPage = 1;
     const start = (currentPage - 1) * perPage;
@@ -443,7 +399,7 @@
       '../assets/images/about-expo.jpg',
       '../assets/images/works-stage.jpg',
       '../assets/images/about-japan-pavilion.jpg',
-      '../assets/images/service-group.jpg',
+      '../assets/images/about-expo.jpg',
       '../assets/images/tokyo-skyline.jpg',
       '../assets/images/blog-1.jpg',
     ];
@@ -458,18 +414,10 @@
       pageItems.forEach((item, idx) => {
         const title = item[currentLang] || item.ja;
         const { day, ym } = splitDate(item.date);
-        // year heading whenever the year changes
-        const year = item.date.slice(0, 4);
-        if (idx === 0 || pageItems[idx - 1].date.slice(0, 4) !== year) {
-          const head = document.createElement('h2');
-          head.className = 'nc-news-year';
-          head.textContent = year;
-          gridEl.appendChild(head);
-        }
         const row = document.createElement('a');
         row.href = item.href;
         row.className = 'nc-news-row';
-        row.style.animationDelay = `${idx * 80}ms`;
+        row.style.animationDelay = `${idx * 65}ms`;
         row.innerHTML = `
           <div class="nc-news-date">
             <span class="nc-news-day">${day}</span>
@@ -479,6 +427,7 @@
             <span class="nc-news-cat">${(((TAB_FILTERS.news.find((f) => f.id === item.category)) || {})[currentLang]) || item.category}</span>
           </div>
           <h3 class="nc-news-title">${title}</h3>
+          <span class="nc-news-more">${ui.read_more} <span class="nc-news-more-arrow" aria-hidden="true">→</span></span>
         `;
         gridEl.appendChild(row);
       });
@@ -521,23 +470,18 @@
           : (tagObj ? (tagObj[currentLang] || tagObj.ja) : item.category);
         const card = document.createElement('a');
         card.href = item.href;
-        const isLead = idx === 0 && currentPage === 1 && activeCat === 'all';
-        card.className = `nc-blog-card${isLead ? ' is-lead' : ''}`;
-        card.style.animationDelay = `${idx * 80}ms`;
+        card.className = 'nc-blog-card';
+        card.style.animationDelay = `${idx * 70}ms`;
         card.innerHTML = `
           <div class="nc-blog-thumb">
             <img src="${imgSrc}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
           </div>
           <div class="nc-blog-body">
-            <div class="nc-blog-meta">
-              <time class="nc-blog-date" datetime="${item.date.replace(/\./g, '-')}">${item.date}</time>
-              <span class="nc-blog-tag">${tagLabel}</span>
-            </div>
+            <time class="nc-blog-date" datetime="${item.date.replace(/\./g, '-')}">${item.date}</time>
             <h3 class="nc-blog-title">${title}</h3>
-            <p class="nc-blog-lead"></p>
+            <span class="nc-blog-tag">${tagLabel}</span>
           </div>
         `;
-        card.querySelector('.nc-blog-lead').textContent = item.lead ? (item.lead[currentLang] || item.lead.ja) : '';
         gridEl.appendChild(card);
       });
     }
@@ -585,7 +529,6 @@
   const switchTab = (nextType) => {
     activeType = ['news', 'blog', 'voice'].includes(nextType) ? nextType : 'news';
     activeCat = 'all';
-    activeYear = 'all';
     currentPage = 1;
     try {
       const u = new URL(window.location.href);
@@ -685,4 +628,22 @@
   }
 
   renderUI();
+
+  if (window.AltCMS) {
+    Promise.all([
+      window.AltCMS.fetchNews ? window.AltCMS.fetchNews() : null,
+      window.AltCMS.fetchBlogs ? window.AltCMS.fetchBlogs() : null,
+    ]).then(([remoteNews, remoteBlogs]) => {
+      let changed = false;
+      if (remoteNews && remoteNews.length && typeof NEWS_ITEMS !== 'undefined') {
+        NEWS_ITEMS.splice(0, NEWS_ITEMS.length, ...remoteNews);
+        changed = true;
+      }
+      if (remoteBlogs && remoteBlogs.length && typeof BLOG_ITEMS !== 'undefined') {
+        BLOG_ITEMS.splice(0, BLOG_ITEMS.length, ...remoteBlogs);
+        changed = true;
+      }
+      if (changed) renderUI();
+    });
+  }
 })();
