@@ -106,7 +106,13 @@
 
     const pWrap = document.getElementById('vdParagraphs');
     if (pWrap) {
-      pWrap.innerHTML = t.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      // summary, then questions and answers, then the client's own comment (folded)
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const wasOpen = pWrap.querySelector('.vd-original')?.open;
+      const label = { ja: '元のコメントを読む', en: 'Read the original comment', th: 'อ่านข้อความเดิมของลูกค้า' }[currentLang];
+      pWrap.innerHTML = `<p class="vd-sum">${esc(t.sum)}</p>`
+        + t.qa.map(([q, a], i) => `<section class="vd-qa"><h2><span class="vd-qa-num" aria-hidden="true">Q${i + 1}</span><span>${esc(q)}</span></h2><p>${esc(a)}</p></section>`).join('')
+        + `<details class="vd-original"${wasOpen ? ' open' : ''}><summary>${label}</summary><div>${t.paragraphs.map((p) => `<p>${p}</p>`).join('')}</div></details>`;
     }
 
     const compEl = document.getElementById('vdInfoCompany');
