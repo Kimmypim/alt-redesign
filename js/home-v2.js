@@ -1882,7 +1882,9 @@
   let queued = false;
   const check = () => {
     queued = false;
-    document.body.classList.toggle('is-at-footer', end.getBoundingClientRect().top < window.innerHeight);
+    const top = end.getBoundingClientRect().top;
+    document.body.classList.toggle('is-at-footer', top < window.innerHeight);
+    document.body.classList.toggle('is-nav-away', top < 80); // the panel has reached the menu bar
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', queue, { passive: true });

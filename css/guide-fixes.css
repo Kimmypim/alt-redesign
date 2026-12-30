@@ -218,3 +218,18 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vd-ori
   html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vd-qa { padding: 22px 0; }
   html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vd-qa h2 { gap: 10px; font-size: 18px; }
 }
+
+/* every page, tablet and desktop: softer shadow under the menu bar, footer small print large and bright enough to read */
+@media (min-width: 769px) {
+  html body .hv2-header:is(.is-scrolled, .scrolled) .hv2-nav-capsule { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); }
+  html body :is(.alt-ft-address, .alt-ft-copy) { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+  html body .alt-ft-legal a { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+  html body .alt-ft-legal a:hover { color: #ffffff; }
+}
+
+/* end of the page: the menu bar goes away so it does not cover CONTACT (class set in js/home-v2.js and js/nav-dropdown.js).
+   It stays while someone moves through it with the keyboard. */
+@media (min-width: 769px) {
+  html body.is-nav-away .hv2-header:not(:has(:focus-visible)) { opacity: 0; transform: translateY(-24px); transition: opacity 0.25s ease, transform 0.25s ease; }
+  html body.is-nav-away .hv2-header:not(:has(:focus-visible)) .hv2-nav-capsule { pointer-events: none; }
+}

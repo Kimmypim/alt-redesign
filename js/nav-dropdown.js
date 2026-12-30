@@ -285,6 +285,7 @@ document.querySelectorAll('.hv2-main-nav a.is-current').forEach((a) => a.setAttr
     // on a short page the button would only flash by, so it is left out
     const short = top + window.scrollY - window.innerHeight < 720;
     document.body.classList.toggle('is-at-footer', short || top < window.innerHeight);
+    document.body.classList.toggle('is-nav-away', top < 80 && window.scrollY > 36); // the panel has reached the menu bar
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', queue, { passive: true });
