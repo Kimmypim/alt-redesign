@@ -233,3 +233,10 @@ html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vd-ori
   html body.is-nav-away .hv2-header:not(:has(:focus-visible)) { opacity: 0; transform: translateY(-24px); transition: opacity 0.25s ease, transform 0.25s ease; }
   html body.is-nav-away .hv2-header:not(:has(:focus-visible)) .hv2-nav-capsule { pointer-events: none; }
 }
+
+/* every page, phones: footer address and copyright bright enough to read; phone, email and licence each on their own line */
+@media (max-width: 768px) {
+  html body :is(.alt-ft-address, .alt-ft-copy) { color: rgba(255, 255, 255, 0.72); }
+  html body .alt-ft-legal a { color: rgba(255, 255, 255, 0.8); }
+  html body .alt-ft-address .alt-ft-sep { display: block; height: 0; overflow: hidden; }
+}
