@@ -510,6 +510,8 @@ html[lang="th"] #news { font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', 'Not
 .h3-cmp img, .h3-work:hover .h3-cmp img { transform: none; transition: none; }
 .h3-cmp img { display: block; pointer-events: none; }
 .h3-cmp-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.h3-cmp-tag { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 4px; background: #111; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.5; pointer-events: none; }
+.h3-cmp-tag.is-right { left: auto; right: 12px; }
 .h3-cmp-bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
 .h3-cmp-knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--hv2-yellow); color: var(--hv2-ink); transform: translate(-50%, -50%); }
 .h3-cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
@@ -637,3 +639,6 @@ html body .alt-back-to-top.is-away, html body #altChatFab.is-away, html body .al
   html body .h3-svc-num { transition: background-color 0.35s ease !important; }
   html body .h3-svc-icon::after { transition: transform 0.35s ease !important; }
 }
+
+/* Japanese lines break between phrases, not inside a word */
+html[lang="ja"] :is(.h3-post-title, .h3-quote-text, .h3-work-title, .hv2-body-text) { word-break: auto-phrase; }

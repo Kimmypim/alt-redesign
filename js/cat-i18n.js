@@ -99,6 +99,48 @@
     document.querySelectorAll('.js-privacy-link').forEach((a) => { if (a.textContent !== label) a.textContent = label; });
   };
 
+  /* footer text and button labels shared by every page: [ja, en, th], matched by data-ft */
+  const SHARED = {
+    48: ['実績', 'Our work', 'ผลงาน'],
+    49: ['お客様の声', 'Client stories', 'เสียงจากลูกค้า'],
+    50: ['ニュース', 'News', 'ข่าวสาร'],
+    51: ['ブログ', 'Blog', 'บล็อก'],
+    52: ['会社概要', 'Company', 'เกี่ยวกับเรา'],
+    62: ['ページの先頭へ', 'Back to top', 'กลับขึ้นด้านบน'],
+    69: ['バンコクと東京で、事業開発、デザイン、システム開発を手がけています。', 'Business development, design and software from our teams in Bangkok and Tokyo.', 'ทีมกรุงเทพฯ และโตเกียวรับงานพัฒนาธุรกิจ ออกแบบ และพัฒนาระบบ'],
+    70: ['サービス', 'Services', 'บริการ'],
+    71: ['オルトについて', 'About ALT', 'รู้จัก ALT'],
+    72: ['私たちの仕事の進め方', 'How we work', 'วิธีทำงานของเรา'],
+    73: ['バンコク本社', 'Bangkok head office', 'สำนักงานใหญ่กรุงเทพฯ'],
+    74: ['東京法人', 'Tokyo affiliate', 'บริษัทในโตเกียว'],
+    75: ['実績と読みもの', 'Work and articles', 'ผลงานและบทความ'],
+    76: ['お問い合わせ', 'Get in touch', 'ติดต่อเรา'],
+    78: ['タイ旅行業許可番号 11/14322', 'Thai tourism business licence 11/14322', 'ใบอนุญาตประกอบธุรกิจนำเที่ยวเลขที่ 11/14322'],
+    79: ['プライバシーポリシー', 'Privacy policy', 'นโยบายความเป็นส่วนตัว'],
+    80: ['Cookieポリシー', 'Cookie policy', 'นโยบายคุกกี้'],
+  };
+  const LABELS = {
+    lang: ['言語を選ぶ', 'Select language', 'เลือกภาษา'],
+    open: ['メニューを開く', 'Open menu', 'เปิดเมนู'],
+    close: ['メニューを閉じる', 'Close menu', 'ปิดเมนู'],
+    top: ['ページの先頭へ', 'Back to top', 'กลับขึ้นด้านบน'],
+    sns: ['公式アカウント', 'Follow us', 'ติดตามเรา'],
+  };
+  const menuBtn = document.querySelector('.hv2-mobile-btn');
+  const translateShared = () => {
+    const col = { ja: 0, en: 1, th: 2 }[(document.documentElement.lang || 'ja').slice(0, 2)] ?? 0;
+    document.querySelectorAll('[data-ft]').forEach((el) => {
+      const text = SHARED[el.dataset.ft]?.[col];
+      if (text && el.textContent !== text) el.textContent = text;
+    });
+    const label = (sel, name) => document.querySelectorAll(sel).forEach((el) => el.setAttribute('aria-label', LABELS[name][col]));
+    label('.hv2-lang-switch', 'lang');
+    label('.alt-ft-pagetop, #altBackToTop', 'top');
+    label('.alt-ft-socials', 'sns');
+    if (menuBtn) label('.hv2-mobile-btn', menuBtn.getAttribute('aria-expanded') === 'true' ? 'close' : 'open');
+  };
+  if (menuBtn) new MutationObserver(translateShared).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
+
   /* page <title>: translate the fixed Japanese suffix to the selected language */
   const TITLE_MAP = [
     ['会社概要・企業理念・アクセス', 'Company Profile, Philosophy & Access', 'ข้อมูลบริษัท ปรัชญา และการเดินทาง'],
@@ -125,11 +167,12 @@
     const next = TITLE_VARIANTS[{ ja: 0, en: 1, th: 2 }[lang] ?? 0];
     if (document.title !== next) document.title = next;
   };
-  new MutationObserver(() => { translate(); translateUi(); translatePrivacy(); translateTitle(); }).observe(document.documentElement, {
+  new MutationObserver(() => { translate(); translateUi(); translatePrivacy(); translateTitle(); translateShared(); }).observe(document.documentElement, {
     subtree: true, childList: true, attributes: true, attributeFilter: ['lang']
   });
   translate();
   translateUi();
   translatePrivacy();
   translateTitle();
+  translateShared();
 })();

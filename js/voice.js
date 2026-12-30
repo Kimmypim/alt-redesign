@@ -306,9 +306,9 @@
   // 6. Trilingual i18n (synced with localStorage 'alt_lang')
   const i18n = {
     ja: {
-      nav_tagline: '東京 × バンコク 日タイ事業デザイン支援', nav_about: '私たちについて',
-      nav_message: '代表ご挨拶', nav_service: 'サービス',
-      nav_process: '作業の流れ', nav_market: 'プロセス', nav_works: '制作実績', nav_voice: 'お客様の声', nav_company: '会社概要', nav_members: 'コアメンバー',
+      nav_tagline: '日本とタイでビジネスをデザインする', nav_about: 'オルトについて',
+      nav_message: '代表メッセージ', nav_service: 'サービス',
+      nav_process: '作業の流れ', nav_market: 'プロセス', nav_works: '実績', nav_voice: 'お客様の声', nav_company: '会社概要', nav_members: 'メンバー',
       nav_policy: 'ポリシー', nav_contact: 'お問い合わせ',
       vp_sub: 'お客様の声',
       vp_lead: '公的機関の連続マッチング企画から、ジャパンパビリオン運営、日系テクノロジー企業のタイ市場展開まで。戦略と現地実行を共創したパートナーの皆様からの評価とプロジェクト詳細をご紹介します。',
@@ -332,10 +332,10 @@
       sm_h_challenge: '背景・課題 / Challenge', sm_h_approach: 'ALTの支援内容 / Approach & Delivery', sm_h_outcome: '成果・パートナー評価 / Outcome', sm_cta: 'この事例について相談する', sm_close: '閉じる',
     },
     en: {
-      nav_tagline: 'Tokyo × Bangkok · Japan–Thailand Business Design', nav_about: 'About Us',
-      nav_message: 'Message', nav_service: 'Services',
-      nav_process: 'Process', nav_market: 'Process', nav_works: 'Works', nav_voice: 'Voices', nav_company: 'Company', nav_members: 'Core Members',
-      nav_policy: 'Policy', nav_contact: 'Contact Us',
+      nav_tagline: 'Designing businesses in Japan and Thailand', nav_about: 'About ALT',
+      nav_message: 'From our founder', nav_service: 'Services',
+      nav_process: 'Process', nav_market: 'Process', nav_works: 'Our work', nav_voice: 'Client stories', nav_company: 'Company', nav_members: 'Our team',
+      nav_policy: 'Policy', nav_contact: 'Contact',
       vp_sub: 'Client Voice',
       vp_lead: 'From public-sector DX series and Japan Pavilions to localized B2B expansion for Japanese tech leaders—explore how our partners evaluate working with ALT.',
       vp_back: 'Back to Home VOICE Section',
@@ -358,9 +358,9 @@
       sm_h_challenge: 'Background & Challenge', sm_h_approach: 'ALT Approach & Delivery', sm_h_outcome: 'Outcome & Impact', sm_cta: 'Discuss a Similar Project', sm_close: 'Close',
     },
     th: {
-      nav_tagline: 'โตเกียว × กรุงเทพฯ · พันธมิตรธุรกิจไทย–ญี่ปุ่น', nav_about: 'เกี่ยวกับเรา',
-      nav_message: 'สารจากผู้บริหาร', nav_service: 'บริการ',
-      nav_process: 'ขั้นตอนการทำงาน', nav_market: 'กระบวนการ', nav_works: 'ผลงาน', nav_voice: 'ความคิดเห็นจากลูกค้า', nav_company: 'ข้อมูลบริษัท', nav_members: 'ทีมผู้บริหาร', nav_contact: 'ติดต่อเรา',
+      nav_tagline: 'ออกแบบธุรกิจในไทยและญี่ปุ่น', nav_about: 'รู้จัก ALT',
+      nav_message: 'สารจากผู้ก่อตั้ง', nav_service: 'บริการ',
+      nav_process: 'ขั้นตอนการทำงาน', nav_market: 'กระบวนการ', nav_works: 'ผลงาน', nav_voice: 'เสียงจากลูกค้า', nav_company: 'เกี่ยวกับเรา', nav_members: 'ทีมงาน', nav_contact: 'ติดต่อเรา',
       vp_sub: 'ความคิดเห็นจากลูกค้า',
       vp_lead: 'ตั้งแต่โครงการภาครัฐ งาน Japan Pavilion ไปจนถึงการขยายตลาด B2B ขององค์กรเทคโนโลยีญี่ปุ่นในไทย ดูรายละเอียดและเรื่องราวความสำเร็จของพันธมิตรที่ร่วมงานกับ ALT',
       vp_back: 'กลับไปยังส่วน VOICE หน้าแรก',

@@ -45,3 +45,7 @@ html body .h3-res-row { border-top: 2px solid #ccc9c0; }
 .bar-reveal:not(h1) .bar-char-text { opacity: 1 !important; animation: none !important; }
 .bar-reveal:not(h1) .bar-char::after { display: none !important; }
 .msg-reveal, .msg-sec-title.bar-reveal + .msg-sec-sub { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* footer: keep Japanese phrases and the licence line whole when they wrap */
+.alt-ft-tagline { word-break: auto-phrase; text-wrap: pretty; }
+.alt-ft-address [data-ft] { display: inline-block; }
