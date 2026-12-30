@@ -3,46 +3,34 @@
 
   const SERVICES = [
     {
-      id: 'consulting',
-      kicker: '01 · BUSINESS CONSULTING',
-      image: '../assets/images/home-v2/153a0.jpg',
-      ja: {
-        title: 'ビジネスコンサルティング',
-        desc: '市場調査、フィージビリティスタディ、市場参入戦略の策定、および専門家との連携調整を支援します。',
-      },
-      en: {
-        title: 'Business Consulting',
-        desc: 'Market research, feasibility studies, entry strategy and specialist coordination.',
-      },
-      th: {
-        title: 'ที่ปรึกษาธุรกิจ',
-        desc: 'วิจัยตลาด ศึกษาความเป็นไปได้ วางกลยุทธ์การเข้าสู่ตลาด และประสานงานผู้เชี่ยวชาญ',
-      },
-    },
-    {
       id: 'bd',
-      kicker: '02 · JAPAN–THAILAND BUSINESS DEVELOPMENT',
+      kicker: '01 · JAPAN–THAILAND BUSINESS DEVELOPMENT',
       image: '../assets/images/home-v2/32a19.jpg',
     },
     {
       id: 'design',
-      kicker: '03 · DESIGN & MARKETING',
+      kicker: '02 · DESIGN & MARKETING',
       image: '../assets/images/home-v2/def64.jpg',
     },
     {
       id: 'tech',
-      kicker: '04 · TECHNOLOGY & AI',
+      kicker: '03 · TECHNOLOGY & AI',
       image: '../assets/images/home-v2/a7694.jpg',
     },
     {
       id: 'events',
-      kicker: '05 · EVENTS & EXHIBITIONS',
+      kicker: '04 · EVENTS & EXHIBITIONS',
       image: '../assets/images/home-v2/f0934.jpg',
     },
     {
       id: 'research',
-      kicker: '06 · RESEARCH & INNOVATION',
+      kicker: '05 · RESEARCH & INNOVATION',
       image: '../assets/images/home-v2/c0985.jpg',
+    },
+    {
+      id: 'wellness',
+      kicker: '06 · HEALTHCARE & WELLNESS',
+      image: '../assets/images/works/live/belix-dental.jpg?v=134',
     },
   ];
 
@@ -140,9 +128,8 @@
     if (!gridEl) return;
 
     gridEl.innerHTML = SERVICES.map((s, idx) => {
-      const copy = (window.SERVICE_COPY || {})[s.id];
-      const c = copy && (copy[currentLang] || copy.ja);
-      const t = c ? { title: c.name, desc: c.card } : s[currentLang] || s.ja;
+      const c = window.SERVICE_COPY[s.id][currentLang];
+      const t = { title: c.name, desc: c.card };
       const kicker = currentLang === 'en' ? `${s.kicker.slice(0, 2)} · SERVICE` : s.kicker;
       return `
         <a href="service-detail.html?id=${s.id}" class="sv-card" aria-label="${t.title.replace(/"/g, '&quot;')}" aria-describedby="svDesc${idx}" style="animation-delay: ${idx * 75}ms">

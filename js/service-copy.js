@@ -1,5 +1,5 @@
-// Text of the five services (Japanese, English, Thai), from ALT_Site_Copy.xlsx, sheet SERVICE DETAIL.
-// Used by service.js (cards) and service-detail.js. Business Consulting keeps its own text in service-detail.js.
+// Text of the six services (Japanese, English, Thai), from ALT_Site_Copy.xlsx, sheet SERVICE DETAIL.
+// Used by service.js (cards) and service-detail.js.
 window.SERVICE_COPY = {
   "bd": {
     "ja": {
@@ -1390,6 +1390,284 @@ window.SERVICE_COPY = {
         {
           "q": "ผลที่ศึกษาได้จะเผยแพร่ต่อสาธารณะไหม",
           "a": "เราตกลงล่วงหน้าว่าข้อมูลใดใช้ภายในและส่วนใดเผยแพร่ได้ หากจะนำงานวิจัยร่วมไปเสนอในที่ประชุมวิชาการ ทุกฝ่ายจะกำหนดขอบเขตข้อมูลและขั้นตอนตรวจทานร่วมกัน"
+        }
+      ]
+    }
+  },
+  "wellness": {
+    "ja": {
+      "name": "ヘルスケア・ウェルネス",
+      "card": "医療・美容・健康分野で、専門家とタイFDAへの申請を支援し、販路開拓や販促も担います。",
+      "pageTitle": "ヘルスケア・ウェルネス | ALT DESIGN OFFICE",
+      "pageDesc": "医療機器や化粧品、健康関連製品をタイで販売したい企業へ。オルトが市場調査と販売先の開拓、専門家と連携したタイFDAへの申請準備、現地での販促を支援します。",
+      "title": "ヘルスケア・ウェルネス",
+      "lead": "医療・美容・健康分野で、タイ市場へ。",
+      "desc": "医療機器や化粧品を、タイでは誰が選び、どこで買うのか。オルトは現地の医療従事者や販売店に話を聞き、商品の用途に合う販売先を探します。専門家と連携したタイFDAへの申請準備から、代理店との商談、発売後の販促まで支援します。",
+      "support": [
+        {
+          "title": "医療・美容・健康分野の市場調査",
+          "desc": "タイの病院や専門店がどんな製品をどこから仕入れているかを調べます。用途が近い製品の価格や販売経路を比べ、最初に提案する相手を絞ります。"
+        },
+        {
+          "title": "医療従事者への聞き取り",
+          "desc": "医療従事者に製品の使い方を説明し、日々の仕事に取り入れられるかを聞きます。導入前に試したいことや、操作の研修で必要なことも伺います。"
+        },
+        {
+          "title": "タイFDAへの申請支援",
+          "desc": "製品の仕様や用途を現地の専門家と確認し、申請に向けて手元の資料を点検します。不足分を誰が用意するか決め、書類の準備を進めます。"
+        },
+        {
+          "title": "代理店の開拓と商談の手配",
+          "desc": "医療機器や化粧品を扱う代理店を探し、取扱商品や販売先を確認してから打診します。実物を見ながら話せるよう、実演の会場や通訳も手配します。"
+        },
+        {
+          "title": "美容・健康商品のテスト販売",
+          "desc": "販売店と相談し、商品を試してもらう相手や販売方法を決めます。購入の決め手や、価格と使い方についての意見を聞き、提案内容を見直します。"
+        },
+        {
+          "title": "現地でのマーケティング",
+          "desc": "店頭やSNSに寄せられる質問から、商品を紹介する記事や動画の題材を選びます。公開後の反応を見て、次の広告や投稿の内容を決めます。"
+        },
+        {
+          "title": "多言語のWebサイト・販促物制作",
+          "desc": "医療従事者向けの製品資料と、購入を検討する人が読むWebサイト。読み手に合わせて写真や説明を選び、日本語・タイ語・英語で制作します。"
+        }
+      ],
+      "strengths": [
+        {
+          "title": "使う人と買う人、両方に聞く",
+          "desc": "医療機器を使う人は操作のしやすさを、購買担当者は消耗品を含めた年間費用を知りたいかもしれません。それぞれの関心を聞き、説明の順番を変えます。"
+        },
+        {
+          "title": "製品の表現を専門家に確認",
+          "desc": "日本向けの製品資料にある一文を、タイの営業資料にも使えるか。判断に迷う箇所を抜き出して専門家に相談し、回答を現地の制作チームにも共有します。"
+        },
+        {
+          "title": "医院選びで気になることを伝える",
+          "desc": "初めて受診する人が医院を選ぶとき、何を知りたいか。クリニックの皆さんと話し合い、Webサイトや動画でどんな特徴を紹介するかを決めます。"
+        }
+      ],
+      "deliver": "市場調査レポート、申請資料のチェックリスト、代理店候補と打診結果の一覧、商談記録、多言語のWebサイトや販促資料",
+      "case": {
+        "title": "バンコクの歯科医院、Belix Dental ClinicのWebサイトと動画を制作",
+        "overview": "バンコクで専門分野の異なる歯科医師が集まるBelix Dental Clinic。患者さんの視点で医院の特徴を整理し、Webサイトや動画、SNSで紹介しました。",
+        "challenge": "医院が伝えたいことのうち、初めて受診する方にとって、歯科医院を選ぶ決め手になるのはどこか。患者さんに先に伝えるべき情報を絞る必要がありました。",
+        "scope": "クリニックの皆さんと、初診の前に知りたいことを一つずつ話し合いました。そこで挙がった医院の強みを読みやすいWebサイトにまとめ、動画制作やSNSでの発信にも生かしました。"
+      },
+      "ctaDesc": "タイで販売を考えている製品や、現地で広めたいサービスについてお聞かせください。市場の調査、申請の準備、代理店探しなど、必要なところからお手伝いします。",
+      "ctaBtn": "ヘルスケア・ウェルネスの相談をする",
+      "faqs": [
+        {
+          "q": "日本で販売している医療機器の需要をタイで調べられますか？",
+          "a": "まず、日本で誰がどんな場面で使っているかを教えてください。タイの病院や販売店に、同じ用途で今は何を使っているか、買い替えるとしたら何が決め手になるかを聞きます。"
+        },
+        {
+          "q": "タイFDAへの申請は、どこまで手伝ってもらえますか？",
+          "a": "用途や仕様が分かる資料を拝見し、現地の専門家と申請に必要な準備を確認します。オルトは書類の取りまとめや関係者との連絡を担当します。審査の結果や時期をお約束することはできません。"
+        },
+        {
+          "q": "販売後のメンテナンスも頼める代理店を探せますか？",
+          "a": "はい。点検の頻度、必要な技術、交換部品の手配方法を伺い、候補先に対応地域や修理体制を確認します。自社で修理できる範囲と外部に委託する範囲も分けてお伝えします。"
+        },
+        {
+          "q": "商談で実際に健康機器を試してもらえますか？",
+          "a": "機器の大きさや電源、実演に必要な条件を伺い、会場や相手先と相談します。実物の持ち込みが難しい場合は、操作動画を見ながら質問を受ける進め方もご提案します。"
+        },
+        {
+          "q": "化粧品の販売先を決める前に、現地の反応を確かめられますか？",
+          "a": "はい。想定する購入者や販売店に、普段使っている商品や選ぶ理由を聞きます。価格や使い方、パッケージへの反応を比べ、提案する販売先を検討します。"
+        },
+        {
+          "q": "日本の製品パンフレットをタイでも使えますか？",
+          "a": "日本語版を拝見し、現地の読者に説明を補う箇所や、専門家に表現を確認したい箇所を挙げます。確認した内容をもとに、タイ語の原稿とデザインを整えます。"
+        },
+        {
+          "q": "クリニックのWebサイトとSNSをまとめてお願いできますか？",
+          "a": "はい。初めて来院する方からよく聞かれる質問を伺い、Webサイトで詳しく説明する内容と、SNSで写真や動画を使って伝える内容を一緒に決めます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Healthcare & Wellness",
+      "card": "We help health and beauty brands with Thai FDA filings, distribution and marketing.",
+      "pageTitle": "Healthcare & Wellness | ALT DESIGN OFFICE",
+      "pageDesc": "ALT helps companies bring medical devices, cosmetics and wellness products to Thailand. We research the market, find distributors, help prepare Thai FDA applications with local specialists and plan promotions.",
+      "title": "Healthcare & Wellness",
+      "lead": "Bring your health and beauty products to Thailand",
+      "desc": "Who chooses medical devices or cosmetics in Thailand, and where do they buy them? We interview professionals and retailers, find distributors, help prepare Thai FDA applications with local specialists and promote products after launch.",
+      "support": [
+        {
+          "title": "Health and beauty market research",
+          "desc": "We ask Thai hospitals and specialist retailers what they buy and from whom. We compare prices and sales channels for similar products to identify prospects."
+        },
+        {
+          "title": "Interviews with local specialists",
+          "desc": "We show healthcare professionals how a product works and ask how it would fit into their day, what they would test and what training staff might need."
+        },
+        {
+          "title": "Thai FDA application support",
+          "desc": "We review the product specifications and intended use with local specialists, check your documents and agree who will supply any missing information."
+        },
+        {
+          "title": "Distributor outreach and meetings",
+          "desc": "We check which products distributors carry and whom they sell to before approaching them. We arrange interpreters and venues for product demonstrations."
+        },
+        {
+          "title": "Trial sales for beauty and wellness products",
+          "desc": "We work with retailers to plan a trial, ask what led customers to buy and what questions they had about price or use, then refine the sales pitch."
+        },
+        {
+          "title": "Marketing in Thailand",
+          "desc": "We use questions from stores and social media to plan articles and videos about your products. We review the response before planning new ads and posts."
+        },
+        {
+          "title": "Multilingual websites and sales materials",
+          "desc": "We choose photos and copy for each audience, from product sheets for clinicians to consumer websites, in Japanese, Thai and English."
+        }
+      ],
+      "strengths": [
+        {
+          "title": "We talk to users and buyers",
+          "desc": "Staff may ask how easy a device is to use. Buyers may want the annual cost including consumables. We adapt the pitch to the person across the table."
+        },
+        {
+          "title": "Specialist review of product wording",
+          "desc": "Can a line from your Japanese brochure go into your Thai sales materials? We flag the exact wording for specialist review and share the feedback with the local creative team."
+        },
+        {
+          "title": "Clinic websites shaped by patient questions",
+          "desc": "We talk to the clinic team about what patients want to know before a first visit. Together we choose which features of the clinic to highlight online and in videos."
+        }
+      ],
+      "deliver": "Market report, application checklist, distributor shortlist with responses, meeting notes, multilingual websites and sales materials",
+      "case": {
+        "title": "A website and videos for Belix Dental Clinic in Bangkok",
+        "overview": "Belix Dental Clinic brings together dentists with different specialties in Bangkok. We introduced the clinic through its website, videos and social media with prospective patients in mind.",
+        "challenge": "The clinic had plenty to share. The challenge was deciding which details would help a first-time patient choose a dentist and which to present first.",
+        "scope": "We asked the clinic team what patients would want to know before their first appointment. We built the website around those priorities and used them to shape videos and social posts."
+      },
+      "ctaDesc": "Tell us about the product or service you’d like to introduce in Thailand. We can start with market research, application paperwork or a search for distributors.",
+      "ctaBtn": "Discuss your healthcare or wellness project",
+      "faqs": [
+        {
+          "q": "Can you assess demand in Thailand for a medical device we sell in Japan?",
+          "a": "Tell us who uses the device in Japan and what they use it for. We’ll ask hospitals and suppliers in Thailand what they use for the same task and what would persuade them to switch."
+        },
+        {
+          "q": "How can you help with a Thai FDA application?",
+          "a": "We review the intended use and specifications with local specialists to plan the application. ALT coordinates the paperwork and communication. We can’t guarantee a decision or a review date."
+        },
+        {
+          "q": "Can you look for a distributor that also services our equipment?",
+          "a": "Yes. We ask about service intervals, technical skills and spare parts. We then check each distributor’s coverage, which repairs they handle in-house and which they outsource."
+        },
+        {
+          "q": "Can potential partners try our equipment at a meeting?",
+          "a": "We check the equipment’s size, power supply and demonstration requirements with you, then consult the venue and your guests. If you can’t bring it, we can plan a Q&A around a video demonstration."
+        },
+        {
+          "q": "Can we test interest in our cosmetics before choosing a sales channel?",
+          "a": "Yes. We ask potential customers and retailers which products they choose and why. We compare reactions to price, directions and packaging to help you decide which retailers to approach."
+        },
+        {
+          "q": "Can we adapt our Japanese product brochure for Thailand?",
+          "a": "We review your brochure for details that Thai readers may need explained and wording that needs specialist review. We use that feedback to adapt the copy and design for Thailand."
+        },
+        {
+          "q": "Can you handle both our clinic’s website and social media?",
+          "a": "Yes. We ask which questions first-time patients often raise. Together we decide what to explain in detail on the website and what to show in photos or videos on social media."
+        }
+      ]
+    },
+    "th": {
+      "name": "สุขภาพและเวลเนส",
+      "card": "เราช่วยธุรกิจการแพทย์ สุขภาพ และความงามเตรียมยื่น อย. ร่วมกับผู้เชี่ยวชาญ หาคู่ค้า และทำตลาด",
+      "pageTitle": "สุขภาพและเวลเนส | ALT DESIGN OFFICE",
+      "pageDesc": "ALT ช่วยธุรกิจเครื่องมือแพทย์ เครื่องสำอาง และผลิตภัณฑ์สุขภาพสำรวจตลาดไทย หาตัวแทนจำหน่าย เตรียมเอกสารยื่น อย. ร่วมกับผู้เชี่ยวชาญ และวางแผนการตลาด",
+      "title": "สุขภาพและเวลเนส",
+      "lead": "เปิดตลาดสินค้าเพื่อสุขภาพและความงามในไทย",
+      "desc": "ใครเลือกซื้อเครื่องมือแพทย์หรือเครื่องสำอางในไทย และซื้อที่ไหน เราคุยกับบุคลากรทางการแพทย์และร้านค้า หาตัวแทนจำหน่าย เตรียมเอกสารยื่น อย. ร่วมกับผู้เชี่ยวชาญ และช่วยทำการตลาดหลังเปิดตัว",
+      "support": [
+        {
+          "title": "สำรวจตลาดสุขภาพและความงาม",
+          "desc": "เราสอบถามโรงพยาบาลและร้านค้าเฉพาะทางในไทยว่าซื้ออะไรจากใคร แล้วเทียบราคาและช่องทางขายของสินค้าที่ใช้ทดแทนกันได้เพื่อคัดเลือกคู่ค้า"
+        },
+        {
+          "title": "สัมภาษณ์ผู้เชี่ยวชาญในไทย",
+          "desc": "เราอธิบายวิธีใช้ผลิตภัณฑ์ให้บุคลากรทางการแพทย์ฟัง แล้วถามว่าเข้ากับงานประจำไหม อยากลองอะไร และต้องฝึกอบรมทีมเรื่องใดบ้าง"
+        },
+        {
+          "title": "ช่วยเตรียมคำขอ อย.",
+          "desc": "เราทบทวนข้อมูลจำเพาะและวัตถุประสงค์การใช้กับผู้เชี่ยวชาญในไทย ตรวจเอกสารที่มี และตกลงกันว่าใครจะเตรียมส่วนที่ขาดสำหรับยื่นคำขอ"
+        },
+        {
+          "title": "หาตัวแทนจำหน่ายและนัดเจรจา",
+          "desc": "เราตรวจสอบสินค้าและฐานลูกค้าของตัวแทนจำหน่ายเครื่องมือแพทย์หรือเครื่องสำอางก่อนติดต่อ พร้อมจัดหาล่ามและสถานที่สาธิตสินค้า"
+        },
+        {
+          "title": "ทดลองขายผลิตภัณฑ์สุขภาพและความงาม",
+          "desc": "เราวางแผนทดลองขายกับร้านค้า สอบถามเหตุผลที่ลูกค้าเลือกซื้อและข้อสงสัยเรื่องราคาหรือวิธีใช้ แล้วนำมาปรับการนำเสนอสินค้า"
+        },
+        {
+          "title": "ทำการตลาดในไทย",
+          "desc": "เรานำคำถามจากหน้าร้านและโซเชียลมีเดียมาเลือกหัวข้อบทความและวิดีโอแนะนำสินค้า แล้วดูผลตอบรับเพื่อวางแผนโฆษณาและโพสต์ครั้งต่อไป"
+        },
+        {
+          "title": "เว็บไซต์และสื่อการขายหลายภาษา",
+          "desc": "เราเลือกภาพและคำอธิบายให้เหมาะกับผู้อ่าน ทั้งเอกสารสินค้าสำหรับบุคลากรทางการแพทย์และเว็บไซต์สำหรับผู้ซื้อ ในภาษาไทย ญี่ปุ่น และอังกฤษ"
+        }
+      ],
+      "strengths": [
+        {
+          "title": "คุยทั้งกับผู้ใช้และผู้จัดซื้อ",
+          "desc": "ผู้ใช้อาจสนใจว่าเครื่องใช้ง่ายไหม ส่วนฝ่ายจัดซื้ออยากรู้ค่าใช้จ่ายต่อปีรวมวัสดุสิ้นเปลือง เราจึงเรียงประเด็นนำเสนอให้ตรงกับคนที่กำลังคุยด้วย"
+        },
+        {
+          "title": "ปรึกษาผู้เชี่ยวชาญเรื่องข้อความแนะนำสินค้า",
+          "desc": "ประโยคในโบรชัวร์ญี่ปุ่นใช้ในเอกสารขายที่ไทยได้ไหม เราหยิบข้อความที่ยังไม่แน่ใจไปปรึกษาผู้เชี่ยวชาญ แล้วส่งข้อคิดเห็นให้ทีมที่ทำสื่อในไทย"
+        },
+        {
+          "title": "แนะนำคลินิกจากมุมมองของคนไข้",
+          "desc": "เราคุยกับทีมคลินิกว่าคนไข้ที่กำลังเลือกคลินิกอยากรู้อะไรก่อนมาครั้งแรก แล้วร่วมกันเลือกจุดเด่นที่จะนำเสนอผ่านเว็บไซต์และวิดีโอ"
+        }
+      ],
+      "deliver": "รายงานตลาด รายการตรวจเอกสารยื่นคำขอ รายชื่อตัวแทนจำหน่ายพร้อมผลการติดต่อ บันทึกการเจรจา เว็บไซต์และสื่อการขายหลายภาษา",
+      "case": {
+        "title": "เว็บไซต์และวิดีโอสำหรับ Belix Dental Clinic ในกรุงเทพฯ",
+        "overview": "Belix Dental Clinic ในกรุงเทพฯ มีทันตแพทย์หลายสาขา เรานำจุดเด่นของคลินิกมาเล่าผ่านเว็บไซต์ วิดีโอ และโซเชียลมีเดีย โดยคำนึงถึงสิ่งที่คนไข้สนใจ",
+        "challenge": "คลินิกมีข้อมูลหลายอย่างที่อยากเล่า โจทย์คือเลือกว่าข้อมูลใดช่วยให้คนไข้ตัดสินใจเลือกคลินิกได้ และควรนำเสนอเรื่องใดก่อน",
+        "scope": "เราคุยกับทีมคลินิกถึงสิ่งที่คนไข้อยากรู้ก่อนนัดครั้งแรก แล้วนำจุดเด่นที่คัดเลือกด้วยกันมาจัดทำเว็บไซต์ที่อ่านง่าย ผลิตวิดีโอ และวางเนื้อหาบนโซเชียลมีเดีย"
+      },
+      "ctaDesc": "เล่าให้เราฟังถึงสินค้าหรือบริการที่อยากทำตลาดในไทย เราช่วยได้ตั้งแต่สำรวจตลาด เตรียมเอกสารยื่นคำขอ หรือหาตัวแทนจำหน่าย ตามสิ่งที่คุณต้องการ",
+      "ctaBtn": "ปรึกษาเรื่องธุรกิจสุขภาพและเวลเนส",
+      "faqs": [
+        {
+          "q": "เครื่องมือแพทย์ที่ขายอยู่ในญี่ปุ่นจะมีตลาดในไทยไหม",
+          "a": "ขอทราบก่อนว่าในญี่ปุ่นใครใช้อุปกรณ์นี้และใช้ทำอะไร เราจะสอบถามโรงพยาบาลและผู้จำหน่ายในไทยว่าปัจจุบันใช้อะไรในงานเดียวกัน และอะไรจะทำให้ตัดสินใจเปลี่ยนมาใช้รุ่นใหม่"
+        },
+        {
+          "q": "ช่วยเรื่องการยื่นคำขอกับ อย. ได้ถึงขั้นไหน",
+          "a": "เราดูเอกสารที่ระบุการใช้งานและข้อมูลจำเพาะกับผู้เชี่ยวชาญในไทยเพื่อวางแผนยื่นคำขอ ALT ช่วยรวบรวมเอกสารและประสานงาน โดยไม่สามารถรับประกันผลหรือระยะเวลาพิจารณาได้"
+        },
+        {
+          "q": "ช่วยหาตัวแทนจำหน่ายที่มีบริการดูแลเครื่องหลังการขายได้ไหม",
+          "a": "ได้ เราสอบถามรอบการตรวจเช็ก ทักษะที่ต้องใช้ และวิธีจัดหาอะไหล่ จากนั้นตรวจสอบพื้นที่ให้บริการของตัวแทนแต่ละราย รวมถึงงานซ่อมที่ทำเองและงานที่ส่งต่อให้ผู้รับเหมาภายนอก"
+        },
+        {
+          "q": "ให้คู่ค้าลองใช้อุปกรณ์ดูแลสุขภาพตอนนัดเจรจาได้ไหม",
+          "a": "เราสอบถามขนาดเครื่อง ระบบไฟ และเงื่อนไขการสาธิต แล้วหารือกับสถานที่และคู่ค้า หากนำเครื่องไปไม่ได้ เราช่วยวางแผนให้ดูวิดีโอสาธิตแล้วเปิดช่วงถามตอบได้"
+        },
+        {
+          "q": "ก่อนเลือกช่องทางขายเครื่องสำอาง ช่วยสำรวจความสนใจของลูกค้าในไทยได้ไหม",
+          "a": "ได้ เราถามผู้ซื้อและร้านค้าว่าปกติเลือกสินค้าอะไร เพราะอะไร แล้วเปรียบเทียบความเห็นเรื่องราคา วิธีใช้ และบรรจุภัณฑ์ เพื่อเลือกว่าจะเสนอสินค้ากับร้านประเภทไหน"
+        },
+        {
+          "q": "นำโบรชัวร์สินค้าที่ใช้ในญี่ปุ่นมาปรับใช้ในไทยได้ไหม",
+          "a": "เราดูต้นฉบับภาษาญี่ปุ่นว่าผู้อ่านในไทยต้องการคำอธิบายเพิ่มตรงไหน และข้อความใดควรให้ผู้เชี่ยวชาญตรวจ จากนั้นปรับเนื้อหาและงานออกแบบเป็นภาษาไทย"
+        },
+        {
+          "q": "ช่วยดูแลทั้งเว็บไซต์และโซเชียลมีเดียของคลินิกได้ไหม",
+          "a": "ได้ เราถามถึงเรื่องที่คนไข้ใหม่มักสอบถาม แล้วร่วมกันเลือกเรื่องที่จะอธิบายบนเว็บไซต์อย่างละเอียด และเรื่องที่เหมาะจะเล่าผ่านภาพหรือวิดีโอบนโซเชียลมีเดีย"
         }
       ]
     }

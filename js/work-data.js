@@ -12,7 +12,7 @@ window.ALT_WORKS = [
    "site": "https://www.sansan.com/",
    "location": "タイ・バンコク",
    "business": "Sansan株式会社は、クラウド名刺管理サービス「Sansan」をはじめとする営業DXサービス（AX：営業DX）を企画・開発・販売する企業です。名刺や契約書などのアナログ情報をデータ化し、社内で一元管理・共有できるビジネスデータベースを構築することで、業務効率化や売上拡大を支援しています。",
-   "body": "<p><img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\"></p>"
+   "body": "<p>営業支援サービスを手がけるSansan Globalのタイ法人に向けて、2026年の海外事業戦略を紹介するランディングページを制作しました。</p>\n<p><img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\"></p>"
   },
   "en": {
    "title": "Sansan Global 2026 Overseas Business Strategy Landing Page",
@@ -20,14 +20,14 @@ window.ALT_WORKS = [
    "site": "https://www.sansan.com/",
    "location": "Bangkok, Thailand",
    "business": "Sansan, Inc. plans, develops and sells sales DX services, including the cloud-based business card management service \"Sansan\". By digitizing analog information such as business cards and contracts and building a business database that can be managed and shared centrally within a company, it helps improve operational efficiency and grow sales.",
-   "body": "<p>\n<img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\">\n</p>"
+   "body": "<p>We created a landing page for Sansan Global’s Thailand office to present its international business strategy for 2026.</p>\n<p>\n<img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\">\n</p>"
   },
   "th": {
    "title": "Landing Page กลยุทธ์ธุรกิจต่างประเทศ Sansan Global 2026",
    "company": "Sansan Global (Thailand) Co., Ltd.",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "Sansan, Inc. วางแผน พัฒนา และจำหน่ายบริการ DX ด้านการขาย (Sales DX) เช่น บริการคลาวด์จัดการนามบัตร \"Sansan\" โดยแปลงข้อมูลอนาล็อก เช่น นามบัตรและสัญญาให้เป็นดิจิทัล สร้างฐานข้อมูลธุรกิจที่จัดการและแชร์ภายในองค์กรได้ในที่เดียว ช่วยเพิ่มประสิทธิภาพการทำงานและขยายยอดขาย",
-   "body": "<p>\n<img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\">\n</p>"
+   "body": "<p>เราออกแบบและจัดทำหน้าเว็บให้ Sansan Global ในประเทศไทย เพื่อแนะนำกลยุทธ์การทำธุรกิจในต่างประเทศประจำปี 2026</p>\n<p>\n<img src=\"../assets/images/works/live/body/7ea212957f.jpg?v=134\" alt=\"\" loading=\"lazy\">\n<img src=\"../assets/images/works/live/body/f6e242ee98.jpg?v=134\" alt=\"\" loading=\"lazy\">\n</p>"
   }
  },
  {
@@ -42,7 +42,7 @@ window.ALT_WORKS = [
    "site": "https://recruit.hamanetsu.co.jp/",
    "location": "静岡県浜松市",
    "business": "株式会社ハマネツは、静岡県浜松市に本社を構える、屋外ユニット製品のリーディングカンパニーです。\n\r\n建設現場や公園、イベント会場などで使用される仮設トイレの分野では、国内第一位、世界的にもトップクラスのシェアを誇ります。\n\r\nまた、防災備蓄トイレや屋外用ベビーケアルームなど、時代のニーズに応える付加価値の高い製品を次々と開発し、安心・快適な社会づくりに貢献しています。",
-   "body": "<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/e0e1aba72c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>"
+   "body": "<p>公園や建設現場で見かける屋外トイレをつくるハマネツ。採用サイトでは、社員の人柄や職場の雰囲気に焦点を当て、入社後の自分を思い描けるようにしました。</p>\n<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/e0e1aba72c.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"630\"></p>"
   },
   "en": {
    "title": "A recruitment site that conveys not only the company profile, but also the people and the workplace culture",
@@ -50,14 +50,14 @@ window.ALT_WORKS = [
    "site": "https://recruit.hamanetsu.co.jp/",
    "location": "Hamamatsu City, Shizuoka",
    "business": "A company that manufactures and sells outdoor unit products, primarily outdoor toilets. As a global leading company with a top-class market share, it holds the No.1 share in Japan for portable toilets used at construction sites, parks, and event venues. In addition to portable toilets, the company also develops high-value-added products such as emergency stockpile toilets and outdoor baby care rooms.",
-   "body": "<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/0ca29eb240.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"884\"></p>"
+   "body": "<p>Hamanetsu makes outdoor facilities, including the toilets found in parks and on construction sites. We designed its careers site around the people who work there, giving applicants a sense of who their colleagues might be.</p>\n<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/0ca29eb240.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"884\"></p>"
   },
   "th": {
    "company": "HAMANETSU Co., Ltd",
    "location": "เมืองฮามามัตสึ จังหวัดชิซุโอกะ",
    "business": "ผู้นำด้านผลิตภัณฑ์ยูนิตกลางแจ้ง มีสำนักงานใหญ่ที่เมืองฮามามัตสึ จังหวัดชิซุโอกะ\nครองส่วนแบ่งอันดับ 1 ในญี่ปุ่นและอยู่ในระดับแนวหน้าของโลก ด้านห้องน้ำเคลื่อนที่ที่ใช้ในไซต์ก่อสร้าง สวนสาธารณะ และสถานที่จัดงาน\nนอกจากนี้ยังพัฒนาผลิตภัณฑ์มูลค่าเพิ่มสูงที่ตอบโจทย์ยุคสมัยอย่างต่อเนื่อง เช่น ห้องน้ำสำรองสำหรับภัยพิบัติและห้องดูแลทารกกลางแจ้ง เพื่อร่วมสร้างสังคมที่ปลอดภัยและสะดวกสบาย",
    "title": "เว็บไซต์รับสมัครงานที่ถ่ายทอดทั้งข้อมูลองค์กร ผู้คน และวัฒนธรรมการทำงาน",
-   "body": "<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/0ca29eb240.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"884\"></p>"
+   "body": "<p>Hamanetsu ผลิตห้องน้ำกลางแจ้งที่พบเห็นได้ตามสวนสาธารณะและไซต์ก่อสร้างในญี่ปุ่น เราออกแบบเว็บไซต์รับสมัครงานโดยให้ผู้สมัครได้รู้จักพนักงานและเห็นบรรยากาศการทำงานก่อนตัดสินใจสมัคร</p>\n<img src=\"../assets/images/works/live/body/f219c0b3a2.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/b1fe352aeb.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/0ca29eb240.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"884\"></p>"
   }
  },
  {
@@ -72,7 +72,7 @@ window.ALT_WORKS = [
    "site": "日本貿易振興機構 バンコク事務所",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
    "business": "・日タイ間の貿易・投資促進および経済関係の強化\n\r\n・日本企業の進出支援、ビジネスマッチング、セミナーや調査・報告書の作成など\n\r\n・東南アジア地域内の連携（カンボジア・ラオス等の窓口としても機能）",
-   "body": ""
+   "body": "<p>JETROバンコク事務所のイベントで、会場に合わせたバックドロップをデザインしました。空間の雰囲気を生かし、装飾を控えめにしています。</p>"
   },
   "en": {
    "title": "Achieving a simple and functional space with a backdrop at events that harmonizes with the environment.",
@@ -80,14 +80,14 @@ window.ALT_WORKS = [
    "site": "Japan External Trade Organization (JETRO)",
    "location": "127 Gaysorn Tower, 29th Floor, Ratchadamri Road, Lumphini, Pathumwan, Bangkok 10330, Thailand",
    "business": "Promotion of trade, investment, and strengthening of economic relations between Japan and Thailand\n\r\n\n\r\nSupport for Japanese companies’ market entry, business matching, seminars, and preparation of research and reports\n\r\n\n\r\nRegional cooperation within Southeast Asia (also functioning as a liaison office for countries such as Cambodia and Laos)",
-   "body": ""
+   "body": "<p>We designed a backdrop for a JETRO Bangkok event. A restrained design let the character of the venue come through.</p>"
   },
   "th": {
    "company": "Japan External Trade Organization (JETRO) Bangkok Office",
    "location": "127 อาคารเกษร ทาวเวอร์ ชั้น 29 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 ประเทศไทย",
    "business": "ส่งเสริมการค้าและการลงทุนระหว่างญี่ปุ่นกับไทย และเสริมสร้างความสัมพันธ์ทางเศรษฐกิจ\nสนับสนุนบริษัทญี่ปุ่นในการเข้าสู่ตลาด การจับคู่ธุรกิจ การจัดสัมมนา และการจัดทำงานวิจัยและรายงาน\nความร่วมมือภายในภูมิภาคเอเชียตะวันออกเฉียงใต้ (ทำหน้าที่เป็นช่องทางประสานงานสำหรับประเทศ เช่น กัมพูชาและลาว)",
    "title": "สร้างพื้นที่อีเวนต์และฉากหลังที่เรียบง่ายแต่ใช้งานได้จริง กลมกลืนกับสภาพแวดล้อม",
-   "body": ""
+   "body": "<p>เราออกแบบฉากหลังสำหรับงานของ JETRO กรุงเทพฯ โดยเลือกใช้ลวดลายเท่าที่จำเป็น เพื่อคงบรรยากาศเดิมของสถานที่ไว้</p>"
   }
  },
  {
@@ -192,7 +192,7 @@ window.ALT_WORKS = [
    "site": "GLOBAL ANGLE Pte. Ltd.",
    "location": "シンガポール",
    "business": "市場調査",
-   "body": "<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
+   "body": "<p>シンガポールを拠点に市場調査を手がけるGLOBAL ANGLEのWebデザインを担当しました。</p>\n<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
   },
   "en": {
    "title": "Cutting-edge 2025 trend-driven web design that delivers measurable results",
@@ -200,14 +200,14 @@ window.ALT_WORKS = [
    "site": "https://global-angle.com/",
    "location": "Singapore",
    "business": "Market Research",
-   "body": "<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
+   "body": "<p>We designed the website for GLOBAL ANGLE, a market research firm based in Singapore.</p>\n<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
   },
   "th": {
    "company": "GLOBAL ANGLE Pte. Ltd.",
    "location": "สิงคโปร์",
    "business": "วิจัยตลาด",
    "title": "งานออกแบบเว็บที่ขับเคลื่อนด้วยเทรนด์ล้ำสมัยปี 2025 และสร้างผลลัพธ์ที่วัดผลได้",
-   "body": "<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
+   "body": "<p>เราออกแบบเว็บไซต์ให้ GLOBAL ANGLE บริษัทวิจัยตลาดที่มีฐานอยู่ในสิงคโปร์</p>\n<img src=\"../assets/images/works/live/body/477d785e54.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/04ffed9b9f.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/8f13d5e86d.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"617\"></p>"
   }
  },
  {
@@ -437,7 +437,7 @@ window.ALT_WORKS = [
    "site": "株式会社 ポーラ",
    "location": "東京都品川区",
    "business": "日本発の化粧品ブランド。高品質なスキンケアやエイジングケア製品を展開し、対面販売やエステを通じて美と健康をサポート。",
-   "body": ""
+   "body": "<p>ポーラの企業カタログで、ESGに関するページを制作しました。化粧品のリフィル容器や、多様な人が働きやすい職場づくりを例に、環境や社会への取り組みを紹介しました。</p>"
   },
   "en": {
    "title": "Designed a clear layout showcasing ESG efforts like refillable containers and D&I.",
@@ -445,14 +445,14 @@ window.ALT_WORKS = [
    "site": "Pola Inc.",
    "location": "Shinagawa City, Tokyo, Japan",
    "business": "Japanese cosmetics brand offering skincare, anti-aging products, and beauty consultations.",
-   "body": ""
+   "body": "<p>We designed pages for POLA’s corporate brochure that explain its environmental and social commitments through examples. These included refillable cosmetics packaging and initiatives to make the workplace more inclusive.</p>"
   },
   "th": {
    "company": "Pola Inc.",
    "location": "เขตชินากาวะ โตเกียว ประเทศญี่ปุ่น",
    "business": "แบรนด์เครื่องสำอางจากญี่ปุ่น นำเสนอผลิตภัณฑ์ดูแลผิวและต่อต้านริ้วรอยคุณภาพสูง พร้อมสนับสนุนความงามและสุขภาพผ่านการขายแบบพบหน้าและบริการเสริมความงาม",
    "title": "ออกแบบเลย์เอาต์ที่ชัดเจนเพื่อแสดงความมุ่งมั่นด้าน ESG เช่น ภาชนะรีฟิลและความหลากหลายและการมีส่วนร่วม (D&I)",
-   "body": ""
+   "body": "<p>เราออกแบบหน้าที่แนะนำงาน ESG ในเอกสารแนะนำองค์กรของ POLA โดยยกตัวอย่างบรรจุภัณฑ์เครื่องสำอางแบบรีฟิลและการสร้างที่ทำงานที่เปิดรับความหลากหลาย เพื่อให้เห็นภาพว่านโยบายด้านสิ่งแวดล้อมและสังคมนำไปใช้จริงอย่างไร</p>"
   }
  },
  {
@@ -467,7 +467,7 @@ window.ALT_WORKS = [
    "site": "株式会社 ポーラ",
    "location": "東京都品川区",
    "business": "化粧品の製造・販売および関連事業（主にPOLA、ORBIS等ブランドを展開）",
-   "body": ""
+   "body": "<p>ポーラの企業カタログで、環境・社会・ガバナンスに関する取り組みを紹介する誌面の構成とデザインを担当しました。</p>"
   },
   "en": {
    "title": "Created a publication layout that clearly communicates ESG initiatives, including refillable containers and diversity & inclusion (D&I) measures",
@@ -475,14 +475,14 @@ window.ALT_WORKS = [
    "site": "Pola Inc.",
    "location": "Shinagawa City, Tokyo, Japan",
    "business": "Manufacturing and sales of cosmetics and related businesses, primarily operating brands such as POLA and ORBIS.",
-   "body": ""
+   "body": "<p>We planned and designed the pages of POLA’s corporate brochure that cover its environmental, social and governance initiatives.</p>"
   },
   "th": {
    "company": "Pola Inc.",
    "location": "เขตชินากาวะ โตเกียว ประเทศญี่ปุ่น",
    "business": "ผลิตและจำหน่ายเครื่องสำอางและธุรกิจที่เกี่ยวข้อง โดยดำเนินแบรนด์หลัก เช่น POLA และ ORBIS",
    "title": "จัดทำเลย์เอาต์สิ่งพิมพ์ที่สื่อสารโครงการ ESG ได้อย่างชัดเจน รวมถึงภาชนะรีฟิลและมาตรการด้านความหลากหลายและการมีส่วนร่วม (D&I)",
-   "body": ""
+   "body": "<p>เราวางโครงเรื่องและออกแบบหน้าที่นำเสนอการดำเนินงานด้านสิ่งแวดล้อม สังคม และธรรมาภิบาลในเอกสารแนะนำองค์กรของ POLA</p>"
   }
  },
  {
@@ -497,7 +497,7 @@ window.ALT_WORKS = [
    "site": "道の駅 湖畔の里福富",
    "location": "広島県 東広島市",
    "business": "日本全国の幹線道路沿いに設置された公共施設。休憩所としての機能に加え、地元の特産品や農産物を販売する店舗が併設されており、観光や地域振興の拠点にもなっています。",
-   "body": "<p>コンテンツ作成中</p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
+   "body": "<p>東広島の道の駅を一日の目的地として紹介するため、「一日遊び尽くそう」を合言葉にWebサイトを制作しました。公開後もスタッフが地域の魅力を発信できるよう、SNSとオンラインショップの運用ガイドも作成しました。</p>\n<img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<p><img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
   },
   "en": {
    "title": "Design that brings “communication” to life for consumers",
@@ -505,14 +505,14 @@ window.ALT_WORKS = [
    "site": "https://kohannosato.co.jp/",
    "location": "Higashihiroshima in Hiroshima Prefecture",
    "business": "Michi-no-Eki” (Roadside Stations) are public facilities located along major roads in Japan. They offer rest areas, local food markets, and regional product shops. Many of them also serve as hubs for tourism and community development.",
-   "body": "<p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        <img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
+   "body": "<p>We built a website that presents this roadside station in Higashihiroshima as a place to spend the day. We also wrote guides so staff could keep sharing local attractions on social media and in the online shop.</p>\n<p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        <img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
   },
   "th": {
    "company": "Roadside Station Kohan-no-Sato Fukutomi",
    "location": "เมืองฮิงาชิฮิโรชิมะ จังหวัดฮิโรชิมะ",
    "business": "สถานีริมทาง (\"มิจิโนะเอกิ\") คือสิ่งอำนวยความสะดวกสาธารณะที่ตั้งอยู่ริมถนนสายหลักทั่วญี่ปุ่น นอกจากเป็นจุดพักรถแล้ว ยังมีร้านจำหน่ายผลิตภัณฑ์พิเศษและผลผลิตทางการเกษตรของท้องถิ่น และเป็นศูนย์กลางด้านการท่องเที่ยวและการพัฒนาท้องถิ่น",
    "title": "งานออกแบบที่ทำให้ “การสื่อสาร” มีชีวิตสำหรับผู้บริโภค",
-   "body": "<p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        <img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
+   "body": "<p>เราออกแบบเว็บไซต์ชวนคนมาใช้เวลาทั้งวันที่จุดพักรถแห่งนี้ในเมืองฮิกาชิฮิโรชิมะ พร้อมจัดทำคู่มือให้ทีมงานใช้ดูแลโซเชียลมีเดียและร้านค้าออนไลน์เพื่อแนะนำของดีในท้องถิ่นได้เอง</p>\n<p>\n                    <img src=\"../assets/images/works/live/body/b8df014f6f.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/2afdd33e57.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n        <img src=\"../assets/images/works/live/body/5457eb89e6.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"566\"></p>"
   }
  },
  {
@@ -528,7 +528,7 @@ window.ALT_WORKS = [
    "site": "GreenCarbon 株式会社",
    "location": "東京都千代田区",
    "business": "-CO2削減事業\n\r\n-植物/微生物の研究開発事業\n\r\n-カーボンクレジット取引事業\n\r\n-農業関連事業、環境関連事業\n\r\n-ESGコンサルティング事業",
-   "body": "<p>工事中</p>\n                    <img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">                    "
+   "body": "<p>GreenCarbonのプラットフォームを紹介するWebサイトを制作しました。カーボンクレジットの創出、登録、申請、販売の各段階で受けられる支援を紹介しています。</p>\n<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">"
   },
   "en": {
    "title": "End-to-end platform for credit creation, registration, application, and sales with seamless UI/UX design.",
@@ -536,14 +536,14 @@ window.ALT_WORKS = [
    "site": "https://agreen.cloud/",
    "location": "Chiyoda-ku, Tokyo, Japan",
    "business": "CO₂ Reduction Projects\n\r\n\n\r\nResearch and Development in Plants and Microorganisms\n\r\n\n\r\nCarbon Credit Trading Projects\n\r\n\n\r\nAgriculture and Environmental-Related Projects\n\r\n\n\r\nESG Consulting Services",
-   "body": "<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">                    "
+   "body": "<p>We created a website for GreenCarbon’s platform. It explains how the company helps clients generate and register carbon credits, submit applications and sell credits.</p>\n<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">"
   },
   "th": {
    "company": "GreenCarbon Co., Ltd.",
    "location": "เขตชิโยดะ โตเกียว ประเทศญี่ปุ่น",
    "business": "โครงการลดการปล่อย CO₂\nการวิจัยและพัฒนาด้านพืชและจุลินทรีย์\nโครงการซื้อขายคาร์บอนเครดิต\nโครงการที่เกี่ยวข้องกับการเกษตรและสิ่งแวดล้อม\nบริการที่ปรึกษาด้าน ESG",
    "title": "แพลตฟอร์มครบวงจรสำหรับการสร้างเครดิต ลงทะเบียน ยื่นขอ และจำหน่าย พร้อมงานออกแบบ UI/UX ที่ลื่นไหล",
-   "body": "<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">                    "
+   "body": "<p>เราจัดทำเว็บไซต์แนะนำแพลตฟอร์มของ GreenCarbon เพื่ออธิบายว่าบริษัทช่วยลูกค้าในแต่ละขั้นตอนอย่างไร ตั้งแต่การสร้างคาร์บอนเครดิต การขึ้นทะเบียน และการยื่นคำขอ ไปจนถึงการขาย</p>\n<img src=\"../assets/images/works/live/body/06572da9ee.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/8515efd34c.jpg?v=134\" alt=\"\" loading=\"lazy\">"
   }
  },
  {
@@ -558,7 +558,7 @@ window.ALT_WORKS = [
    "site": "飯田グループホールディングス",
    "location": "東京都武蔵野市",
    "business": "戸建・マンション分譲や請負工事を手掛けるグループ各社を統括し、経営管理や関連業務を行う持株会社",
-   "body": ""
+   "body": "<p>住宅事業を手がける飯田グループホールディングスの企業カタログをデザインしました。見出しや本文に強弱をつけ、各ページの要点が目に入るようにしました。</p>"
   },
   "en": {
    "title": "Achieved a layout design that balances readability and trustworthiness from a UI/UX perspective.",
@@ -566,14 +566,14 @@ window.ALT_WORKS = [
    "site": "Iida Group Holdings",
    "location": "Musashino City, Tokyo, Japan",
    "business": "A holding company that oversees group companies engaged in detached house and condominium sales as well as contracted construction work, and conducts management control and related operations",
-   "body": ""
+   "body": "<p>We designed the corporate brochure for Iida Group Holdings, a Japanese housing group. A clear visual hierarchy gives readers a starting point on each page.</p>"
   },
   "th": {
    "company": "Iida Group Holdings",
    "location": "เมืองมูซาชิโนะ โตเกียว ประเทศญี่ปุ่น",
    "business": "บริษัทโฮลดิ้งที่กำกับดูแลบริษัทในกลุ่มซึ่งดำเนินธุรกิจจำหน่ายบ้านเดี่ยวและคอนโดมิเนียมและงานก่อสร้างรับเหมา รวมถึงบริหารจัดการและดำเนินธุรกิจที่เกี่ยวข้อง",
    "title": "สร้างเลย์เอาต์ที่สมดุลระหว่างความอ่านง่ายและความน่าเชื่อถือในมุมมอง UI/UX",
-   "body": ""
+   "body": "<p>เราออกแบบเอกสารแนะนำองค์กรให้ Iida Group Holdings กลุ่มธุรกิจที่อยู่อาศัยของญี่ปุ่น โดยจัดลำดับความเด่นของเนื้อหาให้ผู้อ่านเห็นว่าเปิดแต่ละหน้าแล้วควรเริ่มอ่านตรงไหน</p>"
   }
  },
  {
@@ -619,7 +619,7 @@ window.ALT_WORKS = [
    "site": "株式会社 インフォマート",
    "location": "東京都港区",
    "business": "企業間取引をデジタル化する「BtoBプラットフォーム」の開発・提供（受発注、請求書、契約書など）",
-   "body": "<p>under construction</p>"
+   "body": "<p>企業間の受発注や請求を電子化するインフォマートの企業カタログを制作しました。事業を通じて紙の使用を減らす取り組みと、社内の多様性を大切にする取り組みを取り上げました。</p>"
   },
   "en": {
    "title": "Organized ESG initiatives such as paperless operations and diversity, achieving a clear and effective publication layout.",
@@ -627,14 +627,14 @@ window.ALT_WORKS = [
    "site": "Infomart Corporation",
    "location": "Minato City, Tokyo, Japan",
    "business": "Development and provision of the 'BtoB Platform' that digitizes business-to-business transactions, including order placement, invoicing, and contracts.",
-   "body": "<p>Sorry, this entry is only available in <a href=\"https://alt-design.tech/ja/work/infomart-corporation/\" target=\"_blank\" rel=\"noopener noreferrer\">JP</a>.</p>\n<p>under construction</p>"
+   "body": "<p>We designed corporate brochure pages for Infomart, whose platform handles orders and invoices between companies. The pages cover how digital transactions cut paper use and how the company supports diversity at work.</p>"
   },
   "th": {
    "company": "Infomart Corporation",
    "location": "เขตมินาโตะ โตเกียว ประเทศญี่ปุ่น",
    "business": "พัฒนาและให้บริการ \"BtoB Platform\" ที่ทำให้ธุรกรรมระหว่างธุรกิจเป็นดิจิทัล ทั้งการสั่งซื้อ ใบแจ้งหนี้ และสัญญา",
    "title": "จัดระเบียบโครงการ ESG เช่น การทำงานแบบไร้กระดาษและความหลากหลาย ให้ได้เลย์เอาต์สิ่งพิมพ์ที่ชัดเจนและมีประสิทธิภาพ",
-   "body": "<p><a href=\"https://alt-design.tech/ja/work/infomart-corporation/\" target=\"_blank\" rel=\"noopener noreferrer\"></a>.</p>\n<p>อยู่ระหว่างดำเนินการ</p>"
+   "body": "<p>เราออกแบบหน้าแนะนำงาน ESG ในเอกสารของ Infomart ผู้ให้บริการระบบสั่งซื้อและวางบิลระหว่างธุรกิจ เนื้อหาครอบคลุมทั้งการลดการใช้กระดาษผ่านธุรกรรมดิจิทัลและการส่งเสริมความหลากหลายในองค์กร</p>"
   }
  },
  {
@@ -830,7 +830,7 @@ window.ALT_WORKS = [
    "site": "https://www.belixdental.com/",
    "location": "タイ・バンコク",
    "business": "個人経営の歯科クリニックとしては珍しく、30ー40代のスペシャリストが15名ほど在籍しており、\n\r\n日本でも殆ど見かけることのないような、先端的な最新機器を数多く導入している。\n\r\n\n\r\nバンコクの中心部に位置しており、ほとんどの歯科医師が欧米の大学院で腕を磨くなど、\n\r\n非常に洗練された技術と高度なホスピタリティでの患者対応をしている。\n\r\n\n\r\nタイでの歯科治療に不安な方には是非おすすめしたいクリニック。",
-   "body": "<p>コンテンツ制作中。</p>\r\n                    <img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
+   "body": "<p>初めて受診する人が知りたいことをクリニックの皆さんと話し合い、すっきりとしたデザインのWebサイトにまとめました。そこで見つけた医院の特徴を、動画やSNSでも紹介しました。</p>\n<img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
   },
   "en": {
    "title": "We achieve a design that perfectly matches the clinic's branding by maintaining a clean and minimalist concept",
@@ -838,14 +838,14 @@ window.ALT_WORKS = [
    "site": "https://www.belixdental.com/",
    "location": "Bangkok, Thailand",
    "business": "Uniquely for an independent dental clinic, we boast a team of approximately 15 specialists in their 30s and 40s. We've invested in numerous cutting-edge, advanced machines rarely seen even in Japan.\n\r\n\n\r\nLocated in the heart of Bangkok, most of our dentists have refined their skills at graduate schools in Europe and North America, ensuring exceptionally sophisticated techniques and a high level of patient hospitality.\n\r\n\n\r\nWe highly recommend our clinic to anyone seeking dental treatment in Thailand who may have concerns",
-   "body": "<p>Content is currently under preparation.</p>\r\n                    <img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
+   "body": "<p>We spoke with the clinic team about what patients want to know before a first visit. Those conversations shaped the content of a pared-back website, as well as videos and social posts introducing the clinic.</p>\n<img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
   },
   "th": {
    "company": "Belix Dental Clinic",
    "location": "กรุงเทพฯ ประเทศไทย",
    "business": "ในฐานะคลินิกทันตกรรมเอกชน เรามีทีมผู้เชี่ยวชาญวัย 30–40 ปีประมาณ 15 คน ซึ่งหาได้ยาก และลงทุนในเครื่องมือล้ำสมัยหลายชนิดที่แม้แต่ในญี่ปุ่นก็พบเห็นได้น้อย\nตั้งอยู่ใจกลางกรุงเทพฯ ทันตแพทย์ส่วนใหญ่ผ่านการฝึกฝนในระดับบัณฑิตศึกษาที่ยุโรปและอเมริกาเหนือ จึงมีเทคนิคที่ประณีตและการให้บริการผู้ป่วยในระดับสูง\nขอแนะนำคลินิกนี้อย่างยิ่งสำหรับผู้ที่กังวลเรื่องการรักษาฟันในไทย",
    "title": "เราสร้างงานออกแบบที่ตรงกับแบรนดิ้งของคลินิกอย่างสมบูรณ์ ด้วยคอนเซปต์ที่สะอาดและมินิมอล",
-   "body": "<p>เนื้อหานี้อยู่ระหว่างการจัดเตรียม</p>\r\n                    <img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
+   "body": "<p>เราคุยกับทีมคลินิกถึงสิ่งที่คนไข้อยากรู้ก่อนมาใช้บริการครั้งแรก แล้วนำมาจัดทำเว็บไซต์ที่เรียบง่ายและอ่านสะดวก พร้อมเล่าจุดเด่นของคลินิกผ่านวิดีโอและโซเชียลมีเดีย</p>\n<img src=\"../assets/images/works/live/body/142532acad.jpg?v=134\" alt=\"\" loading=\"lazy\"><img src=\"../assets/images/works/live/body/9f04fe353a.jpg?v=134\" alt=\"\" loading=\"lazy\">                    \n<figure><img src=\"../assets/images/works/live/body/deb0e943d2.jpg?v=134\" alt=\"\" loading=\"lazy\" width=\"1440\"></figure>"
   }
  }
 ];

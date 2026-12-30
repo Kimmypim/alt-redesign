@@ -414,7 +414,7 @@
 
   Object.entries(window.VOICE_DATA || {}).forEach(([id, v]) => {
     ['ja', 'en', 'th'].forEach((l) => {
-      i18n[l][`v_${id}_q`] = `“${v[l].title}”`;
+      i18n[l][`v_${id}_q`] = v[l].card; // a summary by ALT, not the client's words: no quotation marks
       i18n[l][`v_${id}_d`] = v[l].desc;
     });
   });

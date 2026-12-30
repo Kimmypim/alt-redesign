@@ -1657,3 +1657,8 @@ body {
 
 /* mid-page consultation band: no divider lines */
 html body .sd-mid-cta { border-top: 0 !important; border-bottom: 0 !important; }
+
+/* phones: the box is cut to 175px, so the picture is centred in it */
+@media (max-width: 768px) {
+  .sd-case-media.is-wellness img { margin-top: -10.5%; }
+}
