@@ -1,0 +1,111 @@
+/* Guide check, round 1: reading sizes, full titles, touch targets, form messages.
+   Loaded last on every page; remove the <link> to undo. */
+html { scroll-padding-top: 100px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.hv2-header, .alt-footer, main) :is(a, button, summary):focus-visible { outline: 3px solid #111111; outline-offset: 3px; box-shadow: 0 0 0 3px #f5d52b; }
+
+/* titles and summaries are never cut */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-card .wk-body h2, html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card .vp-card-body h3 { display: block; overflow: visible; -webkit-line-clamp: none; line-height: 1.55 !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.nc-blog-card, .nc-blog-card.is-lead) .nc-blog-lead { display: block; max-height: none; overflow: visible; -webkit-line-clamp: none; font-size: 15px !important; line-height: 1.8 !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nd-pager-title { display: block; overflow: visible; -webkit-line-clamp: none; overflow-wrap: anywhere; }
+
+/* VOICE cards: one real link that covers the whole card */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card h3 .vp-link { color: inherit; text-decoration: none; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card h3 .vp-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card h3 .vp-link:focus-visible { outline: none; box-shadow: none; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .vp-card:has(.vp-link:focus-visible) { outline: 3px solid #111111; outline-offset: 6px; }
+
+/* nothing found */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .alt-empty { grid-column: 1 / -1; padding: 56px 0; text-align: center; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .alt-empty p { margin: 0 0 20px; color: #111111; font-size: 16px; line-height: 1.8; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .alt-empty button { min-height: 44px; padding: 8px 26px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; color: #111111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+@media (hover: hover) { html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .alt-empty button:hover { background: #111111; color: #ffffff; } }
+
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-pagination, .vp-pagination)[hidden] { display: none !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-faq-trigger { min-height: 68px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-faq-q-text { font-size: 16px; line-height: 1.7; }
+
+/* contact form: message under the field */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-err { margin: 0; color: #a3180f; font-size: 14px; font-weight: 600; line-height: 1.6; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-new-form [aria-invalid="true"] { border: 2px solid #a3180f !important; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-new-form input[type="checkbox"][aria-invalid="true"] { outline: 2px solid #a3180f; outline-offset: 2px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-new-form label.ct-new-checkbox { min-height: 44px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-new-form .ct-new-checkbox + .ct-err { margin-top: -14px; }
+
+/* company page: map link, long client list */
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-map-link { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0 0; color: #111111; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-color: #f5d52b; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-more { display: none; }
+
+@media (min-width: 861px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-title { font-size: 42px !important; line-height: 1.4 !important; }
+  html[lang="th"] body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-title { font-size: 38px !important; line-height: 1.6 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wd-title, .art-title) { font-size: 36px !important; line-height: 1.5 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.art-content, .art-body) p { line-height: 1.9 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.sd-desc, .sd-what-desc, .sd-case-text) { font-size: 16px !important; line-height: 1.85 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-pp-desc { max-width: 52em; font-size: 18px !important; line-height: 1.9 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-ch-lead { max-width: 46em; font-size: 18px !important; line-height: 1.9 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) p.msg-reveal { font-size: 17px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-row { grid-template-columns: 88px 182px minmax(0, 1fr) !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-title { font-size: 16px !important; line-height: 1.7 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-cat { height: auto !important; min-height: 32px; font-size: 13px !important; }
+}
+
+@media (max-width: 860px) {
+  /* touch targets: 44 px */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-pill, .vp-pill, .nc-filter-pill) { min-height: 44px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-year-select { min-height: 44px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-year:first-child { padding-bottom: 24px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row .wk-search { min-height: 44px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.wk-page-btn, .vp-page-btn, .nc-page-btn) { width: 44px !important; min-width: 44px; height: 44px !important; font-size: 14px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .h3-voice .h3-quote-link { align-items: center; min-height: 44px; }
+
+  /* filters wrap to new lines, search on its own line */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row { flex-wrap: wrap; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row .wk-filters { flex: 1 1 100%; flex-wrap: wrap; width: auto; margin: 0; padding: 0; gap: 8px; overflow: visible; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .wk-filter-row .wk-search { flex: 1 1 100%; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.vp-filters, .nc-hero-filters) { flex-wrap: wrap; gap: 8px; }
+
+  /* menu: the last button can always be reached; the page behind stays still */
+  html:has(.hv2-mobile-drawer:is(.is-open, .open)), html:has(.hv2-mobile-drawer:is(.is-open, .open)) body { overflow: hidden; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer { box-sizing: border-box; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer-inner { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+
+  /* long client list: the first four, then a button */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-comp-row.is-long:not(.is-open) .av2-comp-services-stack > p:nth-child(n + 5) { display: none; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .av2-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 6px 20px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; color: #111111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  /* floating "back to top" steps aside: over a button or arrow, while typing, on interviews */
+  body.is-over-btn #altBackToTop, body.is-typing #altBackToTop, body:has(#vdContent) #altBackToTop { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}
+@media (max-width: 860px) and (max-height: 700px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer { padding-top: 78px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer-inner { gap: 4px; padding-top: 8px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer-inner a { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .hv2-mobile-drawer-inner .hv2-drawer-cta { padding: 8px 24px !important; }
+}
+
+@media (max-width: 600px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card .nc-blog-title { font-size: 17px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-blog-card.is-lead .nc-blog-title { font-size: 18px !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-title { font-size: 16px !important; line-height: 1.65 !important; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .nc-news-row { padding: 18px 0; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) :is(.art-body, .art-content) p { font-size: 16px !important; line-height: 1.85 !important; }
+
+  /* service name in the page path: on a line of its own when it does not fit */
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-breadcrumb { flex-wrap: wrap; row-gap: 2px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-breadcrumb > .sd-bc-sep:nth-last-child(2) { display: none; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-breadcrumb > .sd-bc-current { flex: 0 1 auto; overflow: visible; text-overflow: clip; white-space: normal; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-breadcrumb > .sd-bc-current::before { content: '/'; margin-right: 8px; }
+
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-faq-trigger { grid-template-columns: 22px minmax(0, 1fr) 24px; gap: 8px; min-height: 68px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .sd-faq-answer { padding-left: 30px; padding-right: 0; }
+
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .ct-new-submit-btn { width: 100%; min-height: 52px; white-space: normal; }
+
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-sec-sub { display: block; margin: 6px 0 0; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .mb-sec-sub:not(:empty)::before { content: none; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .msg-sig-name { flex-wrap: wrap; gap: 4px 10px; }
+}
+@media (max-width: 359px) {
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .msg-sec-head { flex-direction: column; align-items: flex-start; gap: 5px; }
+  html body:not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps):not(#ps) .msg-sec-head .msg-sec-sub { font-size: 14px !important; }
+}

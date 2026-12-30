@@ -27,6 +27,27 @@
   const PAGE_SIZE = 9;
   let activeCat = 'all';
   let currentPage = 1;
+  const place = window.altPlace;
+  const back = place && place.saved();
+  if (back) {
+    activeCat = back.cat || 'all';
+    currentPage = back.page || 1;
+  }
+  const syncPills = () => filterBtns.forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.filter === activeCat);
+    b.setAttribute('aria-pressed', String(b.dataset.filter === activeCat));
+  });
+  // one real link in each card (it covers the whole card), so the keyboard can open it too
+  cards.forEach((card) => {
+    const h = card.querySelector('h3');
+    if (!h || h.querySelector('a')) return;
+    const a = document.createElement('a');
+    a.className = 'vp-link';
+    a.href = `voice-detail.html?id=${encodeURIComponent(card.dataset.story || 'jetro')}`;
+    a.append(...h.childNodes);
+    if (h.dataset.i18n) { a.dataset.i18n = h.dataset.i18n; h.removeAttribute('data-i18n'); }
+    h.appendChild(a);
+  });
 
   const renderVoicePage = () => {
     const matched = cards.filter((card) => activeCat === 'all' || card.dataset.category.split(' ').includes(activeCat));
@@ -49,9 +70,10 @@
 
     if (paginationEl) {
       const visualPages = totalPages;
+      paginationEl.hidden = totalPages < 2;
       let html = '';
       for (let i = 1; i <= visualPages; i++) {
-        html += `<button type="button" class="vp-page-btn${i === currentPage ? ' is-active' : ''}" data-page="${i}">${i}</button>`;
+        html += `<button type="button" class="vp-page-btn${i === currentPage ? ' is-active' : ''}" data-page="${i}"${i === currentPage ? ' aria-current="page"' : ''}>${i}</button>`;
       }
       html += `<button type="button" class="vp-page-btn" data-page="next" aria-label="Next page">→</button>`;
       paginationEl.innerHTML = html;
@@ -76,12 +98,17 @@
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.filter;
       currentPage = 1;
-      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      syncPills();
       renderVoicePage();
     });
   });
 
+  syncPills();
   renderVoicePage();
+  if (place) {
+    place.track(() => ({ cat: activeCat, page: currentPage }));
+    if (back) place.scrollBack(back.y);
+  }
 
   // 3. Detailed Case Interviews Database (JP / EN / TH)
   const stories = {
@@ -290,6 +317,7 @@
 
   document.querySelectorAll('.js-open-story').forEach((el) => {
     el.addEventListener('click', (e) => {
+      if (e.target.closest('a.vp-link')) return; // the link opens the page itself
       e.preventDefault();
       const key = el.dataset.story || 'jetro';
       window.location.href = `voice-detail.html?id=${encodeURIComponent(key)}`;

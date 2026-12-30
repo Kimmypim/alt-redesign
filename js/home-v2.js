@@ -1658,11 +1658,14 @@
   stage.querySelector('.is-prev').addEventListener('click', () => go(-1));
   stage.querySelector('.is-next').addEventListener('click', () => go(1));
   let x0 = null;
-  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  let y0 = 0;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchcancel', () => { x0 = null; }, { passive: true });
   stage.addEventListener('touchend', (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
   }, { passive: true });
 })();
 

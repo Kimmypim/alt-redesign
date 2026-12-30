@@ -286,6 +286,14 @@
   let activeCat = 'all';
   let activeYear = 'all'; // news only
   let currentPage = 1;
+  const place = window.altPlace;
+  const back = place && place.saved();
+  if (back && back.type) {
+    activeType = back.type;
+    activeCat = back.cat || 'all';
+    activeYear = back.year || 'all';
+    currentPage = back.page || 1;
+  }
 
   const filterRowEl = document.getElementById('ncFilterRow');
   const heroFiltersEl = document.getElementById('ncHeroFilters');
@@ -315,6 +323,7 @@
     if (targetEl.dataset.key === key) {
       targetEl.querySelectorAll('.nc-filter-pill').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.cat === activeCat);
+        b.setAttribute('aria-pressed', String(b.dataset.cat === activeCat));
       });
       const yearEl = targetEl.querySelector('.nc-year-select');
       if (yearEl) yearEl.value = activeYear;
@@ -327,6 +336,7 @@
       btn.type = 'button';
       btn.className = `nc-filter-pill${f.id === activeCat ? ' is-active' : ''}`;
       btn.dataset.cat = f.id;
+      btn.setAttribute('aria-pressed', String(f.id === activeCat));
       btn.textContent = f[currentLang] || f.ja;
       btn.addEventListener('click', () => {
         activeCat = f.id;
@@ -386,6 +396,10 @@
     if (navNews) navNews.classList.toggle('is-current', activeType === 'news');
     if (navBlog) navBlog.classList.toggle('is-current', activeType === 'blog');
     if (navVoice) navVoice.classList.toggle('is-current', activeType === 'voice');
+    [[navNews, 'news'], [navBlog, 'blog'], [navVoice, 'voice']].forEach(([a, type]) => {
+      if (!a) return;
+      if (activeType === type) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
 
     // Sync News / Blog / Voice modes (all use light top hero)
     const isNewsMode = activeType === 'news';
@@ -453,7 +467,12 @@
     gridEl.innerHTML = '';
 
     if (!pageItems.length) {
-      gridEl.innerHTML = `<div class="nc-empty">${ui.empty}</div>`;
+      if (place) {
+        gridEl.appendChild(place.emptyBox(() => {
+          activeCat = 'all'; activeYear = 'all'; currentPage = 1;
+          renderUI();
+        }));
+      } else gridEl.innerHTML = `<div class="nc-empty">${ui.empty}</div>`;
     } else if (isNewsMode) {
       pageItems.forEach((item, idx) => {
         const title = item[currentLang] || item.ja;
@@ -685,4 +704,8 @@
   }
 
   renderUI();
+  if (place) {
+    place.track(() => ({ type: activeType, cat: activeCat, year: activeYear, page: currentPage }));
+    if (back) place.scrollBack(back.y);
+  }
 })();

@@ -35,7 +35,11 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAll();
+    if (e.key !== 'Escape') return;
+    // Escape closes the menu and puts the focus back on its button
+    const open = dropdowns.find((dd) => dd.classList.contains('is-open'));
+    closeAll();
+    if (open && open.contains(document.activeElement)) open.querySelector('.nav-dropdown-trigger')?.focus();
   });
 
   // Shared trilingual labels for News & Blog nav items across all 14 pages
@@ -241,25 +245,33 @@
   }
 })();
 
-// Phones: hide the "back to top" button while it would cover the "all works / articles" button
+// Current page in the menu, for screen readers
+document.querySelectorAll('.hv2-main-nav a.is-current').forEach((a) => a.setAttribute('aria-current', 'page'));
+
+// Phones: the "back to top" button steps aside while it would cover a button or arrow, and while typing
 (() => {
-  const link = document.querySelector('.related-all-row a');
-  if (!link) return;
+  const TARGETS = '.related-all-row a, .wk-card-arrow, .vp-go, .sv-arrow, .sd-faq-toggle, .wk-page-btn, .vp-page-btn, .nc-page-btn, .nd-pager a, .av2-more, .av2-map-link, .ct-new-form select, .ct-new-submit-btn';
   const phone = window.matchMedia('(max-width: 860px)');
   let queued = false;
   const check = () => {
     queued = false;
     const top = document.querySelector('.alt-back-to-top');
     if (!top) return;
-    const a = link.getBoundingClientRect();
     const f = top.getBoundingClientRect();
     const gap = 8;
-    document.body.classList.toggle('is-over-btn', phone.matches
-      && a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap);
+    const hit = phone.matches && Array.from(document.querySelectorAll(TARGETS)).some((el) => {
+      const a = el.getBoundingClientRect();
+      return a.width && a.left < f.right + gap && a.right > f.left - gap && a.top < f.bottom + gap && a.bottom > f.top - gap;
+    });
+    document.body.classList.toggle('is-over-btn', hit);
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
+  document.addEventListener('click', queue);
+  const isField = (el) => el.matches && el.matches('input:not([type="checkbox"]), select, textarea');
+  document.addEventListener('focusin', (e) => document.body.classList.toggle('is-typing', isField(e.target)));
+  document.addEventListener('focusout', () => { document.body.classList.remove('is-typing'); queue(); });
 })();
 
 // End of the page (CONTACT panel and footer): the floating buttons (chat, back to top) go away and stay away

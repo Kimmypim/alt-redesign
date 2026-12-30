@@ -511,9 +511,42 @@
       block.querySelector('.av2-comp-map-title').textContent = copy.officeTitle;
       block.querySelector('.av2-comp-map-postal').textContent = copy.postal;
       block.querySelector('.av2-comp-map-address').textContent = copy.address;
-      block.querySelector('.av2-comp-dl').innerHTML = (off.rows[currentLang] || off.rows.ja)
+      const dl = block.querySelector('.av2-comp-dl');
+      const wasOpen = Boolean(dl.querySelector('.av2-comp-row.is-long.is-open'));
+      dl.innerHTML = (off.rows[currentLang] || off.rows.ja)
         .map(([k, v]) => `<div class="av2-comp-row"><dt>${k}</dt><dd>${v}</dd></div>`)
         .join('');
+      // client list on phones: the first four names, then a button (css/guide-fixes.css)
+      const MORE = { ja: ['すべて見る', '閉じる'], en: ['Show all', 'Show less'], th: ['ดูทั้งหมด', 'ย่อรายชื่อ'] };
+      dl.querySelectorAll('.av2-comp-row').forEach((row) => {
+        if (!/^(主要取引先|Key Clients|ลูกค้าหลัก)$/.test(row.querySelector('dt').textContent)) return;
+        const names = row.querySelectorAll('.av2-comp-services-stack > p');
+        if (names.length < 6) return;
+        const label = MORE[currentLang] || MORE.ja;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'av2-more';
+        const set = (open) => {
+          row.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? label[1] : `${label[0]} (${names.length})`;
+        };
+        row.classList.add('is-long');
+        set(wasOpen);
+        btn.addEventListener('click', () => set(!row.classList.contains('is-open')));
+        row.querySelector('dd').appendChild(btn);
+      });
+      let mapLink = block.querySelector('.av2-map-link');
+      if (!mapLink) {
+        mapLink = document.createElement('a');
+        mapLink.className = 'av2-map-link';
+        mapLink.target = '_blank';
+        mapLink.rel = 'noopener noreferrer';
+        block.querySelector('.av2-comp-map-meta').appendChild(mapLink);
+      }
+      const place = off.map.en || copy;
+      mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`;
+      mapLink.textContent = { ja: '地図で見る', en: 'View map', th: 'ดูแผนที่' }[currentLang] || '地図で見る';
     });
     const compTitleEl = document.querySelector('[data-i18n="comp_title"]');
     if (compTitleEl) {

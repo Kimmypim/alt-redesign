@@ -925,16 +925,17 @@
 
     // FAQs Accordion (all closed by default)
     const faqs = DEFAULT_FAQS[currentLang] || DEFAULT_FAQS.ja;
+    const wasOpen = Array.from(faqListEl.querySelectorAll('.sd-faq-item')).map((el) => el.classList.contains('is-open'));
     faqListEl.innerHTML = faqs
       .map(
         (faq, idx) => `
-          <div class="sd-faq-item">
-            <button type="button" class="sd-faq-trigger" aria-expanded="false">
+          <div class="sd-faq-item${wasOpen[idx] ? ' is-open' : ''}">
+            <button type="button" class="sd-faq-trigger" aria-expanded="${Boolean(wasOpen[idx])}" aria-controls="sdFaq${idx + 1}">
               <span class="sd-faq-q-mark" aria-hidden="true">Q</span>
               <span class="sd-faq-q-text">${faq.q}</span>
-              <span class="sd-faq-toggle" aria-hidden="true">+</span>
+              <span class="sd-faq-toggle" aria-hidden="true">${wasOpen[idx] ? '−' : '+'}</span>
             </button>
-            <div class="sd-faq-panel">
+            <div class="sd-faq-panel" id="sdFaq${idx + 1}"${wasOpen[idx] ? '' : ' inert'}>
               <div class="sd-faq-panel-inner">
                 <p class="sd-faq-answer">${faq.a}</p>
               </div>
@@ -949,6 +950,7 @@
         const item = btn.closest('.sd-faq-item');
         const isOpen = item.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', String(isOpen));
+        item.querySelector('.sd-faq-panel').inert = !isOpen;
         const toggleEl = btn.querySelector('.sd-faq-toggle');
         if (toggleEl) toggleEl.textContent = isOpen ? '−' : '+';
       });

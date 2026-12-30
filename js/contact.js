@@ -264,9 +264,61 @@
   document.getElementById('pfDocBtn')?.addEventListener('click', selectDocAndScroll);
   document.getElementById('ctNewDocShortcut')?.addEventListener('click', selectDocAndScroll);
 
+  // Messages under the fields, in the language of the page
+  const ERR = {
+    ja: { empty: 'この項目を入力してください。', email: 'メールアドレスの形式をご確認ください。', type: 'ご相談の分野をお選びください。', agree: 'プライバシーポリシーをご確認のうえ、同意にチェックを入れてください。' },
+    en: { empty: 'Please fill in this field.', email: 'Check your email address.', type: 'Please choose a topic.', agree: 'Read the privacy policy and tick the box to agree.' },
+    th: { empty: 'กรุณากรอกข้อมูลช่องนี้', email: 'กรุณาตรวจสอบรูปแบบอีเมล', type: 'กรุณาเลือกหัวข้อ', agree: 'กรุณาอ่านนโยบายความเป็นส่วนตัวและทำเครื่องหมายยอมรับ' },
+  };
+  const fields = newForm ? Array.from(newForm.querySelectorAll('[required]')) : [];
+  const errorOf = (el) => {
+    if (el.type === 'checkbox') return el.checked ? '' : 'agree';
+    if (!el.value.trim()) return el.tagName === 'SELECT' ? 'type' : 'empty';
+    return el.type === 'email' && !el.validity.valid ? 'email' : '';
+  };
+  const showError = (el, key) => {
+    let p = document.getElementById(`${el.id}Err`);
+    if (!key) {
+      p?.remove();
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      return;
+    }
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'ct-err';
+      p.id = `${el.id}Err`;
+      (el.type === 'checkbox' ? el.closest('label') : el).after(p);
+    }
+    p.dataset.err = key;
+    p.textContent = (ERR[currentLang] || ERR.ja)[key];
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  };
+  if (newForm) newForm.noValidate = true;
+  fields.forEach((el) => {
+    const recheck = () => { if (el.getAttribute('aria-invalid')) showError(el, errorOf(el)); };
+    el.addEventListener('input', recheck);
+    el.addEventListener('change', recheck);
+  });
+  document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => {
+    fields.forEach((el) => { if (el.getAttribute('aria-invalid')) showError(el, errorOf(el)); });
+  }));
+
   if (newForm && newSuccess) {
     newForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      fields.forEach((el) => showError(el, errorOf(el)));
+      const first = fields.find((el) => el.getAttribute('aria-invalid'));
+      if (first) {
+        // label, field and message together, clear of the menu bar and the phone keyboard
+        first.focus({ preventScroll: true });
+        const box = first.closest('.ct-new-field') || first.closest('label');
+        const toField = () => window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
+        toField();
+        window.visualViewport?.addEventListener('resize', toField, { once: true });
+        return;
+      }
       newForm.hidden = true;
       newSuccess.hidden = false;
       newSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -275,6 +327,7 @@
   if (newResetBtn && newForm && newSuccess) {
     newResetBtn.addEventListener('click', () => {
       newForm.reset();
+      fields.forEach((el) => showError(el, ''));
       newForm.hidden = false;
       newSuccess.hidden = true;
     });

@@ -29,6 +29,32 @@
   let activeCat = 'all';
   let searchQuery = '';
   let currentPage = 1;
+  const place = window.altPlace;
+  const back = place && place.saved();
+  if (back) {
+    activeCat = back.cat || 'all';
+    searchQuery = back.q || '';
+    currentPage = back.page || 1;
+    if (searchInput) searchInput.value = searchQuery;
+  }
+  const syncPills = () => pills.forEach((p) => {
+    p.classList.toggle('is-active', p.dataset.cat === activeCat);
+    p.setAttribute('aria-pressed', String(p.dataset.cat === activeCat));
+  });
+  let emptyBox = null;
+  const showEmpty = (on) => {
+    if (!place) return;
+    if (on && !emptyBox) {
+      emptyBox = place.emptyBox(() => {
+        activeCat = 'all'; searchQuery = ''; currentPage = 1;
+        if (searchInput) searchInput.value = '';
+        syncPills();
+        renderGridPage();
+      });
+      document.getElementById('wkGrid').appendChild(emptyBox);
+    }
+    if (emptyBox) emptyBox.hidden = !on;
+  };
 
   const CAT_LABELS = {
     ja: { catalog: '企業カタログ', all: 'すべて', website: 'ウェブサイト', event: 'イベント', startup: 'スタートアップ支援', tour: 'ビジネス視察', sustainability: 'サステナビリティ', exhibition: '展示会', interpretation: '通訳' },
@@ -67,13 +93,15 @@
       c.classList.add('is-anim-in');
     });
 
+    showEmpty(!matched.length);
     if (countEl) countEl.textContent = `${String(matched.length).padStart(2, '0')} PROJECTS`;
 
     if (paginationEl) {
-      const visualPages = Math.max(2, totalPages);
+      const visualPages = totalPages;
+      paginationEl.hidden = totalPages < 2;
       let html = '';
       for (let i = 1; i <= visualPages; i++) {
-        html += `<button type="button" class="wk-page-btn${i === currentPage ? ' is-active' : ''}" data-page="${i}">${i}</button>`;
+        html += `<button type="button" class="wk-page-btn${i === currentPage ? ' is-active' : ''}" data-page="${i}"${i === currentPage ? ' aria-current="page"' : ''}>${i}</button>`;
       }
       html += `<button type="button" class="wk-page-btn" data-page="next" aria-label="Next page">→</button>`;
       paginationEl.innerHTML = html;
@@ -98,7 +126,7 @@
     pill.addEventListener('click', () => {
       activeCat = pill.dataset.cat;
       currentPage = 1;
-      pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+      syncPills();
       renderGridPage();
     });
   });
@@ -111,7 +139,12 @@
     });
   }
 
+  syncPills();
   renderGridPage();
+  if (place) {
+    place.track(() => ({ cat: activeCat, q: searchQuery, page: currentPage }));
+    if (back) place.scrollBack(back.y);
+  }
 
   // 3. Work Detail Data & Modal
   const works = {
