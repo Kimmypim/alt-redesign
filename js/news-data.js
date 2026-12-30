@@ -1,6 +1,23 @@
 /* news taken from alt-design.tech/news */
 window.ALT_NEWS = [
  {
+  "id": "20261203",
+  "date": "2026.12.03",
+  "category": "SEMINAR",
+  "ja": {
+   "title": "タイの製造業向けDX・AIセミナー＆商談会 Vol.3", "card": "バンコクでジェトロのDX・AI商談会を運営",
+   "body": "<p>2026年12月3日、ジェトロ・バンコク事務所が、製造業向けのDX・AIセミナーと商談会をバンコクのGlowfish Sathornで開催しました。参加者が自社の業務に使える技術を探し、提供企業と直接話せるよう、オルトが当日の運営を担当しました。</p>"
+  },
+  "en": {
+   "title": "DX & AI Seminar and Business Matching for Manufacturers, Vol. 3", "card": "JETRO’s DX and AI business matching event in Bangkok",
+   "body": "<p>On 3 December 2026, JETRO Bangkok held its third DX and AI seminar and business matching event for manufacturers at Glowfish Sathorn. ALT ran the event, where participants explored technologies they could use in their operations and met the companies behind them.</p>"
+  },
+  "th": {
+   "title": "สัมมนาและจับคู่ธุรกิจด้าน DX และ AI สำหรับภาคการผลิต ครั้งที่ 3", "card": "ALT ดูแลงานจับคู่ธุรกิจด้าน DX และ AI ของเจโทรในกรุงเทพฯ",
+   "body": "<p>วันที่ 3 ธันวาคม 2026 เจโทร กรุงเทพฯ จัดงานสัมมนาและจับคู่ธุรกิจด้าน DX และ AI สำหรับภาคการผลิต ครั้งที่ 3 ที่ Glowfish Sathorn กรุงเทพฯ ALT ดูแลการจัดงานให้ผู้เข้าร่วมได้รู้จักเทคโนโลยีที่นำไปใช้ในธุรกิจของตนและพูดคุยกับผู้พัฒนาโดยตรง</p>"
+  }
+ },
+ {
   "id": "20260628",
   "date": "2026.06.28",
   "category": "NEWS",
