@@ -1072,4 +1072,31 @@
   }
 
   render();
+
+  /* ---------- Live Cloudflare D1 CMS Hydration for Service Detail ---------- */
+  fetch('/api/items?type=service')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const list = Array.isArray(data?.items) ? data.items : [];
+      const row = list.find((it) => it.category === serviceId || it.id === `service-${serviceId}`);
+      if (!row) return;
+      let ex = {};
+      try { ex = JSON.parse(row.extra_json || '{}') || {}; } catch (_) {}
+      const stripFirstP = (html) => {
+        const m = String(html || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+        return m ? m[1].replace(/<[^>]+>/g, '').trim() : String(html || '').replace(/<[^>]+>/g, '').trim();
+      };
+      if (row.title) service.ja.title = row.title;
+      if (row.subtitle) service.ja.lead = row.subtitle;
+      if (row.body) service.ja.desc = stripFirstP(row.body) || service.ja.desc;
+      if (ex.titleEn) service.en.title = ex.titleEn;
+      if (ex.subtitleEn) service.en.lead = ex.subtitleEn;
+      if (ex.descEn || ex.bodyEn) service.en.desc = ex.descEn || stripFirstP(ex.bodyEn) || service.en.desc;
+      if (ex.titleTh) service.th.title = ex.titleTh;
+      if (ex.subtitleTh) service.th.lead = ex.subtitleTh;
+      if (ex.descTh || ex.bodyTh) service.th.desc = ex.descTh || stripFirstP(ex.bodyTh) || service.th.desc;
+      if (row.image_url) service.heroImg = row.image_url.startsWith('/') || row.image_url.startsWith('http') ? row.image_url : `../${row.image_url}`;
+      render();
+    })
+    .catch(() => {});
 })();

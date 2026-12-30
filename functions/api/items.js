@@ -1,7 +1,7 @@
 import { isAuthenticated, jsonResponse } from './_auth.js';
 import { isAllowedOrigin, sanitizeHtml } from './_security.js';
 
-const VALID_TYPES = new Set(['news', 'blog', 'work', 'voice', 'member']);
+const VALID_TYPES = new Set(['news', 'blog', 'work', 'voice', 'member', 'service']);
 
 export async function onRequestGet({ request, env }) {
   if (!env.DB) {
@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
     let stmt;
     if (type && VALID_TYPES.has(type)) {
       const orderClause =
-        type === 'member'
+        type === 'member' || type === 'service'
           ? 'ORDER BY sort_order ASC, created_at ASC'
           : type === 'news' || type === 'blog'
             ? 'ORDER BY published_date DESC, created_at DESC'

@@ -71,6 +71,22 @@
         { value: 'strategic', label: '戦略パートナー' },
       ],
     },
+    service: {
+      label: 'サービス',
+      useDate: false,
+      showSubtitle: true,
+      titleLabel: 'サービス名（日本語）',
+      subtitleLabel: 'リード文・サブタイトル（日本語）',
+      bodyLabel: 'サービス詳細・サポート内容（日本語）',
+      categories: [
+        { value: 'consulting', label: '01 ビジネスコンサルティング' },
+        { value: 'bd', label: '02 事業開発・販路開拓' },
+        { value: 'design', label: '03 デザイン・マーケティング' },
+        { value: 'tech', label: '04 テクノロジー・AI活用' },
+        { value: 'events', label: '05 展示会・イベント企画運営' },
+        { value: 'research', label: '06 リサーチ・産官学連携' },
+      ],
+    },
   };
 
   let activeType = 'dashboard';
@@ -83,7 +99,7 @@
   } catch (_) {}
 
   const EN_MAP = {
-    sections: { dashboard: 'Dashboard', news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members' },
+    sections: { dashboard: 'Dashboard', news: 'News', blog: 'Blog', work: 'Works', voice: 'Voices', member: 'Members', service: 'Services' },
     dash: {
       total_views: ['累計アクセス数', 'Total Website Views'],
       all_time: ['全期間合計', 'All-time page views'],
@@ -96,15 +112,16 @@
       views_7d: ['アクセス推移', 'Traffic Overview'],
       top_pages: ['よく見られているページ', 'Top Visited Pages'],
     },
-    titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Card Summary Comment (Japanese)', member: 'Name (Japanese)' },
-    subtitleLabel: { work: 'Client / Organization', voice: 'Company / Organization', member: 'Role / Position (Japanese)' },
-    bodyLabel: { news: 'Body / Summary (Japanese)', blog: 'Lead & Body (Japanese)', work: 'Project Overview (Japanese)', voice: 'Testimonial Body (Japanese)', member: 'Profile Bio (Japanese)' },
+    titleLabel: { news: 'Title (Japanese)', blog: 'Article Title (Japanese)', work: 'Project Title (Japanese)', voice: 'Card Summary Comment (Japanese)', member: 'Name (Japanese)', service: 'Service Title (Japanese)' },
+    subtitleLabel: { work: 'Client / Organization', voice: 'Company / Organization', member: 'Role / Position (Japanese)', service: 'Lead / Subtitle (Japanese)' },
+    bodyLabel: { news: 'Body / Summary (Japanese)', blog: 'Lead & Body (Japanese)', work: 'Project Overview (Japanese)', voice: 'Testimonial Body (Japanese)', member: 'Profile Bio (Japanese)', service: 'Service Details (Japanese)' },
     catLabels: {
       NEWS: 'News', EVENT: 'Event', SEMINAR: 'Seminar', 'CO-CREATION': 'Co-Creation', WORKS: 'Works', MEDIA: 'Media',
       COLUMN: 'Column', CONFERENCE: 'Conference', 'Co-Creation': 'Co-Creation', 'DX & AI': 'DX & AI', Exhibition: 'Exhibition',
       website: 'Website', event: 'Event', startup: 'Startup Support', tour: 'Business Tour', sustainability: 'Sustainability', exhibition: 'Exhibition', interpretation: 'Interpretation', print: 'Print / Editorial',
       web: 'Web & Digital', market: 'Market Entry', exhibitions: 'Exhibitions & Events',
       bangkok: 'Bangkok Office', partners: 'Tokyo Office & Partners', advisors: 'Advisors', strategic: 'Strategic Partners',
+      consulting: '01 Business Consulting', bd: '02 Business Development', design: '03 Design & Marketing', tech: '04 Technology & AI', events: '05 Events & Exhibitions', research: '06 Research & Partnerships',
     },
   };
 
